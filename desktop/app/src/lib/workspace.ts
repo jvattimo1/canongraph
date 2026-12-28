@@ -171,15 +171,24 @@ export function uncite(rs: Run[], index: number): Run[] {
   return tidy(rs.map((r, k) => (k === index ? { ...r, cite: undefined, gap: undefined } : r)));
 }
 
+/** PURE. Drop markup-looking tags until none is left: taking one out can join the pieces of another. */
+function stripTags(s: string): string {
+  let out = s, before: string;
+  do {
+    before = out;
+    out = out.replace(/<\/?[a-zA-Z!?][^>]*>/g, "");
+  } while (out !== before);
+  return out;
+}
+
 /** PURE. What a paste becomes: plain text only. Control characters and markup-looking tags are dropped, one blank
  *  line starts a new paragraph, a single line break is a space. */
 export function pastePlain(raw: string): string[] {
-  const t = String(raw ?? "")
+  const clean = String(raw ?? "")
     .replace(/\r\n?/g, "\n")
     .replace(/[\u0000-\u0008\u000b-\u001f\u007f­​-‏‪-‮⁠-⁤﻿]/g, "")
-    .replace(/<\/?[a-zA-Z!?][^>]*>/g, "")
     .replace(/\t/g, " ");
-  return t
+  return stripTags(clean)
     .split(/\n\s*\n/)
     .map((p) => p.replace(/\s*\n\s*/g, " ").replace(/ {2,}/g, " ").trim())
     .filter(Boolean);
