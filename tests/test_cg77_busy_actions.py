@@ -598,7 +598,7 @@ def test_veto_and_its_restore_defer_and_land(busy_mem, monkeypatch):
         assert _wait_applied()
         assert _eventually(lambda: S.describe_entity("Tom Albrecht").get("found") is False)
         veto = next(e for e in c.get("/v1/activity", headers=h).json()["entries"]
-                    if e["kind"] == "veto")
+                    if e["kind"] == "veto" and " from a.md " in e["title"])   # the import has its own
         dt, r = _post(c, h, "/v1/activity/undo", {"group_id": veto["group_id"]})
         assert r.status_code == 200 and r.json()["restored"] == 3, r.text
         assert dt < 2.0, f"restoring a veto took {dt:.1f}s"

@@ -2575,6 +2575,9 @@ async def _rest_unhandled_handler(request, exc: Exception):
     try:  # cg361: the app discards the engine's stderr, so say where it failed in engine.log
         from . import enginelog
         tmpl = getattr(request.scope.get("route"), "path", None)
+        root = request.scope.get("root_path") or ""
+        if tmpl and root and not tmpl.startswith(root):     # newer Starlette: relative to its mount
+            tmpl = root + tmpl
         enginelog.error(tmpl or enginelog.template(request.url.path), exc)
     except Exception:  # noqa: BLE001
         pass

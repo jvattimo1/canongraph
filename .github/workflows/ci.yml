@@ -99,6 +99,7 @@ jobs:
           git ls-files 'tests/*test_*.py' | grep -E '/test_[^/]*\.py$' | sort \
             | awk -v p="$PART" 'NR % 10 == p % 10' > "$RUNNER_TEMP/part.txt"
           wc -l "$RUNNER_TEMP/part.txt"
+          ulimit -n 10240   # macOS starts a program at 256 open files; a run of a thousand tests holds more
           xargs pytest -q -ra --timeout=600 --durations=20 --cov=canongraph --cov-report= --cov-fail-under=0 \
             < "$RUNNER_TEMP/part.txt"
 

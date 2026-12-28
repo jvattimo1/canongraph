@@ -373,3 +373,12 @@ def _connector_reads_setting_put_back():
     before = sls.READERS_BY_DEFAULT[0]
     yield
     sls.READERS_BY_DEFAULT[0] = before
+
+
+@pytest.fixture(autouse=True)
+def _enough_free_memory(monkeypatch):
+    """Transcription waits while the machine has under a few GB free, which is right in the app and would
+    hang a test on a small one (GitHub's 7 GB Macs). A test about that wait sets its own figure."""
+    from canongraph.calls import sttmodels
+    real = sttmodels.available_ram_bytes
+    monkeypatch.setattr(sttmodels, "available_ram_bytes", lambda: max(real() or 0, 16 << 30))

@@ -364,7 +364,10 @@ def test_import_storm(S, monkeypatch):
                 assert r.status_code == 200, (p, r.status_code, r.text[:200])
             t_end = time.monotonic() + 5.0
             # the default pool held by blocked work, as the heavy routes held it in the app
-            blockers = [asyncio.create_task(asyncio.to_thread(time.sleep, 6.0)) for _ in range(40)]
+            # (two rounds of it, whatever the machine: the pool has min(32, processors + 4) threads, and a
+            # fixed 40 held a 3-processor runner for 36 s, past the 20 s a request is given below)
+            pool = min(32, (os.process_cpu_count() or 1) + 4)
+            blockers = [asyncio.create_task(asyncio.to_thread(time.sleep, 6.0)) for _ in range(2 * pool)]
 
             async def hammer(p):
                 while time.monotonic() < t_end:

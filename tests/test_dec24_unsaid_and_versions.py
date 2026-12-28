@@ -5,6 +5,7 @@ from __future__ import annotations
 import pytest
 
 from canongraph import slim, unsaid
+from tests.test_benchmark import _models_cached
 from tests.test_cg167_overview import S  # noqa: F401
 
 
@@ -73,6 +74,7 @@ def test_another_way_of_writing_a_word_is_not_missing(S, q):  # noqa: F811
     assert "not in the text of" not in slim.search(q)
 
 
+@pytest.mark.skipif(not _models_cached(), reason="the search models are not in the local cache")
 def test_an_older_version_that_alone_answers_keeps_its_place(S):  # noqa: F811
     S.ingest_document("Pier plan v1.md", "# Pier plan\n\nVersion 1, 14 October 2025\n\n" + BODY.format("Tobias Wren") + "\nThe crane permit costs 900.\n")
     S.ingest_document("Pier plan v2.md", "# Pier plan\n\nVersion 2, 16 December 2025\n\n" + BODY.format("Ines Calloway"))

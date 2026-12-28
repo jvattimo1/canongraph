@@ -32,6 +32,8 @@ def test_installed_app_then_build_cache(tmp_path, monkeypatch):
     monkeypatch.setattr(sys, "platform", "darwin")
     monkeypatch.setenv("HOME", str(tmp_path))
     monkeypatch.setattr(H, "SWIFT_SRC", str(tmp_path / "nope.swift"))
+    real = os.path.isfile
+    monkeypatch.setattr(os.path, "isfile", lambda p: not str(p).startswith("/Applications/") and real(p))
     cache = _exe(tmp_path / "Library/Caches/CanonGraph/build/ocr/abc/cg-ocr")
     p, how = H.find_helper(compile_if_missing=False)
     assert p == cache and "cache" in how
