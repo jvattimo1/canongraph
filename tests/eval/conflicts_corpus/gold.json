@@ -1,0 +1,550 @@
+{
+ "about": "Planted conflicts and look-alikes for canongraph/conflicts (fictional companies). Each pair: entity, aspect, the two values as the documents write them, the expected verdict, and the detector that should find it. 'kind' says whether it was PLANTED as a conflict or as a look-alike. Written before the detectors were run on it. Pairs within ONE document are out of scope by design (the detectors compare across documents); the one such pair first written here (FY2025 vs Q1 2026 revenue, both in doc 01) was removed.",
+ "entities": [
+  [
+   "organization",
+   "Ardent Robotics"
+  ],
+  [
+   "organization",
+   "Brightwave Health"
+  ],
+  [
+   "organization",
+   "Corvid Logistics"
+  ],
+  [
+   "organization",
+   "Harlow Capital"
+  ],
+  [
+   "person",
+   "Priya Shah"
+  ],
+  [
+   "person",
+   "Marco Diaz"
+  ],
+  [
+   "project",
+   "Project Atlas"
+  ],
+  [
+   "organization",
+   "Harbor Analytics"
+  ],
+  [
+   "project",
+   "Harbor Route"
+  ],
+  [
+   "project",
+   "Harbor Fleet"
+  ],
+  [
+   "organization",
+   "Meridian Freight"
+  ]
+ ],
+ "extraction": [
+  {
+   "doc": "01",
+   "kind": "entity",
+   "entity_type": "person",
+   "name": "Priya Shah",
+   "properties": {
+    "role": "Chief Financial Officer"
+   },
+   "quote": "Priya Shah is the Chief Financial Officer of Ardent Robotics."
+  },
+  {
+   "doc": "02",
+   "kind": "entity",
+   "entity_type": "person",
+   "name": "Priya Shah",
+   "properties": {
+    "role": "Chief Operating Officer"
+   },
+   "quote": "Priya Shah, Ardent Robotics' Chief Operating Officer, leads operations."
+  },
+  {
+   "doc": "04",
+   "kind": "relationship",
+   "rel_key": "works_at",
+   "from": "Marco Diaz",
+   "to": "Brightwave Health",
+   "quote": "Marco Diaz works at Brightwave Health as head of engineering."
+  },
+  {
+   "doc": "04",
+   "kind": "relationship",
+   "rel_key": "works_at",
+   "from": "Marco Diaz",
+   "to": "Ardent Robotics",
+   "quote": "Marco Diaz previously worked at Ardent Robotics."
+  },
+  {
+   "doc": "10",
+   "kind": "relationship",
+   "rel_key": "works_at",
+   "from": "Marco Diaz",
+   "to": "Corvid Logistics",
+   "quote": "Marco Diaz works at Corvid Logistics as fleet engineering lead."
+  }
+ ],
+ "pairs": [
+  {
+   "entity": "Ardent Robotics",
+   "aspect": "arr",
+   "values": [
+    "$52.3M",
+    "$55.0M"
+   ],
+   "verdict": "conflict",
+   "detector": "property",
+   "kind": "planted"
+  },
+  {
+   "entity": "Ardent Robotics",
+   "aspect": "arr",
+   "values": [
+    "$55.0M",
+    "$52,300,000"
+   ],
+   "verdict": "conflict",
+   "detector": "property",
+   "kind": "planted"
+  },
+  {
+   "entity": "Ardent Robotics",
+   "aspect": "arr",
+   "values": [
+    "$52.3M",
+    "$52,300,000"
+   ],
+   "verdict": "rounding",
+   "detector": "property",
+   "kind": "look-alike",
+   "also": [
+    "same_value"
+   ]
+  },
+  {
+   "entity": "Ardent Robotics",
+   "aspect": "arr",
+   "values": [
+    "52300000",
+    "$55.0M"
+   ],
+   "verdict": "conflict",
+   "detector": "table",
+   "kind": "planted"
+  },
+  {
+   "entity": "Ardent Robotics",
+   "aspect": "arr",
+   "values": [
+    "52300000",
+    "$52.3M"
+   ],
+   "verdict": "rounding",
+   "detector": "table",
+   "kind": "look-alike",
+   "also": [
+    "same_value"
+   ]
+  },
+  {
+   "entity": "Ardent Robotics",
+   "aspect": "arr",
+   "values": [
+    "52300000",
+    "$52,300,000"
+   ],
+   "verdict": "same_value",
+   "detector": "table",
+   "kind": "look-alike"
+  },
+  {
+   "entity": "Ardent Robotics",
+   "aspect": "revenue",
+   "values": [
+    "$48.2M",
+    "approximately $48M"
+   ],
+   "verdict": "rounding",
+   "detector": "property",
+   "kind": "look-alike"
+  },
+  {
+   "entity": "Ardent Robotics",
+   "aspect": "revenue",
+   "values": [
+    "$13.1M",
+    "$14.0M"
+   ],
+   "verdict": "different_scope",
+   "detector": "property",
+   "kind": "look-alike"
+  },
+  {
+   "entity": "Ardent Robotics",
+   "aspect": "revenue",
+   "values": [
+    "$48.2M",
+    "$14.0M"
+   ],
+   "verdict": "different_scope",
+   "detector": "property",
+   "kind": "look-alike"
+  },
+  {
+   "entity": "Ardent Robotics",
+   "aspect": "revenue",
+   "values": [
+    "approximately $48M",
+    "$14.0M"
+   ],
+   "verdict": "different_scope",
+   "detector": "property",
+   "kind": "look-alike"
+  },
+  {
+   "entity": "Ardent Robotics",
+   "aspect": "revenue",
+   "values": [
+    "approximately $48M",
+    "$13.1M"
+   ],
+   "verdict": "different_scope",
+   "detector": "property",
+   "kind": "look-alike"
+  },
+  {
+   "entity": "Ardent Robotics",
+   "aspect": "headcount",
+   "values": [
+    "340",
+    "410"
+   ],
+   "verdict": "change_over_time",
+   "detector": "property",
+   "kind": "planted",
+   "relabelled_2_7": {
+    "was": "conflict",
+    "why": "340 (March 2026 overview) then 410 (May 2026 CIM): different months, no source states either figure for the other's period, headcount is a point-in-time count that changes. Nothing in the corpus shows 410 is wrong (the planted story was CIM inflation; the rule cannot see intent) \u2014 surfaced as an update with Keep older."
+   }
+  },
+  {
+   "entity": "Ardent Robotics",
+   "aspect": "founded",
+   "values": [
+    "2015",
+    "2015"
+   ],
+   "verdict": "same_value",
+   "detector": "property",
+   "kind": "look-alike"
+  },
+  {
+   "entity": "Ardent Robotics",
+   "aspect": "customers",
+   "values": [
+    "120",
+    "138"
+   ],
+   "verdict": "change_over_time",
+   "detector": "property",
+   "kind": "look-alike"
+  },
+  {
+   "entity": "Priya Shah",
+   "aspect": "role",
+   "values": [
+    "Chief Financial Officer",
+    "Chief Operating Officer"
+   ],
+   "verdict": "change_over_time",
+   "detector": "property",
+   "kind": "planted",
+   "relabelled_2_7": {
+    "was": "conflict",
+    "why": "CFO (March 2026) then COO (May 2026): a role is changeable and the months do not overlap; a CFO moving to COO is an ordinary change."
+   }
+  },
+  {
+   "entity": "Brightwave Health",
+   "aspect": "founded",
+   "values": [
+    "2014",
+    "2016"
+   ],
+   "verdict": "conflict",
+   "detector": "property",
+   "kind": "planted"
+  },
+  {
+   "entity": "Brightwave Health",
+   "aspect": "gross_margin",
+   "values": [
+    "68%",
+    "61%"
+   ],
+   "verdict": "conflict",
+   "detector": "property",
+   "kind": "planted"
+  },
+  {
+   "entity": "Brightwave Health",
+   "aspect": "revenue",
+   "values": [
+    "$21M",
+    "$25M"
+   ],
+   "verdict": "different_scope",
+   "detector": "property",
+   "kind": "look-alike"
+  },
+  {
+   "entity": "Brightwave Health",
+   "aspect": "revenue",
+   "values": [
+    "$21M",
+    "\u00a318.5M"
+   ],
+   "verdict": "different_scope",
+   "detector": "property",
+   "kind": "look-alike"
+  },
+  {
+   "entity": "Brightwave Health",
+   "aspect": "revenue",
+   "values": [
+    "$21M",
+    "$23.4M"
+   ],
+   "verdict": "different_scope",
+   "detector": "property",
+   "kind": "look-alike"
+  },
+  {
+   "entity": "Brightwave Health",
+   "aspect": "revenue",
+   "values": [
+    "$25M",
+    "$23.4M"
+   ],
+   "verdict": "different_scope",
+   "detector": "property",
+   "kind": "look-alike"
+  },
+  {
+   "entity": "Brightwave Health",
+   "aspect": "revenue",
+   "values": [
+    "$25M",
+    "\u00a318.5M"
+   ],
+   "verdict": "different_scope",
+   "detector": "property",
+   "kind": "look-alike"
+  },
+  {
+   "entity": "Brightwave Health",
+   "aspect": "revenue",
+   "values": [
+    "\u00a318.5M",
+    "$23.4M"
+   ],
+   "verdict": "different_scope",
+   "detector": "property",
+   "kind": "look-alike"
+  },
+  {
+   "entity": "Brightwave Health",
+   "aspect": "nrr",
+   "values": [
+    "112%",
+    "about 110%"
+   ],
+   "verdict": "rounding",
+   "detector": "property",
+   "kind": "look-alike"
+  },
+  {
+   "entity": "Brightwave Health",
+   "aspect": "nrr",
+   "values": [
+    "112%",
+    "112%"
+   ],
+   "verdict": "same_value",
+   "detector": "property",
+   "kind": "look-alike"
+  },
+  {
+   "entity": "Marco Diaz",
+   "aspect": "works_at",
+   "values": [
+    "Brightwave Health",
+    "Corvid Logistics"
+   ],
+   "verdict": "conflict",
+   "detector": "relation",
+   "kind": "planted"
+  },
+  {
+   "entity": "Marco Diaz",
+   "aspect": "works_at",
+   "values": [
+    "Ardent Robotics",
+    "Corvid Logistics"
+   ],
+   "verdict": "change_over_time",
+   "detector": "relation",
+   "kind": "look-alike"
+  },
+  {
+   "entity": "Marco Diaz",
+   "aspect": "works_at",
+   "values": [
+    "Ardent Robotics",
+    "Brightwave Health"
+   ],
+   "verdict": "change_over_time",
+   "detector": "relation",
+   "kind": "look-alike"
+  },
+  {
+   "entity": "Brightwave Health",
+   "aspect": "text",
+   "values": [
+    "FDA approved",
+    "FDA pending"
+   ],
+   "verdict": "conflict",
+   "detector": "text",
+   "kind": "planted",
+   "match": [
+    "approved in May 2026",
+    "still pending review"
+   ]
+  },
+  {
+   "entity": "Corvid Logistics",
+   "aspect": "fleet",
+   "values": [
+    "about 1,200",
+    "1,180"
+   ],
+   "verdict": "rounding",
+   "detector": "property",
+   "kind": "look-alike"
+  },
+  {
+   "entity": "Corvid Logistics",
+   "aspect": "fleet",
+   "values": [
+    "about 1,200",
+    "950"
+   ],
+   "verdict": "conflict",
+   "detector": "property",
+   "kind": "planted"
+  },
+  {
+   "entity": "Corvid Logistics",
+   "aspect": "fleet",
+   "values": [
+    "1,180",
+    "950"
+   ],
+   "verdict": "conflict",
+   "detector": "property",
+   "kind": "planted"
+  },
+  {
+   "entity": "Project Atlas",
+   "aspect": "status",
+   "values": [
+    "complete",
+    "in_progress"
+   ],
+   "verdict": "conflict",
+   "detector": "property",
+   "kind": "planted"
+  },
+  {
+   "entity": "Corvid Logistics",
+   "aspect": "revenue",
+   "values": [
+    "$9M",
+    "$17M"
+   ],
+   "verdict": "different_scope",
+   "detector": "property",
+   "kind": "look-alike"
+  },
+  {
+   "entity": "Corvid Logistics",
+   "aspect": "arr",
+   "values": [
+    "2400000",
+    "$3.1M"
+   ],
+   "verdict": "conflict",
+   "detector": "table",
+   "kind": "planted"
+  },
+  {
+   "entity": "Harbor Analytics",
+   "aspect": "share",
+   "values": [
+    "52%",
+    "roughly 70%"
+   ],
+   "verdict": "different_scope",
+   "detector": "property",
+   "kind": "look-alike",
+   "note": "REGRESSION (real e2e false positive): top-ten customers' share vs Harbor Route's share of recurring revenue"
+  },
+  {
+   "entity": "Harbor Analytics",
+   "aspect": "share",
+   "values": [
+    "19%",
+    "27%"
+   ],
+   "verdict": "different_scope",
+   "detector": "property",
+   "kind": "look-alike",
+   "note": "share of X vs share of Y: Meridian's share of recurring revenue vs of shipment volume",
+   "optional": true,
+   "relabelled_2_8": "a share of shipment volume and a share of recurring revenue are DIFFERENT MEASURES (unrelated wholes), so the 2.8 aspect model does not pair them at all; no finding is as right as different_scope (neither is a conflict)"
+  },
+  {
+   "entity": "Harbor Analytics",
+   "aspect": "ebitda_margin",
+   "values": [
+    "18%",
+    "24%"
+   ],
+   "verdict": "different_scope",
+   "detector": "property",
+   "kind": "look-alike",
+   "note": "margin types: EBITDA margin vs adjusted EBITDA margin"
+  },
+  {
+   "entity": "Harbor Analytics",
+   "aspect": "share",
+   "values": [
+    "45%",
+    "62%"
+   ],
+   "verdict": "different_scope",
+   "detector": "property",
+   "kind": "look-alike",
+   "note": "% of total vs % of a segment/geography: enterprise share of total revenue vs of North America revenue"
+  }
+ ]
+}

@@ -1,0 +1,7 @@
+Customer reference calls - Corvid Health - 14 Aug 2026
+
+Ms. Rachel Imbert is VP of Revenue Cycle at St. Aldric Health System. She has used Corvid for four years and rates support highly. St. Aldric Health System runs Epic as its EHR. She said Corvid Health competes with ClaimRiver on every renewal. According to her, ClaimRiver recently moved its platform to Google Cloud.
+
+Mr. Harlan Voss, director of patient financial services at Wexford Medical Center, joined the second call. The hospital runs its patient billing on Cerner. He described implementation as slow but said denial rates fell by a third within a year.
+
+Meditrack came up as well. It competes with Corvid Health on price. Its CEO, Owen Pratt, visited Wexford Medical Center in June to pitch a pilot. Mr. Voss said the pilot was declined because the integration work looked too heavy.

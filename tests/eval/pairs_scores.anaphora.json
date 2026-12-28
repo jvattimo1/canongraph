@@ -1,0 +1,332 @@
+{
+ "001300f9973ea3567043b690": {
+  "label": "A",
+  "latency_ms": 116,
+  "mass": 0.997617,
+  "model_id": "qwen3.5-4b-q4km",
+  "probs": {
+   "A": 0.987042,
+   "Z": 0.012958
+  }
+ },
+ "0118dfed2bf0f10285754e72": {
+  "label": "C",
+  "latency_ms": 122,
+  "mass": 0.997304,
+  "model_id": "qwen3.5-4b-q4km",
+  "probs": {
+   "A": 0.000306,
+   "B": 6.4e-05,
+   "C": 0.916076,
+   "Z": 0.083553
+  }
+ },
+ "01c1410bc26e9a9bc5da903c": {
+  "label": "A",
+  "latency_ms": 108,
+  "mass": 0.996583,
+  "model_id": "qwen3.5-4b-q4km",
+  "probs": {
+   "A": 0.881878,
+   "B": 0.001919,
+   "C": 0.002341,
+   "Z": 0.113861
+  }
+ },
+ "083e9d86d5669fea42c8476f": {
+  "label": "C",
+  "latency_ms": 108,
+  "mass": 0.997384,
+  "model_id": "qwen3.5-4b-q4km",
+  "probs": {
+   "A": 0.000259,
+   "B": 5.2e-05,
+   "C": 0.911975,
+   "Z": 0.087714
+  }
+ },
+ "0f8b8199f0d0325ab0ffafe8": {
+  "label": "C",
+  "latency_ms": 113,
+  "mass": 0.996658,
+  "model_id": "qwen3.5-4b-q4km",
+  "probs": {
+   "A": 0.000287,
+   "B": 4.8e-05,
+   "C": 0.899727,
+   "Z": 0.099938
+  }
+ },
+ "327b91c8bae5f42d893e73c0": {
+  "label": "A",
+  "latency_ms": 82,
+  "mass": 0.999422,
+  "model_id": "qwen3.5-4b-q4km",
+  "probs": {
+   "A": 0.999574,
+   "B": 5.7e-05,
+   "C": 2.8e-05,
+   "D": 4e-06,
+   "E": 4e-06,
+   "F": 4e-06,
+   "G": 4e-06,
+   "H": 4e-06,
+   "I": 0.000256,
+   "J": 4e-06,
+   "K": 4e-06,
+   "L": 4e-06,
+   "M": 4e-06,
+   "N": 4e-06,
+   "O": 4e-06,
+   "P": 4e-06,
+   "Q": 4e-06,
+   "R": 4e-06,
+   "S": 4e-06,
+   "T": 1e-05,
+   "U": 4e-06,
+   "V": 4e-06,
+   "W": 4e-06,
+   "X": 4e-06,
+   "Y": 4e-06,
+   "Z": 4e-06
+  }
+ },
+ "373a884d9e36fe9ab2ef9b5d": {
+  "label": "C",
+  "latency_ms": 124,
+  "mass": 0.99721,
+  "model_id": "qwen3.5-4b-q4km",
+  "probs": {
+   "A": 0.000371,
+   "B": 6.8e-05,
+   "C": 0.929779,
+   "Z": 0.069782
+  }
+ },
+ "37461883f7a9a86639557114": {
+  "label": "A",
+  "latency_ms": 121,
+  "mass": 0.997421,
+  "model_id": "qwen3.5-4b-q4km",
+  "probs": {
+   "A": 0.982974,
+   "Z": 0.017026
+  }
+ },
+ "41cd543a7e0556cd23207d56": {
+  "label": "Z",
+  "latency_ms": 106,
+  "mass": 0.995063,
+  "model_id": "qwen3.5-4b-q4km",
+  "probs": {
+   "A": 0.006576,
+   "Z": 0.993424
+  }
+ },
+ "4eee3d1f2754527fdaef37f8": {
+  "label": "A",
+  "latency_ms": 129,
+  "mass": 0.997053,
+  "model_id": "qwen3.5-4b-q4km",
+  "probs": {
+   "A": 0.964861,
+   "Z": 0.035139
+  }
+ },
+ "52240ba6f6f60926ff6dbe79": {
+  "label": "A",
+  "latency_ms": 108,
+  "mass": 0.994961,
+  "model_id": "qwen3.5-4b-q4km",
+  "probs": {
+   "A": 0.966351,
+   "Z": 0.033649
+  }
+ },
+ "6579987c0d1d034f1509b2bc": {
+  "label": "A",
+  "latency_ms": 102,
+  "mass": 0.9966,
+  "model_id": "qwen3.5-4b-q4km",
+  "probs": {
+   "A": 0.987396,
+   "Z": 0.012604
+  }
+ },
+ "67375e55937b8bc197f2a0cf": {
+  "label": "Z",
+  "latency_ms": 110,
+  "mass": 0.984779,
+  "model_id": "qwen3.5-4b-q4km",
+  "probs": {
+   "A": 0.353769,
+   "Z": 0.646231
+  }
+ },
+ "712baa43ca1cac171921dea8": {
+  "label": "A",
+  "latency_ms": 112,
+  "mass": 0.996335,
+  "model_id": "qwen3.5-4b-q4km",
+  "probs": {
+   "A": 0.967432,
+   "Z": 0.032568
+  }
+ },
+ "77af21f19f46202e4ad0e1ae": {
+  "label": "Z",
+  "latency_ms": 135,
+  "mass": 0.991302,
+  "model_id": "qwen3.5-4b-q4km",
+  "probs": {
+   "A": 0.032228,
+   "Z": 0.967772
+  }
+ },
+ "7bca100eea25a54854c0b568": {
+  "label": "A",
+  "latency_ms": 108,
+  "mass": 0.983908,
+  "model_id": "qwen3.5-4b-q4km",
+  "probs": {
+   "A": 0.581512,
+   "Z": 0.418488
+  }
+ },
+ "7ed3f884eb5819130ae222f2": {
+  "label": "B",
+  "latency_ms": 106,
+  "mass": 0.997602,
+  "model_id": "qwen3.5-4b-q4km",
+  "probs": {
+   "A": 0.008332,
+   "B": 0.829589,
+   "C": 0.000632,
+   "Z": 0.161446
+  }
+ },
+ "88e7bcad8e544fd1307311b6": {
+  "label": "Z",
+  "latency_ms": 107,
+  "mass": 0.991091,
+  "model_id": "qwen3.5-4b-q4km",
+  "probs": {
+   "A": 0.020214,
+   "B": 0.007281,
+   "C": 0.003838,
+   "Z": 0.968667
+  }
+ },
+ "8aacda765e8535b14d2597fa": {
+  "label": "A",
+  "latency_ms": 117,
+  "mass": 0.988242,
+  "model_id": "qwen3.5-4b-q4km",
+  "probs": {
+   "A": 0.533684,
+   "Z": 0.466316
+  }
+ },
+ "9a05238eecd44983b4f3a96e": {
+  "label": "A",
+  "latency_ms": 116,
+  "mass": 0.996542,
+  "model_id": "qwen3.5-4b-q4km",
+  "probs": {
+   "A": 0.950706,
+   "Z": 0.049294
+  }
+ },
+ "a1975951547280809d76d9c9": {
+  "label": "A",
+  "latency_ms": 121,
+  "mass": 0.991352,
+  "model_id": "qwen3.5-4b-q4km",
+  "probs": {
+   "A": 0.905014,
+   "Z": 0.094986
+  }
+ },
+ "a2ac19163643c25af32bde67": {
+  "label": "A",
+  "latency_ms": 100,
+  "mass": 0.995227,
+  "model_id": "qwen3.5-4b-q4km",
+  "probs": {
+   "A": 0.891059,
+   "Z": 0.108941
+  }
+ },
+ "a3582aee19b289918347d26f": {
+  "label": "Z",
+  "latency_ms": 104,
+  "mass": 0.994206,
+  "model_id": "qwen3.5-4b-q4km",
+  "probs": {
+   "A": 0.007502,
+   "Z": 0.992498
+  }
+ },
+ "b2d91bfd317ee3b22a9f5ea1": {
+  "label": "A",
+  "latency_ms": 117,
+  "mass": 0.997673,
+  "model_id": "qwen3.5-4b-q4km",
+  "probs": {
+   "A": 0.980205,
+   "Z": 0.019795
+  }
+ },
+ "b6216e0e0bd8d0127a5df68c": {
+  "label": "Z",
+  "latency_ms": 107,
+  "mass": 0.981296,
+  "model_id": "qwen3.5-4b-q4km",
+  "probs": {
+   "A": 0.006195,
+   "B": 0.00056,
+   "C": 0.00132,
+   "Z": 0.991924
+  }
+ },
+ "b8f1de49cce4870784c343b1": {
+  "label": "A",
+  "latency_ms": 103,
+  "mass": 0.990724,
+  "model_id": "qwen3.5-4b-q4km",
+  "probs": {
+   "A": 0.578122,
+   "Z": 0.421878
+  }
+ },
+ "d44cce750b6c420d35095563": {
+  "label": "A",
+  "latency_ms": 101,
+  "mass": 0.998602,
+  "model_id": "qwen3.5-4b-q4km",
+  "probs": {
+   "A": 0.99727,
+   "Z": 0.00273
+  }
+ },
+ "e2d90de1ffed3a2134d14aac": {
+  "label": "A",
+  "latency_ms": 120,
+  "mass": 0.989073,
+  "model_id": "qwen3.5-4b-q4km",
+  "probs": {
+   "A": 0.658831,
+   "Z": 0.341169
+  }
+ },
+ "e9ff960302e5b89f7ad3ba6d": {
+  "label": "Z",
+  "latency_ms": 117,
+  "mass": 0.987011,
+  "model_id": "qwen3.5-4b-q4km",
+  "probs": {
+   "A": 0.06099,
+   "Z": 0.93901
+  }
+ }
+}

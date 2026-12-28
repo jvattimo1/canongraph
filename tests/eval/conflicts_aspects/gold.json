@@ -1,0 +1,15 @@
+{
+ "about": "CG 2.8 ASPECT set (fictional; written after the aspect model, so NOT blind): look-alikes that measure different things — a table summary cell ('Routewise — Deals: 17') next to per-deal prices in prose, outline / section / reference / version numbers ('5.4 Data Retention', '[K.4.1]', 'SAML 2.0', 'Rev 4'), a duration ('the last 9 months') next to a scorecard cell ('Security: 2'), counts next to amounts ('4 clients' in a churn breakdown), per-item cells under a grouping column (Segment) next to the company's ARR, and a different measure ('Won ARR'). Every pair the engine should report is listed; any other finding is a spurious pair.",
+ "entities": [
+  ["organization", "Orbis Analytics"], ["organization", "Routewise"], ["organization", "Dockmeter"]
+ ],
+ "aliases": [],
+ "extraction": [],
+ "pairs": [
+  {"detector": "table", "entity": "Orbis Analytics", "aspect": "arr", "values": ["$38.4M", "41.0"], "verdict": "conflict", "why": "the same month; the company's own ARR row (ARR ($m)) vs the profile"},
+  {"detector": "property", "entity": "Orbis Analytics", "aspect": "headcount", "values": ["340", "410"], "verdict": "conflict", "why": "the same month; '4.1 Headcount' is an outline number, 410 people is the count"},
+  {"detector": "property", "entity": "Orbis Analytics", "aspect": "churn", "values": ["$250,000", "$310,000"], "verdict": "conflict", "why": "the same month, the same measure; '4 clients' / '2 clients' count clients, not churn"},
+  {"detector": "property", "entity": "Orbis Analytics", "aspect": "customers", "values": ["1,320", "2,400"], "verdict": "change_over_time", "why": "March then June, a count that can change; '[K.4.1]' is a reference, not a customer count"},
+  {"detector": "table", "entity": "Routewise", "aspect": "deal", "values": ["12", "17"], "verdict": "conflict", "why": "two counts of Routewise deals in the same month; the 30K / 65K / ~45K deal prices are amounts, not counts"}
+ ]
+}

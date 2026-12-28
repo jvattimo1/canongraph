@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Ask a question or share an idea
+    url: https://github.com/jvattimo1/canongraph/discussions
+    about: Prefer email? Write to canongraphai@gmail.com.
+  - name: Report a security problem privately
+    url: https://github.com/jvattimo1/canongraph/security/advisories/new
+    about: Please do not open a public issue for a vulnerability.

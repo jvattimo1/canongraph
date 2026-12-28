@@ -1,0 +1,1480 @@
+{
+ "answers": {
+  "00f35db43e13aa0fa220fd98": {
+   "model_id": "qwen3.5-4b-q4km",
+   "output": {
+    "properties": [
+     {
+      "property": "category",
+      "quote": "The billing system is a Ruby on Rails monolith written in 2018 that has not been upgraded beyond Rails 5.2.",
+      "value": "monolith"
+     },
+     {
+      "property": "maturity",
+      "quote": "The billing system is a Ruby on Rails monolith written in 2018 that has not been upgraded beyond Rails 5.2.",
+      "value": "legacy"
+     }
+    ]
+   },
+   "usage": {
+    "completion_tokens": 129,
+    "prompt_tokens": 466,
+    "prompt_tokens_details": {
+     "cached_tokens": 57
+    },
+    "total_tokens": 595
+   }
+  },
+  "02bf57695fe514750c84b5c7": {
+   "model_id": "qwen3.5-4b-q4km",
+   "output": {
+    "properties": [
+     {
+      "property": "value",
+      "quote": "Daniel Ferreira, Chief Financial Officer, presented the Q2 results: ARR of $38.4M and a net loss of $1.2M for the quarter.",
+      "value": "$1.2M"
+     },
+     {
+      "property": "period",
+      "quote": "Daniel Ferreira, Chief Financial Officer, presented the Q2 results: ARR of $38.4M and a net loss of $1.2M for the quarter.",
+      "value": "Q2"
+     }
+    ]
+   },
+   "usage": {
+    "completion_tokens": 143,
+    "prompt_tokens": 415,
+    "prompt_tokens_details": {
+     "cached_tokens": 57
+    },
+    "total_tokens": 558
+   }
+  },
+  "0408f7fc52b048bdbacd557f": {
+   "model_id": "qwen3.5-4b-q4km",
+   "output": {
+    "properties": [
+     {
+      "property": "category",
+      "quote": "Both products run on a shared data platform built on PostgreSQL, Apache Kafka and Kubernetes hosted in AWS us-east-1.",
+      "value": "cloud platform"
+     }
+    ]
+   },
+   "usage": {
+    "completion_tokens": 66,
+    "prompt_tokens": 388,
+    "prompt_tokens_details": {
+     "cached_tokens": 57
+    },
+    "total_tokens": 454
+   }
+  },
+  "0657fd2720890267b0cb9f07": {
+   "model_id": "qwen3.5-4b-q4km",
+   "output": {
+    "properties": [
+     {
+      "property": "employer",
+      "quote": "Interviewer: Elena Brandt, Kestrel Growth Partners",
+      "value": "Kestrel Growth Partners"
+     }
+    ],
+    "relations": [
+     {
+      "from": "Elena Brandt",
+      "quote": "Interviewer: Elena Brandt, Kestrel Growth Partners",
+      "rel": "works_at",
+      "to": "Kestrel Growth Partners"
+     }
+    ]
+   },
+   "usage": {
+    "completion_tokens": 126,
+    "prompt_tokens": 572,
+    "prompt_tokens_details": {
+     "cached_tokens": 57
+    },
+    "total_tokens": 698
+   }
+  },
+  "07143789edf60eafc23ffb24": {
+   "model_id": "qwen3.5-4b-q4km",
+   "output": {
+    "properties": [
+     {
+      "property": "role",
+      "quote": "Daniel Ferreira is the Chief Financial Officer and joined from Cortland Freight in 2022.",
+      "value": "Chief Financial Officer"
+     },
+     {
+      "property": "employer",
+      "quote": "Daniel Ferreira is the Chief Financial Officer and joined from Cortland Freight in 2022.",
+      "value": "Harbor Analytics"
+     }
+    ],
+    "relations": [
+     {
+      "from": "Daniel Ferreira",
+      "quote": "Daniel Ferreira is the Chief Financial Officer and joined from Cortland Freight in 2022.",
+      "rel": "works_at",
+      "to": "Cortland Freight"
+     }
+    ]
+   },
+   "usage": {
+    "completion_tokens": 185,
+    "prompt_tokens": 435,
+    "prompt_tokens_details": {
+     "cached_tokens": 57
+    },
+    "total_tokens": 620
+   }
+  },
+  "0b72f01f282cbc53b04ee88b": {
+   "model_id": "qwen3.5-4b-q4km",
+   "output": {
+    "properties": [
+     {
+      "property": "role_in_deal",
+      "quote": "Other significant customers include Tidewater Logistics and Northgate Distribution.",
+      "value": "customer"
+     }
+    ],
+    "relations": []
+   },
+   "usage": {
+    "completion_tokens": 64,
+    "prompt_tokens": 531,
+    "prompt_tokens_details": {
+     "cached_tokens": 57
+    },
+    "total_tokens": 595
+   }
+  },
+  "0eb312a82465e52960e66a5e": {
+   "model_id": "qwen3.5-4b-q4km",
+   "output": {
+    "properties": [
+     {
+      "property": "category",
+      "quote": "Both products run on a shared data platform built on PostgreSQL, Apache Kafka and Kubernetes hosted in AWS us-east-1.",
+      "value": "shared data platform"
+     },
+     {
+      "property": "vendor",
+      "quote": "Both products run on a shared data platform built on PostgreSQL, Apache Kafka and Kubernetes hosted in AWS us-east-1.",
+      "value": "PostgreSQL, Apache Kafka and Kubernetes"
+     },
+     {
+      "property": "maturity",
+      "quote": "Both products run on a shared data platform built on PostgreSQL, Apache Kafka and Kubernetes hosted in AWS us-east-1.",
+      "value": "current"
+     }
+    ]
+   },
+   "usage": {
+    "completion_tokens": 178,
+    "prompt_tokens": 402,
+    "prompt_tokens_details": {
+     "cached_tokens": 57
+    },
+    "total_tokens": 580
+   }
+  },
+  "0ee5b8918a991e80aa2736ed": {
+   "model_id": "qwen3.5-4b-q4km",
+   "output": {
+    "properties": [
+     {
+      "property": "summary",
+      "quote": "Customer concentration is a material commercial risk.",
+      "value": "Customer concentration is a material commercial risk."
+     }
+    ]
+   },
+   "usage": {
+    "completion_tokens": 55,
+    "prompt_tokens": 358,
+    "prompt_tokens_details": {
+     "cached_tokens": 57
+    },
+    "total_tokens": 413
+   }
+  },
+  "11323b447b6bef8835f2c258": {
+   "model_id": "qwen3.5-4b-q4km",
+   "output": {
+    "properties": [
+     {
+      "property": "role",
+      "quote": "Priya Venkataraman presented the multi-region plan.",
+      "value": "presented the multi-region plan"
+     }
+    ]
+   },
+   "usage": {
+    "completion_tokens": 58,
+    "prompt_tokens": 395,
+    "prompt_tokens_details": {
+     "cached_tokens": 57
+    },
+    "total_tokens": 453
+   }
+  },
+  "17544a4f4f6e3baec4e2c25c": {
+   "model_id": "qwen3.5-4b-q4km",
+   "output": {
+    "properties": [
+     {
+      "property": "value",
+      "quote": "growing 11% a year",
+      "value": "11% a year"
+     }
+    ],
+    "relations": [
+     {
+      "from": "11% a year",
+      "quote": "The fleet routing software market for regional carriers is estimated at $2.1B and growing 11% a year.",
+      "rel": "measures",
+      "to": "Harbor Analytics"
+     }
+    ]
+   },
+   "usage": {
+    "completion_tokens": 133,
+    "prompt_tokens": 436,
+    "prompt_tokens_details": {
+     "cached_tokens": 57
+    },
+    "total_tokens": 569
+   }
+  },
+  "1ab55bf46517356758e521b0": {
+   "model_id": "qwen3.5-4b-q4km",
+   "output": {
+    "properties": [
+     {
+      "property": "category",
+      "quote": "add a second AWS region",
+      "value": "cloud platform"
+     }
+    ]
+   },
+   "usage": {
+    "completion_tokens": 48,
+    "prompt_tokens": 373,
+    "prompt_tokens_details": {
+     "cached_tokens": 57
+    },
+    "total_tokens": 421
+   }
+  },
+  "1c50978b5d728bb4322f6d7a": {
+   "model_id": "qwen3.5-4b-q4km",
+   "output": {
+    "properties": [
+     {
+      "property": "role",
+      "quote": "Priya Venkataraman is the Chief Technology Officer and leads a platform team of 61 engineers.",
+      "value": "Chief Technology Officer"
+     }
+    ],
+    "relations": []
+   },
+   "usage": {
+    "completion_tokens": 74,
+    "prompt_tokens": 455,
+    "prompt_tokens_details": {
+     "cached_tokens": 57
+    },
+    "total_tokens": 529
+   }
+  },
+  "1e257b5b4f780733c15a3b30": {
+   "model_id": "qwen3.5-4b-q4km",
+   "output": {
+    "properties": [
+     {
+      "property": "role",
+      "quote": "Samuel Ortega, VP Operations at Meridian Freight, said route planning time fell by about a third after rollout.",
+      "value": "VP Operations"
+     },
+     {
+      "property": "employer",
+      "quote": "Samuel Ortega, VP Operations at Meridian Freight, said route planning time fell by about a third after rollout.",
+      "value": "Meridian Freight"
+     }
+    ],
+    "relations": [
+     {
+      "from": "Samuel Ortega",
+      "quote": "Samuel Ortega, VP Operations at Meridian Freight, said route planning time fell by about a third after rollout.",
+      "rel": "works_at",
+      "to": "Meridian Freight"
+     }
+    ]
+   },
+   "usage": {
+    "completion_tokens": 193,
+    "prompt_tokens": 567,
+    "prompt_tokens_details": {
+     "cached_tokens": 57
+    },
+    "total_tokens": 760
+   }
+  },
+  "25f8c315ae6175d2b5941ebe": {
+   "model_id": "qwen3.5-4b-q4km",
+   "output": {
+    "properties": [
+     {
+      "property": "owner",
+      "quote": "Kestrel Growth Partners is in confirmatory diligence.",
+      "value": "Kestrel Growth Partners"
+     },
+     {
+      "property": "status",
+      "quote": "Kestrel Growth Partners is in confirmatory diligence.",
+      "value": "in"
+     }
+    ],
+    "relations": [
+     {
+      "from": "Victor Hale",
+      "quote": "Kestrel Growth Partners is in confirmatory diligence.",
+      "rel": "owns_workstream",
+      "to": "confirmatory diligence"
+     }
+    ]
+   },
+   "usage": {
+    "completion_tokens": 157,
+    "prompt_tokens": 412,
+    "prompt_tokens_details": {
+     "cached_tokens": 57
+    },
+    "total_tokens": 569
+   }
+  },
+  "2a462138f8a9a44b0da8abdf": {
+   "model_id": "qwen3.5-4b-q4km",
+   "output": {
+    "properties": [],
+    "relations": [
+     {
+      "from": "Axlebridge",
+      "quote": "Axlebridge competes in telematics and has recently bundled route optimisation for free with its hardware.",
+      "rel": "competes_with",
+      "to": "Routewise"
+     }
+    ]
+   },
+   "usage": {
+    "completion_tokens": 85,
+    "prompt_tokens": 570,
+    "prompt_tokens_details": {
+     "cached_tokens": 57
+    },
+    "total_tokens": 655
+   }
+  },
+  "2d33193ffa74ef57cf5014b4": {
+   "model_id": "qwen3.5-4b-q4km",
+   "output": {
+    "properties": [
+     {
+      "property": "kind",
+      "quote": "Meridian Freight represents 19% of Harbor's recurring revenue, and the top ten customers represent 52%.",
+      "value": "unknown"
+     }
+    ],
+    "relations": [
+     {
+      "from": "Harbor",
+      "quote": "Meridian Freight represents 19% of Harbor's recurring revenue, and the top ten customers represent 52%.",
+      "rel": "competes_with",
+      "to": "Meridian Freight"
+     }
+    ]
+   },
+   "usage": {
+    "completion_tokens": 144,
+    "prompt_tokens": 502,
+    "prompt_tokens_details": {
+     "cached_tokens": 57
+    },
+    "total_tokens": 646
+   }
+  },
+  "2d90838d7b21085788455a8a": {
+   "model_id": "qwen3.5-4b-q4km",
+   "output": {
+    "properties": [],
+    "relations": [
+     {
+      "from": "Axlebridge",
+      "quote": "Axlebridge competes in telematics and has recently bundled route optimisation for free with its hardware.",
+      "rel": "uses",
+      "to": "route optimisation"
+     },
+     {
+      "from": "Harbor Route",
+      "quote": "Harbor Route wins most head-to-head evaluations against Routewise on optimisation quality.",
+      "rel": "uses",
+      "to": "route optimisation"
+     }
+    ]
+   },
+   "usage": {
+    "completion_tokens": 137,
+    "prompt_tokens": 421,
+    "prompt_tokens_details": {
+     "cached_tokens": 57
+    },
+    "total_tokens": 558
+   }
+  },
+  "33eb40068653ca563295d38b": {
+   "model_id": "qwen3.5-4b-q4km",
+   "output": {
+    "properties": [
+     {
+      "property": "kind",
+      "quote": "Prepared for Kestrel Growth Partners, September 2026. Confidential.",
+      "value": "none"
+     }
+    ]
+   },
+   "usage": {
+    "completion_tokens": 59,
+    "prompt_tokens": 374,
+    "prompt_tokens_details": {
+     "cached_tokens": 57
+    },
+    "total_tokens": 433
+   }
+  },
+  "407f5e8fd127b890514fd4cc": {
+   "model_id": "qwen3.5-4b-q4km",
+   "output": {
+    "properties": [
+     {
+      "property": "kind",
+      "quote": "Daniel Ferreira is the Chief Financial Officer and joined from Cortland Freight in 2022.",
+      "value": "organization"
+     }
+    ],
+    "relations": []
+   },
+   "usage": {
+    "completion_tokens": 70,
+    "prompt_tokens": 572,
+    "prompt_tokens_details": {
+     "cached_tokens": 57
+    },
+    "total_tokens": 642
+   }
+  },
+  "40973fa053fbb8653b3065ae": {
+   "model_id": "qwen3.5-4b-q4km",
+   "output": {
+    "properties": [
+     {
+      "property": "employer",
+      "quote": "Victor Hale (Northbeam Ventures).",
+      "value": "Northbeam Ventures"
+     }
+    ],
+    "relations": []
+   },
+   "usage": {
+    "completion_tokens": 60,
+    "prompt_tokens": 422,
+    "prompt_tokens_details": {
+     "cached_tokens": 57
+    },
+    "total_tokens": 482
+   }
+  },
+  "439af755f449b20d003a447f": {
+   "model_id": "qwen3.5-4b-q4km",
+   "output": {
+    "properties": [
+     {
+      "property": "role",
+      "quote": "Maya Okonkwo (CEO)",
+      "value": "CEO"
+     }
+    ],
+    "relations": []
+   },
+   "usage": {
+    "completion_tokens": 58,
+    "prompt_tokens": 437,
+    "prompt_tokens_details": {
+     "cached_tokens": 57
+    },
+    "total_tokens": 495
+   }
+  },
+  "43d57fbc81f6ec071cde11dc": {
+   "model_id": "qwen3.5-4b-q4km",
+   "output": {
+    "properties": [
+     {
+      "property": "headquarters",
+      "quote": "Harbor Route and Harbor Fleet share a single PostgreSQL cluster in AWS us-east-1.",
+      "value": "AWS us-east-1"
+     }
+    ]
+   },
+   "usage": {
+    "completion_tokens": 64,
+    "prompt_tokens": 385,
+    "prompt_tokens_details": {
+     "cached_tokens": 57
+    },
+    "total_tokens": 449
+   }
+  },
+  "455b5e92a81534bf9de79004": {
+   "model_id": "qwen3.5-4b-q4km",
+   "output": {
+    "properties": [],
+    "relations": [
+     {
+      "from": "Routewise",
+      "quote": "Routewise is the closest competitor and wins on price in the small-carrier segment.",
+      "rel": "competes_with",
+      "to": "Axlebridge"
+     },
+     {
+      "from": "Routewise",
+      "quote": "Harbor Route wins most head-to-head evaluations against Routewise on optimisation quality.",
+      "rel": "competes_with",
+      "to": "Harbor Route"
+     }
+    ]
+   },
+   "usage": {
+    "completion_tokens": 142,
+    "prompt_tokens": 566,
+    "prompt_tokens_details": {
+     "cached_tokens": 57
+    },
+    "total_tokens": 708
+   }
+  },
+  "45b3df17b96e7c4b9d1af466": {
+   "model_id": "qwen3.5-4b-q4km",
+   "output": {
+    "properties": [
+     {
+      "property": "role",
+      "quote": "Several interviewees noted that Tom Albrecht built most of the enterprise relationships personally.",
+      "value": "built most of the enterprise relationships personally"
+     }
+    ]
+   },
+   "usage": {
+    "completion_tokens": 64,
+    "prompt_tokens": 373,
+    "prompt_tokens_details": {
+     "cached_tokens": 57
+    },
+    "total_tokens": 437
+   }
+  },
+  "50083c3938db270226dce8a9": {
+   "model_id": "qwen3.5-4b-q4km",
+   "output": {
+    "properties": [
+     {
+      "property": "value",
+      "quote": "Gross margin is 74%.",
+      "value": "74%"
+     }
+    ]
+   },
+   "usage": {
+    "completion_tokens": 51,
+    "prompt_tokens": 414,
+    "prompt_tokens_details": {
+     "cached_tokens": 57
+    },
+    "total_tokens": 465
+   }
+  },
+  "5b190006ad9a714220863304": {
+   "model_id": "qwen3.5-4b-q4km",
+   "output": {
+    "properties": [],
+    "relations": []
+   },
+   "usage": {
+    "completion_tokens": 18,
+    "prompt_tokens": 429,
+    "prompt_tokens_details": {
+     "cached_tokens": 57
+    },
+    "total_tokens": 447
+   }
+  },
+  "5ba2909b36408525c9177a2b": {
+   "model_id": "qwen3.5-4b-q4km",
+   "output": {
+    "properties": [],
+    "relations": [
+     {
+      "from": "Tidewater Logistics",
+      "quote": "Other significant customers include Tidewater Logistics and Northgate Distribution.",
+      "rel": "competes_with",
+      "to": "Northgate Distribution"
+     }
+    ]
+   },
+   "usage": {
+    "completion_tokens": 77,
+    "prompt_tokens": 533,
+    "prompt_tokens_details": {
+     "cached_tokens": 57
+    },
+    "total_tokens": 610
+   }
+  },
+  "5cea628547d3c5b077602ef5": {
+   "model_id": "qwen3.5-4b-q4km",
+   "output": {
+    "properties": [
+     {
+      "property": "value",
+      "quote": "Net revenue retention is 112%.",
+      "value": "112%"
+     }
+    ]
+   },
+   "usage": {
+    "completion_tokens": 53,
+    "prompt_tokens": 416,
+    "prompt_tokens_details": {
+     "cached_tokens": 57
+    },
+    "total_tokens": 469
+   }
+  },
+  "5eda727f1e172968c522237c": {
+   "model_id": "qwen3.5-4b-q4km",
+   "output": {
+    "properties": [
+     {
+      "property": "value",
+      "quote": "Meridian Freight represents 19% of Harbor's recurring revenue, and the top ten customers represent 52%.",
+      "value": "52%"
+     }
+    ],
+    "relations": []
+   },
+   "usage": {
+    "completion_tokens": 73,
+    "prompt_tokens": 427,
+    "prompt_tokens_details": {
+     "cached_tokens": 57
+    },
+    "total_tokens": 500
+   }
+  },
+  "65e431fa93980d79e6db0e14": {
+   "model_id": "qwen3.5-4b-q4km",
+   "output": {
+    "properties": [
+     {
+      "property": "kind",
+      "quote": "Samuel Ortega, VP Operations at Meridian Freight, said route planning time fell by about a third after rollout.",
+      "value": "company"
+     },
+     {
+      "property": "role_in_deal",
+      "quote": "Samuel Ortega, VP Operations at Meridian Freight, said route planning time fell by about a third after rollout.",
+      "value": "buyer"
+     },
+     {
+      "property": "headquarters",
+      "quote": "Samuel Ortega, VP Operations at Meridian Freight, said route planning time fell by about a third after rollout.",
+      "value": "unknown"
+     }
+    ],
+    "relations": [
+     {
+      "from": "Meridian Freight",
+      "quote": "Samuel Ortega, VP Operations at Meridian Freight, said route planning time fell by about a third after rollout.",
+      "rel": "competes_with",
+      "to": "Harbor Fleet"
+     },
+     {
+      "from": "Meridian Freight",
+      "quote": "Samuel Ortega, VP Operations at Meridian Freight, said route planning time fell by about a third after rollout.",
+      "rel": "competes_with",
+      "to": "Kestrel Growth Partners"
+     },
+     {
+      "from": "Meridian Freight",
+      "quote": "Samuel Ortega, VP Operations at Meridian Freight, said route planning time fell by about a third after rollout.",
+      "rel": "competes_with",
+      "to": "Harbor Fleet"
+     },
+     {
+      "from": "Meridian Freight",
+      "quote": "Samuel Ortega, VP Operations at Meridian Freight, said route planning time fell by about a third after rollout.",
+      "rel": "competes_with",
+      "to": "Kestrel Growth Partners"
+     }
+    ]
+   },
+   "usage": {
+    "completion_tokens": 445,
+    "prompt_tokens": 737,
+    "prompt_tokens_details": {
+     "cached_tokens": 57
+    },
+    "total_tokens": 1182
+   }
+  },
+  "6e99dedd973d7b8ffd2463e3": {
+   "model_id": "qwen3.5-4b-q4km",
+   "output": {
+    "properties": [
+     {
+      "property": "kind",
+      "quote": "Maya Okonkwo is the Chief Executive Officer of Harbor Analytics.",
+      "value": "company"
+     },
+     {
+      "property": "role_in_deal",
+      "quote": "Maya Okonkwo is the Chief Executive Officer of Harbor Analytics.",
+      "value": "adviser"
+     },
+     {
+      "property": "headquarters",
+      "quote": "Maya Okonkwo is the Chief Executive Officer of Harbor Analytics.",
+      "value": "unknown"
+     }
+    ],
+    "relations": []
+   },
+   "usage": {
+    "completion_tokens": 157,
+    "prompt_tokens": 567,
+    "prompt_tokens_details": {
+     "cached_tokens": 57
+    },
+    "total_tokens": 724
+   }
+  },
+  "77b027698479e58a42f4990c": {
+   "model_id": "qwen3.5-4b-q4km",
+   "output": {
+    "properties": [
+     {
+      "property": "role",
+      "quote": "Customers consistently praised Maya Okonkwo's product vision.",
+      "value": "product vision"
+     }
+    ]
+   },
+   "usage": {
+    "completion_tokens": 54,
+    "prompt_tokens": 379,
+    "prompt_tokens_details": {
+     "cached_tokens": 57
+    },
+    "total_tokens": 433
+   }
+  },
+  "7f9b035a4598fd98eba033e5": {
+   "model_id": "qwen3.5-4b-q4km",
+   "output": {
+    "properties": [
+     {
+      "property": "kind",
+      "quote": "Prepared by Lantern Street Partners.",
+      "value": "organization"
+     }
+    ]
+   },
+   "usage": {
+    "completion_tokens": 48,
+    "prompt_tokens": 361,
+    "prompt_tokens_details": {
+     "cached_tokens": 57
+    },
+    "total_tokens": 409
+   }
+  },
+  "84b2dd82fa93f06bbb91b7fb": {
+   "model_id": "qwen3.5-4b-q4km",
+   "output": {
+    "properties": [
+     {
+      "property": "role",
+      "quote": "Priya Venkataraman (CTO)",
+      "value": "CTO"
+     }
+    ],
+    "relations": []
+   },
+   "usage": {
+    "completion_tokens": 60,
+    "prompt_tokens": 440,
+    "prompt_tokens_details": {
+     "cached_tokens": 0
+    },
+    "total_tokens": 500
+   }
+  },
+  "86fcfb67715c52d1903ecc44": {
+   "model_id": "qwen3.5-4b-q4km",
+   "output": {
+    "properties": [
+     {
+      "property": "kind",
+      "quote": "The largest customer is Meridian Freight, which represents 19% of recurring revenue.",
+      "value": "customer"
+     },
+     {
+      "property": "role_in_deal",
+      "quote": "The largest customer is Meridian Freight, which represents 19% of recurring revenue.",
+      "value": "customer"
+     }
+    ],
+    "relations": [
+     {
+      "from": "Meridian Freight",
+      "quote": "The largest customer is Meridian Freight, which represents 19% of recurring revenue.",
+      "rel": "competes_with",
+      "to": "Tidewater Logistics"
+     },
+     {
+      "from": "Meridian Freight",
+      "quote": "The largest customer is Meridian Freight, which represents 19% of recurring revenue.",
+      "rel": "competes_with",
+      "to": "Northgate Distribution"
+     },
+     {
+      "from": "Meridian Freight",
+      "quote": "The largest customer is Meridian Freight, which represents 19% of recurring revenue.",
+      "rel": "competes_with",
+      "to": "Tidewater Logistics"
+     },
+     {
+      "from": "Meridian Freight",
+      "quote": "The largest customer is Meridian Freight, which represents 19% of recurring revenue.",
+      "rel": "competes_with",
+      "to": "Northgate Distribution"
+     }
+    ]
+   },
+   "usage": {
+    "completion_tokens": 362,
+    "prompt_tokens": 531,
+    "prompt_tokens_details": {
+     "cached_tokens": 57
+    },
+    "total_tokens": 893
+   }
+  },
+  "8e3c40151fce27391674f0e8": {
+   "model_id": "qwen3.5-4b-q4km",
+   "output": {
+    "properties": [
+     {
+      "property": "role_in_deal",
+      "quote": "Harbor Route wins most head-to-head evaluations against Routewise on optimisation quality.",
+      "value": "competitor"
+     }
+    ],
+    "relations": []
+   },
+   "usage": {
+    "completion_tokens": 71,
+    "prompt_tokens": 566,
+    "prompt_tokens_details": {
+     "cached_tokens": 57
+    },
+    "total_tokens": 637
+   }
+  },
+  "910c22a6f5e70f7701b83469": {
+   "model_id": "qwen3.5-4b-q4km",
+   "output": {
+    "properties": [
+     {
+      "property": "value",
+      "quote": "Engineering attrition was 14% over the last twelve months.",
+      "value": "14%"
+     },
+     {
+      "property": "period",
+      "quote": "Engineering attrition was 14% over the last twelve months.",
+      "value": "over the last twelve months"
+     }
+    ]
+   },
+   "usage": {
+    "completion_tokens": 102,
+    "prompt_tokens": 399,
+    "prompt_tokens_details": {
+     "cached_tokens": 57
+    },
+    "total_tokens": 501
+   }
+  },
+  "93b7565da53bc665f1598538": {
+   "model_id": "qwen3.5-4b-q4km",
+   "output": {
+    "properties": [
+     {
+      "property": "role_in_deal",
+      "quote": "Victor Hale updated the board on the sale process run by Corbel Advisory.",
+      "value": "seller"
+     }
+    ],
+    "relations": []
+   },
+   "usage": {
+    "completion_tokens": 68,
+    "prompt_tokens": 525,
+    "prompt_tokens_details": {
+     "cached_tokens": 57
+    },
+    "total_tokens": 593
+   }
+  },
+  "987267c4f7e06b17ba2892da": {
+   "model_id": "qwen3.5-4b-q4km",
+   "output": {
+    "properties": [
+     {
+      "property": "kind",
+      "quote": "Harbor Analytics is a Boston-based software company that sells fleet telematics and route optimisation to regional logistics carriers.",
+      "value": "software company"
+     },
+     {
+      "property": "headquarters",
+      "quote": "Harbor Analytics is a Boston-based software company that sells fleet telematics and route optimisation to regional logistics carriers.",
+      "value": "Boston"
+     }
+    ],
+    "relations": []
+   },
+   "usage": {
+    "completion_tokens": 125,
+    "prompt_tokens": 461,
+    "prompt_tokens_details": {
+     "cached_tokens": 57
+    },
+    "total_tokens": 586
+   }
+  },
+  "98d69f9f5144b272b60aa41c": {
+   "model_id": "qwen3.5-4b-q4km",
+   "output": {
+    "properties": [
+     {
+      "property": "value",
+      "quote": "ARR of $38.4M",
+      "value": "$38.4M"
+     }
+    ]
+   },
+   "usage": {
+    "completion_tokens": 54,
+    "prompt_tokens": 411,
+    "prompt_tokens_details": {
+     "cached_tokens": 57
+    },
+    "total_tokens": 465
+   }
+  },
+  "a2e926e5a97752b62c503dcf": {
+   "model_id": "qwen3.5-4b-q4km",
+   "output": {
+    "properties": [
+     {
+      "property": "value",
+      "quote": "Meridian Freight represents 19% of Harbor's recurring revenue, and the top ten customers represent 52%.",
+      "value": "19%"
+     }
+    ],
+    "relations": [
+     {
+      "from": "19%",
+      "quote": "Meridian Freight represents 19% of Harbor's recurring revenue, and the top ten customers represent 52%.",
+      "rel": "measures",
+      "to": "Harbor"
+     }
+    ]
+   },
+   "usage": {
+    "completion_tokens": 140,
+    "prompt_tokens": 427,
+    "prompt_tokens_details": {
+     "cached_tokens": 57
+    },
+    "total_tokens": 567
+   }
+  },
+  "a69b438d43201bc4ad240ee4": {
+   "model_id": "qwen3.5-4b-q4km",
+   "output": {
+    "properties": [
+     {
+      "property": "kind",
+      "quote": "Prepared by Ashgrove Technology Advisors for Kestrel Growth Partners.",
+      "value": "private equity fund"
+     }
+    ]
+   },
+   "usage": {
+    "completion_tokens": 58,
+    "prompt_tokens": 375,
+    "prompt_tokens_details": {
+     "cached_tokens": 57
+    },
+    "total_tokens": 433
+   }
+  },
+  "a70ed1fca7383128194902d2": {
+   "model_id": "qwen3.5-4b-q4km",
+   "output": {
+    "properties": [],
+    "relations": [
+     {
+      "from": "Meridian Freight",
+      "quote": "Meridian Freight represents 19% of Harbor's recurring revenue, and the top ten customers represent 52%.",
+      "rel": "competes_with",
+      "to": "Harbor"
+     }
+    ]
+   },
+   "usage": {
+    "completion_tokens": 88,
+    "prompt_tokens": 510,
+    "prompt_tokens_details": {
+     "cached_tokens": 57
+    },
+    "total_tokens": 598
+   }
+  },
+  "a764db1ff529a7b3dc9b7e47": {
+   "model_id": "qwen3.5-4b-q4km",
+   "output": {
+    "properties": [
+     {
+      "property": "value",
+      "quote": "The largest customer is Meridian Freight, which represents 19% of recurring revenue.",
+      "value": "19%"
+     }
+    ],
+    "relations": [
+     {
+      "from": "19% of recurring revenue",
+      "quote": "The largest customer is Meridian Freight, which represents 19% of recurring revenue.",
+      "rel": "measures",
+      "to": "Meridian Freight"
+     }
+    ]
+   },
+   "usage": {
+    "completion_tokens": 131,
+    "prompt_tokens": 447,
+    "prompt_tokens_details": {
+     "cached_tokens": 57
+    },
+    "total_tokens": 578
+   }
+  },
+  "a7a2f5216fbf4a2c7c71288e": {
+   "model_id": "qwen3.5-4b-q4km",
+   "output": {
+    "properties": [],
+    "relations": [
+     {
+      "from": "optimisation quality",
+      "quote": "Harbor Route wins most head-to-head evaluations against Routewise on optimisation quality.",
+      "rel": "measures",
+      "to": "Harbor Route"
+     }
+    ]
+   },
+   "usage": {
+    "completion_tokens": 77,
+    "prompt_tokens": 452,
+    "prompt_tokens_details": {
+     "cached_tokens": 57
+    },
+    "total_tokens": 529
+   }
+  },
+  "aa033bcd462a7568aa6ac40a": {
+   "model_id": "qwen3.5-4b-q4km",
+   "output": {
+    "properties": [
+     {
+      "property": "role",
+      "quote": "Daniel Ferreira, Chief Financial Officer, presented the Q2 results",
+      "value": "Chief Financial Officer"
+     }
+    ]
+   },
+   "usage": {
+    "completion_tokens": 56,
+    "prompt_tokens": 385,
+    "prompt_tokens_details": {
+     "cached_tokens": 57
+    },
+    "total_tokens": 441
+   }
+  },
+  "c135f8c1456e5dfa0314924c": {
+   "model_id": "qwen3.5-4b-q4km",
+   "output": {
+    "properties": [
+     {
+      "property": "summary",
+      "quote": "He flagged that Harbor Fleet's driver safety scoring produced false alerts during the winter and that support response times slipped in the first quarter.",
+      "value": "Harbor Fleet's driver safety scoring produced false alerts during the winter"
+     }
+    ]
+   },
+   "usage": {
+    "completion_tokens": 79,
+    "prompt_tokens": 515,
+    "prompt_tokens_details": {
+     "cached_tokens": 57
+    },
+    "total_tokens": 594
+   }
+  },
+  "ca60a3ec33f5111e6e84e58c": {
+   "model_id": "qwen3.5-4b-q4km",
+   "output": {
+    "properties": [
+     {
+      "property": "role",
+      "quote": "Maya Okonkwo is the Chief Executive Officer of Harbor Analytics.",
+      "value": "Chief Executive Officer"
+     },
+     {
+      "property": "employer",
+      "quote": "Maya Okonkwo is the Chief Executive Officer of Harbor Analytics.",
+      "value": "Harbor Analytics"
+     }
+    ],
+    "relations": []
+   },
+   "usage": {
+    "completion_tokens": 111,
+    "prompt_tokens": 452,
+    "prompt_tokens_details": {
+     "cached_tokens": 57
+    },
+    "total_tokens": 563
+   }
+  },
+  "d1be42d60832457f5fbd7b2b": {
+   "model_id": "qwen3.5-4b-q4km",
+   "output": {
+    "properties": [],
+    "relations": [
+     {
+      "from": "11% a year",
+      "quote": "The fleet routing software market for regional carriers is estimated at $2.1B and growing 11% a year. Harbor Analytics holds an estimated 4% share.",
+      "rel": "measures",
+      "to": "Harbor Analytics"
+     }
+    ]
+   },
+   "usage": {
+    "completion_tokens": 97,
+    "prompt_tokens": 400,
+    "prompt_tokens_details": {
+     "cached_tokens": 57
+    },
+    "total_tokens": 497
+   }
+  },
+  "d40321c26efc5401f11e49db": {
+   "model_id": "qwen3.5-4b-q4km",
+   "output": {
+    "properties": [
+     {
+      "property": "value",
+      "quote": "Annual recurring revenue was $38.4M at the end of June 2026, growing 29% year over year.",
+      "value": "$38.4M"
+     },
+     {
+      "property": "period",
+      "quote": "Annual recurring revenue was $38.4M at the end of June 2026, growing 29% year over year.",
+      "value": "end of June 2026"
+     }
+    ]
+   },
+   "usage": {
+    "completion_tokens": 140,
+    "prompt_tokens": 416,
+    "prompt_tokens_details": {
+     "cached_tokens": 57
+    },
+    "total_tokens": 556
+   }
+  },
+  "d5c59871d4784ba284df6181": {
+   "model_id": "qwen3.5-4b-q4km",
+   "output": {
+    "properties": [
+     {
+      "property": "category",
+      "quote": "Harbor Analytics is a Boston-based software company that sells fleet telematics and route optimisation to regional logistics carriers.",
+      "value": "SaaS tool"
+     }
+    ],
+    "relations": [
+     {
+      "from": "Harbor Analytics",
+      "quote": "Harbor Analytics is a Boston-based software company that sells fleet telematics and route optimisation to regional logistics carriers.",
+      "rel": "uses",
+      "to": "route optimisation"
+     }
+    ]
+   },
+   "usage": {
+    "completion_tokens": 138,
+    "prompt_tokens": 418,
+    "prompt_tokens_details": {
+     "cached_tokens": 57
+    },
+    "total_tokens": 556
+   }
+  },
+  "da39d92afca287ef763bf857": {
+   "model_id": "qwen3.5-4b-q4km",
+   "output": {
+    "properties": [
+     {
+      "property": "category",
+      "quote": "Harbor Analytics is a Boston-based software company that sells fleet telematics and route optimisation to regional logistics carriers.",
+      "value": "SaaS tool"
+     }
+    ],
+    "relations": [
+     {
+      "from": "Harbor Analytics",
+      "quote": "Harbor Analytics is a Boston-based software company that sells fleet telematics and route optimisation to regional logistics carriers.",
+      "rel": "uses",
+      "to": "fleet telematics"
+     }
+    ]
+   },
+   "usage": {
+    "completion_tokens": 139,
+    "prompt_tokens": 418,
+    "prompt_tokens_details": {
+     "cached_tokens": 57
+    },
+    "total_tokens": 557
+   }
+  },
+  "dfafd50fea8acf52cbd0193b": {
+   "model_id": "qwen3.5-4b-q4km",
+   "output": {
+    "properties": [
+     {
+      "property": "role",
+      "quote": "Rachel Kim (independent director)",
+      "value": "independent director"
+     }
+    ],
+    "relations": []
+   },
+   "usage": {
+    "completion_tokens": 58,
+    "prompt_tokens": 420,
+    "prompt_tokens_details": {
+     "cached_tokens": 57
+    },
+    "total_tokens": 478
+   }
+  },
+  "e36570a54e9089eb30d91577": {
+   "model_id": "qwen3.5-4b-q4km",
+   "output": {
+    "properties": [
+     {
+      "property": "role",
+      "quote": "It was founded in 2017 by Maya Okonkwo, who remains Chief Executive Officer.",
+      "value": "Chief Executive Officer"
+     }
+    ],
+    "relations": []
+   },
+   "usage": {
+    "completion_tokens": 73,
+    "prompt_tokens": 438,
+    "prompt_tokens_details": {
+     "cached_tokens": 57
+    },
+    "total_tokens": 511
+   }
+  },
+  "e5c40a971d9cb6053d0ac312": {
+   "model_id": "qwen3.5-4b-q4km",
+   "output": {
+    "properties": [
+     {
+      "property": "role",
+      "quote": "Priya Venkataraman acknowledged the gap and owns the remediation plan.",
+      "value": "owns the remediation plan"
+     }
+    ]
+   },
+   "usage": {
+    "completion_tokens": 61,
+    "prompt_tokens": 480,
+    "prompt_tokens_details": {
+     "cached_tokens": 57
+    },
+    "total_tokens": 541
+   }
+  },
+  "ec1ecddd696a748afa593b56": {
+   "model_id": "qwen3.5-4b-q4km",
+   "output": {
+    "properties": [
+     {
+      "property": "category",
+      "quote": "Both products run on a shared data platform built on PostgreSQL, Apache Kafka and Kubernetes hosted in AWS us-east-1.",
+      "value": "data platform"
+     }
+    ]
+   },
+   "usage": {
+    "completion_tokens": 66,
+    "prompt_tokens": 390,
+    "prompt_tokens_details": {
+     "cached_tokens": 57
+    },
+    "total_tokens": 456
+   }
+  },
+  "ec9f06d96afb3ec518dee8a4": {
+   "model_id": "qwen3.5-4b-q4km",
+   "output": {
+    "properties": [
+     {
+      "property": "role",
+      "quote": "invoices are handled by Daniel Ferreira, whom he described as Harbor's Chief Operating Officer since the reorganisation in July.",
+      "value": "Chief Operating Officer"
+     },
+     {
+      "property": "employer",
+      "quote": "invoices are handled by Daniel Ferreira, whom he described as Harbor's Chief Operating Officer since the reorganisation in July.",
+      "value": "Harbor"
+     }
+    ],
+    "relations": []
+   },
+   "usage": {
+    "completion_tokens": 126,
+    "prompt_tokens": 565,
+    "prompt_tokens_details": {
+     "cached_tokens": 57
+    },
+    "total_tokens": 691
+   }
+  },
+  "edb0289367564a402f642195": {
+   "model_id": "qwen3.5-4b-q4km",
+   "output": {
+    "properties": [
+     {
+      "property": "confidence_note",
+      "quote": "Prepared by Ashgrove Technology Advisors for Kestrel Growth Partners.",
+      "value": "Prepared by Ashgrove Technology Advisors for Kestrel Growth Partners."
+     }
+    ]
+   },
+   "usage": {
+    "completion_tokens": 70,
+    "prompt_tokens": 347,
+    "prompt_tokens_details": {
+     "cached_tokens": 57
+    },
+    "total_tokens": 417
+   }
+  },
+  "fa0bcc62361800769cf3b79e": {
+   "model_id": "qwen3.5-4b-q4km",
+   "output": {
+    "properties": [
+     {
+      "property": "role",
+      "quote": "Daniel Ferreira (CFO)",
+      "value": "CFO"
+     }
+    ],
+    "relations": []
+   },
+   "usage": {
+    "completion_tokens": 56,
+    "prompt_tokens": 420,
+    "prompt_tokens_details": {
+     "cached_tokens": 57
+    },
+    "total_tokens": 476
+   }
+  },
+  "fc668261ee224daa890cbfe3": {
+   "model_id": "qwen3.5-4b-q4km",
+   "output": {
+    "properties": [
+     {
+      "property": "category",
+      "quote": "Both products run on a shared data platform built on PostgreSQL, Apache Kafka and Kubernetes hosted in AWS us-east-1.",
+      "value": "database"
+     }
+    ]
+   },
+   "usage": {
+    "completion_tokens": 65,
+    "prompt_tokens": 388,
+    "prompt_tokens_details": {
+     "cached_tokens": 57
+    },
+    "total_tokens": 453
+   }
+  },
+  "fe5e400eaeb90fe569f4ac08": {
+   "model_id": "qwen3.5-4b-q4km",
+   "output": {
+    "properties": [
+     {
+      "property": "role_in_deal",
+      "quote": "Kestrel Growth Partners is in confirmatory diligence.",
+      "value": "confirmatory diligence"
+     }
+    ],
+    "relations": []
+   },
+   "usage": {
+    "completion_tokens": 65,
+    "prompt_tokens": 535,
+    "prompt_tokens_details": {
+     "cached_tokens": 57
+    },
+    "total_tokens": 600
+   }
+  }
+ },
+ "model_id": "qwen3.5-4b-q4km"
+}

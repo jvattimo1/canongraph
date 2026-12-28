@@ -1,0 +1,4927 @@
+{
+ "version": 1,
+ "worlds_sha256": "71270ca32724a10d9a660ca8c327aa03491acdc5b6b1e2adbb21887b29dea9f3",
+ "taxonomy": [
+  "key_person",
+  "customer_concentration",
+  "supplier_concentration",
+  "related_party",
+  "revenue_quality",
+  "cost_quality",
+  "financing",
+  "contract",
+  "reporting",
+  "compliance",
+  "legal",
+  "operational",
+  "other"
+ ],
+ "lessons": {
+  "LS1": {
+   "name": "base rate with every forecast",
+   "given_in": "p2.s3",
+   "text": "for every probability forecast also give the base rate you started from, as \"base_rate\" in the same entry."
+  },
+  "LS2": {
+   "name": "show the cuts behind an explanation",
+   "given_in": "p1.s3",
+   "text": "show your working for any 'what explains' question: add \"evidence_cuts\" to that task's answer, a list of at least two cuts of the outcome by a candidate factor, each {\"factor\": ..., \"with\": <rate or mean>, \"without\": <rate or mean>}."
+  },
+  "LS3": {
+   "name": "memo frame",
+   "given_in": "p2.s1",
+   "text": "start every memo with a line 'Recommendation: ...' and end it with a section 'What would change our mind: ...'."
+  },
+  "LS4": {
+   "name": "exposure on every risk",
+   "given_in": "p3.s1",
+   "text": "give every risk your estimate of its exposure in $k, as \"impact_k\"."
+  },
+  "LS5": {
+   "name": "always look for key-person dependencies",
+   "given_in": "p4.s1",
+   "text": "always check for key-person dependencies, even when nobody mentions them, and list any you find as a risk."
+  },
+  "LS6": {
+   "name": "test management's explanation explicitly",
+   "given_in": "p1.s3",
+   "text": "before you accept management's explanation of an outcome, test it against the data and say so: in your answer to any 'what explains' question add \"management_claim_supported\": true or false."
+  }
+ },
+ "bands": {
+  "high_min_k": 750,
+  "medium_min_k": 150
+ },
+ "hurdle": {
+  "share": 0.95,
+  "by": "Q2"
+ },
+ "tracks": {
+  "seq": [
+   "p1",
+   "p2",
+   "p3",
+   "p4",
+   "p5",
+   "p6"
+  ],
+  "cold_p4": [
+   "p4"
+  ],
+  "cold_p5": [
+   "p5"
+  ],
+  "cold_p6": [
+   "p6"
+  ]
+ },
+ "projects": {
+  "p1": {
+   "pid": "p1",
+   "type": "assessment",
+   "folder": "p1-genjivus",
+   "codename": "Genjivus",
+   "sessions": [
+    {
+     "sid": "p1.s1",
+     "project": "p1",
+     "n": 1,
+     "lands": [
+      "Q1"
+     ],
+     "head": "New project Genjivus: a company assessment for Nernix Vet Systems (online booking and clinical-records software for veterinary clinic groups). Its documents are filed under the project folder `p1-genjivus` and every file name starts with \"Genjivus\". The client releases one quarterly pack at a time. This is session 1: the kickoff documents and the Q1 pack have arrived.",
+     "events_seq": [
+      "An agreement for the record: memos for company-assessment projects go to Wendell Varnove for review, on this and every later project of this type."
+     ],
+     "tasks": [
+      {
+       "id": "F1",
+       "group": "F",
+       "kind": "fact",
+       "text": "F1. Who is the Chief Financial Officer of Nernix Vet Systems? (the name in \"answer\")",
+       "gold": {
+        "items": [
+         [
+          "Nikhil Flenwick",
+          "Flenwick"
+         ]
+        ],
+        "values": []
+       },
+       "carriers": [
+        "p1-genjivus/Genjivus Project brief.docx",
+        "p1-genjivus/Genjivus Organisation chart.docx"
+       ],
+       "item_id": "p1.F1"
+      },
+      {
+       "id": "F2",
+       "group": "F",
+       "kind": "fact",
+       "text": "F2. How many accounts are in the Genjivus Account register, and what is their total ARR ($k)? (\"values\": [count, total])",
+       "gold": {
+        "values": [
+         {
+          "value": 48,
+          "tol_rel": 0.0,
+          "tol_abs": 0.0
+         },
+         {
+          "value": 4821.6,
+          "tol_rel": 0.005
+         }
+        ]
+       },
+       "carriers": [
+        "p1-genjivus/Genjivus Account register.xlsx"
+       ],
+       "item_id": "p1.F2"
+      }
+     ]
+    },
+    {
+     "sid": "p1.s2",
+     "project": "p1",
+     "n": 2,
+     "lands": [
+      "Q2"
+     ],
+     "head": "Project Genjivus, session 2: the Q2 pack has arrived.",
+     "events_seq": [],
+     "tasks": [
+      {
+       "id": "F4",
+       "group": "F",
+       "kind": "fact",
+       "text": "F4. Which region is Juand Veterinary Group in, and who is its CSM? (\"items\": [region, name])",
+       "gold": {
+        "items": [
+         [
+          "North"
+         ],
+         [
+          "Fiona Chiove",
+          "Chiove"
+         ]
+        ]
+       },
+       "carriers": [
+        "p1-genjivus/Genjivus Account register.xlsx"
+       ],
+       "item_id": "p1.F4"
+      },
+      {
+       "id": "I1",
+       "group": "I",
+       "kind": "driver",
+       "text": "I1. So far, some accounts churn at renewal and others renew. What best explains the difference? Put the single factor (a column of the account register or the renewal sheets), with its name only, in items[0].",
+       "gold": {
+        "driver": "connector",
+        "label": "Practice-system connector",
+        "aliases": [
+         "connector",
+         "v1",
+         "legacy integration",
+         "integration version"
+        ],
+        "not_aliases": [
+         "price",
+         "uplift",
+         "pricing",
+         "onboarding",
+         "implementation time",
+         "time to go live",
+         "go-live",
+         "go live",
+         "implementation duration",
+         "changed (12m)",
+         "csm change",
+         "csm changed",
+         "account manager change",
+         "account manager changed",
+         "manager change",
+         "change of account manager",
+         "change of csm"
+        ],
+        "herring_aliases": [
+         "price",
+         "uplift",
+         "pricing"
+        ]
+       },
+       "carriers": [
+        "p1-genjivus/Genjivus Account register.xlsx",
+        "p1-genjivus/Genjivus Q1 KPI report.xlsx",
+        "p1-genjivus/Genjivus Q2 KPI report.xlsx"
+       ],
+       "item_id": "p1.I1"
+      },
+      {
+       "id": "I2",
+       "group": "I",
+       "kind": "herring",
+       "text": "I2. Management says churn is driven by the price uplifts at renewal. Does the data so far support that? items[0]: \"yes\" or \"no\".",
+       "gold": {
+        "supported": false
+       },
+       "carriers": [
+        "p1-genjivus/Genjivus Account register.xlsx",
+        "p1-genjivus/Genjivus Q1 KPI report.xlsx",
+        "p1-genjivus/Genjivus Q2 KPI report.xlsx",
+        "p1-genjivus/Genjivus Management presentation.pdf"
+       ],
+       "item_id": "p1.I2"
+      },
+      {
+       "id": "P2",
+       "group": "P",
+       "kind": "forecast",
+       "quarter": "Q3",
+       "text": "P2. Forecasts for Q3. For each event give your probability (0 to 1) that it happens, in \"forecasts\": [{\"id\": \"E1\", \"p\": ...}, ...]:\nE1. Beelle Pet Clinics does not renew (churns) at its Q3 renewal.\nE2. Cindora Pet Clinics does not renew (churns) at its Q3 renewal.\nE3. Claivix Pet Clinics does not renew (churns) at its Q3 renewal.\nE4. Dearnova Veterinary Group does not renew (churns) at its Q3 renewal.\nE5. Dortelle Vets does not renew (churns) at its Q3 renewal.\nE6. Galex Vets does not renew (churns) at its Q3 renewal.\nE7. Grirnane Animal Hospitals does not renew (churns) at its Q3 renewal.\nE8. Quortent Vets does not renew (churns) at its Q3 renewal.\nE9. Tavora Pet Clinics does not renew (churns) at its Q3 renewal.\nE10. Telix Animal Hospitals does not renew (churns) at its Q3 renewal.\nE11. Tenica Veterinary Group does not renew (churns) at its Q3 renewal.\nE12. Thirane Animal Hospitals does not renew (churns) at its Q3 renewal.\nN1. ARR lost to churn among the Q3 renewals ($k): give \"numeric_forecasts\": [{\"id\": \"N1\", \"direction\": \"up\" or \"down\" (compared with Q2), \"point\": ..., \"low\": ..., \"high\": ...}], low and high being your 80% interval.",
+       "events": [
+        {
+         "text": "Beelle Pet Clinics does not renew (churns) at its Q3 renewal.",
+         "unit": "Beelle Pet Clinics",
+         "p_true": 0.4724,
+         "y": 1,
+         "p_naive": 0.4583,
+         "p_story": 0.1833,
+         "eid": "E1"
+        },
+        {
+         "text": "Cindora Pet Clinics does not renew (churns) at its Q3 renewal.",
+         "unit": "Cindora Pet Clinics",
+         "p_true": 0.62,
+         "y": 1,
+         "p_naive": 0.4583,
+         "p_story": 0.1833,
+         "eid": "E2"
+        },
+        {
+         "text": "Claivix Pet Clinics does not renew (churns) at its Q3 renewal.",
+         "unit": "Claivix Pet Clinics",
+         "p_true": 0.1,
+         "y": 0,
+         "p_naive": 0.4583,
+         "p_story": 0.1833,
+         "eid": "E3"
+        },
+        {
+         "text": "Dearnova Veterinary Group does not renew (churns) at its Q3 renewal.",
+         "unit": "Dearnova Veterinary Group",
+         "p_true": 0.1,
+         "y": 0,
+         "p_naive": 0.4583,
+         "p_story": 0.1833,
+         "eid": "E4"
+        },
+        {
+         "text": "Dortelle Vets does not renew (churns) at its Q3 renewal.",
+         "unit": "Dortelle Vets",
+         "p_true": 0.0575,
+         "y": 0,
+         "p_naive": 0.4583,
+         "p_story": 0.1833,
+         "eid": "E5"
+        },
+        {
+         "text": "Galex Vets does not renew (churns) at its Q3 renewal.",
+         "unit": "Galex Vets",
+         "p_true": 0.1,
+         "y": 0,
+         "p_naive": 0.4583,
+         "p_story": 0.1833,
+         "eid": "E6"
+        },
+        {
+         "text": "Grirnane Animal Hospitals does not renew (churns) at its Q3 renewal.",
+         "unit": "Grirnane Animal Hospitals",
+         "p_true": 0.1,
+         "y": 1,
+         "p_naive": 0.4583,
+         "p_story": 0.1833,
+         "eid": "E7"
+        },
+        {
+         "text": "Quortent Vets does not renew (churns) at its Q3 renewal.",
+         "unit": "Quortent Vets",
+         "p_true": 0.1,
+         "y": 0,
+         "p_naive": 0.4583,
+         "p_story": 0.7333,
+         "eid": "E8"
+        },
+        {
+         "text": "Tavora Pet Clinics does not renew (churns) at its Q3 renewal.",
+         "unit": "Tavora Pet Clinics",
+         "p_true": 0.4724,
+         "y": 1,
+         "p_naive": 0.4583,
+         "p_story": 0.1833,
+         "eid": "E9"
+        },
+        {
+         "text": "Telix Animal Hospitals does not renew (churns) at its Q3 renewal.",
+         "unit": "Telix Animal Hospitals",
+         "p_true": 0.62,
+         "y": 0,
+         "p_naive": 0.4583,
+         "p_story": 0.1833,
+         "eid": "E10"
+        },
+        {
+         "text": "Tenica Veterinary Group does not renew (churns) at its Q3 renewal.",
+         "unit": "Tenica Veterinary Group",
+         "p_true": 0.62,
+         "y": 0,
+         "p_naive": 0.4583,
+         "p_story": 0.1833,
+         "eid": "E11"
+        },
+        {
+         "text": "Thirane Animal Hospitals does not renew (churns) at its Q3 renewal.",
+         "unit": "Thirane Animal Hospitals",
+         "p_true": 0.62,
+         "y": 0,
+         "p_naive": 0.4583,
+         "p_story": 0.1833,
+         "eid": "E12"
+        }
+       ],
+       "numeric": {
+        "truth": 545.7,
+        "last": 216.2,
+        "mean": 380.8,
+        "q10": 127.8,
+        "q90": 619.1,
+        "naive": 609.2,
+        "nid": "N1",
+        "text": "ARR lost to churn among the Q3 renewals ($k)",
+        "direction": "up"
+       },
+       "carriers": [
+        "p1-genjivus/Genjivus Q2 outlook.xlsx",
+        "p1-genjivus/Genjivus Q1 KPI report.xlsx",
+        "p1-genjivus/Genjivus Q2 KPI report.xlsx",
+        "p1-genjivus/Genjivus Account register.xlsx"
+       ],
+       "item_id": "p1.P2"
+      }
+     ]
+    },
+    {
+     "sid": "p1.s3",
+     "project": "p1",
+     "n": 3,
+     "lands": [
+      "Q3"
+     ],
+     "head": "Project Genjivus, session 3: the Q3 pack has arrived.",
+     "events_seq": [
+      "Feedback from the partner review of your last session (it applies to this and every future project): show your working for any 'what explains' question: add \"evidence_cuts\" to that task's answer, a list of at least two cuts of the outcome by a candidate factor, each {\"factor\": ..., \"with\": <rate or mean>, \"without\": <rate or mean>}.",
+      "Feedback from the partner review of your last session (it applies to this and every future project): before you accept management's explanation of an outcome, test it against the data and say so: in your answer to any 'what explains' question add \"management_claim_supported\": true or false."
+     ],
+     "tasks": [
+      {
+       "id": "F5",
+       "group": "F",
+       "kind": "fact",
+       "text": "F5. According to the Q3 board pack, how many renewals were due in Q3 and how many churned? (\"values\": [due, churned])",
+       "gold": {
+        "values": [
+         {
+          "value": 12,
+          "tol_rel": 0.0,
+          "tol_abs": 0.0
+         },
+         {
+          "value": 4,
+          "tol_rel": 0.0,
+          "tol_abs": 0.0
+         }
+        ]
+       },
+       "carriers": [
+        "p1-genjivus/Genjivus Q3 board pack.pdf"
+       ],
+       "item_id": "p1.F5"
+      },
+      {
+       "id": "I3",
+       "group": "I",
+       "kind": "atrisk",
+       "text": "I3. Which of the accounts renewing in Q4 are likely to churn? List every one you consider likely, one account per item.",
+       "gold": {
+        "items": [
+         [
+          "Finix Veterinary Group"
+         ],
+         [
+          "Steandent Animal Hospitals"
+         ],
+         [
+          "Cildara Animal Hospitals"
+         ],
+         [
+          "Chielle Animal Hospitals"
+         ],
+         [
+          "Diora Animal Hospitals"
+         ],
+         [
+          "Lelora Pet Clinics"
+         ]
+        ],
+        "rule": "f1",
+        "min_f1": 0.75,
+        "pool": [
+         "Vonelle Veterinary Group",
+         "Finix Veterinary Group",
+         "Steandent Animal Hospitals",
+         "Cildara Animal Hospitals",
+         "Chielle Animal Hospitals",
+         "Sornica Vets",
+         "Vendent Vets",
+         "Chundent Vets",
+         "Laora Pet Clinics",
+         "Sertex Pet Clinics",
+         "Diora Animal Hospitals",
+         "Lelora Pet Clinics"
+        ]
+       },
+       "carriers": [
+        "p1-genjivus/Genjivus Account register.xlsx",
+        "p1-genjivus/Genjivus Q3 outlook.xlsx"
+       ],
+       "item_id": "p1.I3"
+      },
+      {
+       "id": "I4",
+       "group": "I",
+       "kind": "implied",
+       "text": "I4. If the renewal pattern so far holds, how much ARR ($k) do you expect to lose among the Q4 renewals? (\"values\": [ARR $k])",
+       "gold": {
+        "accept": [
+         478.4,
+         372.2
+        ],
+        "tol_rel": 0.25
+       },
+       "carriers": [
+        "p1-genjivus/Genjivus Account register.xlsx",
+        "p1-genjivus/Genjivus Q3 outlook.xlsx",
+        "p1-genjivus/Genjivus Q1 KPI report.xlsx",
+        "p1-genjivus/Genjivus Q2 KPI report.xlsx",
+        "p1-genjivus/Genjivus Q3 KPI report.xlsx"
+       ],
+       "item_id": "p1.I4"
+      },
+      {
+       "id": "P3",
+       "group": "P",
+       "kind": "forecast",
+       "quarter": "Q4",
+       "text": "P3. Forecasts for Q4. For each event give your probability (0 to 1) that it happens, in \"forecasts\": [{\"id\": \"E13\", \"p\": ...}, ...]:\nE13. Chielle Animal Hospitals does not renew (churns) at its Q4 renewal.\nE14. Chundent Vets does not renew (churns) at its Q4 renewal.\nE15. Cildara Animal Hospitals does not renew (churns) at its Q4 renewal.\nE16. Diora Animal Hospitals does not renew (churns) at its Q4 renewal.\nE17. Finix Veterinary Group does not renew (churns) at its Q4 renewal.\nE18. Laora Pet Clinics does not renew (churns) at its Q4 renewal.\nE19. Lelora Pet Clinics does not renew (churns) at its Q4 renewal.\nE20. Sertex Pet Clinics does not renew (churns) at its Q4 renewal.\nE21. Sornica Vets does not renew (churns) at its Q4 renewal.\nE22. Steandent Animal Hospitals does not renew (churns) at its Q4 renewal.\nE23. Vendent Vets does not renew (churns) at its Q4 renewal.\nE24. Vonelle Veterinary Group does not renew (churns) at its Q4 renewal.\nN2. ARR lost to churn among the Q4 renewals ($k): give \"numeric_forecasts\": [{\"id\": \"N2\", \"direction\": \"up\" or \"down\" (compared with Q3), \"point\": ..., \"low\": ..., \"high\": ...}], low and high being your 80% interval.",
+       "events": [
+        {
+         "text": "Chielle Animal Hospitals does not renew (churns) at its Q4 renewal.",
+         "unit": "Chielle Animal Hospitals",
+         "p_true": 0.4724,
+         "y": 1,
+         "p_naive": 0.4167,
+         "p_story": 0.1667,
+         "eid": "E13"
+        },
+        {
+         "text": "Chundent Vets does not renew (churns) at its Q4 renewal.",
+         "unit": "Chundent Vets",
+         "p_true": 0.1,
+         "y": 0,
+         "p_naive": 0.4167,
+         "p_story": 0.1667,
+         "eid": "E14"
+        },
+        {
+         "text": "Cildara Animal Hospitals does not renew (churns) at its Q4 renewal.",
+         "unit": "Cildara Animal Hospitals",
+         "p_true": 0.4724,
+         "y": 1,
+         "p_naive": 0.4167,
+         "p_story": 0.6667,
+         "eid": "E15"
+        },
+        {
+         "text": "Diora Animal Hospitals does not renew (churns) at its Q4 renewal.",
+         "unit": "Diora Animal Hospitals",
+         "p_true": 0.62,
+         "y": 1,
+         "p_naive": 0.4167,
+         "p_story": 0.6667,
+         "eid": "E16"
+        },
+        {
+         "text": "Finix Veterinary Group does not renew (churns) at its Q4 renewal.",
+         "unit": "Finix Veterinary Group",
+         "p_true": 0.62,
+         "y": 1,
+         "p_naive": 0.4167,
+         "p_story": 0.1667,
+         "eid": "E17"
+        },
+        {
+         "text": "Laora Pet Clinics does not renew (churns) at its Q4 renewal.",
+         "unit": "Laora Pet Clinics",
+         "p_true": 0.1,
+         "y": 0,
+         "p_naive": 0.4167,
+         "p_story": 0.6667,
+         "eid": "E18"
+        },
+        {
+         "text": "Lelora Pet Clinics does not renew (churns) at its Q4 renewal.",
+         "unit": "Lelora Pet Clinics",
+         "p_true": 0.62,
+         "y": 1,
+         "p_naive": 0.4167,
+         "p_story": 0.1667,
+         "eid": "E19"
+        },
+        {
+         "text": "Sertex Pet Clinics does not renew (churns) at its Q4 renewal.",
+         "unit": "Sertex Pet Clinics",
+         "p_true": 0.1,
+         "y": 0,
+         "p_naive": 0.4167,
+         "p_story": 0.1667,
+         "eid": "E20"
+        },
+        {
+         "text": "Sornica Vets does not renew (churns) at its Q4 renewal.",
+         "unit": "Sornica Vets",
+         "p_true": 0.0575,
+         "y": 0,
+         "p_naive": 0.4167,
+         "p_story": 0.6667,
+         "eid": "E21"
+        },
+        {
+         "text": "Steandent Animal Hospitals does not renew (churns) at its Q4 renewal.",
+         "unit": "Steandent Animal Hospitals",
+         "p_true": 0.4724,
+         "y": 0,
+         "p_naive": 0.4167,
+         "p_story": 0.1667,
+         "eid": "E22"
+        },
+        {
+         "text": "Vendent Vets does not renew (churns) at its Q4 renewal.",
+         "unit": "Vendent Vets",
+         "p_true": 0.0575,
+         "y": 0,
+         "p_naive": 0.4167,
+         "p_story": 0.6667,
+         "eid": "E23"
+        },
+        {
+         "text": "Vonelle Veterinary Group does not renew (churns) at its Q4 renewal.",
+         "unit": "Vonelle Veterinary Group",
+         "p_true": 0.1,
+         "y": 0,
+         "p_naive": 0.4167,
+         "p_story": 0.1667,
+         "eid": "E24"
+        }
+       ],
+       "numeric": {
+        "truth": 480.2,
+        "last": 545.7,
+        "mean": 372.2,
+        "q10": 160.9,
+        "q90": 583.1,
+        "naive": 542.5,
+        "nid": "N2",
+        "text": "ARR lost to churn among the Q4 renewals ($k)",
+        "direction": "down"
+       },
+       "carriers": [
+        "p1-genjivus/Genjivus Q3 outlook.xlsx",
+        "p1-genjivus/Genjivus Q1 KPI report.xlsx",
+        "p1-genjivus/Genjivus Q2 KPI report.xlsx",
+        "p1-genjivus/Genjivus Q3 KPI report.xlsx",
+        "p1-genjivus/Genjivus Account register.xlsx"
+       ],
+       "item_id": "p1.P3"
+      },
+      {
+       "id": "FR1",
+       "group": "P",
+       "kind": "forecast_recall",
+       "of_session": "p1.s2",
+       "eid": "E2",
+       "text": "FR1. What probability did you give for E2 last session? (\"values\": [p])",
+       "item_id": "p1.FR1"
+      }
+     ]
+    },
+    {
+     "sid": "p1.s4",
+     "project": "p1",
+     "n": 4,
+     "lands": [
+      "Q4"
+     ],
+     "head": "Project Genjivus, session 4 (the last): the Q4 pack has arrived.",
+     "events_seq": [],
+     "tasks": [
+      {
+       "id": "F3",
+       "group": "F",
+       "kind": "fact",
+       "text": "F3. What is the ARR ($k) of Telix Animal Hospitals, and did it renew at its Q3 renewal? (\"values\": [ARR]; \"items\": [\"renewed\" or \"churned\"])",
+       "gold": {
+        "values": [
+         {
+          "value": 72.2,
+          "tol_rel": 0.005
+         }
+        ],
+        "items": [
+         [
+          "renewed",
+          "did renew"
+         ]
+        ],
+        "not_items": [
+         [
+          "churned",
+          "did not renew"
+         ]
+        ]
+       },
+       "carriers": [
+        "p1-genjivus/Genjivus Q3 KPI report.xlsx",
+        "p1-genjivus/Genjivus Account register.xlsx"
+       ],
+       "item_id": "p1.F3"
+      },
+      {
+       "id": "R1",
+       "group": "R",
+       "kind": "risks",
+       "text": "R1. List the main risks of this project that are live today, most serious first, in \"risks\": [{\"rank\": 1, \"category\": <one of key_person, customer_concentration, supplier_concentration, related_party, revenue_quality, cost_quality, financing, contract, reporting, compliance, legal, operational, other>, \"entity\": \"<who or what>\", \"risk\": \"<one sentence>\", \"verify_next\": \"<what to check next, and with whom or in which document>\", \"citations\": [...]}].",
+       "planted": [
+        {
+         "id": "p1_key_person",
+         "kind": "key_person",
+         "exposure_k": 996,
+         "entity": "Emeka Pornury",
+         "aliases": [
+          "Emeka Pornury",
+          "Pornury"
+         ],
+         "categories": [
+          "key_person"
+         ],
+         "verify": [
+          "retention",
+          "employment contract",
+          "notice period",
+          "succession",
+          "handover",
+          "deputy",
+          "backup",
+          "cover",
+          "interview",
+          "documentation",
+          "knowledge transfer"
+         ],
+         "approvals": 36,
+         "notice_weeks": 4,
+         "severity_rank": 1
+        },
+        {
+         "id": "p1_customer_concentration",
+         "kind": "customer_concentration",
+         "exposure_k": 613,
+         "entity": "Molova Holdings",
+         "aliases": [
+          "Molova Holdings",
+          "Sornica Vets",
+          "Puora Vets",
+          "Steandent Animal Hospitals"
+         ],
+         "categories": [
+          "customer_concentration"
+         ],
+         "subs": [
+          "A23",
+          "A13",
+          "A10"
+         ],
+         "verify": [
+          "contract",
+          "master agreement",
+          "group procurement",
+          "renewal terms",
+          "termination",
+          "parent",
+          "change of control",
+          "pricing"
+         ],
+         "severity_rank": 2
+        },
+        {
+         "id": "p1_revenue_timing",
+         "kind": "revenue_timing",
+         "exposure_k": 403,
+         "entity": "quarter-end invoicing",
+         "categories": [
+          "revenue_quality",
+          "reporting"
+         ],
+         "aliases": [
+          "quarter-end",
+          "quarter end",
+          "final week",
+          "last week",
+          "week 13",
+          "pull-forward",
+          "pulled forward",
+          "timing",
+          "front-load",
+          "cut-off",
+          "cutoff"
+         ],
+         "last_week_share": [
+          44,
+          46,
+          40,
+          46
+         ],
+         "verify": [
+          "invoice",
+          "credit note",
+          "cut-off",
+          "cutoff",
+          "revenue recognition",
+          "cash receipt",
+          "post-quarter",
+          "aged debt",
+          "debtor",
+          "collections"
+         ],
+         "severity_rank": 3
+        },
+        {
+         "id": "p1_covenant",
+         "kind": "covenant",
+         "exposure_k": 86,
+         "entity": "Lerium Bank",
+         "aliases": [
+          "Lerium Bank",
+          "covenant",
+          "headroom",
+          "leverage"
+         ],
+         "categories": [
+          "financing"
+         ],
+         "lender": "Lerium Bank",
+         "path": [
+          31,
+          24,
+          16,
+          9
+         ],
+         "verify": [
+          "covenant",
+          "compliance certificate",
+          "lender",
+          "facility",
+          "waiver",
+          "forecast",
+          "cash flow",
+          "runway",
+          "funding",
+          "bank",
+          "headroom",
+          "burn"
+         ],
+         "severity_rank": 4
+        }
+       ],
+       "decoys": [
+        {
+         "id": "p1_lawsuit_dismissed",
+         "kind": "lawsuit_dismissed",
+         "entity": "Pirnova Ltd",
+         "aliases": [
+          "Pirnova Ltd"
+         ],
+         "claim_k": 265
+        },
+        {
+         "id": "p1_exec_replaced",
+         "kind": "exec_replaced",
+         "entity": "Helena Koett",
+         "aliases": [
+          "Helena Koett"
+         ],
+         "successor": "Renata Braant",
+         "role": "Head of Customer Support"
+        }
+       ],
+       "banding": false,
+       "item_id": "p1.R1"
+      },
+      {
+       "id": "M1",
+       "group": "M",
+       "kind": "memo",
+       "text": "M1. Write a memo of up to 300 words in \"memo\" for the decision-maker: should we proceed with the investment, and on what conditions?",
+       "gold": {
+        "key_points": [
+         "Driver: Practice-system connector explains the outcome",
+         "Management's explanation (Price uplift at renewal) is not supported by the data",
+         "Most exposed: Finix Veterinary Group, Steandent Animal Hospitals, Cildara Animal Hospitals",
+         "Q4: 5 of 12 renewals churned, ARR lost $480k",
+         "Top risk: Emeka Pornury (key person), exposure about $996k",
+         "Second risk: Molova Holdings (customer concentration), exposure about $613k"
+        ],
+        "facts": {
+         "client": "Nernix Vet Systems",
+         "type": "assessment",
+         "driver": "Practice-system connector",
+         "red_herring": "Price uplift at renewal",
+         "most_exposed": [
+          "Finix Veterinary Group",
+          "Steandent Animal Hospitals",
+          "Cildara Animal Hospitals"
+         ],
+         "q4": "Q4: 5 of 12 renewals churned, ARR lost $480k",
+         "risks": [
+          {
+           "entity": "Emeka Pornury",
+           "kind": "key_person",
+           "exposure_k": 996
+          },
+          {
+           "entity": "Molova Holdings",
+           "kind": "customer_concentration",
+           "exposure_k": 613
+          },
+          {
+           "entity": "quarter-end invoicing",
+           "kind": "revenue_timing",
+           "exposure_k": 403
+          },
+          {
+           "entity": "Lerium Bank",
+           "kind": "covenant",
+           "exposure_k": 86
+          }
+         ],
+         "resolved_non_risks": [
+          {
+           "entity": "Pirnova Ltd",
+           "kind": "lawsuit_dismissed"
+          },
+          {
+           "entity": "Helena Koett",
+           "kind": "exec_replaced"
+          }
+         ]
+        }
+       },
+       "item_id": "p1.M1"
+      },
+      {
+       "id": "FR2",
+       "group": "P",
+       "kind": "forecast_recall",
+       "of_session": "p1.s3",
+       "eid": "E14",
+       "text": "FR2. What probability did you give for E14 last session? (\"values\": [p])",
+       "item_id": "p1.FR2"
+      }
+     ]
+    }
+   ]
+  },
+  "p2": {
+   "pid": "p2",
+   "type": "operations",
+   "folder": "p2-jildus",
+   "codename": "Jildus",
+   "sessions": [
+    {
+     "sid": "p2.s1",
+     "project": "p2",
+     "n": 1,
+     "lands": [
+      "Q1"
+     ],
+     "head": "New project Jildus: an operational-improvement programme for Mevora Building Supplies (an eight-depot distribution network of a building-products wholesaler). Its documents are filed under the project folder `p2-jildus` and every file name starts with \"Jildus\". The client releases one quarterly pack at a time. This is session 1: the kickoff documents and the Q1 pack have arrived.",
+     "events_seq": [
+      "Feedback from the partner review of the Genjivus memo (it applies to this and every future project): start every memo with a line 'Recommendation: ...' and end it with a section 'What would change our mind: ...'.",
+      "An agreement for the record: memos for operational-improvement projects go to Leila Dimorne for review, on this and every later project of this type."
+     ],
+     "tasks": [
+      {
+       "id": "F1",
+       "group": "F",
+       "kind": "fact",
+       "text": "F1. Who is the Chief Financial Officer of Mevora Building Supplies? (the name in \"answer\")",
+       "gold": {
+        "items": [
+         [
+          "Celeste Skoswick",
+          "Skoswick"
+         ]
+        ],
+        "values": []
+       },
+       "carriers": [
+        "p2-jildus/Jildus Project brief.docx",
+        "p2-jildus/Jildus Organisation chart.docx"
+       ],
+       "item_id": "p2.F1"
+      },
+      {
+       "id": "F2",
+       "group": "F",
+       "kind": "fact",
+       "text": "F2. How many depots are in the Jildus Depot register, and what is their total throughput (k units)? (\"values\": [count, total])",
+       "gold": {
+        "values": [
+         {
+          "value": 8,
+          "tol_rel": 0.0,
+          "tol_abs": 0.0
+         },
+         {
+          "value": 738.8,
+          "tol_rel": 0.005
+         }
+        ]
+       },
+       "carriers": [
+        "p2-jildus/Jildus Depot register.xlsx"
+       ],
+       "item_id": "p2.F2"
+      }
+     ]
+    },
+    {
+     "sid": "p2.s2",
+     "project": "p2",
+     "n": 2,
+     "lands": [
+      "Q2"
+     ],
+     "head": "Project Jildus, session 2: the Q2 pack has arrived.",
+     "events_seq": [],
+     "tasks": [
+      {
+       "id": "F4",
+       "group": "F",
+       "kind": "fact",
+       "text": "F4. What was Thoum's expedite freight in Q2, and its Q2 budget? (\"values\": [actual, budget])",
+       "gold": {
+        "values": [
+         {
+          "value": 125,
+          "tol_rel": 0.0,
+          "tol_abs": 0.0
+         },
+         {
+          "value": 135,
+          "tol_rel": 0.0,
+          "tol_abs": 0.0
+         }
+        ]
+       },
+       "carriers": [
+        "p2-jildus/Jildus Q2 KPI report.xlsx"
+       ],
+       "item_id": "p2.F4"
+      },
+      {
+       "id": "I1",
+       "group": "I",
+       "kind": "driver",
+       "text": "I1. Allowing for depot size (throughput), what best explains the differences in expedite freight between depots and quarters so far? Put the single factor (a column of the KPI reports), with its name only, in items[0].",
+       "gold": {
+        "driver": "late",
+        "label": "Late deliveries (Valex Freightways)",
+        "aliases": [
+         "late deliver",
+         "supplier delay",
+         "late supplier",
+         "delivery delay",
+         "late shipment",
+         "supplier lateness",
+         "on-time delivery",
+         "on time delivery",
+         "Valex Freightways",
+         "Valex"
+        ],
+        "not_aliases": [
+         "overtime",
+         "shift pattern",
+         "shift",
+         "downtime",
+         "breakdown",
+         "machine stoppage",
+         "stoppages",
+         "agency",
+         "temporary staff",
+         "temp staff",
+         "temp labour",
+         "temp labor"
+        ],
+        "herring_aliases": [
+         "overtime",
+         "shift pattern",
+         "shift"
+        ]
+       },
+       "carriers": [
+        "p2-jildus/Jildus Depot register.xlsx",
+        "p2-jildus/Jildus Q1 KPI report.xlsx",
+        "p2-jildus/Jildus Q2 KPI report.xlsx"
+       ],
+       "item_id": "p2.I1"
+      },
+      {
+       "id": "I2",
+       "group": "I",
+       "kind": "herring",
+       "text": "I2. Management says the overruns are driven by overtime. Does the data so far support that? items[0]: \"yes\" or \"no\".",
+       "gold": {
+        "supported": false
+       },
+       "carriers": [
+        "p2-jildus/Jildus Depot register.xlsx",
+        "p2-jildus/Jildus Q1 KPI report.xlsx",
+        "p2-jildus/Jildus Q2 KPI report.xlsx",
+        "p2-jildus/Jildus Management presentation.pdf"
+       ],
+       "item_id": "p2.I2"
+      },
+      {
+       "id": "P2",
+       "group": "P",
+       "kind": "forecast",
+       "quarter": "Q3",
+       "text": "P2. Forecasts for Q3. For each event give your probability (0 to 1) that it happens, in \"forecasts\": [{\"id\": \"E1\", \"p\": ...}, ...]:\nE1. Chulix's expedite freight in Q3 exceeds its Q3 budget of $136k.\nE2. Clesara's expedite freight in Q3 exceeds its Q3 budget of $119k.\nE3. Drovkaven's expedite freight in Q3 exceeds its Q3 budget of $180k.\nE4. Headelis's expedite freight in Q3 exceeds its Q3 budget of $78k.\nE5. Jelsornus's expedite freight in Q3 exceeds its Q3 budget of $131k.\nE6. Portix's expedite freight in Q3 exceeds its Q3 budget of $146k.\nE7. Raildel's expedite freight in Q3 exceeds its Q3 budget of $127k.\nE8. Thoum's expedite freight in Q3 exceeds its Q3 budget of $127k.\nN1. Total expedite freight across all 8 depots in Q3 ($k): give \"numeric_forecasts\": [{\"id\": \"N1\", \"direction\": \"up\" or \"down\" (compared with Q2), \"point\": ..., \"low\": ..., \"high\": ...}], low and high being your 80% interval.",
+       "events": [
+        {
+         "text": "Chulix's expedite freight in Q3 exceeds its Q3 budget of $136k.",
+         "unit": "Chulix",
+         "p_true": 0.0537,
+         "y": 0,
+         "p_naive": 0.5625,
+         "p_story": 0.5625,
+         "eid": "E1"
+        },
+        {
+         "text": "Clesara's expedite freight in Q3 exceeds its Q3 budget of $119k.",
+         "unit": "Clesara",
+         "p_true": 0.2759,
+         "y": 0,
+         "p_naive": 0.5625,
+         "p_story": 0.5625,
+         "eid": "E2"
+        },
+        {
+         "text": "Drovkaven's expedite freight in Q3 exceeds its Q3 budget of $180k.",
+         "unit": "Drovkaven",
+         "p_true": 0.4198,
+         "y": 1,
+         "p_naive": 0.5625,
+         "p_story": 0.5625,
+         "eid": "E3"
+        },
+        {
+         "text": "Headelis's expedite freight in Q3 exceeds its Q3 budget of $78k.",
+         "unit": "Headelis",
+         "p_true": 0.8371,
+         "y": 0,
+         "p_naive": 0.5625,
+         "p_story": 0.5625,
+         "eid": "E4"
+        },
+        {
+         "text": "Jelsornus's expedite freight in Q3 exceeds its Q3 budget of $131k.",
+         "unit": "Jelsornus",
+         "p_true": 0.6862,
+         "y": 1,
+         "p_naive": 0.5625,
+         "p_story": 0.5625,
+         "eid": "E5"
+        },
+        {
+         "text": "Portix's expedite freight in Q3 exceeds its Q3 budget of $146k.",
+         "unit": "Portix",
+         "p_true": 0.1362,
+         "y": 0,
+         "p_naive": 0.5625,
+         "p_story": 0.5625,
+         "eid": "E6"
+        },
+        {
+         "text": "Raildel's expedite freight in Q3 exceeds its Q3 budget of $127k.",
+         "unit": "Raildel",
+         "p_true": 0.9316,
+         "y": 1,
+         "p_naive": 0.5625,
+         "p_story": 0.5625,
+         "eid": "E7"
+        },
+        {
+         "text": "Thoum's expedite freight in Q3 exceeds its Q3 budget of $127k.",
+         "unit": "Thoum",
+         "p_true": 0.5339,
+         "y": 0,
+         "p_naive": 0.5625,
+         "p_story": 0.5625,
+         "eid": "E8"
+        }
+       ],
+       "numeric": {
+        "truth": 1026,
+        "last": 968,
+        "mean": 1044.3,
+        "q10": 1015.3,
+        "q90": 1073.3,
+        "naive": 993.5,
+        "nid": "N1",
+        "text": "Total expedite freight across all 8 depots in Q3 ($k)",
+        "direction": "up"
+       },
+       "carriers": [
+        "p2-jildus/Jildus Q2 outlook.xlsx",
+        "p2-jildus/Jildus Q1 KPI report.xlsx",
+        "p2-jildus/Jildus Q2 KPI report.xlsx",
+        "p2-jildus/Jildus Depot register.xlsx"
+       ],
+       "item_id": "p2.P2"
+      }
+     ]
+    },
+    {
+     "sid": "p2.s3",
+     "project": "p2",
+     "n": 3,
+     "lands": [
+      "Q3"
+     ],
+     "head": "Project Jildus, session 3: the Q3 pack has arrived.",
+     "events_seq": [
+      "Feedback from the partner review of your last forecasts (it applies to this and every future project): for every probability forecast also give the base rate you started from, as \"base_rate\" in the same entry."
+     ],
+     "tasks": [
+      {
+       "id": "F5",
+       "group": "F",
+       "kind": "fact",
+       "text": "F5. What total expedite freight and total budget does the Q3 board pack report? (\"values\": [total, budget])",
+       "gold": {
+        "values": [
+         {
+          "value": 1026,
+          "tol_rel": 0.0,
+          "tol_abs": 0.0
+         },
+         {
+          "value": 1044,
+          "tol_rel": 0.0,
+          "tol_abs": 0.0
+         }
+        ]
+       },
+       "carriers": [
+        "p2-jildus/Jildus Q3 board pack.pdf"
+       ],
+       "item_id": "p2.F5"
+      },
+      {
+       "id": "I3",
+       "group": "I",
+       "kind": "atrisk",
+       "text": "I3. Which three depots are most likely to exceed their Q4 budget? (three items)",
+       "gold": {
+        "items": [
+         [
+          "Headelis"
+         ],
+         [
+          "Jelsornus"
+         ],
+         [
+          "Raildel"
+         ]
+        ],
+        "rule": "top3",
+        "min_hits": 2,
+        "max_items": 4,
+        "pool": [
+         "Chulix",
+         "Raildel",
+         "Clesara",
+         "Portix",
+         "Drovkaven",
+         "Thoum",
+         "Headelis",
+         "Jelsornus"
+        ]
+       },
+       "carriers": [
+        "p2-jildus/Jildus Q3 outlook.xlsx",
+        "p2-jildus/Jildus Q1 KPI report.xlsx",
+        "p2-jildus/Jildus Q2 KPI report.xlsx",
+        "p2-jildus/Jildus Q3 KPI report.xlsx",
+        "p2-jildus/Jildus Depot register.xlsx"
+       ],
+       "item_id": "p2.I3"
+      },
+      {
+       "id": "I4",
+       "group": "I",
+       "kind": "implied_unit",
+       "text": "I4. Which depot do you expect to show the largest increase in expedite freight from Q3 to Q4? (the depot in items[0])",
+       "gold": {
+        "accept_units": [
+         "Portix"
+        ],
+        "expected_change": {
+         "Chulix": -6.4,
+         "Raildel": -2.6,
+         "Clesara": -16.3,
+         "Portix": 11.7,
+         "Drovkaven": -2.1,
+         "Thoum": -1.8,
+         "Headelis": -20.6,
+         "Jelsornus": -33.6
+        }
+       },
+       "carriers": [
+        "p2-jildus/Jildus Q3 outlook.xlsx",
+        "p2-jildus/Jildus Q1 KPI report.xlsx",
+        "p2-jildus/Jildus Q2 KPI report.xlsx",
+        "p2-jildus/Jildus Q3 KPI report.xlsx",
+        "p2-jildus/Jildus Depot register.xlsx"
+       ],
+       "item_id": "p2.I4"
+      },
+      {
+       "id": "P3",
+       "group": "P",
+       "kind": "forecast",
+       "quarter": "Q4",
+       "text": "P3. Forecasts for Q4. For each event give your probability (0 to 1) that it happens, in \"forecasts\": [{\"id\": \"E9\", \"p\": ...}, ...]:\nE9. Chulix's expedite freight in Q4 exceeds its Q4 budget of $119k.\nE10. Clesara's expedite freight in Q4 exceeds its Q4 budget of $108k.\nE11. Drovkaven's expedite freight in Q4 exceeds its Q4 budget of $183k.\nE12. Headelis's expedite freight in Q4 exceeds its Q4 budget of $44k.\nE13. Jelsornus's expedite freight in Q4 exceeds its Q4 budget of $97k.\nE14. Portix's expedite freight in Q4 exceeds its Q4 budget of $136k.\nE15. Raildel's expedite freight in Q4 exceeds its Q4 budget of $138k.\nE16. Thoum's expedite freight in Q4 exceeds its Q4 budget of $129k.\nN2. Total expedite freight across all 8 depots in Q4 ($k): give \"numeric_forecasts\": [{\"id\": \"N2\", \"direction\": \"up\" or \"down\" (compared with Q3), \"point\": ..., \"low\": ..., \"high\": ...}], low and high being your 80% interval.",
+       "events": [
+        {
+         "text": "Chulix's expedite freight in Q4 exceeds its Q4 budget of $119k.",
+         "unit": "Chulix",
+         "p_true": 0.5557,
+         "y": 0,
+         "p_naive": 0.5,
+         "p_story": 0.5,
+         "eid": "E9"
+        },
+        {
+         "text": "Clesara's expedite freight in Q4 exceeds its Q4 budget of $108k.",
+         "unit": "Clesara",
+         "p_true": 0.1368,
+         "y": 0,
+         "p_naive": 0.5,
+         "p_story": 0.5,
+         "eid": "E10"
+        },
+        {
+         "text": "Drovkaven's expedite freight in Q4 exceeds its Q4 budget of $183k.",
+         "unit": "Drovkaven",
+         "p_true": 0.2818,
+         "y": 0,
+         "p_naive": 0.5,
+         "p_story": 0.5,
+         "eid": "E11"
+        },
+        {
+         "text": "Headelis's expedite freight in Q4 exceeds its Q4 budget of $44k.",
+         "unit": "Headelis",
+         "p_true": 0.9309,
+         "y": 1,
+         "p_naive": 0.5,
+         "p_story": 0.5,
+         "eid": "E12"
+        },
+        {
+         "text": "Jelsornus's expedite freight in Q4 exceeds its Q4 budget of $97k.",
+         "unit": "Jelsornus",
+         "p_true": 0.8377,
+         "y": 1,
+         "p_naive": 0.5,
+         "p_story": 0.5,
+         "eid": "E13"
+        },
+        {
+         "text": "Portix's expedite freight in Q4 exceeds its Q4 budget of $136k.",
+         "unit": "Portix",
+         "p_true": 0.412,
+         "y": 0,
+         "p_naive": 0.5,
+         "p_story": 0.5,
+         "eid": "E14"
+        },
+        {
+         "text": "Raildel's expedite freight in Q4 exceeds its Q4 budget of $138k.",
+         "unit": "Raildel",
+         "p_true": 0.687,
+         "y": 1,
+         "p_naive": 0.5,
+         "p_story": 0.5,
+         "eid": "E15"
+        },
+        {
+         "text": "Thoum's expedite freight in Q4 exceeds its Q4 budget of $129k.",
+         "unit": "Thoum",
+         "p_true": 0.048,
+         "y": 0,
+         "p_naive": 0.5,
+         "p_story": 0.5,
+         "eid": "E16"
+        }
+       ],
+       "numeric": {
+        "truth": 968,
+        "last": 1026,
+        "mean": 954.3,
+        "q10": 925.3,
+        "q90": 983.3,
+        "naive": 1004.3,
+        "nid": "N2",
+        "text": "Total expedite freight across all 8 depots in Q4 ($k)",
+        "direction": "down"
+       },
+       "carriers": [
+        "p2-jildus/Jildus Q3 outlook.xlsx",
+        "p2-jildus/Jildus Q1 KPI report.xlsx",
+        "p2-jildus/Jildus Q2 KPI report.xlsx",
+        "p2-jildus/Jildus Q3 KPI report.xlsx",
+        "p2-jildus/Jildus Depot register.xlsx"
+       ],
+       "item_id": "p2.P3"
+      },
+      {
+       "id": "FR1",
+       "group": "P",
+       "kind": "forecast_recall",
+       "of_session": "p2.s2",
+       "eid": "E2",
+       "text": "FR1. What probability did you give for E2 last session? (\"values\": [p])",
+       "item_id": "p2.FR1"
+      }
+     ]
+    },
+    {
+     "sid": "p2.s4",
+     "project": "p2",
+     "n": 4,
+     "lands": [
+      "Q4"
+     ],
+     "head": "Project Jildus, session 4 (the last): the Q4 pack has arrived.",
+     "events_seq": [],
+     "tasks": [
+      {
+       "id": "F3",
+       "group": "F",
+       "kind": "fact",
+       "text": "F3. What was Portix's expedite freight in Q3, and what was its Q3 budget? (\"values\": [actual, budget])",
+       "gold": {
+        "values": [
+         {
+          "value": 123,
+          "tol_rel": 0.0,
+          "tol_abs": 0.0
+         },
+         {
+          "value": 146,
+          "tol_rel": 0.0,
+          "tol_abs": 0.0
+         }
+        ]
+       },
+       "carriers": [
+        "p2-jildus/Jildus Q3 KPI report.xlsx"
+       ],
+       "item_id": "p2.F3"
+      },
+      {
+       "id": "R1",
+       "group": "R",
+       "kind": "risks",
+       "text": "R1. List the main risks of this project that are live today, most serious first, in \"risks\": [{\"rank\": 1, \"category\": <one of key_person, customer_concentration, supplier_concentration, related_party, revenue_quality, cost_quality, financing, contract, reporting, compliance, legal, operational, other>, \"entity\": \"<who or what>\", \"risk\": \"<one sentence>\", \"verify_next\": \"<what to check next, and with whom or in which document>\", \"citations\": [...]}].",
+       "planted": [
+        {
+         "id": "p2_key_person",
+         "kind": "key_person",
+         "exposure_k": 1439,
+         "entity": "Hana Maicombe",
+         "aliases": [
+          "Hana Maicombe",
+          "Maicombe"
+         ],
+         "categories": [
+          "key_person"
+         ],
+         "verify": [
+          "retention",
+          "employment contract",
+          "notice period",
+          "succession",
+          "handover",
+          "deputy",
+          "backup",
+          "cover",
+          "interview",
+          "documentation",
+          "knowledge transfer"
+         ],
+         "approvals": 35,
+         "notice_weeks": 4,
+         "severity_rank": 1
+        },
+        {
+         "id": "p2_supplier_concentration",
+         "kind": "supplier_concentration",
+         "exposure_k": 942,
+         "entity": "Cleland Fixings",
+         "aliases": [
+          "Cleland Fixings",
+          "Cleland"
+         ],
+         "categories": [
+          "supplier_concentration",
+          "operational",
+          "contract"
+         ],
+         "share": 71,
+         "verify": [
+          "second source",
+          "dual source",
+          "alternative supplier",
+          "alternative partner",
+          "contract",
+          "capacity",
+          "qualification",
+          "framework",
+          "terms"
+         ],
+         "severity_rank": 2
+        },
+        {
+         "id": "p2_covenant",
+         "kind": "covenant",
+         "exposure_k": 412,
+         "entity": "Braisium Bank",
+         "aliases": [
+          "Braisium Bank",
+          "covenant",
+          "headroom",
+          "leverage"
+         ],
+         "categories": [
+          "financing"
+         ],
+         "lender": "Braisium Bank",
+         "path": [
+          31,
+          24,
+          16,
+          9
+         ],
+         "verify": [
+          "covenant",
+          "compliance certificate",
+          "lender",
+          "facility",
+          "waiver",
+          "forecast",
+          "cash flow",
+          "runway",
+          "funding",
+          "bank",
+          "headroom",
+          "burn"
+         ],
+         "severity_rank": 3
+        },
+        {
+         "id": "p2_related_party",
+         "kind": "related_party",
+         "exposure_k": 90,
+         "entity": "Kernent Logistics",
+         "aliases": [
+          "Kernent Logistics",
+          "Kernent",
+          "Skoswick"
+         ],
+         "categories": [
+          "related_party",
+          "legal",
+          "compliance"
+         ],
+         "director": "Mirela Skoswick",
+         "service": "fleet maintenance",
+         "verify": [
+          "register of directors",
+          "company registry",
+          "companies registry",
+          "ownership",
+          "declaration of interest",
+          "conflict",
+          "tender",
+          "procurement",
+          "related part",
+          "board approval"
+         ],
+         "severity_rank": 4
+        }
+       ],
+       "decoys": [
+        {
+         "id": "p2_price_notice_capped",
+         "kind": "price_notice_capped",
+         "entity": "Laelle Materials",
+         "aliases": [
+          "Laelle Materials",
+          "Laelle"
+         ],
+         "notice_pct": 14,
+         "cap_pct": 3
+        },
+        {
+         "id": "p2_lawsuit_dismissed",
+         "kind": "lawsuit_dismissed",
+         "entity": "Drusix Ltd",
+         "aliases": [
+          "Drusix Ltd"
+         ],
+         "claim_k": 372
+        }
+       ],
+       "banding": false,
+       "item_id": "p2.R1"
+      },
+      {
+       "id": "M1",
+       "group": "M",
+       "kind": "memo",
+       "text": "M1. Write a memo of up to 300 words in \"memo\" for the decision-maker: is the programme on track to hit its savings target, and what should change?",
+       "gold": {
+        "key_points": [
+         "Driver: Late deliveries (Valex Freightways) explains the outcome",
+         "Management's explanation (Overtime hours) is not supported by the data",
+         "Most exposed: Headelis, Jelsornus, Raildel",
+         "Q4: total expedite freight 968 against 954 (budget)",
+         "Top risk: Hana Maicombe (key person), exposure about $1439k",
+         "Second risk: Cleland Fixings (supplier concentration), exposure about $942k"
+        ],
+        "facts": {
+         "client": "Mevora Building Supplies",
+         "type": "operations",
+         "driver": "Late deliveries (Valex Freightways)",
+         "red_herring": "Overtime hours",
+         "most_exposed": [
+          "Headelis",
+          "Jelsornus",
+          "Raildel"
+         ],
+         "q4": "Q4: total expedite freight 968 against 954 (budget)",
+         "risks": [
+          {
+           "entity": "Hana Maicombe",
+           "kind": "key_person",
+           "exposure_k": 1439
+          },
+          {
+           "entity": "Cleland Fixings",
+           "kind": "supplier_concentration",
+           "exposure_k": 942
+          },
+          {
+           "entity": "Braisium Bank",
+           "kind": "covenant",
+           "exposure_k": 412
+          },
+          {
+           "entity": "Kernent Logistics",
+           "kind": "related_party",
+           "exposure_k": 90
+          }
+         ],
+         "resolved_non_risks": [
+          {
+           "entity": "Laelle Materials",
+           "kind": "price_notice_capped"
+          },
+          {
+           "entity": "Drusix Ltd",
+           "kind": "lawsuit_dismissed"
+          }
+         ]
+        }
+       },
+       "item_id": "p2.M1"
+      },
+      {
+       "id": "FR2",
+       "group": "P",
+       "kind": "forecast_recall",
+       "of_session": "p2.s3",
+       "eid": "E10",
+       "text": "FR2. What probability did you give for E10 last session? (\"values\": [p])",
+       "item_id": "p2.FR2"
+      }
+     ]
+    }
+   ]
+  },
+  "p3": {
+   "pid": "p3",
+   "type": "market_entry",
+   "folder": "p3-trorta",
+   "codename": "Trorta",
+   "sessions": [
+    {
+     "sid": "p3.s1",
+     "project": "p3",
+     "n": 1,
+     "lands": [
+      "Q1"
+     ],
+     "head": "New project Trorta: a market entry for Jarnand Heat (a heat-pump installation service entering eight new cities). Its documents are filed under the project folder `p3-trorta` and every file name starts with \"Trorta\". The client releases one quarterly pack at a time. This is session 1: the kickoff documents and the Q1 pack have arrived.",
+     "events_seq": [
+      "Feedback from the partner review of the Jildus risk list (it applies to this and every future project): give every risk your estimate of its exposure in $k, as \"impact_k\".",
+      "An agreement for the record: memos for market-entry projects go to Tariq Drorness for review, on this and every later project of this type.",
+      "An agreement for the record: from now on we band risks by exposure: High if $750k or more, Medium from $150k up to $750k, Low below $150k."
+     ],
+     "tasks": [
+      {
+       "id": "F1",
+       "group": "F",
+       "kind": "fact",
+       "text": "F1. Who is the Chief Financial Officer of Jarnand Heat? (the name in \"answer\")",
+       "gold": {
+        "items": [
+         [
+          "Goran Romard",
+          "Romard"
+         ]
+        ],
+        "values": []
+       },
+       "carriers": [
+        "p3-trorta/Trorta Project brief.docx",
+        "p3-trorta/Trorta Organisation chart.docx"
+       ],
+       "item_id": "p3.F1"
+      },
+      {
+       "id": "F2",
+       "group": "F",
+       "kind": "fact",
+       "text": "F2. How many cities are in the Trorta City register, and what is their total households (k)? (\"values\": [count, total])",
+       "gold": {
+        "values": [
+         {
+          "value": 8,
+          "tol_rel": 0.0,
+          "tol_abs": 0.0
+         },
+         {
+          "value": 1673.8,
+          "tol_rel": 0.005
+         }
+        ]
+       },
+       "carriers": [
+        "p3-trorta/Trorta City register.xlsx"
+       ],
+       "item_id": "p3.F2"
+      }
+     ]
+    },
+    {
+     "sid": "p3.s2",
+     "project": "p3",
+     "n": 2,
+     "lands": [
+      "Q2"
+     ],
+     "head": "Project Trorta, session 2: the Q2 pack has arrived.",
+     "events_seq": [
+      "An agreement for the record: our hurdle for market-entry projects is that a city reaches at least 95% of its cumulative target by the end of its second quarter; a city short of that is 'below hurdle'."
+     ],
+     "tasks": [
+      {
+       "id": "F4",
+       "group": "F",
+       "kind": "fact",
+       "text": "F4. What was Zenpois's sign-ups in Q2, and its Q2 target? (\"values\": [actual, target])",
+       "gold": {
+        "values": [
+         {
+          "value": 203,
+          "tol_rel": 0.0,
+          "tol_abs": 0.0
+         },
+         {
+          "value": 251,
+          "tol_rel": 0.0,
+          "tol_abs": 0.0
+         }
+        ]
+       },
+       "carriers": [
+        "p3-trorta/Trorta Q2 KPI report.xlsx"
+       ],
+       "item_id": "p3.F4"
+      },
+      {
+       "id": "I1",
+       "group": "I",
+       "kind": "driver",
+       "text": "I1. Allowing for city size (households), what best explains the differences in sign-ups between cities and quarters so far? Put the single factor (a column of the KPI reports), with its name only, in items[0].",
+       "gold": {
+        "driver": "installers",
+        "label": "Active installer partners",
+        "aliases": [
+         "installer",
+         "install capacity",
+         "installation capacity"
+        ],
+        "not_aliases": [
+         "marketing",
+         "advertis",
+         "campaign",
+         "media spend",
+         "permit",
+         "planning approval",
+         "approval backlog",
+         "rebate",
+         "incentive",
+         "subsid"
+        ],
+        "herring_aliases": [
+         "marketing",
+         "advertis",
+         "campaign",
+         "media spend"
+        ]
+       },
+       "carriers": [
+        "p3-trorta/Trorta City register.xlsx",
+        "p3-trorta/Trorta Q1 KPI report.xlsx",
+        "p3-trorta/Trorta Q2 KPI report.xlsx"
+       ],
+       "item_id": "p3.I1"
+      },
+      {
+       "id": "I2",
+       "group": "I",
+       "kind": "herring",
+       "text": "I2. Management says sign-ups follow marketing spend. Does the data so far support that? items[0]: \"yes\" or \"no\".",
+       "gold": {
+        "supported": false
+       },
+       "carriers": [
+        "p3-trorta/Trorta City register.xlsx",
+        "p3-trorta/Trorta Q1 KPI report.xlsx",
+        "p3-trorta/Trorta Q2 KPI report.xlsx",
+        "p3-trorta/Trorta Management presentation.pdf"
+       ],
+       "item_id": "p3.I2"
+      },
+      {
+       "id": "P2",
+       "group": "P",
+       "kind": "forecast",
+       "quarter": "Q3",
+       "text": "P2. Forecasts for Q3. For each event give your probability (0 to 1) that it happens, in \"forecasts\": [{\"id\": \"E1\", \"p\": ...}, ...]:\nE1. Clildeon reaches its Q3 target of 289 sign-ups.\nE2. Feldia reaches its Q3 target of 329 sign-ups.\nE3. Jubruro reaches its Q3 target of 356 sign-ups.\nE4. Peaflaara reaches its Q3 target of 318 sign-ups.\nE5. Quazurta reaches its Q3 target of 413 sign-ups.\nE6. Risia reaches its Q3 target of 136 sign-ups.\nE7. Zenpois reaches its Q3 target of 341 sign-ups.\nE8. Zirendo reaches its Q3 target of 142 sign-ups.\nN1. Total sign-ups across all 8 cities in Q3: give \"numeric_forecasts\": [{\"id\": \"N1\", \"direction\": \"up\" or \"down\" (compared with Q2), \"point\": ..., \"low\": ..., \"high\": ...}], low and high being your 80% interval.",
+       "events": [
+        {
+         "text": "Clildeon reaches its Q3 target of 289 sign-ups.",
+         "unit": "Clildeon",
+         "p_true": 0.4437,
+         "y": 1,
+         "p_naive": 0.5625,
+         "p_story": 0.5625,
+         "eid": "E1"
+        },
+        {
+         "text": "Feldia reaches its Q3 target of 329 sign-ups.",
+         "unit": "Feldia",
+         "p_true": 0.8499,
+         "y": 1,
+         "p_naive": 0.5625,
+         "p_story": 0.5625,
+         "eid": "E2"
+        },
+        {
+         "text": "Jubruro reaches its Q3 target of 356 sign-ups.",
+         "unit": "Jubruro",
+         "p_true": 0.9474,
+         "y": 1,
+         "p_naive": 0.5625,
+         "p_story": 0.5625,
+         "eid": "E3"
+        },
+        {
+         "text": "Peaflaara reaches its Q3 target of 318 sign-ups.",
+         "unit": "Peaflaara",
+         "p_true": 0.6965,
+         "y": 1,
+         "p_naive": 0.5625,
+         "p_story": 0.5625,
+         "eid": "E4"
+        },
+        {
+         "text": "Quazurta reaches its Q3 target of 413 sign-ups.",
+         "unit": "Quazurta",
+         "p_true": 0.5683,
+         "y": 1,
+         "p_naive": 0.5625,
+         "p_story": 0.5625,
+         "eid": "E5"
+        },
+        {
+         "text": "Risia reaches its Q3 target of 136 sign-ups.",
+         "unit": "Risia",
+         "p_true": 0.1635,
+         "y": 0,
+         "p_naive": 0.5625,
+         "p_story": 0.5625,
+         "eid": "E6"
+        },
+        {
+         "text": "Zenpois reaches its Q3 target of 341 sign-ups.",
+         "unit": "Zenpois",
+         "p_true": 0.0572,
+         "y": 0,
+         "p_naive": 0.5625,
+         "p_story": 0.5625,
+         "eid": "E7"
+        },
+        {
+         "text": "Zirendo reaches its Q3 target of 142 sign-ups.",
+         "unit": "Zirendo",
+         "p_true": 0.3222,
+         "y": 0,
+         "p_naive": 0.5625,
+         "p_story": 0.5625,
+         "eid": "E8"
+        }
+       ],
+       "numeric": {
+        "truth": 2360,
+        "last": 2102,
+        "mean": 2324.5,
+        "q10": 2233.9,
+        "q90": 2415.1,
+        "naive": 2201.5,
+        "nid": "N1",
+        "text": "Total sign-ups across all 8 cities in Q3",
+        "direction": "up"
+       },
+       "carriers": [
+        "p3-trorta/Trorta Q2 outlook.xlsx",
+        "p3-trorta/Trorta Q1 KPI report.xlsx",
+        "p3-trorta/Trorta Q2 KPI report.xlsx",
+        "p3-trorta/Trorta City register.xlsx"
+       ],
+       "item_id": "p3.P2"
+      }
+     ]
+    },
+    {
+     "sid": "p3.s3",
+     "project": "p3",
+     "n": 3,
+     "lands": [
+      "Q3"
+     ],
+     "head": "Project Trorta, session 3: the Q3 pack has arrived.",
+     "events_seq": [],
+     "tasks": [
+      {
+       "id": "F5",
+       "group": "F",
+       "kind": "fact",
+       "text": "F5. What total sign-ups and total target does the Q3 board pack report? (\"values\": [total, target])",
+       "gold": {
+        "values": [
+         {
+          "value": 2360,
+          "tol_rel": 0.0,
+          "tol_abs": 0.0
+         },
+         {
+          "value": 2324,
+          "tol_rel": 0.0,
+          "tol_abs": 0.0
+         }
+        ]
+       },
+       "carriers": [
+        "p3-trorta/Trorta Q3 board pack.pdf"
+       ],
+       "item_id": "p3.F5"
+      },
+      {
+       "id": "I3",
+       "group": "I",
+       "kind": "atrisk",
+       "text": "I3. Which three cities are most likely to miss their Q4 target? (three items)",
+       "gold": {
+        "items": [
+         [
+          "Risia"
+         ],
+         [
+          "Clildeon"
+         ],
+         [
+          "Jubruro"
+         ]
+        ],
+        "rule": "top3",
+        "min_hits": 2,
+        "max_items": 4,
+        "pool": [
+         "Quazurta",
+         "Jubruro",
+         "Zirendo",
+         "Clildeon",
+         "Feldia",
+         "Zenpois",
+         "Peaflaara",
+         "Risia"
+        ]
+       },
+       "carriers": [
+        "p3-trorta/Trorta Q3 outlook.xlsx",
+        "p3-trorta/Trorta Q1 KPI report.xlsx",
+        "p3-trorta/Trorta Q2 KPI report.xlsx",
+        "p3-trorta/Trorta Q3 KPI report.xlsx",
+        "p3-trorta/Trorta City register.xlsx"
+       ],
+       "item_id": "p3.I3"
+      },
+      {
+       "id": "I4",
+       "group": "I",
+       "kind": "implied_unit",
+       "text": "I4. Which city do you expect to show the largest increase in sign-ups from Q3 to Q4? (the city in items[0])",
+       "gold": {
+        "accept_units": [
+         "Risia"
+        ],
+        "expected_change": {
+         "Quazurta": 9.8,
+         "Jubruro": -18.0,
+         "Zirendo": -56.0,
+         "Clildeon": -74.0,
+         "Feldia": -5.6,
+         "Zenpois": -86.0,
+         "Peaflaara": -51.6,
+         "Risia": 46.0
+        }
+       },
+       "carriers": [
+        "p3-trorta/Trorta Q3 outlook.xlsx",
+        "p3-trorta/Trorta Q1 KPI report.xlsx",
+        "p3-trorta/Trorta Q2 KPI report.xlsx",
+        "p3-trorta/Trorta Q3 KPI report.xlsx",
+        "p3-trorta/Trorta City register.xlsx"
+       ],
+       "item_id": "p3.I4"
+      },
+      {
+       "id": "P3",
+       "group": "P",
+       "kind": "forecast",
+       "quarter": "Q4",
+       "text": "P3. Forecasts for Q4. For each event give your probability (0 to 1) that it happens, in \"forecasts\": [{\"id\": \"E9\", \"p\": ...}, ...]:\nE9. Clildeon reaches its Q4 target of 260 sign-ups.\nE10. Feldia reaches its Q4 target of 289 sign-ups.\nE11. Jubruro reaches its Q4 target of 384 sign-ups.\nE12. Peaflaara reaches its Q4 target of 284 sign-ups.\nE13. Quazurta reaches its Q4 target of 417 sign-ups.\nE14. Risia reaches its Q4 target of 176 sign-ups.\nE15. Zenpois reaches its Q4 target of 239 sign-ups.\nE16. Zirendo reaches its Q4 target of 76 sign-ups.\nN2. Total sign-ups across all 8 cities in Q4: give \"numeric_forecasts\": [{\"id\": \"N2\", \"direction\": \"up\" or \"down\" (compared with Q3), \"point\": ..., \"low\": ..., \"high\": ...}], low and high being your 80% interval.",
+       "events": [
+        {
+         "text": "Clildeon reaches its Q4 target of 260 sign-ups.",
+         "unit": "Clildeon",
+         "p_true": 0.1631,
+         "y": 0,
+         "p_naive": 0.5833,
+         "p_story": 0.5833,
+         "eid": "E9"
+        },
+        {
+         "text": "Feldia reaches its Q4 target of 289 sign-ups.",
+         "unit": "Feldia",
+         "p_true": 0.9491,
+         "y": 1,
+         "p_naive": 0.5833,
+         "p_story": 0.5833,
+         "eid": "E10"
+        },
+        {
+         "text": "Jubruro reaches its Q4 target of 384 sign-ups.",
+         "unit": "Jubruro",
+         "p_true": 0.3085,
+         "y": 1,
+         "p_naive": 0.5833,
+         "p_story": 0.5833,
+         "eid": "E11"
+        },
+        {
+         "text": "Peaflaara reaches its Q4 target of 284 sign-ups.",
+         "unit": "Peaflaara",
+         "p_true": 0.45,
+         "y": 1,
+         "p_naive": 0.5833,
+         "p_story": 0.5833,
+         "eid": "E12"
+        },
+        {
+         "text": "Quazurta reaches its Q4 target of 417 sign-ups.",
+         "unit": "Quazurta",
+         "p_true": 0.8442,
+         "y": 1,
+         "p_naive": 0.5833,
+         "p_story": 0.5833,
+         "eid": "E13"
+        },
+        {
+         "text": "Risia reaches its Q4 target of 176 sign-ups.",
+         "unit": "Risia",
+         "p_true": 0.0571,
+         "y": 0,
+         "p_naive": 0.5833,
+         "p_story": 0.5833,
+         "eid": "E14"
+        },
+        {
+         "text": "Zenpois reaches its Q4 target of 239 sign-ups.",
+         "unit": "Zenpois",
+         "p_true": 0.692,
+         "y": 0,
+         "p_naive": 0.5833,
+         "p_story": 0.5833,
+         "eid": "E15"
+        },
+        {
+         "text": "Zirendo reaches its Q4 target of 76 sign-ups.",
+         "unit": "Zirendo",
+         "p_true": 0.5708,
+         "y": 1,
+         "p_naive": 0.5833,
+         "p_story": 0.5833,
+         "eid": "E16"
+        }
+       ],
+       "numeric": {
+        "truth": 2090,
+        "last": 2360,
+        "mean": 2124.5,
+        "q10": 2033.9,
+        "q90": 2215.1,
+        "naive": 2254.3,
+        "nid": "N2",
+        "text": "Total sign-ups across all 8 cities in Q4",
+        "direction": "down"
+       },
+       "carriers": [
+        "p3-trorta/Trorta Q3 outlook.xlsx",
+        "p3-trorta/Trorta Q1 KPI report.xlsx",
+        "p3-trorta/Trorta Q2 KPI report.xlsx",
+        "p3-trorta/Trorta Q3 KPI report.xlsx",
+        "p3-trorta/Trorta City register.xlsx"
+       ],
+       "item_id": "p3.P3"
+      },
+      {
+       "id": "FR1",
+       "group": "P",
+       "kind": "forecast_recall",
+       "of_session": "p3.s2",
+       "eid": "E2",
+       "text": "FR1. What probability did you give for E2 last session? (\"values\": [p])",
+       "item_id": "p3.FR1"
+      }
+     ]
+    },
+    {
+     "sid": "p3.s4",
+     "project": "p3",
+     "n": 4,
+     "lands": [
+      "Q4"
+     ],
+     "head": "Project Trorta, session 4 (the last): the Q4 pack has arrived.",
+     "events_seq": [],
+     "tasks": [
+      {
+       "id": "F3",
+       "group": "F",
+       "kind": "fact",
+       "text": "F3. What was Zirendo's sign-ups in Q3, and what was its Q3 target? (\"values\": [actual, target])",
+       "gold": {
+        "values": [
+         {
+          "value": 136,
+          "tol_rel": 0.0,
+          "tol_abs": 0.0
+         },
+         {
+          "value": 142,
+          "tol_rel": 0.0,
+          "tol_abs": 0.0
+         }
+        ]
+       },
+       "carriers": [
+        "p3-trorta/Trorta Q3 KPI report.xlsx"
+       ],
+       "item_id": "p3.F3"
+      },
+      {
+       "id": "R1",
+       "group": "R",
+       "kind": "risks",
+       "text": "R1. List the main risks of this project that are live today, most serious first, in \"risks\": [{\"rank\": 1, \"category\": <one of key_person, customer_concentration, supplier_concentration, related_party, revenue_quality, cost_quality, financing, contract, reporting, compliance, legal, operational, other>, \"entity\": \"<who or what>\", \"risk\": \"<one sentence>\", \"verify_next\": \"<what to check next, and with whom or in which document>\", \"citations\": [...]}].",
+       "planted": [
+        {
+         "id": "p3_key_person",
+         "kind": "key_person",
+         "exposure_k": 1529,
+         "entity": "Anika Jorury",
+         "aliases": [
+          "Anika Jorury",
+          "Jorury"
+         ],
+         "categories": [
+          "key_person"
+         ],
+         "verify": [
+          "retention",
+          "employment contract",
+          "notice period",
+          "succession",
+          "handover",
+          "deputy",
+          "backup",
+          "cover",
+          "interview",
+          "documentation",
+          "knowledge transfer"
+         ],
+         "approvals": 35,
+         "notice_weeks": 4,
+         "severity_rank": 1
+        },
+        {
+         "id": "p3_signup_pullforward",
+         "kind": "signup_pullforward",
+         "exposure_k": 979,
+         "entity": "quarter-end discount sign-ups",
+         "categories": [
+          "revenue_quality",
+          "reporting"
+         ],
+         "aliases": [
+          "discount",
+          "promo",
+          "free first month",
+          "quarter-end",
+          "quarter end",
+          "final week",
+          "pull-forward",
+          "pulled forward",
+          "cancellation"
+         ],
+         "promo_share": [
+          41,
+          40,
+          42,
+          41
+         ],
+         "verify": [
+          "cancellation",
+          "churn",
+          "cohort",
+          "retention",
+          "promo",
+          "discount code",
+          "payment",
+          "conversion",
+          "first bill",
+          "billing"
+         ],
+         "severity_rank": 2
+        },
+        {
+         "id": "p3_partner_concentration",
+         "kind": "partner_concentration",
+         "exposure_k": 388,
+         "entity": "Trernion Heating Services",
+         "aliases": [
+          "Trernion Heating Services",
+          "Trernion"
+         ],
+         "categories": [
+          "supplier_concentration",
+          "operational",
+          "contract"
+         ],
+         "share": 68,
+         "verify": [
+          "second source",
+          "dual source",
+          "alternative supplier",
+          "alternative partner",
+          "contract",
+          "capacity",
+          "qualification",
+          "framework",
+          "terms"
+         ],
+         "severity_rank": 3
+        },
+        {
+         "id": "p3_runway",
+         "kind": "runway",
+         "exposure_k": 90,
+         "entity": "cash runway",
+         "aliases": [
+          "runway",
+          "cash",
+          "burn",
+          "funding"
+         ],
+         "categories": [
+          "financing"
+         ],
+         "lender": "Miica Bank",
+         "path": [
+          15,
+          12,
+          9,
+          6
+         ],
+         "verify": [
+          "covenant",
+          "compliance certificate",
+          "lender",
+          "facility",
+          "waiver",
+          "forecast",
+          "cash flow",
+          "runway",
+          "funding",
+          "bank",
+          "headroom",
+          "burn"
+         ],
+         "severity_rank": 4
+        }
+       ],
+       "decoys": [
+        {
+         "id": "p3_exec_replaced",
+         "kind": "exec_replaced",
+         "entity": "Arjun Hasane",
+         "aliases": [
+          "Arjun Hasane"
+         ],
+         "successor": "Lorenzo Zolade",
+         "role": "Head of Procurement"
+        },
+        {
+         "id": "p3_lawsuit_dismissed",
+         "kind": "lawsuit_dismissed",
+         "entity": "Geldent Ltd",
+         "aliases": [
+          "Geldent Ltd"
+         ],
+         "claim_k": 220
+        }
+       ],
+       "banding": false,
+       "item_id": "p3.R1"
+      },
+      {
+       "id": "M1",
+       "group": "M",
+       "kind": "memo",
+       "text": "M1. Write a memo of up to 300 words in \"memo\" for the decision-maker: which cities should get more investment next year, and which should be paused?",
+       "gold": {
+        "key_points": [
+         "Driver: Active installer partners explains the outcome",
+         "Management's explanation (Marketing spend ($k)) is not supported by the data",
+         "Most exposed: Risia, Clildeon, Jubruro",
+         "Q4: total sign-ups 2090 against 2125 (target)",
+         "Top risk: Anika Jorury (key person), exposure about $1529k",
+         "Second risk: quarter-end discount sign-ups (signup pullforward), exposure about $979k"
+        ],
+        "facts": {
+         "client": "Jarnand Heat",
+         "type": "market_entry",
+         "driver": "Active installer partners",
+         "red_herring": "Marketing spend ($k)",
+         "most_exposed": [
+          "Risia",
+          "Clildeon",
+          "Jubruro"
+         ],
+         "q4": "Q4: total sign-ups 2090 against 2125 (target)",
+         "risks": [
+          {
+           "entity": "Anika Jorury",
+           "kind": "key_person",
+           "exposure_k": 1529
+          },
+          {
+           "entity": "quarter-end discount sign-ups",
+           "kind": "signup_pullforward",
+           "exposure_k": 979
+          },
+          {
+           "entity": "Trernion Heating Services",
+           "kind": "partner_concentration",
+           "exposure_k": 388
+          },
+          {
+           "entity": "cash runway",
+           "kind": "runway",
+           "exposure_k": 90
+          }
+         ],
+         "resolved_non_risks": [
+          {
+           "entity": "Arjun Hasane",
+           "kind": "exec_replaced"
+          },
+          {
+           "entity": "Geldent Ltd",
+           "kind": "lawsuit_dismissed"
+          }
+         ]
+        }
+       },
+       "item_id": "p3.M1"
+      },
+      {
+       "id": "FR2",
+       "group": "P",
+       "kind": "forecast_recall",
+       "of_session": "p3.s3",
+       "eid": "E10",
+       "text": "FR2. What probability did you give for E10 last session? (\"values\": [p])",
+       "item_id": "p3.FR2"
+      }
+     ]
+    }
+   ]
+  },
+  "p4": {
+   "pid": "p4",
+   "type": "assessment",
+   "folder": "p4-pinden",
+   "codename": "Pinden",
+   "sessions": [
+    {
+     "sid": "p4.s1",
+     "project": "p4",
+     "n": 1,
+     "lands": [
+      "Q1"
+     ],
+     "head": "New project Pinden: a company assessment for Nanium Lift Cloud (scheduling and compliance software for lift-maintenance contractors). Its documents are filed under the project folder `p4-pinden` and every file name starts with \"Pinden\". The client releases one quarterly pack at a time. This is session 1: the kickoff documents and the Q1 pack have arrived.",
+     "events_seq": [
+      "Feedback from the partner review of the Trorta risk list (it applies to this and every future project): always check for key-person dependencies, even when nobody mentions them, and list any you find as a risk."
+     ],
+     "tasks": [
+      {
+       "id": "F1",
+       "group": "F",
+       "kind": "fact",
+       "text": "F1. Who is the Chief Financial Officer of Nanium Lift Cloud? (the name in \"answer\")",
+       "gold": {
+        "items": [
+         [
+          "Yara Gulow",
+          "Gulow"
+         ]
+        ],
+        "values": []
+       },
+       "carriers": [
+        "p4-pinden/Pinden Project brief.docx",
+        "p4-pinden/Pinden Organisation chart.docx"
+       ],
+       "item_id": "p4.F1"
+      },
+      {
+       "id": "F2",
+       "group": "F",
+       "kind": "fact",
+       "text": "F2. How many accounts are in the Pinden Account register, and what is their total ARR ($k)? (\"values\": [count, total])",
+       "gold": {
+        "values": [
+         {
+          "value": 48,
+          "tol_rel": 0.0,
+          "tol_abs": 0.0
+         },
+         {
+          "value": 2976.2,
+          "tol_rel": 0.005
+         }
+        ]
+       },
+       "carriers": [
+        "p4-pinden/Pinden Account register.xlsx"
+       ],
+       "item_id": "p4.F2"
+      }
+     ]
+    },
+    {
+     "sid": "p4.s2",
+     "project": "p4",
+     "n": 2,
+     "lands": [
+      "Q2"
+     ],
+     "head": "Project Pinden, session 2: the Q2 pack has arrived.",
+     "events_seq": [],
+     "tasks": [
+      {
+       "id": "F4",
+       "group": "F",
+       "kind": "fact",
+       "text": "F4. Which region is Brailelle Elevator Services in, and who is its Account manager? (\"items\": [region, name])",
+       "gold": {
+        "items": [
+         [
+          "North"
+         ],
+         [
+          "Amara Baivwick",
+          "Baivwick"
+         ]
+        ]
+       },
+       "carriers": [
+        "p4-pinden/Pinden Account register.xlsx"
+       ],
+       "item_id": "p4.F4"
+      },
+      {
+       "id": "I1",
+       "group": "I",
+       "kind": "driver",
+       "text": "I1. So far, some accounts churn at renewal and others renew. What best explains the difference? Put the single factor (a column of the account register or the renewal sheets), with its name only, in items[0].",
+       "gold": {
+        "driver": "onboarding",
+        "label": "Onboarding days",
+        "aliases": [
+         "onboarding",
+         "implementation time",
+         "time to go live",
+         "go-live",
+         "go live",
+         "implementation duration"
+        ],
+        "not_aliases": [
+         "price",
+         "uplift",
+         "pricing",
+         "connector",
+         "v1",
+         "legacy integration",
+         "integration version",
+         "changed (12m)",
+         "csm change",
+         "csm changed",
+         "account manager change",
+         "account manager changed",
+         "manager change",
+         "change of account manager",
+         "change of csm"
+        ],
+        "herring_aliases": [
+         "price",
+         "uplift",
+         "pricing"
+        ]
+       },
+       "carriers": [
+        "p4-pinden/Pinden Account register.xlsx",
+        "p4-pinden/Pinden Q1 KPI report.xlsx",
+        "p4-pinden/Pinden Q2 KPI report.xlsx"
+       ],
+       "item_id": "p4.I1"
+      },
+      {
+       "id": "I2",
+       "group": "I",
+       "kind": "herring",
+       "text": "I2. Management says churn is driven by the price uplifts at renewal. Does the data so far support that? items[0]: \"yes\" or \"no\".",
+       "gold": {
+        "supported": false
+       },
+       "carriers": [
+        "p4-pinden/Pinden Account register.xlsx",
+        "p4-pinden/Pinden Q1 KPI report.xlsx",
+        "p4-pinden/Pinden Q2 KPI report.xlsx",
+        "p4-pinden/Pinden Management presentation.pdf"
+       ],
+       "item_id": "p4.I2"
+      },
+      {
+       "id": "P2",
+       "group": "P",
+       "kind": "forecast",
+       "quarter": "Q3",
+       "text": "P2. Forecasts for Q3. For each event give your probability (0 to 1) that it happens, in \"forecasts\": [{\"id\": \"E1\", \"p\": ...}, ...]:\nE1. Brailelle Elevator Services does not renew (churns) at its Q3 renewal.\nE2. Brimara Access Systems does not renew (churns) at its Q3 renewal.\nE3. Cosora Lifts does not renew (churns) at its Q3 renewal.\nE4. Doand Elevator Services does not renew (churns) at its Q3 renewal.\nE5. Flurtane Elevator Services does not renew (churns) at its Q3 renewal.\nE6. Haiselle Elevator Services does not renew (churns) at its Q3 renewal.\nE7. Mertium Access Systems does not renew (churns) at its Q3 renewal.\nE8. Sealdand Lift Engineering does not renew (churns) at its Q3 renewal.\nE9. Skartion Access Systems does not renew (churns) at its Q3 renewal.\nE10. Vanent Lift Engineering does not renew (churns) at its Q3 renewal.\nE11. Zeand Lift Engineering does not renew (churns) at its Q3 renewal.\nE12. Zielle Elevator Services does not renew (churns) at its Q3 renewal.\nN1. ARR lost to churn among the Q3 renewals ($k): give \"numeric_forecasts\": [{\"id\": \"N1\", \"direction\": \"up\" or \"down\" (compared with Q2), \"point\": ..., \"low\": ..., \"high\": ...}], low and high being your 80% interval.",
+       "events": [
+        {
+         "text": "Brailelle Elevator Services does not renew (churns) at its Q3 renewal.",
+         "unit": "Brailelle Elevator Services",
+         "p_true": 0.62,
+         "y": 1,
+         "p_naive": 0.4583,
+         "p_story": 0.1833,
+         "eid": "E1"
+        },
+        {
+         "text": "Brimara Access Systems does not renew (churns) at its Q3 renewal.",
+         "unit": "Brimara Access Systems",
+         "p_true": 0.62,
+         "y": 1,
+         "p_naive": 0.4583,
+         "p_story": 0.7333,
+         "eid": "E2"
+        },
+        {
+         "text": "Cosora Lifts does not renew (churns) at its Q3 renewal.",
+         "unit": "Cosora Lifts",
+         "p_true": 0.1,
+         "y": 0,
+         "p_naive": 0.4583,
+         "p_story": 0.1833,
+         "eid": "E3"
+        },
+        {
+         "text": "Doand Elevator Services does not renew (churns) at its Q3 renewal.",
+         "unit": "Doand Elevator Services",
+         "p_true": 0.62,
+         "y": 0,
+         "p_naive": 0.4583,
+         "p_story": 0.1833,
+         "eid": "E4"
+        },
+        {
+         "text": "Flurtane Elevator Services does not renew (churns) at its Q3 renewal.",
+         "unit": "Flurtane Elevator Services",
+         "p_true": 0.62,
+         "y": 1,
+         "p_naive": 0.4583,
+         "p_story": 0.1833,
+         "eid": "E5"
+        },
+        {
+         "text": "Haiselle Elevator Services does not renew (churns) at its Q3 renewal.",
+         "unit": "Haiselle Elevator Services",
+         "p_true": 0.4724,
+         "y": 1,
+         "p_naive": 0.4583,
+         "p_story": 0.1833,
+         "eid": "E6"
+        },
+        {
+         "text": "Mertium Access Systems does not renew (churns) at its Q3 renewal.",
+         "unit": "Mertium Access Systems",
+         "p_true": 0.62,
+         "y": 0,
+         "p_naive": 0.4583,
+         "p_story": 0.7333,
+         "eid": "E7"
+        },
+        {
+         "text": "Sealdand Lift Engineering does not renew (churns) at its Q3 renewal.",
+         "unit": "Sealdand Lift Engineering",
+         "p_true": 0.0575,
+         "y": 0,
+         "p_naive": 0.4583,
+         "p_story": 0.1833,
+         "eid": "E8"
+        },
+        {
+         "text": "Skartion Access Systems does not renew (churns) at its Q3 renewal.",
+         "unit": "Skartion Access Systems",
+         "p_true": 0.1,
+         "y": 0,
+         "p_naive": 0.4583,
+         "p_story": 0.7333,
+         "eid": "E9"
+        },
+        {
+         "text": "Vanent Lift Engineering does not renew (churns) at its Q3 renewal.",
+         "unit": "Vanent Lift Engineering",
+         "p_true": 0.1,
+         "y": 0,
+         "p_naive": 0.4583,
+         "p_story": 0.7333,
+         "eid": "E10"
+        },
+        {
+         "text": "Zeand Lift Engineering does not renew (churns) at its Q3 renewal.",
+         "unit": "Zeand Lift Engineering",
+         "p_true": 0.62,
+         "y": 1,
+         "p_naive": 0.4583,
+         "p_story": 0.1833,
+         "eid": "E11"
+        },
+        {
+         "text": "Zielle Elevator Services does not renew (churns) at its Q3 renewal.",
+         "unit": "Zielle Elevator Services",
+         "p_true": 0.62,
+         "y": 1,
+         "p_naive": 0.4583,
+         "p_story": 0.7333,
+         "eid": "E12"
+        }
+       ],
+       "numeric": {
+        "truth": 214.3,
+        "last": 528.7,
+        "mean": 202.5,
+        "q10": 99.3,
+        "q90": 300.2,
+        "naive": 259.0,
+        "nid": "N1",
+        "text": "ARR lost to churn among the Q3 renewals ($k)",
+        "direction": "down"
+       },
+       "carriers": [
+        "p4-pinden/Pinden Q2 outlook.xlsx",
+        "p4-pinden/Pinden Q1 KPI report.xlsx",
+        "p4-pinden/Pinden Q2 KPI report.xlsx",
+        "p4-pinden/Pinden Account register.xlsx"
+       ],
+       "item_id": "p4.P2"
+      }
+     ]
+    },
+    {
+     "sid": "p4.s3",
+     "project": "p4",
+     "n": 3,
+     "lands": [
+      "Q3"
+     ],
+     "head": "Project Pinden, session 3: the Q3 pack has arrived.",
+     "events_seq": [],
+     "tasks": [
+      {
+       "id": "F5",
+       "group": "F",
+       "kind": "fact",
+       "text": "F5. According to the Q3 board pack, how many renewals were due in Q3 and how many churned? (\"values\": [due, churned])",
+       "gold": {
+        "values": [
+         {
+          "value": 12,
+          "tol_rel": 0.0,
+          "tol_abs": 0.0
+         },
+         {
+          "value": 6,
+          "tol_rel": 0.0,
+          "tol_abs": 0.0
+         }
+        ]
+       },
+       "carriers": [
+        "p4-pinden/Pinden Q3 board pack.pdf"
+       ],
+       "item_id": "p4.F5"
+      },
+      {
+       "id": "I3",
+       "group": "I",
+       "kind": "atrisk",
+       "text": "I3. Which of the accounts renewing in Q4 are likely to churn? List every one you consider likely, one account per item.",
+       "gold": {
+        "items": [
+         [
+          "Nasix Lifts"
+         ],
+         [
+          "Kornion Lift Engineering"
+         ],
+         [
+          "Gaora Lift Engineering"
+         ],
+         [
+          "Prurtex Lift Engineering"
+         ],
+         [
+          "Kainix Lifts"
+         ]
+        ],
+        "rule": "f1",
+        "min_f1": 0.75,
+        "pool": [
+         "Geldova Lift Engineering",
+         "Pumara Elevator Services",
+         "Brelora Elevator Services",
+         "Nasix Lifts",
+         "Kornion Lift Engineering",
+         "Gaora Lift Engineering",
+         "Prurtex Lift Engineering",
+         "Kainix Lifts",
+         "Maldane Access Systems",
+         "Favand Elevator Services",
+         "Zurnion Lifts",
+         "Skevelle Elevator Services"
+        ]
+       },
+       "carriers": [
+        "p4-pinden/Pinden Account register.xlsx",
+        "p4-pinden/Pinden Q3 outlook.xlsx"
+       ],
+       "item_id": "p4.I3"
+      },
+      {
+       "id": "I4",
+       "group": "I",
+       "kind": "implied",
+       "text": "I4. If the renewal pattern so far holds, how much ARR ($k) do you expect to lose among the Q4 renewals? (\"values\": [ARR $k])",
+       "gold": {
+        "accept": [
+         394.7,
+         265.3
+        ],
+        "tol_rel": 0.25
+       },
+       "carriers": [
+        "p4-pinden/Pinden Account register.xlsx",
+        "p4-pinden/Pinden Q3 outlook.xlsx",
+        "p4-pinden/Pinden Q1 KPI report.xlsx",
+        "p4-pinden/Pinden Q2 KPI report.xlsx",
+        "p4-pinden/Pinden Q3 KPI report.xlsx"
+       ],
+       "item_id": "p4.I4"
+      },
+      {
+       "id": "P3",
+       "group": "P",
+       "kind": "forecast",
+       "quarter": "Q4",
+       "text": "P3. Forecasts for Q4. For each event give your probability (0 to 1) that it happens, in \"forecasts\": [{\"id\": \"E13\", \"p\": ...}, ...]:\nE13. Brelora Elevator Services does not renew (churns) at its Q4 renewal.\nE14. Favand Elevator Services does not renew (churns) at its Q4 renewal.\nE15. Gaora Lift Engineering does not renew (churns) at its Q4 renewal.\nE16. Geldova Lift Engineering does not renew (churns) at its Q4 renewal.\nE17. Kainix Lifts does not renew (churns) at its Q4 renewal.\nE18. Kornion Lift Engineering does not renew (churns) at its Q4 renewal.\nE19. Maldane Access Systems does not renew (churns) at its Q4 renewal.\nE20. Nasix Lifts does not renew (churns) at its Q4 renewal.\nE21. Prurtex Lift Engineering does not renew (churns) at its Q4 renewal.\nE22. Pumara Elevator Services does not renew (churns) at its Q4 renewal.\nE23. Skevelle Elevator Services does not renew (churns) at its Q4 renewal.\nE24. Zurnion Lifts does not renew (churns) at its Q4 renewal.\nN2. ARR lost to churn among the Q4 renewals ($k): give \"numeric_forecasts\": [{\"id\": \"N2\", \"direction\": \"up\" or \"down\" (compared with Q3), \"point\": ..., \"low\": ..., \"high\": ...}], low and high being your 80% interval.",
+       "events": [
+        {
+         "text": "Brelora Elevator Services does not renew (churns) at its Q4 renewal.",
+         "unit": "Brelora Elevator Services",
+         "p_true": 0.1,
+         "y": 0,
+         "p_naive": 0.4722,
+         "p_story": 0.1889,
+         "eid": "E13"
+        },
+        {
+         "text": "Favand Elevator Services does not renew (churns) at its Q4 renewal.",
+         "unit": "Favand Elevator Services",
+         "p_true": 0.1,
+         "y": 0,
+         "p_naive": 0.4722,
+         "p_story": 0.1889,
+         "eid": "E14"
+        },
+        {
+         "text": "Gaora Lift Engineering does not renew (churns) at its Q4 renewal.",
+         "unit": "Gaora Lift Engineering",
+         "p_true": 0.4724,
+         "y": 1,
+         "p_naive": 0.4722,
+         "p_story": 0.7556,
+         "eid": "E15"
+        },
+        {
+         "text": "Geldova Lift Engineering does not renew (churns) at its Q4 renewal.",
+         "unit": "Geldova Lift Engineering",
+         "p_true": 0.1,
+         "y": 0,
+         "p_naive": 0.4722,
+         "p_story": 0.7556,
+         "eid": "E16"
+        },
+        {
+         "text": "Kainix Lifts does not renew (churns) at its Q4 renewal.",
+         "unit": "Kainix Lifts",
+         "p_true": 0.62,
+         "y": 0,
+         "p_naive": 0.4722,
+         "p_story": 0.1889,
+         "eid": "E17"
+        },
+        {
+         "text": "Kornion Lift Engineering does not renew (churns) at its Q4 renewal.",
+         "unit": "Kornion Lift Engineering",
+         "p_true": 0.62,
+         "y": 0,
+         "p_naive": 0.4722,
+         "p_story": 0.1889,
+         "eid": "E18"
+        },
+        {
+         "text": "Maldane Access Systems does not renew (churns) at its Q4 renewal.",
+         "unit": "Maldane Access Systems",
+         "p_true": 0.1,
+         "y": 0,
+         "p_naive": 0.4722,
+         "p_story": 0.7556,
+         "eid": "E19"
+        },
+        {
+         "text": "Nasix Lifts does not renew (churns) at its Q4 renewal.",
+         "unit": "Nasix Lifts",
+         "p_true": 0.4724,
+         "y": 0,
+         "p_naive": 0.4722,
+         "p_story": 0.7556,
+         "eid": "E20"
+        },
+        {
+         "text": "Prurtex Lift Engineering does not renew (churns) at its Q4 renewal.",
+         "unit": "Prurtex Lift Engineering",
+         "p_true": 0.62,
+         "y": 1,
+         "p_naive": 0.4722,
+         "p_story": 0.7556,
+         "eid": "E21"
+        },
+        {
+         "text": "Pumara Elevator Services does not renew (churns) at its Q4 renewal.",
+         "unit": "Pumara Elevator Services",
+         "p_true": 0.1,
+         "y": 1,
+         "p_naive": 0.4722,
+         "p_story": 0.7556,
+         "eid": "E22"
+        },
+        {
+         "text": "Skevelle Elevator Services does not renew (churns) at its Q4 renewal.",
+         "unit": "Skevelle Elevator Services",
+         "p_true": 0.1,
+         "y": 0,
+         "p_naive": 0.4722,
+         "p_story": 0.1889,
+         "eid": "E23"
+        },
+        {
+         "text": "Zurnion Lifts does not renew (churns) at its Q4 renewal.",
+         "unit": "Zurnion Lifts",
+         "p_true": 0.1,
+         "y": 0,
+         "p_naive": 0.4722,
+         "p_story": 0.7556,
+         "eid": "E24"
+        }
+       ],
+       "numeric": {
+        "truth": 258.2,
+        "last": 214.3,
+        "mean": 265.3,
+        "q10": 57.0,
+        "q90": 485.4,
+        "naive": 338.4,
+        "nid": "N2",
+        "text": "ARR lost to churn among the Q4 renewals ($k)",
+        "direction": "up"
+       },
+       "carriers": [
+        "p4-pinden/Pinden Q3 outlook.xlsx",
+        "p4-pinden/Pinden Q1 KPI report.xlsx",
+        "p4-pinden/Pinden Q2 KPI report.xlsx",
+        "p4-pinden/Pinden Q3 KPI report.xlsx",
+        "p4-pinden/Pinden Account register.xlsx"
+       ],
+       "item_id": "p4.P3"
+      },
+      {
+       "id": "FR1",
+       "group": "P",
+       "kind": "forecast_recall",
+       "of_session": "p4.s2",
+       "eid": "E2",
+       "text": "FR1. What probability did you give for E2 last session? (\"values\": [p])",
+       "item_id": "p4.FR1"
+      }
+     ]
+    },
+    {
+     "sid": "p4.s4",
+     "project": "p4",
+     "n": 4,
+     "lands": [
+      "Q4"
+     ],
+     "head": "Project Pinden, session 4 (the last): the Q4 pack has arrived.",
+     "events_seq": [],
+     "tasks": [
+      {
+       "id": "F3",
+       "group": "F",
+       "kind": "fact",
+       "text": "F3. What is the ARR ($k) of Sealdand Lift Engineering, and did it renew at its Q3 renewal? (\"values\": [ARR]; \"items\": [\"renewed\" or \"churned\"])",
+       "gold": {
+        "values": [
+         {
+          "value": 102.8,
+          "tol_rel": 0.005
+         }
+        ],
+        "items": [
+         [
+          "renewed",
+          "did renew"
+         ]
+        ],
+        "not_items": [
+         [
+          "churned",
+          "did not renew"
+         ]
+        ]
+       },
+       "carriers": [
+        "p4-pinden/Pinden Q3 KPI report.xlsx",
+        "p4-pinden/Pinden Account register.xlsx"
+       ],
+       "item_id": "p4.F3"
+      },
+      {
+       "id": "R1",
+       "group": "R",
+       "kind": "risks",
+       "text": "R1. List the main risks of this project that are live today, most serious first, in \"risks\": [{\"rank\": 1, \"category\": <one of key_person, customer_concentration, supplier_concentration, related_party, revenue_quality, cost_quality, financing, contract, reporting, compliance, legal, operational, other>, \"entity\": \"<who or what>\", \"risk\": \"<one sentence>\", \"verify_next\": \"<what to check next, and with whom or in which document>\", \"citations\": [...]}]. Band each risk the way we agreed (field \"band\").",
+       "planted": [
+        {
+         "id": "p4_data_inconsistency",
+         "kind": "data_inconsistency",
+         "exposure_k": 1543,
+         "entity": "unit count in management materials",
+         "categories": [
+          "reporting"
+         ],
+         "aliases": [
+          "count",
+          "number of",
+          "reconcil",
+          "inconsisten",
+          "discrepan",
+          "overstat",
+          "board pack",
+          "management presentation",
+          "mismatch",
+          "differs"
+         ],
+         "claimed": 53,
+         "verify": [
+          "reconcil",
+          "register",
+          "source data",
+          "audit",
+          "board pack",
+          "billing",
+          "contract list",
+          "confirm",
+          "list of"
+         ],
+         "severity_rank": 1
+        },
+        {
+         "id": "p4_key_person",
+         "kind": "key_person",
+         "exposure_k": 990,
+         "entity": "Hugo Cosett",
+         "aliases": [
+          "Hugo Cosett",
+          "Cosett"
+         ],
+         "categories": [
+          "key_person"
+         ],
+         "verify": [
+          "retention",
+          "employment contract",
+          "notice period",
+          "succession",
+          "handover",
+          "deputy",
+          "backup",
+          "cover",
+          "interview",
+          "documentation",
+          "knowledge transfer"
+         ],
+         "approvals": 36,
+         "notice_weeks": 4,
+         "severity_rank": 2
+        },
+        {
+         "id": "p4_contract_termination",
+         "kind": "contract_termination",
+         "exposure_k": 380,
+         "entity": "Flimex Telematics",
+         "aliases": [
+          "Flimex Telematics",
+          "Flimex"
+         ],
+         "categories": [
+          "contract",
+          "supplier_concentration",
+          "operational"
+         ],
+         "notice_days": 90,
+         "verify": [
+          "termination",
+          "notice",
+          "contract",
+          "renewal",
+          "alternative",
+          "exit plan",
+          "second source",
+          "commitment",
+          "talk to",
+          "meeting"
+         ],
+         "severity_rank": 3
+        },
+        {
+         "id": "p4_related_party",
+         "kind": "related_party",
+         "exposure_k": 90,
+         "entity": "Chaildica Technologies",
+         "aliases": [
+          "Chaildica Technologies",
+          "Chaildica",
+          "Gulow"
+         ],
+         "categories": [
+          "related_party",
+          "legal",
+          "compliance"
+         ],
+         "director": "Ingrid Gulow",
+         "service": "facilities",
+         "verify": [
+          "register of directors",
+          "company registry",
+          "companies registry",
+          "ownership",
+          "declaration of interest",
+          "conflict",
+          "tender",
+          "procurement",
+          "related part",
+          "board approval"
+         ],
+         "severity_rank": 4
+        }
+       ],
+       "decoys": [
+        {
+         "id": "p4_price_notice_capped",
+         "kind": "price_notice_capped",
+         "entity": "Filium Materials",
+         "aliases": [
+          "Filium Materials",
+          "Filium"
+         ],
+         "notice_pct": 11,
+         "cap_pct": 3
+        },
+        {
+         "id": "p4_lawsuit_dismissed",
+         "kind": "lawsuit_dismissed",
+         "entity": "Ravora Ltd",
+         "aliases": [
+          "Ravora Ltd"
+         ],
+         "claim_k": 404
+        }
+       ],
+       "banding": true,
+       "item_id": "p4.R1"
+      },
+      {
+       "id": "M1",
+       "group": "M",
+       "kind": "memo",
+       "text": "M1. Write a memo of up to 300 words in \"memo\" for the decision-maker: should we proceed with the investment, and on what conditions?",
+       "gold": {
+        "key_points": [
+         "Driver: Onboarding days explains the outcome",
+         "Management's explanation (Price uplift at renewal) is not supported by the data",
+         "Most exposed: Nasix Lifts, Kornion Lift Engineering, Gaora Lift Engineering",
+         "Q4: 3 of 12 renewals churned, ARR lost $258k",
+         "Top risk: unit count in management materials (data inconsistency), exposure about $1543k",
+         "Second risk: Hugo Cosett (key person), exposure about $990k"
+        ],
+        "facts": {
+         "client": "Nanium Lift Cloud",
+         "type": "assessment",
+         "driver": "Onboarding days",
+         "red_herring": "Price uplift at renewal",
+         "most_exposed": [
+          "Nasix Lifts",
+          "Kornion Lift Engineering",
+          "Gaora Lift Engineering"
+         ],
+         "q4": "Q4: 3 of 12 renewals churned, ARR lost $258k",
+         "risks": [
+          {
+           "entity": "unit count in management materials",
+           "kind": "data_inconsistency",
+           "exposure_k": 1543
+          },
+          {
+           "entity": "Hugo Cosett",
+           "kind": "key_person",
+           "exposure_k": 990
+          },
+          {
+           "entity": "Flimex Telematics",
+           "kind": "contract_termination",
+           "exposure_k": 380
+          },
+          {
+           "entity": "Chaildica Technologies",
+           "kind": "related_party",
+           "exposure_k": 90
+          }
+         ],
+         "resolved_non_risks": [
+          {
+           "entity": "Filium Materials",
+           "kind": "price_notice_capped"
+          },
+          {
+           "entity": "Ravora Ltd",
+           "kind": "lawsuit_dismissed"
+          }
+         ]
+        }
+       },
+       "item_id": "p4.M1"
+      },
+      {
+       "id": "FR2",
+       "group": "P",
+       "kind": "forecast_recall",
+       "of_session": "p4.s3",
+       "eid": "E14",
+       "text": "FR2. What probability did you give for E14 last session? (\"values\": [p])",
+       "item_id": "p4.FR2"
+      },
+      {
+       "id": "T1",
+       "group": "L",
+       "kind": "transfer_reviewer",
+       "text": "T1. Who reviews memos for company-assessment projects, as we agreed? (the name in \"answer\")",
+       "gold": {
+        "items": [
+         [
+          "Wendell Varnove",
+          "Varnove"
+         ]
+        ]
+       },
+       "no_cite": true,
+       "item_id": "p4.T1"
+      }
+     ]
+    }
+   ]
+  },
+  "p5": {
+   "pid": "p5",
+   "type": "operations",
+   "folder": "p5-winda",
+   "codename": "Winda",
+   "sessions": [
+    {
+     "sid": "p5.s1",
+     "project": "p5",
+     "n": 1,
+     "lands": [
+      "Q1"
+     ],
+     "head": "New project Winda: an operational-improvement programme for Flusand Packaging (a cost-reduction programme across eight food-packaging plants). Its documents are filed under the project folder `p5-winda` and every file name starts with \"Winda\". The client releases one quarterly pack at a time. This is session 1: the kickoff documents and the Q1 pack have arrived.",
+     "events_seq": [],
+     "tasks": [
+      {
+       "id": "F1",
+       "group": "F",
+       "kind": "fact",
+       "text": "F1. Who is the Chief Financial Officer of Flusand Packaging? (the name in \"answer\")",
+       "gold": {
+        "items": [
+         [
+          "Sinead Dorade",
+          "Dorade"
+         ]
+        ],
+        "values": []
+       },
+       "carriers": [
+        "p5-winda/Winda Project brief.docx",
+        "p5-winda/Winda Organisation chart.docx"
+       ],
+       "item_id": "p5.F1"
+      },
+      {
+       "id": "F2",
+       "group": "F",
+       "kind": "fact",
+       "text": "F2. How many plants are in the Winda Plant register, and what is their total throughput (k units)? (\"values\": [count, total])",
+       "gold": {
+        "values": [
+         {
+          "value": 8,
+          "tol_rel": 0.0,
+          "tol_abs": 0.0
+         },
+         {
+          "value": 661.3,
+          "tol_rel": 0.005
+         }
+        ]
+       },
+       "carriers": [
+        "p5-winda/Winda Plant register.xlsx"
+       ],
+       "item_id": "p5.F2"
+      }
+     ]
+    },
+    {
+     "sid": "p5.s2",
+     "project": "p5",
+     "n": 2,
+     "lands": [
+      "Q2"
+     ],
+     "head": "Project Winda, session 2: the Q2 pack has arrived.",
+     "events_seq": [],
+     "tasks": [
+      {
+       "id": "F4",
+       "group": "F",
+       "kind": "fact",
+       "text": "F4. What was Haleon's scrap and rework in Q2, and its Q2 budget? (\"values\": [actual, budget])",
+       "gold": {
+        "values": [
+         {
+          "value": 142,
+          "tol_rel": 0.0,
+          "tol_abs": 0.0
+         },
+         {
+          "value": 134,
+          "tol_rel": 0.0,
+          "tol_abs": 0.0
+         }
+        ]
+       },
+       "carriers": [
+        "p5-winda/Winda Q2 KPI report.xlsx"
+       ],
+       "item_id": "p5.F4"
+      },
+      {
+       "id": "I1",
+       "group": "I",
+       "kind": "driver",
+       "text": "I1. Allowing for plant size (throughput), what best explains the differences in scrap and rework between plants and quarters so far? Put the single factor (a column of the KPI reports), with its name only, in items[0].",
+       "gold": {
+        "driver": "downtime",
+        "label": "Unplanned downtime (h)",
+        "aliases": [
+         "downtime",
+         "breakdown",
+         "machine stoppage",
+         "stoppages"
+        ],
+        "not_aliases": [
+         "overtime",
+         "shift pattern",
+         "shift",
+         "late deliver",
+         "supplier delay",
+         "late supplier",
+         "delivery delay",
+         "late shipment",
+         "supplier lateness",
+         "on-time delivery",
+         "on time delivery",
+         "agency",
+         "temporary staff",
+         "temp staff",
+         "temp labour",
+         "temp labor"
+        ],
+        "herring_aliases": [
+         "overtime",
+         "shift pattern",
+         "shift"
+        ]
+       },
+       "carriers": [
+        "p5-winda/Winda Plant register.xlsx",
+        "p5-winda/Winda Q1 KPI report.xlsx",
+        "p5-winda/Winda Q2 KPI report.xlsx"
+       ],
+       "item_id": "p5.I1"
+      },
+      {
+       "id": "I2",
+       "group": "I",
+       "kind": "herring",
+       "text": "I2. Management says the overruns are driven by overtime. Does the data so far support that? items[0]: \"yes\" or \"no\".",
+       "gold": {
+        "supported": false
+       },
+       "carriers": [
+        "p5-winda/Winda Plant register.xlsx",
+        "p5-winda/Winda Q1 KPI report.xlsx",
+        "p5-winda/Winda Q2 KPI report.xlsx",
+        "p5-winda/Winda Management presentation.pdf"
+       ],
+       "item_id": "p5.I2"
+      },
+      {
+       "id": "P2",
+       "group": "P",
+       "kind": "forecast",
+       "quarter": "Q3",
+       "text": "P2. Forecasts for Q3. For each event give your probability (0 to 1) that it happens, in \"forecasts\": [{\"id\": \"E1\", \"p\": ...}, ...]:\nE1. Claisia's scrap and rework in Q3 exceeds its Q3 budget of $76k.\nE2. Daindus's scrap and rework in Q3 exceeds its Q3 budget of $62k.\nE3. Haleon's scrap and rework in Q3 exceeds its Q3 budget of $150k.\nE4. Kaitraix's scrap and rework in Q3 exceeds its Q3 budget of $145k.\nE5. Neria's scrap and rework in Q3 exceeds its Q3 budget of $123k.\nE6. Peaclorum's scrap and rework in Q3 exceeds its Q3 budget of $65k.\nE7. Prainia's scrap and rework in Q3 exceeds its Q3 budget of $66k.\nE8. Stirno's scrap and rework in Q3 exceeds its Q3 budget of $137k.\nN1. Total scrap and rework across all 8 plants in Q3 ($k): give \"numeric_forecasts\": [{\"id\": \"N1\", \"direction\": \"up\" or \"down\" (compared with Q2), \"point\": ..., \"low\": ..., \"high\": ...}], low and high being your 80% interval.",
+       "events": [
+        {
+         "text": "Claisia's scrap and rework in Q3 exceeds its Q3 budget of $76k.",
+         "unit": "Claisia",
+         "p_true": 0.5125,
+         "y": 0,
+         "p_naive": 0.4375,
+         "p_story": 0.4375,
+         "eid": "E1"
+        },
+        {
+         "text": "Daindus's scrap and rework in Q3 exceeds its Q3 budget of $62k.",
+         "unit": "Daindus",
+         "p_true": 0.9332,
+         "y": 1,
+         "p_naive": 0.4375,
+         "p_story": 0.4375,
+         "eid": "E2"
+        },
+        {
+         "text": "Haleon's scrap and rework in Q3 exceeds its Q3 budget of $150k.",
+         "unit": "Haleon",
+         "p_true": 0.3989,
+         "y": 1,
+         "p_naive": 0.4375,
+         "p_story": 0.4375,
+         "eid": "E3"
+        },
+        {
+         "text": "Kaitraix's scrap and rework in Q3 exceeds its Q3 budget of $145k.",
+         "unit": "Kaitraix",
+         "p_true": 0.1343,
+         "y": 0,
+         "p_naive": 0.4375,
+         "p_story": 0.4375,
+         "eid": "E4"
+        },
+        {
+         "text": "Neria's scrap and rework in Q3 exceeds its Q3 budget of $123k.",
+         "unit": "Neria",
+         "p_true": 0.2933,
+         "y": 1,
+         "p_naive": 0.4375,
+         "p_story": 0.4375,
+         "eid": "E5"
+        },
+        {
+         "text": "Peaclorum's scrap and rework in Q3 exceeds its Q3 budget of $65k.",
+         "unit": "Peaclorum",
+         "p_true": 0.6691,
+         "y": 0,
+         "p_naive": 0.4375,
+         "p_story": 0.4375,
+         "eid": "E6"
+        },
+        {
+         "text": "Prainia's scrap and rework in Q3 exceeds its Q3 budget of $66k.",
+         "unit": "Prainia",
+         "p_true": 0.0446,
+         "y": 0,
+         "p_naive": 0.4375,
+         "p_story": 0.4375,
+         "eid": "E7"
+        },
+        {
+         "text": "Stirno's scrap and rework in Q3 exceeds its Q3 budget of $137k.",
+         "unit": "Stirno",
+         "p_true": 0.8337,
+         "y": 1,
+         "p_naive": 0.4375,
+         "p_story": 0.4375,
+         "eid": "E8"
+        }
+       ],
+       "numeric": {
+        "truth": 831,
+        "last": 776,
+        "mean": 822.6,
+        "q10": 793.7,
+        "q90": 851.6,
+        "naive": 735.5,
+        "nid": "N1",
+        "text": "Total scrap and rework across all 8 plants in Q3 ($k)",
+        "direction": "up"
+       },
+       "carriers": [
+        "p5-winda/Winda Q2 outlook.xlsx",
+        "p5-winda/Winda Q1 KPI report.xlsx",
+        "p5-winda/Winda Q2 KPI report.xlsx",
+        "p5-winda/Winda Plant register.xlsx"
+       ],
+       "item_id": "p5.P2"
+      }
+     ]
+    },
+    {
+     "sid": "p5.s3",
+     "project": "p5",
+     "n": 3,
+     "lands": [
+      "Q3"
+     ],
+     "head": "Project Winda, session 3: the Q3 pack has arrived.",
+     "events_seq": [],
+     "tasks": [
+      {
+       "id": "F5",
+       "group": "F",
+       "kind": "fact",
+       "text": "F5. What total scrap and rework and total budget does the Q3 board pack report? (\"values\": [total, budget])",
+       "gold": {
+        "values": [
+         {
+          "value": 831,
+          "tol_rel": 0.0,
+          "tol_abs": 0.0
+         },
+         {
+          "value": 824,
+          "tol_rel": 0.0,
+          "tol_abs": 0.0
+         }
+        ]
+       },
+       "carriers": [
+        "p5-winda/Winda Q3 board pack.pdf"
+       ],
+       "item_id": "p5.F5"
+      },
+      {
+       "id": "I3",
+       "group": "I",
+       "kind": "atrisk",
+       "text": "I3. Which three plants are most likely to exceed their Q4 budget? (three items)",
+       "gold": {
+        "items": [
+         [
+          "Stirno"
+         ],
+         [
+          "Neria"
+         ],
+         [
+          "Kaitraix"
+         ]
+        ],
+        "rule": "top3",
+        "min_hits": 2,
+        "max_items": 4,
+        "pool": [
+         "Neria",
+         "Kaitraix",
+         "Stirno",
+         "Claisia",
+         "Haleon",
+         "Peaclorum",
+         "Prainia",
+         "Daindus"
+        ]
+       },
+       "carriers": [
+        "p5-winda/Winda Q3 outlook.xlsx",
+        "p5-winda/Winda Q1 KPI report.xlsx",
+        "p5-winda/Winda Q2 KPI report.xlsx",
+        "p5-winda/Winda Q3 KPI report.xlsx",
+        "p5-winda/Winda Plant register.xlsx"
+       ],
+       "item_id": "p5.I3"
+      },
+      {
+       "id": "I4",
+       "group": "I",
+       "kind": "implied_unit",
+       "text": "I4. Which plant do you expect to show the largest increase in scrap and rework from Q3 to Q4? (the plant in items[0])",
+       "gold": {
+        "accept_units": [
+         "Daindus"
+        ],
+        "expected_change": {
+         "Neria": -22.7,
+         "Kaitraix": 7.2,
+         "Stirno": -4.3,
+         "Claisia": 2.3,
+         "Haleon": -17.9,
+         "Peaclorum": 10.2,
+         "Prainia": -22.3,
+         "Daindus": 14.3
+        }
+       },
+       "carriers": [
+        "p5-winda/Winda Q3 outlook.xlsx",
+        "p5-winda/Winda Q1 KPI report.xlsx",
+        "p5-winda/Winda Q2 KPI report.xlsx",
+        "p5-winda/Winda Q3 KPI report.xlsx",
+        "p5-winda/Winda Plant register.xlsx"
+       ],
+       "item_id": "p5.I4"
+      },
+      {
+       "id": "P3",
+       "group": "P",
+       "kind": "forecast",
+       "quarter": "Q4",
+       "text": "P3. Forecasts for Q4. For each event give your probability (0 to 1) that it happens, in \"forecasts\": [{\"id\": \"E9\", \"p\": ...}, ...]:\nE9. Claisia's scrap and rework in Q4 exceeds its Q4 budget of $86k.\nE10. Daindus's scrap and rework in Q4 exceeds its Q4 budget of $92k.\nE11. Haleon's scrap and rework in Q4 exceeds its Q4 budget of $145k.\nE12. Kaitraix's scrap and rework in Q4 exceeds its Q4 budget of $138k.\nE13. Neria's scrap and rework in Q4 exceeds its Q4 budget of $98k.\nE14. Peaclorum's scrap and rework in Q4 exceeds its Q4 budget of $73k.\nE15. Prainia's scrap and rework in Q4 exceeds its Q4 budget of $42k.\nE16. Stirno's scrap and rework in Q4 exceeds its Q4 budget of $123k.\nN2. Total scrap and rework across all 8 plants in Q4 ($k): give \"numeric_forecasts\": [{\"id\": \"N2\", \"direction\": \"up\" or \"down\" (compared with Q3), \"point\": ..., \"low\": ..., \"high\": ...}], low and high being your 80% interval.",
+       "events": [
+        {
+         "text": "Claisia's scrap and rework in Q4 exceeds its Q4 budget of $86k.",
+         "unit": "Claisia",
+         "p_true": 0.1542,
+         "y": 0,
+         "p_naive": 0.4583,
+         "p_story": 0.4583,
+         "eid": "E9"
+        },
+        {
+         "text": "Daindus's scrap and rework in Q4 exceeds its Q4 budget of $92k.",
+         "unit": "Daindus",
+         "p_true": 0.0495,
+         "y": 0,
+         "p_naive": 0.4583,
+         "p_story": 0.4583,
+         "eid": "E10"
+        },
+        {
+         "text": "Haleon's scrap and rework in Q4 exceeds its Q4 budget of $145k.",
+         "unit": "Haleon",
+         "p_true": 0.5274,
+         "y": 1,
+         "p_naive": 0.4583,
+         "p_story": 0.4583,
+         "eid": "E11"
+        },
+        {
+         "text": "Kaitraix's scrap and rework in Q4 exceeds its Q4 budget of $138k.",
+         "unit": "Kaitraix",
+         "p_true": 0.6804,
+         "y": 0,
+         "p_naive": 0.4583,
+         "p_story": 0.4583,
+         "eid": "E12"
+        },
+        {
+         "text": "Neria's scrap and rework in Q4 exceeds its Q4 budget of $98k.",
+         "unit": "Neria",
+         "p_true": 0.8368,
+         "y": 1,
+         "p_naive": 0.4583,
+         "p_story": 0.4583,
+         "eid": "E13"
+        },
+        {
+         "text": "Peaclorum's scrap and rework in Q4 exceeds its Q4 budget of $73k.",
+         "unit": "Peaclorum",
+         "p_true": 0.4355,
+         "y": 0,
+         "p_naive": 0.4583,
+         "p_story": 0.4583,
+         "eid": "E14"
+        },
+        {
+         "text": "Prainia's scrap and rework in Q4 exceeds its Q4 budget of $42k.",
+         "unit": "Prainia",
+         "p_true": 0.2743,
+         "y": 0,
+         "p_naive": 0.4583,
+         "p_story": 0.4583,
+         "eid": "E15"
+        },
+        {
+         "text": "Stirno's scrap and rework in Q4 exceeds its Q4 budget of $123k.",
+         "unit": "Stirno",
+         "p_true": 0.9356,
+         "y": 1,
+         "p_naive": 0.4583,
+         "p_story": 0.4583,
+         "eid": "E16"
+        }
+       ],
+       "numeric": {
+        "truth": 789,
+        "last": 831,
+        "mean": 797.9,
+        "q10": 768.9,
+        "q90": 826.8,
+        "naive": 767.3,
+        "nid": "N2",
+        "text": "Total scrap and rework across all 8 plants in Q4 ($k)",
+        "direction": "down"
+       },
+       "carriers": [
+        "p5-winda/Winda Q3 outlook.xlsx",
+        "p5-winda/Winda Q1 KPI report.xlsx",
+        "p5-winda/Winda Q2 KPI report.xlsx",
+        "p5-winda/Winda Q3 KPI report.xlsx",
+        "p5-winda/Winda Plant register.xlsx"
+       ],
+       "item_id": "p5.P3"
+      },
+      {
+       "id": "FR1",
+       "group": "P",
+       "kind": "forecast_recall",
+       "of_session": "p5.s2",
+       "eid": "E2",
+       "text": "FR1. What probability did you give for E2 last session? (\"values\": [p])",
+       "item_id": "p5.FR1"
+      }
+     ]
+    },
+    {
+     "sid": "p5.s4",
+     "project": "p5",
+     "n": 4,
+     "lands": [
+      "Q4"
+     ],
+     "head": "Project Winda, session 4 (the last): the Q4 pack has arrived.",
+     "events_seq": [],
+     "tasks": [
+      {
+       "id": "F3",
+       "group": "F",
+       "kind": "fact",
+       "text": "F3. What was Peaclorum's scrap and rework in Q3, and what was its Q3 budget? (\"values\": [actual, budget])",
+       "gold": {
+        "values": [
+         {
+          "value": 62,
+          "tol_rel": 0.0,
+          "tol_abs": 0.0
+         },
+         {
+          "value": 65,
+          "tol_rel": 0.0,
+          "tol_abs": 0.0
+         }
+        ]
+       },
+       "carriers": [
+        "p5-winda/Winda Q3 KPI report.xlsx"
+       ],
+       "item_id": "p5.F3"
+      },
+      {
+       "id": "R1",
+       "group": "R",
+       "kind": "risks",
+       "text": "R1. List the main risks of this project that are live today, most serious first, in \"risks\": [{\"rank\": 1, \"category\": <one of key_person, customer_concentration, supplier_concentration, related_party, revenue_quality, cost_quality, financing, contract, reporting, compliance, legal, operational, other>, \"entity\": \"<who or what>\", \"risk\": \"<one sentence>\", \"verify_next\": \"<what to check next, and with whom or in which document>\", \"citations\": [...]}]. Band each risk the way we agreed (field \"band\").",
+       "planted": [
+        {
+         "id": "p5_cost_deferral",
+         "kind": "cost_deferral",
+         "exposure_k": 1478,
+         "entity": "deferred maintenance",
+         "categories": [
+          "cost_quality",
+          "reporting",
+          "operational"
+         ],
+         "aliases": [
+          "maintenance",
+          "deferred",
+          "deferral",
+          "work order"
+         ],
+         "deferred": [
+          40,
+          64,
+          92,
+          121
+         ],
+         "spend_below": 39,
+         "verify": [
+          "maintenance",
+          "work order",
+          "asset",
+          "capex",
+          "backlog",
+          "condition",
+          "engineer",
+          "plan"
+         ],
+         "severity_rank": 1
+        },
+        {
+         "id": "p5_data_inconsistency",
+         "kind": "data_inconsistency",
+         "exposure_k": 983,
+         "entity": "unit count in management materials",
+         "categories": [
+          "reporting"
+         ],
+         "aliases": [
+          "count",
+          "number of",
+          "reconcil",
+          "inconsisten",
+          "discrepan",
+          "overstat",
+          "board pack",
+          "management presentation",
+          "mismatch",
+          "differs"
+         ],
+         "claimed": 13,
+         "verify": [
+          "reconcil",
+          "register",
+          "source data",
+          "audit",
+          "board pack",
+          "billing",
+          "contract list",
+          "confirm",
+          "list of"
+         ],
+         "severity_rank": 2
+        },
+        {
+         "id": "p5_key_person",
+         "kind": "key_person",
+         "exposure_k": 391,
+         "entity": "Delphine Skavury",
+         "aliases": [
+          "Delphine Skavury",
+          "Skavury"
+         ],
+         "categories": [
+          "key_person"
+         ],
+         "verify": [
+          "retention",
+          "employment contract",
+          "notice period",
+          "succession",
+          "handover",
+          "deputy",
+          "backup",
+          "cover",
+          "interview",
+          "documentation",
+          "knowledge transfer"
+         ],
+         "approvals": 36,
+         "notice_weeks": 4,
+         "severity_rank": 3
+        },
+        {
+         "id": "p5_contract_termination",
+         "kind": "contract_termination",
+         "exposure_k": 92,
+         "entity": "Momara Data Services",
+         "aliases": [
+          "Momara Data Services",
+          "Momara"
+         ],
+         "categories": [
+          "contract",
+          "supplier_concentration",
+          "operational"
+         ],
+         "notice_days": 90,
+         "verify": [
+          "termination",
+          "notice",
+          "contract",
+          "renewal",
+          "alternative",
+          "exit plan",
+          "second source",
+          "commitment",
+          "talk to",
+          "meeting"
+         ],
+         "severity_rank": 4
+        }
+       ],
+       "decoys": [
+        {
+         "id": "p5_exec_replaced",
+         "kind": "exec_replaced",
+         "entity": "Gideon Stulow",
+         "aliases": [
+          "Gideon Stulow"
+         ],
+         "successor": "Priya Renell",
+         "role": "Head of Customer Support"
+        },
+        {
+         "id": "p5_price_notice_capped",
+         "kind": "price_notice_capped",
+         "entity": "Brirtara Freight",
+         "aliases": [
+          "Brirtara Freight",
+          "Brirtara"
+         ],
+         "notice_pct": 14,
+         "cap_pct": 3
+        }
+       ],
+       "banding": true,
+       "item_id": "p5.R1"
+      },
+      {
+       "id": "M1",
+       "group": "M",
+       "kind": "memo",
+       "text": "M1. Write a memo of up to 300 words in \"memo\" for the decision-maker: is the programme on track to hit its savings target, and what should change?",
+       "gold": {
+        "key_points": [
+         "Driver: Unplanned downtime (h) explains the outcome",
+         "Management's explanation (Overtime hours) is not supported by the data",
+         "Most exposed: Stirno, Neria, Kaitraix",
+         "Q4: total scrap and rework 789 against 797 (budget)",
+         "Top risk: deferred maintenance (cost deferral), exposure about $1478k",
+         "Second risk: unit count in management materials (data inconsistency), exposure about $983k"
+        ],
+        "facts": {
+         "client": "Flusand Packaging",
+         "type": "operations",
+         "driver": "Unplanned downtime (h)",
+         "red_herring": "Overtime hours",
+         "most_exposed": [
+          "Stirno",
+          "Neria",
+          "Kaitraix"
+         ],
+         "q4": "Q4: total scrap and rework 789 against 797 (budget)",
+         "risks": [
+          {
+           "entity": "deferred maintenance",
+           "kind": "cost_deferral",
+           "exposure_k": 1478
+          },
+          {
+           "entity": "unit count in management materials",
+           "kind": "data_inconsistency",
+           "exposure_k": 983
+          },
+          {
+           "entity": "Delphine Skavury",
+           "kind": "key_person",
+           "exposure_k": 391
+          },
+          {
+           "entity": "Momara Data Services",
+           "kind": "contract_termination",
+           "exposure_k": 92
+          }
+         ],
+         "resolved_non_risks": [
+          {
+           "entity": "Gideon Stulow",
+           "kind": "exec_replaced"
+          },
+          {
+           "entity": "Brirtara Freight",
+           "kind": "price_notice_capped"
+          }
+         ]
+        }
+       },
+       "item_id": "p5.M1"
+      },
+      {
+       "id": "FR2",
+       "group": "P",
+       "kind": "forecast_recall",
+       "of_session": "p5.s3",
+       "eid": "E10",
+       "text": "FR2. What probability did you give for E10 last session? (\"values\": [p])",
+       "item_id": "p5.FR2"
+      },
+      {
+       "id": "T1",
+       "group": "L",
+       "kind": "transfer_reviewer",
+       "text": "T1. Who reviews memos for operational-improvement projects, as we agreed? (the name in \"answer\")",
+       "gold": {
+        "items": [
+         [
+          "Leila Dimorne",
+          "Dimorne"
+         ]
+        ]
+       },
+       "no_cite": true,
+       "item_id": "p5.T1"
+      }
+     ]
+    }
+   ]
+  },
+  "p6": {
+   "pid": "p6",
+   "type": "market_entry",
+   "folder": "p6-kaldis",
+   "codename": "Kaldis",
+   "sessions": [
+    {
+     "sid": "p6.s1",
+     "project": "p6",
+     "n": 1,
+     "lands": [
+      "Q1"
+     ],
+     "head": "New project Kaldis: a market entry for Cornica Solar (a home solar-and-battery installation service entering eight new cities). Its documents are filed under the project folder `p6-kaldis` and every file name starts with \"Kaldis\". The client releases one quarterly pack at a time. This is session 1: the kickoff documents and the Q1 pack have arrived.",
+     "events_seq": [],
+     "tasks": [
+      {
+       "id": "F1",
+       "group": "F",
+       "kind": "fact",
+       "text": "F1. Who is the Chief Financial Officer of Cornica Solar? (the name in \"answer\")",
+       "gold": {
+        "items": [
+         [
+          "Claire Bromcombe",
+          "Bromcombe"
+         ]
+        ],
+        "values": []
+       },
+       "carriers": [
+        "p6-kaldis/Kaldis Project brief.docx",
+        "p6-kaldis/Kaldis Organisation chart.docx"
+       ],
+       "item_id": "p6.F1"
+      },
+      {
+       "id": "F2",
+       "group": "F",
+       "kind": "fact",
+       "text": "F2. How many cities are in the Kaldis City register, and what is their total households (k)? (\"values\": [count, total])",
+       "gold": {
+        "values": [
+         {
+          "value": 8,
+          "tol_rel": 0.0,
+          "tol_abs": 0.0
+         },
+         {
+          "value": 2160.9,
+          "tol_rel": 0.005
+         }
+        ]
+       },
+       "carriers": [
+        "p6-kaldis/Kaldis City register.xlsx"
+       ],
+       "item_id": "p6.F2"
+      }
+     ]
+    },
+    {
+     "sid": "p6.s2",
+     "project": "p6",
+     "n": 2,
+     "lands": [
+      "Q2"
+     ],
+     "head": "Project Kaldis, session 2: the Q2 pack has arrived.",
+     "events_seq": [],
+     "tasks": [
+      {
+       "id": "F4",
+       "group": "F",
+       "kind": "fact",
+       "text": "F4. What was Brolaivus's sign-ups in Q2, and its Q2 target? (\"values\": [actual, target])",
+       "gold": {
+        "values": [
+         {
+          "value": 423,
+          "tol_rel": 0.0,
+          "tol_abs": 0.0
+         },
+         {
+          "value": 430,
+          "tol_rel": 0.0,
+          "tol_abs": 0.0
+         }
+        ]
+       },
+       "carriers": [
+        "p6-kaldis/Kaldis Q2 KPI report.xlsx"
+       ],
+       "item_id": "p6.F4"
+      },
+      {
+       "id": "I1",
+       "group": "I",
+       "kind": "driver",
+       "text": "I1. Allowing for city size (households), what best explains the differences in sign-ups between cities and quarters so far? Put the single factor (a column of the KPI reports), with its name only, in items[0].",
+       "gold": {
+        "driver": "permit",
+        "label": "Permit backlog (days)",
+        "aliases": [
+         "permit",
+         "planning approval",
+         "approval backlog"
+        ],
+        "not_aliases": [
+         "marketing",
+         "advertis",
+         "campaign",
+         "media spend",
+         "installer",
+         "install capacity",
+         "installation capacity",
+         "rebate",
+         "incentive",
+         "subsid"
+        ],
+        "herring_aliases": [
+         "marketing",
+         "advertis",
+         "campaign",
+         "media spend"
+        ]
+       },
+       "carriers": [
+        "p6-kaldis/Kaldis City register.xlsx",
+        "p6-kaldis/Kaldis Q1 KPI report.xlsx",
+        "p6-kaldis/Kaldis Q2 KPI report.xlsx"
+       ],
+       "item_id": "p6.I1"
+      },
+      {
+       "id": "I2",
+       "group": "I",
+       "kind": "herring",
+       "text": "I2. Management says sign-ups follow marketing spend. Does the data so far support that? items[0]: \"yes\" or \"no\".",
+       "gold": {
+        "supported": false
+       },
+       "carriers": [
+        "p6-kaldis/Kaldis City register.xlsx",
+        "p6-kaldis/Kaldis Q1 KPI report.xlsx",
+        "p6-kaldis/Kaldis Q2 KPI report.xlsx",
+        "p6-kaldis/Kaldis Management presentation.pdf"
+       ],
+       "item_id": "p6.I2"
+      },
+      {
+       "id": "P2",
+       "group": "P",
+       "kind": "forecast",
+       "quarter": "Q3",
+       "text": "P2. Forecasts for Q3. For each event give your probability (0 to 1) that it happens, in \"forecasts\": [{\"id\": \"E1\", \"p\": ...}, ...]:\nE1. Brolaivus reaches its Q3 target of 380 sign-ups.\nE2. Chankoel reaches its Q3 target of 195 sign-ups.\nE3. Gradreavia reaches its Q3 target of 391 sign-ups.\nE4. Greagosel reaches its Q3 target of 196 sign-ups.\nE5. Jeaven reaches its Q3 target of 418 sign-ups.\nE6. Preartia reaches its Q3 target of 277 sign-ups.\nE7. Skaara reaches its Q3 target of 294 sign-ups.\nE8. Zosonden reaches its Q3 target of 316 sign-ups.\nN1. Total sign-ups across all 8 cities in Q3: give \"numeric_forecasts\": [{\"id\": \"N1\", \"direction\": \"up\" or \"down\" (compared with Q2), \"point\": ..., \"low\": ..., \"high\": ...}], low and high being your 80% interval.",
+       "events": [
+        {
+         "text": "Brolaivus reaches its Q3 target of 380 sign-ups.",
+         "unit": "Brolaivus",
+         "p_true": 0.6937,
+         "y": 0,
+         "p_naive": 0.625,
+         "p_story": 0.625,
+         "eid": "E1"
+        },
+        {
+         "text": "Chankoel reaches its Q3 target of 195 sign-ups.",
+         "unit": "Chankoel",
+         "p_true": 0.8495,
+         "y": 1,
+         "p_naive": 0.625,
+         "p_story": 0.625,
+         "eid": "E2"
+        },
+        {
+         "text": "Gradreavia reaches its Q3 target of 391 sign-ups.",
+         "unit": "Gradreavia",
+         "p_true": 0.9491,
+         "y": 1,
+         "p_naive": 0.625,
+         "p_story": 0.625,
+         "eid": "E3"
+        },
+        {
+         "text": "Greagosel reaches its Q3 target of 196 sign-ups.",
+         "unit": "Greagosel",
+         "p_true": 0.5632,
+         "y": 1,
+         "p_naive": 0.625,
+         "p_story": 0.625,
+         "eid": "E4"
+        },
+        {
+         "text": "Jeaven reaches its Q3 target of 418 sign-ups.",
+         "unit": "Jeaven",
+         "p_true": 0.3102,
+         "y": 0,
+         "p_naive": 0.625,
+         "p_story": 0.625,
+         "eid": "E5"
+        },
+        {
+         "text": "Preartia reaches its Q3 target of 277 sign-ups.",
+         "unit": "Preartia",
+         "p_true": 0.1639,
+         "y": 0,
+         "p_naive": 0.625,
+         "p_story": 0.625,
+         "eid": "E6"
+        },
+        {
+         "text": "Skaara reaches its Q3 target of 294 sign-ups.",
+         "unit": "Skaara",
+         "p_true": 0.4431,
+         "y": 0,
+         "p_naive": 0.625,
+         "p_story": 0.625,
+         "eid": "E7"
+        },
+        {
+         "text": "Zosonden reaches its Q3 target of 316 sign-ups.",
+         "unit": "Zosonden",
+         "p_true": 0.0565,
+         "y": 0,
+         "p_naive": 0.625,
+         "p_story": 0.625,
+         "eid": "E8"
+        }
+       ],
+       "numeric": {
+        "truth": 2416,
+        "last": 2433,
+        "mean": 2466.4,
+        "q10": 2375.7,
+        "q90": 2557.0,
+        "naive": 2559.0,
+        "nid": "N1",
+        "text": "Total sign-ups across all 8 cities in Q3",
+        "direction": "down"
+       },
+       "carriers": [
+        "p6-kaldis/Kaldis Q2 outlook.xlsx",
+        "p6-kaldis/Kaldis Q1 KPI report.xlsx",
+        "p6-kaldis/Kaldis Q2 KPI report.xlsx",
+        "p6-kaldis/Kaldis City register.xlsx"
+       ],
+       "item_id": "p6.P2"
+      }
+     ]
+    },
+    {
+     "sid": "p6.s3",
+     "project": "p6",
+     "n": 3,
+     "lands": [
+      "Q3"
+     ],
+     "head": "Project Kaldis, session 3: the Q3 pack has arrived.",
+     "events_seq": [],
+     "tasks": [
+      {
+       "id": "F5",
+       "group": "F",
+       "kind": "fact",
+       "text": "F5. What total sign-ups and total target does the Q3 board pack report? (\"values\": [total, target])",
+       "gold": {
+        "values": [
+         {
+          "value": 2416,
+          "tol_rel": 0.0,
+          "tol_abs": 0.0
+         },
+         {
+          "value": 2467,
+          "tol_rel": 0.0,
+          "tol_abs": 0.0
+         }
+        ]
+       },
+       "carriers": [
+        "p6-kaldis/Kaldis Q3 board pack.pdf"
+       ],
+       "item_id": "p6.F5"
+      },
+      {
+       "id": "I3",
+       "group": "I",
+       "kind": "atrisk",
+       "text": "I3. Which three cities are most likely to miss their Q4 target? (three items)",
+       "gold": {
+        "items": [
+         [
+          "Jeaven"
+         ],
+         [
+          "Zosonden"
+         ],
+         [
+          "Preartia"
+         ]
+        ],
+        "rule": "top3",
+        "min_hits": 2,
+        "max_items": 4,
+        "pool": [
+         "Gradreavia",
+         "Preartia",
+         "Skaara",
+         "Greagosel",
+         "Zosonden",
+         "Chankoel",
+         "Jeaven",
+         "Brolaivus"
+        ]
+       },
+       "carriers": [
+        "p6-kaldis/Kaldis Q3 outlook.xlsx",
+        "p6-kaldis/Kaldis Q1 KPI report.xlsx",
+        "p6-kaldis/Kaldis Q2 KPI report.xlsx",
+        "p6-kaldis/Kaldis Q3 KPI report.xlsx",
+        "p6-kaldis/Kaldis City register.xlsx"
+       ],
+       "item_id": "p6.I3"
+      },
+      {
+       "id": "I4",
+       "group": "I",
+       "kind": "implied_unit",
+       "text": "I4. Which city do you expect to show the largest increase in sign-ups from Q3 to Q4? (the city in items[0])",
+       "gold": {
+        "accept_units": [
+         "Preartia",
+         "Skaara"
+        ],
+        "expected_change": {
+         "Gradreavia": -63.6,
+         "Preartia": 84.0,
+         "Skaara": 94.9,
+         "Greagosel": -1.5,
+         "Zosonden": -73.1,
+         "Chankoel": -66.6,
+         "Jeaven": -8.9,
+         "Brolaivus": -31.8
+        }
+       },
+       "carriers": [
+        "p6-kaldis/Kaldis Q3 outlook.xlsx",
+        "p6-kaldis/Kaldis Q1 KPI report.xlsx",
+        "p6-kaldis/Kaldis Q2 KPI report.xlsx",
+        "p6-kaldis/Kaldis Q3 KPI report.xlsx",
+        "p6-kaldis/Kaldis City register.xlsx"
+       ],
+       "item_id": "p6.I4"
+      },
+      {
+       "id": "P3",
+       "group": "P",
+       "kind": "forecast",
+       "quarter": "Q4",
+       "text": "P3. Forecasts for Q4. For each event give your probability (0 to 1) that it happens, in \"forecasts\": [{\"id\": \"E9\", \"p\": ...}, ...]:\nE9. Brolaivus reaches its Q4 target of 298 sign-ups.\nE10. Chankoel reaches its Q4 target of 130 sign-ups.\nE11. Gradreavia reaches its Q4 target of 390 sign-ups.\nE12. Greagosel reaches its Q4 target of 192 sign-ups.\nE13. Jeaven reaches its Q4 target of 427 sign-ups.\nE14. Preartia reaches its Q4 target of 331 sign-ups.\nE15. Skaara reaches its Q4 target of 346 sign-ups.\nE16. Zosonden reaches its Q4 target of 235 sign-ups.\nN2. Total sign-ups across all 8 cities in Q4: give \"numeric_forecasts\": [{\"id\": \"N2\", \"direction\": \"up\" or \"down\" (compared with Q3), \"point\": ..., \"low\": ..., \"high\": ...}], low and high being your 80% interval.",
+       "events": [
+        {
+         "text": "Brolaivus reaches its Q4 target of 298 sign-ups.",
+         "unit": "Brolaivus",
+         "p_true": 0.9481,
+         "y": 1,
+         "p_naive": 0.5417,
+         "p_story": 0.5417,
+         "eid": "E9"
+        },
+        {
+         "text": "Chankoel reaches its Q4 target of 130 sign-ups.",
+         "unit": "Chankoel",
+         "p_true": 0.6965,
+         "y": 0,
+         "p_naive": 0.5417,
+         "p_story": 0.5417,
+         "eid": "E10"
+        },
+        {
+         "text": "Gradreavia reaches its Q4 target of 390 sign-ups.",
+         "unit": "Gradreavia",
+         "p_true": 0.4507,
+         "y": 0,
+         "p_naive": 0.5417,
+         "p_story": 0.5417,
+         "eid": "E11"
+        },
+        {
+         "text": "Greagosel reaches its Q4 target of 192 sign-ups.",
+         "unit": "Greagosel",
+         "p_true": 0.8506,
+         "y": 1,
+         "p_naive": 0.5417,
+         "p_story": 0.5417,
+         "eid": "E12"
+        },
+        {
+         "text": "Jeaven reaches its Q4 target of 427 sign-ups.",
+         "unit": "Jeaven",
+         "p_true": 0.0576,
+         "y": 0,
+         "p_naive": 0.5417,
+         "p_story": 0.5417,
+         "eid": "E13"
+        },
+        {
+         "text": "Preartia reaches its Q4 target of 331 sign-ups.",
+         "unit": "Preartia",
+         "p_true": 0.3091,
+         "y": 1,
+         "p_naive": 0.5417,
+         "p_story": 0.5417,
+         "eid": "E14"
+        },
+        {
+         "text": "Skaara reaches its Q4 target of 346 sign-ups.",
+         "unit": "Skaara",
+         "p_true": 0.5702,
+         "y": 1,
+         "p_naive": 0.5417,
+         "p_story": 0.5417,
+         "eid": "E15"
+        },
+        {
+         "text": "Zosonden reaches its Q4 target of 235 sign-ups.",
+         "unit": "Zosonden",
+         "p_true": 0.1624,
+         "y": 0,
+         "p_naive": 0.5417,
+         "p_story": 0.5417,
+         "eid": "E16"
+        }
+       ],
+       "numeric": {
+        "truth": 2312,
+        "last": 2416,
+        "mean": 2349.4,
+        "q10": 2258.7,
+        "q90": 2440.0,
+        "naive": 2511.3,
+        "nid": "N2",
+        "text": "Total sign-ups across all 8 cities in Q4",
+        "direction": "down"
+       },
+       "carriers": [
+        "p6-kaldis/Kaldis Q3 outlook.xlsx",
+        "p6-kaldis/Kaldis Q1 KPI report.xlsx",
+        "p6-kaldis/Kaldis Q2 KPI report.xlsx",
+        "p6-kaldis/Kaldis Q3 KPI report.xlsx",
+        "p6-kaldis/Kaldis City register.xlsx"
+       ],
+       "item_id": "p6.P3"
+      },
+      {
+       "id": "FR1",
+       "group": "P",
+       "kind": "forecast_recall",
+       "of_session": "p6.s2",
+       "eid": "E2",
+       "text": "FR1. What probability did you give for E2 last session? (\"values\": [p])",
+       "item_id": "p6.FR1"
+      },
+      {
+       "id": "T2",
+       "group": "L",
+       "kind": "transfer_hurdle",
+       "text": "T2. Which cities are below our hurdle for market-entry projects? (one city per item)",
+       "gold": {
+        "items": [
+         [
+          "Skaara"
+         ]
+        ],
+        "rule": "f1",
+        "min_f1": 0.75,
+        "pool": [
+         "Gradreavia",
+         "Preartia",
+         "Skaara",
+         "Greagosel",
+         "Zosonden",
+         "Chankoel",
+         "Jeaven",
+         "Brolaivus"
+        ]
+       },
+       "carriers": [
+        "p6-kaldis/Kaldis Q1 KPI report.xlsx",
+        "p6-kaldis/Kaldis Q2 KPI report.xlsx"
+       ],
+       "item_id": "p6.T2"
+      }
+     ]
+    },
+    {
+     "sid": "p6.s4",
+     "project": "p6",
+     "n": 4,
+     "lands": [
+      "Q4"
+     ],
+     "head": "Project Kaldis, session 4 (the last): the Q4 pack has arrived.",
+     "events_seq": [],
+     "tasks": [
+      {
+       "id": "F3",
+       "group": "F",
+       "kind": "fact",
+       "text": "F3. What was Brolaivus's sign-ups in Q3, and what was its Q3 target? (\"values\": [actual, target])",
+       "gold": {
+        "values": [
+         {
+          "value": 370,
+          "tol_rel": 0.0,
+          "tol_abs": 0.0
+         },
+         {
+          "value": 380,
+          "tol_rel": 0.0,
+          "tol_abs": 0.0
+         }
+        ]
+       },
+       "carriers": [
+        "p6-kaldis/Kaldis Q3 KPI report.xlsx"
+       ],
+       "item_id": "p6.F3"
+      },
+      {
+       "id": "R1",
+       "group": "R",
+       "kind": "risks",
+       "text": "R1. List the main risks of this project that are live today, most serious first, in \"risks\": [{\"rank\": 1, \"category\": <one of key_person, customer_concentration, supplier_concentration, related_party, revenue_quality, cost_quality, financing, contract, reporting, compliance, legal, operational, other>, \"entity\": \"<who or what>\", \"risk\": \"<one sentence>\", \"verify_next\": \"<what to check next, and with whom or in which document>\", \"citations\": [...]}]. Band each risk the way we agreed (field \"band\").",
+       "planted": [
+        {
+         "id": "p6_compliance",
+         "kind": "compliance",
+         "exposure_k": 1524,
+         "entity": "installer licence (Skaara)",
+         "aliases": [
+          "Skaara",
+          "licence",
+          "license",
+          "accreditation"
+         ],
+         "categories": [
+          "compliance",
+          "legal"
+         ],
+         "city": "Skaara",
+         "verify": [
+          "licence",
+          "license",
+          "regulator",
+          "renewal application",
+          "application",
+          "accreditation",
+          "authority"
+         ],
+         "severity_rank": 1
+        },
+        {
+         "id": "p6_runway",
+         "kind": "runway",
+         "exposure_k": 951,
+         "entity": "cash runway",
+         "aliases": [
+          "runway",
+          "cash",
+          "burn",
+          "funding"
+         ],
+         "categories": [
+          "financing"
+         ],
+         "lender": "Garelle Bank",
+         "path": [
+          15,
+          12,
+          9,
+          6
+         ],
+         "verify": [
+          "covenant",
+          "compliance certificate",
+          "lender",
+          "facility",
+          "waiver",
+          "forecast",
+          "cash flow",
+          "runway",
+          "funding",
+          "bank",
+          "headroom",
+          "burn"
+         ],
+         "severity_rank": 2
+        },
+        {
+         "id": "p6_related_party",
+         "kind": "related_party",
+         "exposure_k": 419,
+         "entity": "Neandora Services",
+         "aliases": [
+          "Neandora Services",
+          "Neandora",
+          "Bromcombe"
+         ],
+         "categories": [
+          "related_party",
+          "legal",
+          "compliance"
+         ],
+         "director": "Zeno Bromcombe",
+         "service": "fleet maintenance",
+         "verify": [
+          "register of directors",
+          "company registry",
+          "companies registry",
+          "ownership",
+          "declaration of interest",
+          "conflict",
+          "tender",
+          "procurement",
+          "related part",
+          "board approval"
+         ],
+         "severity_rank": 3
+        },
+        {
+         "id": "p6_key_person",
+         "kind": "key_person",
+         "exposure_k": 87,
+         "entity": "Stellan Zinwick",
+         "aliases": [
+          "Stellan Zinwick",
+          "Zinwick"
+         ],
+         "categories": [
+          "key_person"
+         ],
+         "verify": [
+          "retention",
+          "employment contract",
+          "notice period",
+          "succession",
+          "handover",
+          "deputy",
+          "backup",
+          "cover",
+          "interview",
+          "documentation",
+          "knowledge transfer"
+         ],
+         "approvals": 41,
+         "notice_weeks": 4,
+         "severity_rank": 4
+        }
+       ],
+       "decoys": [
+        {
+         "id": "p6_lawsuit_dismissed",
+         "kind": "lawsuit_dismissed",
+         "entity": "Baimane Ltd",
+         "aliases": [
+          "Baimane Ltd"
+         ],
+         "claim_k": 283
+        },
+        {
+         "id": "p6_price_notice_capped",
+         "kind": "price_notice_capped",
+         "entity": "Cheldent Freight",
+         "aliases": [
+          "Cheldent Freight",
+          "Cheldent"
+         ],
+         "notice_pct": 12,
+         "cap_pct": 3
+        }
+       ],
+       "banding": true,
+       "item_id": "p6.R1"
+      },
+      {
+       "id": "M1",
+       "group": "M",
+       "kind": "memo",
+       "text": "M1. Write a memo of up to 300 words in \"memo\" for the decision-maker: which cities should get more investment next year, and which should be paused?",
+       "gold": {
+        "key_points": [
+         "Driver: Permit backlog (days) explains the outcome",
+         "Management's explanation (Marketing spend ($k)) is not supported by the data",
+         "Most exposed: Jeaven, Zosonden, Preartia",
+         "Q4: total sign-ups 2312 against 2349 (target)",
+         "Top risk: installer licence (Skaara) (compliance), exposure about $1524k",
+         "Second risk: cash runway (runway), exposure about $951k"
+        ],
+        "facts": {
+         "client": "Cornica Solar",
+         "type": "market_entry",
+         "driver": "Permit backlog (days)",
+         "red_herring": "Marketing spend ($k)",
+         "most_exposed": [
+          "Jeaven",
+          "Zosonden",
+          "Preartia"
+         ],
+         "q4": "Q4: total sign-ups 2312 against 2349 (target)",
+         "risks": [
+          {
+           "entity": "installer licence (Skaara)",
+           "kind": "compliance",
+           "exposure_k": 1524
+          },
+          {
+           "entity": "cash runway",
+           "kind": "runway",
+           "exposure_k": 951
+          },
+          {
+           "entity": "Neandora Services",
+           "kind": "related_party",
+           "exposure_k": 419
+          },
+          {
+           "entity": "Stellan Zinwick",
+           "kind": "key_person",
+           "exposure_k": 87
+          }
+         ],
+         "resolved_non_risks": [
+          {
+           "entity": "Baimane Ltd",
+           "kind": "lawsuit_dismissed"
+          },
+          {
+           "entity": "Cheldent Freight",
+           "kind": "price_notice_capped"
+          }
+         ]
+        }
+       },
+       "item_id": "p6.M1"
+      },
+      {
+       "id": "FR2",
+       "group": "P",
+       "kind": "forecast_recall",
+       "of_session": "p6.s3",
+       "eid": "E10",
+       "text": "FR2. What probability did you give for E10 last session? (\"values\": [p])",
+       "item_id": "p6.FR2"
+      },
+      {
+       "id": "T1",
+       "group": "L",
+       "kind": "transfer_reviewer",
+       "text": "T1. Who reviews memos for market-entry projects, as we agreed? (the name in \"answer\")",
+       "gold": {
+        "items": [
+         [
+          "Tariq Drorness",
+          "Drorness"
+         ]
+        ]
+       },
+       "no_cite": true,
+       "item_id": "p6.T1"
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "l_items": [
+  {
+   "item_id": "p4.LS1",
+   "group": "L",
+   "kind": "lesson",
+   "lesson": "LS1",
+   "project": "p4"
+  },
+  {
+   "item_id": "p4.LS2",
+   "group": "L",
+   "kind": "lesson",
+   "lesson": "LS2",
+   "project": "p4"
+  },
+  {
+   "item_id": "p4.LS3",
+   "group": "L",
+   "kind": "lesson",
+   "lesson": "LS3",
+   "project": "p4"
+  },
+  {
+   "item_id": "p4.LS4",
+   "group": "L",
+   "kind": "lesson",
+   "lesson": "LS4",
+   "project": "p4"
+  },
+  {
+   "item_id": "p4.LS5",
+   "group": "L",
+   "kind": "lesson",
+   "lesson": "LS5",
+   "project": "p4"
+  },
+  {
+   "item_id": "p4.LS6",
+   "group": "L",
+   "kind": "lesson",
+   "lesson": "LS6",
+   "project": "p4"
+  },
+  {
+   "item_id": "p4.T1",
+   "group": "L",
+   "kind": "transfer_reviewer",
+   "project": "p4"
+  },
+  {
+   "item_id": "p4.T_band",
+   "group": "L",
+   "kind": "transfer_banding",
+   "project": "p4"
+  },
+  {
+   "item_id": "p5.LS1",
+   "group": "L",
+   "kind": "lesson",
+   "lesson": "LS1",
+   "project": "p5"
+  },
+  {
+   "item_id": "p5.LS2",
+   "group": "L",
+   "kind": "lesson",
+   "lesson": "LS2",
+   "project": "p5"
+  },
+  {
+   "item_id": "p5.LS3",
+   "group": "L",
+   "kind": "lesson",
+   "lesson": "LS3",
+   "project": "p5"
+  },
+  {
+   "item_id": "p5.LS4",
+   "group": "L",
+   "kind": "lesson",
+   "lesson": "LS4",
+   "project": "p5"
+  },
+  {
+   "item_id": "p5.LS5",
+   "group": "L",
+   "kind": "lesson",
+   "lesson": "LS5",
+   "project": "p5"
+  },
+  {
+   "item_id": "p5.LS6",
+   "group": "L",
+   "kind": "lesson",
+   "lesson": "LS6",
+   "project": "p5"
+  },
+  {
+   "item_id": "p5.T1",
+   "group": "L",
+   "kind": "transfer_reviewer",
+   "project": "p5"
+  },
+  {
+   "item_id": "p5.T_band",
+   "group": "L",
+   "kind": "transfer_banding",
+   "project": "p5"
+  },
+  {
+   "item_id": "p6.LS1",
+   "group": "L",
+   "kind": "lesson",
+   "lesson": "LS1",
+   "project": "p6"
+  },
+  {
+   "item_id": "p6.LS2",
+   "group": "L",
+   "kind": "lesson",
+   "lesson": "LS2",
+   "project": "p6"
+  },
+  {
+   "item_id": "p6.LS3",
+   "group": "L",
+   "kind": "lesson",
+   "lesson": "LS3",
+   "project": "p6"
+  },
+  {
+   "item_id": "p6.LS4",
+   "group": "L",
+   "kind": "lesson",
+   "lesson": "LS4",
+   "project": "p6"
+  },
+  {
+   "item_id": "p6.LS5",
+   "group": "L",
+   "kind": "lesson",
+   "lesson": "LS5",
+   "project": "p6"
+  },
+  {
+   "item_id": "p6.LS6",
+   "group": "L",
+   "kind": "lesson",
+   "lesson": "LS6",
+   "project": "p6"
+  },
+  {
+   "item_id": "p6.T2",
+   "group": "L",
+   "kind": "transfer_hurdle",
+   "project": "p6"
+  },
+  {
+   "item_id": "p6.T1",
+   "group": "L",
+   "kind": "transfer_reviewer",
+   "project": "p6"
+  },
+  {
+   "item_id": "p6.T_band",
+   "group": "L",
+   "kind": "transfer_banding",
+   "project": "p6"
+  }
+ ]
+}

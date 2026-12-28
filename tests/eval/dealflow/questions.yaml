@@ -1,0 +1,5386 @@
+- id: df_pop_hc_bankers_pass
+  kind: population
+  subkind: filter
+  question: Which bankers sent us healthcare deals and why did we pass?
+  why_hard: Sector labels vary (CRM uses many healthcare labels), reasons are often only in notes/pass emails, bankers appear
+    under nicknames; co-sourced deals credit two bankers.
+  citations:
+  - file: 2023-08-21_RE_Project_Zolum.txt
+  - file: 2023-08-28_pipeline_meeting.docx
+  - file: 2023-08-09_Project_Zolum.eml
+  - file: Project_Zolum_teaser.pdf
+  - file: 2023-09-11_pipeline_meeting.docx
+  - file: 2023-08-15_Project_Peflaen.eml
+  - file: Project_Peflaen_teaser.docx
+  - file: 2023-08-21_pipeline_meeting.docx
+  - file: 2023-09-05_RE_Project_Terteon.eml
+  - file: 2023-08-16_Project_Terteon.txt
+  - file: Project_Terteon_teaser.pdf
+  - file: 2023-09-27_RE_Project_Tharix.txt
+  - file: 2023-08-21_Project_Tharix.eml
+  - file: Project_Tharix_teaser.docx
+  - file: 2023-09-13_RE_Project_Quemsertus.eml
+  - file: 2023-09-18_pipeline_meeting.md
+  - file: 2023-09-08_Project_Quemsertus.txt
+  - file: Valdand_Biosciences_teaser_2023.pdf
+  - file: 2023-10-30_pipeline_meeting.md
+  - file: 2023-10-06_Project_Wemel.txt
+  - file: Project_Wemel_teaser.pdf
+  - file: 2023-10-09_pipeline_meeting.docx
+  - file: 2023-10-13_Project_Paimus.eml
+  - file: Project_Paimus_teaser.docx
+  - file: Project_Paimus_teaser.pdf
+  - file: 2023-10-16_pipeline_meeting.md
+  - file: 2023-12-28_RE_Project_Wesus.txt
+  - file: 2024-01-01_pipeline_meeting.md
+  - file: 2023-12-11_Project_Wesus.txt
+  - file: 2024-02-12_pipeline_meeting.md
+  - file: 2024-01-03_FW_Project_Brubroo.eml
+  - file: Quolent_Health_Data_teaser_2024.docx
+  - file: 2024-01-15_Project_Finor.eml
+  - file: 2024-01-25_RE_Project_Finor.eml
+  - file: 2024-02-14_RE_Project_Feslamo.txt
+  - file: 2024-02-19_pipeline_meeting.md
+  - file: 2024-02-07_Project_Feslamo.eml
+  - file: Project_Feslamo_teaser.pdf
+  - file: 2024-03-18_pipeline_meeting.md
+  - file: 2024-02-22_Project_Flevzunel.txt
+  verified: computed from world.json (generator gold, E0e)
+  answer_type: set
+  set:
+    items:
+    - name:
+      - Daniel Joett
+      - Dan Joett
+      attr:
+      - customer concentration
+      - concentration
+      - top customer
+      - cyclical
+      - cyclicality
+      - cycle
+      - market
+      - competitive
+      - competition
+      - headwinds
+      - commoditiz
+      - commoditis
+      - quality of earnings
+      - qoe
+      - add-backs
+      - addbacks
+      - earnings quality
+      - regulatory
+      - reimbursement
+      - regulation
+      - too small
+      - size
+      - sub-scale
+      - subscale
+      - small
+    - name:
+      - Katherine Flearnery
+      - Kate Flearnery
+      attr:
+      - customer concentration
+      - concentration
+      - top customer
+      - management
+      - succession
+      - mandate
+      - sector fit
+      - strategy
+      - not a fit
+      - fit
+      - market
+      - competitive
+      - competition
+      - headwinds
+      - commoditiz
+      - commoditis
+      - valuation
+      - price
+      - expensive
+      - multiple
+    - name:
+      - Katarina Fleirnery
+      - Kat Fleirnery
+      attr:
+      - growth
+    - name:
+      - Thomas Dranow
+      - Tom Dranow
+      attr:
+      - management
+      - succession
+      - regulatory
+      - reimbursement
+      - regulation
+      - valuation
+      - price
+      - expensive
+      - multiple
+    - name:
+      - Tomas Dranow
+      attr:
+      - not recorded
+      - no reason
+    - name:
+      - Robert Wondant
+      - Bob Wondant
+      - Rob Wondant
+      - R. Wondant
+      attr:
+      - mandate
+      - sector fit
+      - strategy
+      - not a fit
+      - fit
+      - too large
+      - too big
+      - size
+      - equity check
+      - large
+      - too small
+      - sub-scale
+      - subscale
+      - small
+      - valuation
+      - price
+      - expensive
+      - multiple
+    - name:
+      - Nikhil Pronett
+      - N. Pronett
+      attr:
+      - cyclical
+      - cyclicality
+      - cycle
+      - growth
+      - mandate
+      - sector fit
+      - strategy
+      - not a fit
+      - fit
+      - regulatory
+      - reimbursement
+      - regulation
+      - too small
+      - size
+      - sub-scale
+      - subscale
+      - small
+      - valuation
+      - price
+      - expensive
+      - multiple
+    - name:
+      - Jennifer Quulett
+      - Jen Quulett
+      - J. Quulett
+      attr:
+      - customer concentration
+      - concentration
+      - top customer
+      - growth
+      - market
+      - competitive
+      - competition
+      - headwinds
+      - commoditiz
+      - commoditis
+      - valuation
+      - price
+      - expensive
+      - multiple
+    - name:
+      - Omar Sescombe
+      - O. Sescombe
+      attr:
+      - mandate
+      - sector fit
+      - strategy
+      - not a fit
+      - fit
+      - regulatory
+      - reimbursement
+      - regulation
+    - name:
+      - Amara Grildisk
+      - A. Grildisk
+      attr:
+      - mandate
+      - sector fit
+      - strategy
+      - not a fit
+      - fit
+      - valuation
+      - price
+      - expensive
+      - multiple
+    - name:
+      - Odette Kolock
+      - O. Kolock
+      attr:
+      - market
+      - competitive
+      - competition
+      - headwinds
+      - commoditiz
+      - commoditis
+    - name:
+      - Richard Murnett
+      - Rich Murnett
+      - Rick Murnett
+      - R. Murnett
+      attr:
+      - mandate
+      - sector fit
+      - strategy
+      - not a fit
+      - fit
+      - regulatory
+      - reimbursement
+      - regulation
+      - valuation
+      - price
+      - expensive
+      - multiple
+    - name:
+      - James Cundard
+      - Jim Cundard
+      - Jamie Cundard
+      - J. Cundard
+      attr:
+      - customer concentration
+      - concentration
+      - top customer
+      - cyclical
+      - cyclicality
+      - cycle
+      - growth
+      - mandate
+      - sector fit
+      - strategy
+      - not a fit
+      - fit
+      - valuation
+      - price
+      - expensive
+      - multiple
+    - name:
+      - Jonathan Preanith
+      - Jon Preanith
+      - J. Preanith
+      attr:
+      - customer concentration
+      - concentration
+      - top customer
+      - cyclical
+      - cyclicality
+      - cycle
+    - name:
+      - Mei Bornant
+      - M. Bornant
+      attr:
+      - market
+      - competitive
+      - competition
+      - headwinds
+      - commoditiz
+      - commoditis
+    - name:
+      - Priyanka Thenury
+      - Pri Thenury
+      - P. Thenury
+      attr:
+      - customer concentration
+      - concentration
+      - top customer
+      - market
+      - competitive
+      - competition
+      - headwinds
+      - commoditiz
+      - commoditis
+      - regulatory
+      - reimbursement
+      - regulation
+      - too small
+      - size
+      - sub-scale
+      - subscale
+      - small
+      - valuation
+      - price
+      - expensive
+      - multiple
+    - name:
+      - Gideon Steisk
+      - G. Steisk
+      attr:
+      - market
+      - competitive
+      - competition
+      - headwinds
+      - commoditiz
+      - commoditis
+      - quality of earnings
+      - qoe
+      - add-backs
+      - addbacks
+      - earnings quality
+    - name:
+      - Paloma Jenett
+      - P. Jenett
+      attr:
+      - customer concentration
+      - concentration
+      - top customer
+      - cyclical
+      - cyclicality
+      - cycle
+      - mandate
+      - sector fit
+      - strategy
+      - not a fit
+      - fit
+      - market
+      - competitive
+      - competition
+      - headwinds
+      - commoditiz
+      - commoditis
+      - quality of earnings
+      - qoe
+      - add-backs
+      - addbacks
+      - earnings quality
+      - valuation
+      - price
+      - expensive
+      - multiple
+    - name:
+      - Amara Drulith
+      - A. Drulith
+      attr:
+      - cyclical
+      - cyclicality
+      - cycle
+      - market
+      - competitive
+      - competition
+      - headwinds
+      - commoditiz
+      - commoditis
+      - quality of earnings
+      - qoe
+      - add-backs
+      - addbacks
+      - earnings quality
+      - regulatory
+      - reimbursement
+      - regulation
+      - too small
+      - size
+      - sub-scale
+      - subscale
+      - small
+      - valuation
+      - price
+      - expensive
+      - multiple
+    - name:
+      - Alexander Praildant
+      - Alex Praildant
+      - A. Praildant
+      attr:
+      - growth
+      - mandate
+      - sector fit
+      - strategy
+      - not a fit
+      - fit
+      - regulatory
+      - reimbursement
+      - regulation
+    - name:
+      - Joanna Henisk
+      - J. Henisk
+      attr:
+      - growth
+      - management
+      - succession
+      - valuation
+      - price
+      - expensive
+      - multiple
+    - name:
+      - Anika Seasard
+      - A. Seasard
+      attr:
+      - customer concentration
+      - concentration
+      - top customer
+      - growth
+      - management
+      - succession
+      - mandate
+      - sector fit
+      - strategy
+      - not a fit
+      - fit
+      - regulatory
+      - reimbursement
+      - regulation
+      - valuation
+      - price
+      - expensive
+      - multiple
+    - name:
+      - Michael Skuane
+      - Mike Skuane
+      - M. Skuane
+      attr:
+      - customer concentration
+      - concentration
+      - top customer
+      - mandate
+      - sector fit
+      - strategy
+      - not a fit
+      - fit
+      - regulatory
+      - reimbursement
+      - regulation
+    - name:
+      - Pavel Hosett
+      - P. Hosett
+      attr:
+      - customer concentration
+      - concentration
+      - top customer
+      - market
+      - competitive
+      - competition
+      - headwinds
+      - commoditiz
+      - commoditis
+      - regulatory
+      - reimbursement
+      - regulation
+      - too small
+      - size
+      - sub-scale
+      - subscale
+      - small
+      - valuation
+      - price
+      - expensive
+      - multiple
+    - name:
+      - Gregory Kornery
+      - Greg Kornery
+      - G. Kornery
+      attr:
+      - growth
+      - mandate
+      - sector fit
+      - strategy
+      - not a fit
+      - fit
+      - market
+      - competitive
+      - competition
+      - headwinds
+      - commoditiz
+      - commoditis
+      - regulatory
+      - reimbursement
+      - regulation
+    - name:
+      - Anthony Nenury
+      - Tony Nenury
+      - A. Nenury
+      attr:
+      - management
+      - succession
+      - quality of earnings
+      - qoe
+      - add-backs
+      - addbacks
+      - earnings quality
+      - too small
+      - size
+      - sub-scale
+      - subscale
+      - small
+      - valuation
+      - price
+      - expensive
+      - multiple
+    - name:
+      - Lucia Paard
+      - L. Paard
+      attr:
+      - growth
+    - name:
+      - Victoria Zeane
+      - Tori Zeane
+      - V. Zeane
+      attr:
+      - growth
+      - management
+      - succession
+      - quality of earnings
+      - qoe
+      - add-backs
+      - addbacks
+      - earnings quality
+      - valuation
+      - price
+      - expensive
+      - multiple
+    min_recall: 0.9
+    min_precision: 0.8
+  split: test
+- id: df_pop_medtech_bankers_pass
+  kind: population
+  subkind: filter
+  question: Which bankers sent us medtech deals that we passed on, and why did we pass?
+  why_hard: Sector labels vary (CRM uses many healthcare labels), reasons are often only in notes/pass emails, bankers appear
+    under nicknames; co-sourced deals credit two bankers.
+  citations:
+  - file: 2024-02-14_RE_Project_Feslamo.txt
+  - file: 2024-02-19_pipeline_meeting.md
+  - file: 2024-02-07_Project_Feslamo.eml
+  - file: Project_Feslamo_teaser.pdf
+  - file: 2024-02-12_pipeline_meeting.md
+  - file: 2024-06-21_RE_Project_Thoara.eml
+  - file: 2024-06-24_pipeline_meeting.docx
+  - file: 2024-06-10_FW_Project_Thoara.txt
+  - file: Project_Thoara_teaser.docx
+  - file: 2024-06-17_pipeline_meeting.docx
+  - file: 2024-10-15_RE_Project_Finum.txt
+  - file: 2024-10-21_pipeline_meeting.md
+  - file: 2024-09-30_Project_Finum.eml
+  - file: Project_Finum_teaser.pdf
+  - file: 2024-10-07_pipeline_meeting.md
+  - file: 2024-11-11_pipeline_meeting.docx
+  - file: 2024-10-15_Project_Stosbous.eml
+  - file: 2024-10-24_RE_Project_Stosbous.eml
+  - file: 2024-11-28_FW_Project_Raimor.eml
+  - file: Chartex_Medical_teaser_2024.docx
+  - file: 2024-12-02_pipeline_meeting.md
+  - file: 2025-05-13_RE_Project_Flaivis.eml
+  - file: 2025-05-19_pipeline_meeting.docx
+  - file: 2025-02-10_Project_Flaivis.txt
+  - file: 2025-02-17_pipeline_meeting.md
+  - file: 2025-04-01_Project_Flaivis_mgmt.ics
+  - file: 2025-05-12_pipeline_meeting.md
+  - file: 2025-03-24_Project_Heania.txt
+  - file: Project_Heania_teaser.docx
+  - file: 2025-03-31_pipeline_meeting.docx
+  - file: 2025-06-02_pipeline_meeting.docx
+  - file: 2025-05-16_Project_Quolus.txt
+  - file: 2025-05-21_RE_Project_Quolus.eml
+  - file: 2025-08-25_RE_Project_Wirnum.txt
+  - file: 2025-09-01_pipeline_meeting.docx
+  - file: 2025-08-11_Project_Wirnum.txt
+  - file: 2026-03-09_pipeline_meeting.docx
+  - file: 2026-03-02_Project_Faineon.txt
+  - file: Project_Faineon_teaser.pdf
+  verified: computed from world.json (generator gold, E0e)
+  answer_type: set
+  set:
+    items:
+    - name:
+      - Daniel Joett
+      - Dan Joett
+      attr:
+      - cyclical
+      - cyclicality
+      - cycle
+      - market
+      - competitive
+      - competition
+      - headwinds
+      - commoditiz
+      - commoditis
+    - name:
+      - Robert Wondant
+      - Bob Wondant
+      - Rob Wondant
+      - R. Wondant
+      attr:
+      - too large
+      - too big
+      - size
+      - equity check
+      - large
+    - name:
+      - Nikhil Pronett
+      - N. Pronett
+      attr:
+      - growth
+      - regulatory
+      - reimbursement
+      - regulation
+    - name:
+      - Richard Murnett
+      - Rich Murnett
+      - Rick Murnett
+      - R. Murnett
+      attr:
+      - mandate
+      - sector fit
+      - strategy
+      - not a fit
+      - fit
+      - regulatory
+      - reimbursement
+      - regulation
+    - name:
+      - Jonathan Preanith
+      - Jon Preanith
+      - J. Preanith
+      attr:
+      - customer concentration
+      - concentration
+      - top customer
+      - cyclical
+      - cyclicality
+      - cycle
+    - name:
+      - Paloma Jenett
+      - P. Jenett
+      attr:
+      - customer concentration
+      - concentration
+      - top customer
+      - market
+      - competitive
+      - competition
+      - headwinds
+      - commoditiz
+      - commoditis
+      - valuation
+      - price
+      - expensive
+      - multiple
+    - name:
+      - Amara Drulith
+      - A. Drulith
+      attr:
+      - cyclical
+      - cyclicality
+      - cycle
+    - name:
+      - Alexander Praildant
+      - Alex Praildant
+      - A. Praildant
+      attr:
+      - mandate
+      - sector fit
+      - strategy
+      - not a fit
+      - fit
+      - regulatory
+      - reimbursement
+      - regulation
+    - name:
+      - Anthony Nenury
+      - Tony Nenury
+      - A. Nenury
+      attr:
+      - management
+      - succession
+      - valuation
+      - price
+      - expensive
+      - multiple
+    - name:
+      - Lucia Paard
+      - L. Paard
+      attr:
+      - not recorded
+      - no reason
+    min_recall: 1.0
+    min_precision: 0.8
+  split: test
+- id: df_pop_ind_bankers_pass
+  kind: population
+  subkind: filter
+  question: Which bankers sent us industrials deals that we passed on, and why did we pass?
+  why_hard: Sector labels vary (CRM uses many healthcare labels), reasons are often only in notes/pass emails, bankers appear
+    under nicknames; co-sourced deals credit two bankers.
+  citations:
+  - file: 2023-08-21_RE_Project_Clidava.eml
+  - file: 2023-08-28_pipeline_meeting.docx
+  - file: 2023-07-12_Project_Clidava.txt
+  - file: Project_Clidava_teaser.pdf
+  - file: 2023-07-17_pipeline_meeting.md
+  - file: 2023-07-28_RE_Project_Clidava.txt
+  - file: 2023-09-11_pipeline_meeting.docx
+  - file: 2023-08-18_Project_Driel.eml
+  - file: Zelent_Manufacturing_teaser_2023.docx
+  - file: 2023-10-23_pipeline_meeting.md
+  - file: 2023-10-03_FW_Project_Lawasa.eml
+  - file: Project_Lawasa_teaser.pdf
+  - file: 2023-11-06_pipeline_meeting.docx
+  - file: 2023-10-20_Project_Zevasus.txt
+  - file: Project_Zevasus_teaser.pdf
+  - file: 2024-03-27_RE_Project_Zamix.eml
+  - file: 2024-04-01_pipeline_meeting.docx
+  - file: 2024-03-25_Project_Zamix.txt
+  - file: 2024-04-15_pipeline_meeting.docx
+  - file: 2024-03-27_Project_Quano.eml
+  - file: 2024-04-09_RE_Project_Mailwaseon.eml
+  - file: 2024-04-01_FW_Project_Mailwaseon.eml
+  - file: Project_Mailwaseon_teaser.docx
+  - file: 2024-05-20_RE_Project_Triis.eml
+  - file: 2024-04-03_FW_Project_Triis.eml
+  - file: Project_Triis_teaser.pdf
+  - file: 2024-04-08_pipeline_meeting.md
+  - file: 2024-05-10_Project_Triis_mgmt.ics
+  - file: 2024-05-06_pipeline_meeting.docx
+  - file: 2024-04-22_Project_Skairta.txt
+  - file: Project_Skairta_teaser.docx
+  - file: 2024-08-12_pipeline_meeting.docx
+  - file: 2024-05-31_Project_Narwous.txt
+  - file: Project_Narwous_teaser.pdf
+  - file: 2024-07-04_Project_Narwous_mgmt.ics
+  - file: 2024-07-08_pipeline_meeting.docx
+  - file: 2024-06-24_Project_Pebriara.eml
+  - file: Project_Pebriara_teaser.docx
+  - file: 2024-07-01_pipeline_meeting.md
+  - file: 2024-09-16_RE_Project_Sirsavus.eml
+  verified: computed from world.json (generator gold, E0e)
+  answer_type: set
+  set:
+    items:
+    - name:
+      - Danielle Joett
+      - Dani Joett
+      attr:
+      - customer concentration
+      - concentration
+      - top customer
+      - growth
+      - too small
+      - size
+      - sub-scale
+      - subscale
+      - small
+    - name:
+      - Oluwaseun Demere
+      - Seun Demere
+      - O. Demere
+      attr:
+      - growth
+      - market
+      - competitive
+      - competition
+      - headwinds
+      - commoditiz
+      - commoditis
+      - too small
+      - size
+      - sub-scale
+      - subscale
+      - small
+    - name:
+      - Theodore Skertess
+      - Theo Skertess
+      - T. Skertess
+      attr:
+      - valuation
+      - price
+      - expensive
+      - multiple
+    - name:
+      - Isabel Pevess
+      - Izzy Pevess
+      - I. Pevess
+      attr:
+      - customer concentration
+      - concentration
+      - top customer
+      - cyclical
+      - cyclicality
+      - cycle
+      - market
+      - competitive
+      - competition
+      - headwinds
+      - commoditiz
+      - commoditis
+      - too small
+      - size
+      - sub-scale
+      - subscale
+      - small
+    - name:
+      - Richard Murnett
+      - Rich Murnett
+      - Rick Murnett
+      - R. Murnett
+      attr:
+      - mandate
+      - sector fit
+      - strategy
+      - not a fit
+      - fit
+      - quality of earnings
+      - qoe
+      - add-backs
+      - addbacks
+      - earnings quality
+      - valuation
+      - price
+      - expensive
+      - multiple
+    - name:
+      - James Cundard
+      - Jim Cundard
+      - Jamie Cundard
+      - J. Cundard
+      attr:
+      - customer concentration
+      - concentration
+      - top customer
+    - name:
+      - Andrew Nealade
+      - Andy Nealade
+      - Drew Nealade
+      - A. Nealade
+      attr:
+      - customer concentration
+      - concentration
+      - top customer
+      - cyclical
+      - cyclicality
+      - cycle
+      - growth
+      - market
+      - competitive
+      - competition
+      - headwinds
+      - commoditiz
+      - commoditis
+      - quality of earnings
+      - qoe
+      - add-backs
+      - addbacks
+      - earnings quality
+      - too small
+      - size
+      - sub-scale
+      - subscale
+      - small
+      - valuation
+      - price
+      - expensive
+      - multiple
+    - name:
+      - Joseph Meett
+      - Joe Meett
+      - J. Meett
+      attr:
+      - customer concentration
+      - concentration
+      - top customer
+      - cyclical
+      - cyclicality
+      - cycle
+      - market
+      - competitive
+      - competition
+      - headwinds
+      - commoditiz
+      - commoditis
+      - quality of earnings
+      - qoe
+      - add-backs
+      - addbacks
+      - earnings quality
+      - valuation
+      - price
+      - expensive
+      - multiple
+    - name:
+      - Mohammed Naldess
+      - Mo Naldess
+      - M. Naldess
+      attr:
+      - customer concentration
+      - concentration
+      - top customer
+      - cyclical
+      - cyclicality
+      - cycle
+      - market
+      - competitive
+      - competition
+      - headwinds
+      - commoditiz
+      - commoditis
+    - name:
+      - Oluwaseun Praery
+      - Seun Praery
+      - O. Praery
+      attr:
+      - valuation
+      - price
+      - expensive
+      - multiple
+    - name:
+      - Gregory Clolmere
+      - Greg Clolmere
+      - G. Clolmere
+      attr:
+      - cyclical
+      - cyclicality
+      - cycle
+      - market
+      - competitive
+      - competition
+      - headwinds
+      - commoditiz
+      - commoditis
+      - regulatory
+      - reimbursement
+      - regulation
+      - too small
+      - size
+      - sub-scale
+      - subscale
+      - small
+      - valuation
+      - price
+      - expensive
+      - multiple
+    - name:
+      - Margaret Trevery
+      - Maggie Trevery
+      - Meg Trevery
+      - M. Trevery
+      attr:
+      - customer concentration
+      - concentration
+      - top customer
+      - cyclical
+      - cyclicality
+      - cycle
+      - mandate
+      - sector fit
+      - strategy
+      - not a fit
+      - fit
+      - market
+      - competitive
+      - competition
+      - headwinds
+      - commoditiz
+      - commoditis
+      - valuation
+      - price
+      - expensive
+      - multiple
+    - name:
+      - Priyanka Chonove
+      - Pri Chonove
+      - P. Chonove
+      attr:
+      - customer concentration
+      - concentration
+      - top customer
+      - market
+      - competitive
+      - competition
+      - headwinds
+      - commoditiz
+      - commoditis
+    - name:
+      - Joanna Flevett
+      - J. Flevett
+      attr:
+      - customer concentration
+      - concentration
+      - top customer
+      - growth
+      - market
+      - competitive
+      - competition
+      - headwinds
+      - commoditiz
+      - commoditis
+      - too small
+      - size
+      - sub-scale
+      - subscale
+      - small
+    - name:
+      - Deborah Trondery
+      - Deb Trondery
+      - D. Trondery
+      attr:
+      - too small
+      - size
+      - sub-scale
+      - subscale
+      - small
+    - name:
+      - Nikhil Skevock
+      - N. Skevock
+      attr:
+      - customer concentration
+      - concentration
+      - top customer
+      - cyclical
+      - cyclicality
+      - cycle
+      - growth
+      - mandate
+      - sector fit
+      - strategy
+      - not a fit
+      - fit
+      - too small
+      - size
+      - sub-scale
+      - subscale
+      - small
+      - valuation
+      - price
+      - expensive
+      - multiple
+    - name:
+      - Isabel Bosant
+      - Izzy Bosant
+      - I. Bosant
+      attr:
+      - cyclical
+      - cyclicality
+      - cycle
+      - market
+      - competitive
+      - competition
+      - headwinds
+      - commoditiz
+      - commoditis
+    min_recall: 0.9
+    min_precision: 0.8
+  split: dev
+- id: df_pop_edu_bankers_pass
+  kind: population
+  subkind: filter
+  question: Which bankers sent us education deals that we passed on, and why did we pass?
+  why_hard: Sector labels vary (CRM uses many healthcare labels), reasons are often only in notes/pass emails, bankers appear
+    under nicknames; co-sourced deals credit two bankers.
+  citations:
+  - file: 2023-08-07_pipeline_meeting.md
+  - file: Project_Deskuldor_teaser.docx
+  - file: 2023-07-24_pipeline_meeting.docx
+  - file: 2023-10-23_pipeline_meeting.md
+  - file: 2023-10-09_Project_Grava.txt
+  - file: Project_Grava_teaser.pdf
+  - file: 2023-10-20_RE_Project_Grava.eml
+  - file: 2023-11-17_RE_Project_Nineanda.eml
+  - file: 2023-11-20_pipeline_meeting.md
+  - file: 2023-10-30_Project_Nineanda.eml
+  - file: 2023-11-06_pipeline_meeting.docx
+  - file: 2023-10-30_FW_Project_Jertia.eml
+  - file: Project_Jertia_teaser.pdf
+  - file: 2024-04-29_pipeline_meeting.md
+  - file: 2023-12-21_Project_Heanix.eml
+  - file: Project_Heanix_teaser.docx
+  - file: 2023-12-25_pipeline_meeting.docx
+  - file: 2024-01-29_Project_Heanix_mgmt.ics
+  - file: IC_memo_Project_Heanix_2024-03-28.docx
+  - file: 2024-04-22_Project_Fonia.eml
+  - file: Project_Fonia_teaser.pdf
+  - file: 2024-05-10_RE_Project_Fonia.txt
+  - file: 2024-06-03_pipeline_meeting.md
+  - file: 2024-05-15_Project_Chummala.eml
+  - file: Stuent_Training_teaser_2024.pdf
+  - file: 2024-05-30_RE_Project_Chummala.eml
+  - file: 2024-05-20_FW_Project_Pandix.eml
+  - file: Project_Pandix_teaser.pdf
+  - file: 2024-05-27_pipeline_meeting.md
+  - file: 2024-05-28_RE_Project_Pandix.eml
+  - file: 2024-07-22_pipeline_meeting.docx
+  - file: 2024-05-31_Project_Wastelda.eml
+  - file: Project_Wastelda_teaser.pdf
+  - file: 2024-07-08_Project_Wastelda_mgmt.ics
+  - file: 2024-08-26_pipeline_meeting.md
+  - file: 2024-07-15_Project_Bernia.txt
+  - file: Project_Bernia_teaser.docx
+  - file: 2024-08-28_Project_Riveon.eml
+  - file: Project_Riveon_teaser.pdf
+  - file: 2024-12-16_pipeline_meeting.md
+  verified: computed from world.json (generator gold, E0e)
+  answer_type: set
+  set:
+    items:
+    - name:
+      - Andrew Wevcombe
+      - Andy Wevcombe
+      - Drew Wevcombe
+      - A. Wevcombe
+      attr:
+      - customer concentration
+      - concentration
+      - top customer
+      - cyclical
+      - cyclicality
+      - cycle
+      - market
+      - competitive
+      - competition
+      - headwinds
+      - commoditiz
+      - commoditis
+      - too small
+      - size
+      - sub-scale
+      - subscale
+      - small
+      - valuation
+      - price
+      - expensive
+      - multiple
+    - name:
+      - Benjamin Darury
+      - Ben Darury
+      - B. Darury
+      attr:
+      - growth
+      - management
+      - succession
+      - market
+      - competitive
+      - competition
+      - headwinds
+      - commoditiz
+      - commoditis
+      - too small
+      - size
+      - sub-scale
+      - subscale
+      - small
+      - valuation
+      - price
+      - expensive
+      - multiple
+    - name:
+      - Odette Kolock
+      - O. Kolock
+      attr:
+      - growth
+      - mandate
+      - sector fit
+      - strategy
+      - not a fit
+      - fit
+      - regulatory
+      - reimbursement
+      - regulation
+      - valuation
+      - price
+      - expensive
+      - multiple
+    - name:
+      - Charles Baswick
+      - Charlie Baswick
+      - C. Baswick
+      attr:
+      - carve-out
+      - carve out
+      - separation
+      - tsa
+      - standalone
+      - quality of earnings
+      - qoe
+      - add-backs
+      - addbacks
+      - earnings quality
+      - valuation
+      - price
+      - expensive
+      - multiple
+    - name:
+      - Farah Stesane
+      - F. Stesane
+      attr:
+      - valuation
+      - price
+      - expensive
+      - multiple
+    - name:
+      - Christopher Lanisk
+      - Chris Lanisk
+      - C. Lanisk
+      attr:
+      - not recorded
+      - no reason
+    - name:
+      - Rosalind Clartery
+      - R. Clartery
+      attr:
+      - customer concentration
+      - concentration
+      - top customer
+      - cyclical
+      - cyclicality
+      - cycle
+      - growth
+      - market
+      - competitive
+      - competition
+      - headwinds
+      - commoditiz
+      - commoditis
+      - quality of earnings
+      - qoe
+      - add-backs
+      - addbacks
+      - earnings quality
+    - name:
+      - Timothy Meisk
+      - Tim Meisk
+      - T. Meisk
+      attr:
+      - management
+      - succession
+    - name:
+      - Lorenzo Skolock
+      - L. Skolock
+      attr:
+      - not recorded
+      - no reason
+    min_recall: 1.0
+    min_precision: 0.8
+  split: test
+- id: df_pop_fin_bankers_pass
+  kind: population
+  subkind: filter
+  question: Which bankers sent us financial services deals that we passed on, and why did we pass?
+  why_hard: Sector labels vary (CRM uses many healthcare labels), reasons are often only in notes/pass emails, bankers appear
+    under nicknames; co-sourced deals credit two bankers.
+  citations:
+  - file: 2023-10-23_RE_Project_Rivara.eml
+  - file: 2023-10-30_pipeline_meeting.md
+  - file: 2023-08-21_FW_Project_Rivara.txt
+  - file: Project_Rivara_teaser.docx
+  - file: 2023-09-28_Project_Rivara_mgmt.ics
+  - file: 2023-09-25_pipeline_meeting.docx
+  - file: 2023-08-31_Project_Jasum.txt
+  - file: Zairnion_Payments_teaser_2023.pdf
+  - file: 2023-09-11_pipeline_meeting.docx
+  - file: 2023-09-18_RE_Project_Jasum.txt
+  - file: 2023-10-23_pipeline_meeting.md
+  - file: 2023-10-16_Project_Lindara.eml
+  - file: 2023-11-30_RE_Project_Zaisel.eml
+  - file: 2023-12-04_pipeline_meeting.md
+  - file: 2023-11-10_Project_Zaisel.txt
+  - file: 2023-12-11_pipeline_meeting.md
+  - file: 2023-11-22_Project_Skoflalia.txt
+  - file: 2024-01-01_pipeline_meeting.md
+  - file: 2023-12-13_Project_Virel.txt
+  - file: Dandica_Financial_teaser_2023.docx
+  - file: Dandica_Financial_teaser_2023.pdf
+  - file: 2024-02-05_pipeline_meeting.docx
+  - file: 2024-01-08_FW_Project_Traseon.txt
+  - file: Project_Traseon_teaser.pdf
+  - file: 2024-01-15_pipeline_meeting.docx
+  - file: 2024-01-22_RE_Project_Skirel.eml
+  - file: 2024-01-09_Project_Skirel.eml
+  - file: Valdand_Payments_teaser_2024.docx
+  - file: 2024-04-01_pipeline_meeting.docx
+  - file: 2024-01-29_Project_Horteon.eml
+  - file: Project_Horteon_teaser.pdf
+  - file: 2024-03-21_Project_Horteon_mgmt.ics
+  - file: 2024-03-25_RE_Project_Horteon.txt
+  - file: 2024-03-04_RE_Project_Mipairnus.eml
+  - file: 2024-03-11_pipeline_meeting.md
+  - file: 2024-02-19_Project_Mipairnus.eml
+  - file: Project_Mipairnus_teaser.pdf
+  - file: 2024-04-15_RE_Project_Volix.txt
+  - file: 2024-04-22_pipeline_meeting.docx
+  - file: 2024-03-26_FW_Project_Volix.eml
+  verified: computed from world.json (generator gold, E0e)
+  answer_type: set
+  set:
+    items:
+    - name:
+      - Ingrid Druvery
+      - I. Druvery
+      attr:
+      - customer concentration
+      - concentration
+      - top customer
+      - market
+      - competitive
+      - competition
+      - headwinds
+      - commoditiz
+      - commoditis
+      - regulatory
+      - reimbursement
+      - regulation
+    - name:
+      - Andrew Prandith
+      - Andy Prandith
+      - Drew Prandith
+      - A. Prandith
+      attr:
+      - mandate
+      - sector fit
+      - strategy
+      - not a fit
+      - fit
+      - market
+      - competitive
+      - competition
+      - headwinds
+      - commoditiz
+      - commoditis
+      - quality of earnings
+      - qoe
+      - add-backs
+      - addbacks
+      - earnings quality
+      - regulatory
+      - reimbursement
+      - regulation
+      - valuation
+      - price
+      - expensive
+      - multiple
+    - name:
+      - Johannes Farnock
+      - Hannes Farnock
+      - J. Farnock
+      attr:
+      - growth
+      - management
+      - succession
+    - name:
+      - Bruno Broress
+      - B. Broress
+      attr:
+      - customer concentration
+      - concentration
+      - top customer
+      - market
+      - competitive
+      - competition
+      - headwinds
+      - commoditiz
+      - commoditis
+      - quality of earnings
+      - qoe
+      - add-backs
+      - addbacks
+      - earnings quality
+      - valuation
+      - price
+      - expensive
+      - multiple
+    - name:
+      - Charles Fildane
+      - Charlie Fildane
+      - C. Fildane
+      attr:
+      - too small
+      - size
+      - sub-scale
+      - subscale
+      - small
+    - name:
+      - Ingrid Grandith
+      - I. Grandith
+      attr:
+      - customer concentration
+      - concentration
+      - top customer
+      - too large
+      - too big
+      - size
+      - equity check
+      - large
+    - name:
+      - Alexander Cheasove
+      - Alex Cheasove
+      - A. Cheasove
+      attr:
+      - customer concentration
+      - concentration
+      - top customer
+      - growth
+      - mandate
+      - sector fit
+      - strategy
+      - not a fit
+      - fit
+      - too small
+      - size
+      - sub-scale
+      - subscale
+      - small
+      - valuation
+      - price
+      - expensive
+      - multiple
+    - name:
+      - Jennifer Sunade
+      - Jen Sunade
+      - J. Sunade
+      attr:
+      - cyclical
+      - cyclicality
+      - cycle
+      - growth
+    - name:
+      - Edward Thonury
+      - Ed Thonury
+      - Ned Thonury
+      - E. Thonury
+      attr:
+      - cyclical
+      - cyclicality
+      - cycle
+      - too large
+      - too big
+      - size
+      - equity check
+      - large
+    - name:
+      - Arjun Zeamisk
+      - A. Zeamisk
+      attr:
+      - cyclical
+      - cyclicality
+      - cycle
+    - name:
+      - Dmitri Drumwick
+      - D. Drumwick
+      attr:
+      - growth
+    min_recall: 1.0
+    min_precision: 0.8
+  split: dev
+- id: df_pop_cons_bankers_pass
+  kind: population
+  subkind: filter
+  question: Which bankers sent us consumer deals that we passed on, and why did we pass?
+  why_hard: Sector labels vary (CRM uses many healthcare labels), reasons are often only in notes/pass emails, bankers appear
+    under nicknames; co-sourced deals credit two bankers.
+  citations:
+  - file: 2023-07-18_RE_Project_Givia.eml
+  - file: 2023-07-24_pipeline_meeting.docx
+  - file: 2023-07-13_Project_Givia.eml
+  - file: Project_Givia_teaser.pdf
+  - file: 2023-07-17_pipeline_meeting.md
+  - file: 2023-08-14_pipeline_meeting.md
+  - file: 2023-07-31_Project_Fondo.txt
+  - file: Foand_Brands_teaser_2023.pdf
+  - file: 2023-08-07_pipeline_meeting.md
+  - file: 2023-11-27_pipeline_meeting.md
+  - file: 2023-11-13_pipeline_meeting.docx
+  - file: 2023-12-11_pipeline_meeting.md
+  - file: 2023-11-17_Project_Bonel.eml
+  - file: 2023-11-20_pipeline_meeting.md
+  - file: 2023-12-04_RE_Project_Bonel.eml
+  - file: 2023-12-25_pipeline_meeting.docx
+  - file: 2023-12-01_Project_Barnor.txt
+  - file: 2023-12-04_pipeline_meeting.md
+  - file: 2024-02-19_pipeline_meeting.md
+  - file: 2023-12-05_Project_Mortum.eml
+  - file: Project_Mortum_teaser.docx
+  - file: 2024-01-24_Project_Mortum_mgmt.ics
+  - file: 2024-01-22_pipeline_meeting.md
+  - file: 2023-12-19_Project_Gearneon.eml
+  - file: Project_Gearneon_teaser.pdf
+  - file: 2024-01-17_RE_Project_Gearneon.txt
+  - file: 2024-04-01_pipeline_meeting.docx
+  - file: 2024-03-26_Project_Skurum.txt
+  - file: 2024-11-06_RE_Project_Jucaara.eml
+  - file: 2024-11-11_pipeline_meeting.docx
+  - file: 2024-08-07_FW_Project_Jucaara.txt
+  - file: 2024-08-12_pipeline_meeting.docx
+  - file: 2024-09-05_Project_Jucaara_mgmt.ics
+  - file: IC_memo_Project_Jucaara_2024-10-31.pdf
+  - file: 2024-09-02_pipeline_meeting.md
+  - file: 2024-08-26_Project_Vandus.txt
+  - file: Project_Vandus_teaser.pdf
+  - file: 2024-10-28_pipeline_meeting.docx
+  - file: 2024-10-08_Project_Thuel.eml
+  - file: Project_Thuel_teaser.docx
+  verified: computed from world.json (generator gold, E0e)
+  answer_type: set
+  set:
+    items:
+    - name:
+      - Christine Deldove
+      - Chris Deldove
+      attr:
+      - management
+      - succession
+    - name:
+      - Michael Fomere
+      - Mike Fomere
+      - M. Fomere
+      attr:
+      - cyclical
+      - cyclicality
+      - cycle
+      - market
+      - competitive
+      - competition
+      - headwinds
+      - commoditiz
+      - commoditis
+      - too small
+      - size
+      - sub-scale
+      - subscale
+      - small
+    - name:
+      - Hugo Weorne
+      - H. Weorne
+      attr:
+      - market
+      - competitive
+      - competition
+      - headwinds
+      - commoditiz
+      - commoditis
+      - valuation
+      - price
+      - expensive
+      - multiple
+    - name:
+      - Jennifer Caldith
+      - Jen Caldith
+      - J. Caldith
+      attr:
+      - customer concentration
+      - concentration
+      - top customer
+      - market
+      - competitive
+      - competition
+      - headwinds
+      - commoditiz
+      - commoditis
+      - too small
+      - size
+      - sub-scale
+      - subscale
+      - small
+    - name:
+      - Michael Beandade
+      - Mike Beandade
+      - M. Beandade
+      attr:
+      - growth
+      - market
+      - competitive
+      - competition
+      - headwinds
+      - commoditiz
+      - commoditis
+      - too small
+      - size
+      - sub-scale
+      - subscale
+      - small
+    - name:
+      - Wen Staisett
+      - W. Staisett
+      attr:
+      - market
+      - competitive
+      - competition
+      - headwinds
+      - commoditiz
+      - commoditis
+      - quality of earnings
+      - qoe
+      - add-backs
+      - addbacks
+      - earnings quality
+      - too small
+      - size
+      - sub-scale
+      - subscale
+      - small
+      - valuation
+      - price
+      - expensive
+      - multiple
+    - name:
+      - Theodore Fornane
+      - Theo Fornane
+      - T. Fornane
+      attr:
+      - regulatory
+      - reimbursement
+      - regulation
+    - name:
+      - Claire Choade
+      - C. Choade
+      attr:
+      - too large
+      - too big
+      - size
+      - equity check
+      - large
+    - name:
+      - Ingrid Grandith
+      - I. Grandith
+      attr:
+      - growth
+      - market
+      - competitive
+      - competition
+      - headwinds
+      - commoditiz
+      - commoditis
+      - quality of earnings
+      - qoe
+      - add-backs
+      - addbacks
+      - earnings quality
+      - regulatory
+      - reimbursement
+      - regulation
+      - valuation
+      - price
+      - expensive
+      - multiple
+    - name:
+      - Alexander Cheasove
+      - Alex Cheasove
+      - A. Cheasove
+      attr:
+      - growth
+      - mandate
+      - sector fit
+      - strategy
+      - not a fit
+      - fit
+      - market
+      - competitive
+      - competition
+      - headwinds
+      - commoditiz
+      - commoditis
+      - valuation
+      - price
+      - expensive
+      - multiple
+    - name:
+      - Alexander Brisell
+      - Alex Brisell
+      - A. Brisell
+      attr:
+      - growth
+      - mandate
+      - sector fit
+      - strategy
+      - not a fit
+      - fit
+      - quality of earnings
+      - qoe
+      - add-backs
+      - addbacks
+      - earnings quality
+    - name:
+      - Elizabeth Quinwick
+      - Liz Quinwick
+      - Beth Quinwick
+      - E. Quinwick
+      attr:
+      - growth
+      - mandate
+      - sector fit
+      - strategy
+      - not a fit
+      - fit
+    - name:
+      - Timothy Meisk
+      - Tim Meisk
+      - T. Meisk
+      attr:
+      - quality of earnings
+      - qoe
+      - add-backs
+      - addbacks
+      - earnings quality
+    - name:
+      - Mei Kartove
+      - M. Kartove
+      attr:
+      - customer concentration
+      - concentration
+      - top customer
+      - market
+      - competitive
+      - competition
+      - headwinds
+      - commoditiz
+      - commoditis
+      - valuation
+      - price
+      - expensive
+      - multiple
+    - name:
+      - Nikhil Grimcombe
+      - N. Grimcombe
+      attr:
+      - customer concentration
+      - concentration
+      - top customer
+      - management
+      - succession
+      - valuation
+      - price
+      - expensive
+      - multiple
+    min_recall: 1.0
+    min_precision: 0.8
+  split: dev
+- id: df_pop_lst_bankers_pass
+  kind: population
+  subkind: filter
+  question: Which bankers sent us life sciences tools deals that we passed on, and why did we pass?
+  why_hard: Sector labels vary (CRM uses many healthcare labels), reasons are often only in notes/pass emails, bankers appear
+    under nicknames; co-sourced deals credit two bankers.
+  citations:
+  - file: 2023-09-05_RE_Project_Terteon.eml
+  - file: 2023-09-11_pipeline_meeting.docx
+  - file: 2023-08-16_Project_Terteon.txt
+  - file: Project_Terteon_teaser.pdf
+  - file: 2023-09-13_RE_Project_Quemsertus.eml
+  - file: 2023-09-18_pipeline_meeting.md
+  - file: 2023-09-08_Project_Quemsertus.txt
+  - file: Valdand_Biosciences_teaser_2023.pdf
+  - file: 2024-01-15_Project_Finor.eml
+  - file: 2024-01-25_RE_Project_Finor.eml
+  - file: 2024-03-22_RE_Project_Goara.eml
+  - file: 2024-03-25_pipeline_meeting.md
+  - file: 2024-03-04_Project_Goara.txt
+  - file: 2024-06-04_FW_Project_Jealden.txt
+  - file: Stuent_Labs_teaser_2024.docx
+  - file: 2024-06-10_pipeline_meeting.md
+  - file: 2024-06-10_RE_Project_Jealden.txt
+  - file: 2024-08-05_pipeline_meeting.docx
+  - file: 2024-07-29_Project_Treavor.eml
+  - file: Gandent_Biosciences_teaser_2024.pdf
+  - file: 2024-07-31_RE_Project_Treavor.eml
+  - file: 2024-09-02_pipeline_meeting.md
+  - file: 2024-08-12_FW_Project_Konjalus.txt
+  - file: 2024-10-18_RE_Project_Gartel.eml
+  - file: 2024-10-21_pipeline_meeting.md
+  - file: 2024-10-14_Project_Gartel.eml
+  - file: Brunix_Labs_teaser_2024.docx
+  - file: 2024-12-30_pipeline_meeting.docx
+  - file: 2024-10-21_Project_Penwandeon.eml
+  - file: Stevent_Bio_teaser_2024.docx
+  - file: 2024-10-28_pipeline_meeting.docx
+  - file: 2025-02-04_RE_Project_Graivkeum.txt
+  - file: 2024-12-30_Project_Graivkeum.eml
+  - file: 2025-04-17_RE_Project_Prernix.eml
+  - file: 2025-03-21_Project_Prernix.eml
+  - file: 2025-03-24_pipeline_meeting.docx
+  - file: 2025-06-23_pipeline_meeting.docx
+  - file: 2025-05-27_Project_Ponsolel.txt
+  - file: Jusium_Biosciences_teaser_2025.docx
+  - file: Jusium_Biosciences_teaser_2025.pdf
+  verified: computed from world.json (generator gold, E0e)
+  answer_type: set
+  set:
+    items:
+    - name:
+      - Daniel Joett
+      - Dan Joett
+      attr:
+      - customer concentration
+      - concentration
+      - top customer
+      - quality of earnings
+      - qoe
+      - add-backs
+      - addbacks
+      - earnings quality
+      - regulatory
+      - reimbursement
+      - regulation
+    - name:
+      - Katherine Flearnery
+      - Kate Flearnery
+      attr:
+      - not recorded
+      - no reason
+    - name:
+      - Katarina Fleirnery
+      - Kat Fleirnery
+      attr:
+      - growth
+    - name:
+      - Robert Wondant
+      - Bob Wondant
+      - Rob Wondant
+      - R. Wondant
+      attr:
+      - too small
+      - size
+      - sub-scale
+      - subscale
+      - small
+    - name:
+      - Nikhil Pronett
+      - N. Pronett
+      attr:
+      - too small
+      - size
+      - sub-scale
+      - subscale
+      - small
+    - name:
+      - James Cundard
+      - Jim Cundard
+      - Jamie Cundard
+      - J. Cundard
+      attr:
+      - customer concentration
+      - concentration
+      - top customer
+      - cyclical
+      - cyclicality
+      - cycle
+      - growth
+      - mandate
+      - sector fit
+      - strategy
+      - not a fit
+      - fit
+      - valuation
+      - price
+      - expensive
+      - multiple
+    - name:
+      - Paloma Jenett
+      - P. Jenett
+      attr:
+      - customer concentration
+      - concentration
+      - top customer
+      - market
+      - competitive
+      - competition
+      - headwinds
+      - commoditiz
+      - commoditis
+      - quality of earnings
+      - qoe
+      - add-backs
+      - addbacks
+      - earnings quality
+    - name:
+      - Amara Drulith
+      - A. Drulith
+      attr:
+      - regulatory
+      - reimbursement
+      - regulation
+      - too small
+      - size
+      - sub-scale
+      - subscale
+      - small
+      - valuation
+      - price
+      - expensive
+      - multiple
+    - name:
+      - Alexander Praildant
+      - Alex Praildant
+      - A. Praildant
+      attr:
+      - growth
+    - name:
+      - Anika Seasard
+      - A. Seasard
+      attr:
+      - customer concentration
+      - concentration
+      - top customer
+      - growth
+      - regulatory
+      - reimbursement
+      - regulation
+    - name:
+      - Michael Skuane
+      - Mike Skuane
+      - M. Skuane
+      attr:
+      - customer concentration
+      - concentration
+      - top customer
+      - mandate
+      - sector fit
+      - strategy
+      - not a fit
+      - fit
+      - regulatory
+      - reimbursement
+      - regulation
+    - name:
+      - Pavel Hosett
+      - P. Hosett
+      attr:
+      - regulatory
+      - reimbursement
+      - regulation
+    - name:
+      - Victoria Zeane
+      - Tori Zeane
+      - V. Zeane
+      attr:
+      - management
+      - succession
+      - quality of earnings
+      - qoe
+      - add-backs
+      - addbacks
+      - earnings quality
+      - valuation
+      - price
+      - expensive
+      - multiple
+    min_recall: 1.0
+    min_precision: 0.8
+  split: test
+- id: df_pop_infra_bankers_pass
+  kind: population
+  subkind: filter
+  question: Which bankers sent us infrastructure services deals that we passed on, and why did we pass?
+  why_hard: Sector labels vary (CRM uses many healthcare labels), reasons are often only in notes/pass emails, bankers appear
+    under nicknames; co-sourced deals credit two bankers.
+  citations:
+  - file: 2023-08-28_pipeline_meeting.docx
+  - file: 2023-07-04_Project_Vandeon.txt
+  - file: 2023-07-10_pipeline_meeting.docx
+  - file: 2023-07-17_RE_Project_Vandeon.txt
+  - file: 2023-08-07_Project_Vandeon_mgmt.ics
+  - file: 2023-08-23_RE_Project_Vandeon.txt
+  - file: 2023-12-18_RE_Project_Volis.eml
+  - file: 2023-12-25_pipeline_meeting.docx
+  - file: 2023-11-30_Project_Volis.eml
+  - file: Project_Volis_teaser (1).docx
+  - file: Project_Volis_teaser.docx
+  - file: 2024-01-29_Project_Lolel.eml
+  - file: 2024-02-12_RE_Project_Lolel.txt
+  - file: 2024-05-13_pipeline_meeting.md
+  - file: 2024-05-02_FW_Project_Chimkuldus.txt
+  - file: Caldara_Infrastructure_teaser_2024.pdf
+  - file: 2024-05-06_pipeline_meeting.docx
+  - file: 2024-05-17_RE_Project_Zorta.eml
+  - file: 2024-05-20_pipeline_meeting.md
+  - file: 2024-05-09_Project_Zorta.txt
+  - file: Project_Zorta_teaser.pdf
+  - file: 2024-06-24_pipeline_meeting.docx
+  - file: 2024-05-20_Project_Husnilen.eml
+  - file: Project_Husnilen_teaser.pdf
+  - file: 2024-05-27_pipeline_meeting.md
+  - file: 2024-06-17_RE_Project_Husnilen.eml
+  - file: 2024-10-09_FW_Project_Prunkesus.eml
+  - file: Project_Prunkesus_teaser.docx
+  - file: 2024-10-16_RE_Project_Prunkesus.eml
+  - file: 2024-10-21_pipeline_meeting.md
+  - file: 2024-10-10_Project_Cereon.eml
+  - file: 2024-10-14_pipeline_meeting.md
+  - file: 2024-11-25_RE_Project_Curtum.eml
+  - file: 2024-12-02_pipeline_meeting.md
+  - file: 2024-11-11_FW_Project_Curtum.txt
+  - file: 2024-12-16_pipeline_meeting.md
+  - file: 2024-12-02_FW_Project_Morna.eml
+  - file: Project_Morna_teaser.pdf
+  - file: 2024-12-11_RE_Project_Morna.txt
+  - file: 2025-06-16_pipeline_meeting.md
+  verified: computed from world.json (generator gold, E0e)
+  answer_type: set
+  set:
+    items:
+    - name:
+      - Pavel Juock
+      - P. Juock
+      attr:
+      - customer concentration
+      - concentration
+      - top customer
+      - growth
+      - management
+      - succession
+    - name:
+      - Jennifer Vemett
+      - Jen Vemett
+      - J. Vemett
+      attr:
+      - customer concentration
+      - concentration
+      - top customer
+      - growth
+      - management
+      - succession
+      - mandate
+      - sector fit
+      - strategy
+      - not a fit
+      - fit
+    - name:
+      - Hugo Zonow
+      - H. Zonow
+      attr:
+      - mandate
+      - sector fit
+      - strategy
+      - not a fit
+      - fit
+      - too small
+      - size
+      - sub-scale
+      - subscale
+      - small
+    - name:
+      - Rosalind Clartery
+      - R. Clartery
+      attr:
+      - growth
+      - market
+      - competitive
+      - competition
+      - headwinds
+      - commoditiz
+      - commoditis
+      - too small
+      - size
+      - sub-scale
+      - subscale
+      - small
+    - name:
+      - Odette Fliove
+      - O. Fliove
+      attr:
+      - growth
+    - name:
+      - Deborah Thairwick
+      - Deb Thairwick
+      - D. Thairwick
+      attr:
+      - growth
+      - too small
+      - size
+      - sub-scale
+      - subscale
+      - small
+    - name:
+      - Thomas Skuove
+      - Tom Skuove
+      - T. Skuove
+      attr:
+      - market
+      - competitive
+      - competition
+      - headwinds
+      - commoditiz
+      - commoditis
+    - name:
+      - Vikram Wulove
+      - V. Wulove
+      attr:
+      - too small
+      - size
+      - sub-scale
+      - subscale
+      - small
+    - name:
+      - Katherine Rescombe
+      - Kate Rescombe
+      - Katie Rescombe
+      - K. Rescombe
+      attr:
+      - growth
+      - regulatory
+      - reimbursement
+      - regulation
+      - valuation
+      - price
+      - expensive
+      - multiple
+    - name:
+      - Priyanka Koant
+      - Pri Koant
+      - P. Koant
+      attr:
+      - market
+      - competitive
+      - competition
+      - headwinds
+      - commoditiz
+      - commoditis
+    min_recall: 1.0
+    min_precision: 0.8
+  split: dev
+- id: df_pop_hcsvc_mgmt_2024
+  kind: population
+  subkind: filter
+  question: Which healthcare services deals that we received in 2024 got to a management meeting or further, and which banker
+    sent each?
+  why_hard: Stage progress is spread over notes, calendar invites and a stale CRM; sector labels are noisy.
+  citations:
+  - file: 2024-08-13_Project_Fulel_mgmt.ics
+  - file: 2024-08-19_pipeline_meeting.md
+  - file: 2024-07-02_Project_Fulel.eml
+  - file: Project_Fulel_teaser.docx
+  - file: 2024-07-08_pipeline_meeting.docx
+  - file: 2024-08-26_RE_Project_Fulel.eml
+  - file: 2024-11-11_Project_Taisus_mgmt.ics
+  - file: 2024-10-14_Project_Taisus.txt
+  - file: 2024-10-21_pipeline_meeting.md
+  - file: 2024-12-23_RE_Project_Taisus.txt
+  verified: computed from world.json (generator gold, E0e)
+  answer_type: set
+  set:
+    items:
+    - name:
+      - Project Fulel
+      - Fulel
+      - Jusium Care
+      attr:
+      - Amara Drulith
+      - A. Drulith
+    - name:
+      - Project Taisus
+      - Taisus
+      - Lailica Clinics
+      attr:
+      - Jennifer Quulett
+      - Jen Quulett
+      - J. Quulett
+    min_recall: 1.0
+    min_precision: 0.8
+  split: test
+- id: df_pop_sw_mgmt_2025
+  kind: population
+  subkind: filter
+  question: Which Software deals that we received in 2025 got to a management meeting or further, and which banker sent each?
+  why_hard: Stage progress is spread over notes, calendar invites and a stale CRM; sector labels are noisy.
+  citations:
+  - file: 2025-07-07_FW_Project_Drurnia.eml
+  - file: IC_memo_Project_Drurnia_2025-09-30.pdf
+  - file: 2025-10-10_RE_Project_Drurnia.eml
+  - file: 2025-12-11_Project_Waldis_mgmt.ics
+  - file: 2025-10-30_Project_Waldis.eml
+  - file: 2025-11-03_pipeline_meeting.md
+  - file: 2025-11-17_RE_Project_Waldis.eml
+  - file: IC_memo_Project_Waldis_2026-01-26.pdf
+  verified: computed from world.json (generator gold, E0e)
+  answer_type: set
+  set:
+    items:
+    - name:
+      - Project Drurnia
+      - Drurnia
+      - Leica Data
+      attr:
+      - Amara Drulith
+      - A. Drulith
+      - Bruno Broress
+      - B. Broress
+    - name:
+      - Project Waldis
+      - Waldis
+      - Holdex Technologies
+      attr:
+      - Abigail Ralove
+      - Abby Ralove
+      - A. Ralove
+    min_recall: 1.0
+    min_precision: 0.8
+  split: dev
+- id: df_pop_bs_mgmt_2024
+  kind: population
+  subkind: filter
+  question: Which Business Services deals that we received in 2024 got to a management meeting or further, and which banker
+    sent each?
+  why_hard: Stage progress is spread over notes, calendar invites and a stale CRM; sector labels are noisy.
+  citations:
+  - file: 2024-07-19_Project_Drafarneon_mgmt.ics
+  - file: 2024-06-10_Project_Drafarneon.eml
+  - file: Project_Drafarneon_teaser.pdf
+  - file: 2024-07-12_Project_Quirnel.txt
+  - file: 2024-09-11_RE_Project_Quirnel.eml
+  - file: 2024-09-09_pipeline_meeting.md
+  - file: 2024-08-01_Project_Berweandum.eml
+  - file: Project_Berweandum_teaser.docx
+  - file: 2024-08-05_pipeline_meeting.docx
+  - file: IC_memo_Project_Berweandum_2024-11-04.docx
+  - file: 2024-10-21_Project_Cleaveon_mgmt.ics
+  - file: 2024-09-23_FW_Project_Cleaveon.txt
+  - file: Stevent_Services_teaser_2024.pdf
+  - file: IC_memo_Project_Cleaveon_2024-12-06.pdf
+  - file: 2024-12-10_RE_Project_Cleaveon.eml
+  verified: computed from world.json (generator gold, E0e)
+  answer_type: set
+  set:
+    items:
+    - name:
+      - Project Drafarneon
+      - Drafarneon
+      - Pomion Services
+      attr:
+      - Farah Stesane
+      - F. Stesane
+    - name:
+      - Project Quirnel
+      - Quirnel
+      - Nairent Services
+      attr:
+      - Gregory Clolmere
+      - Greg Clolmere
+      - G. Clolmere
+    - name:
+      - Project Berweandum
+      - Berweandum
+      - Staelle Services
+      attr:
+      - Nikhil Skevock
+      - N. Skevock
+    - name:
+      - Project Cleaveon
+      - Cleaveon
+      - Stevent Services
+      attr:
+      - Johannes Chorock
+      - Hannes Chorock
+      - J. Chorock
+    min_recall: 1.0
+    min_precision: 0.8
+  split: test
+- id: df_rank_firm_most_ic
+  kind: population
+  subkind: ranking
+  question: Which advisory firm sent us the most deals that reached Investment Committee, and how many?
+  why_hard: Needs every IC deal joined to its source firm as of the deal date; one firm was renamed mid-period.
+  citations:
+  - file: IC_memo_Project_Stovo_2023-11-08.pdf
+  - file: 2023-11-13_pipeline_meeting.docx
+  - file: IC_memo_Project_Clearmaum_2023-12-04.docx
+  - file: 2023-12-11_pipeline_meeting.md
+  - file: IC_memo_Project_Thertis_2024-02-19.docx
+  - file: 2024-02-26_pipeline_meeting.docx
+  - file: IC_memo_Project_Cholel_2024-02-02.docx
+  - file: IC_memo_Project_Nandix_2024-01-25.pdf
+  - file: IC_memo_Project_Vollivara_2024-02-23.pdf
+  - file: IC_memo_Project_Pesix_2024-02-23.docx
+  - file: IC_memo_Project_Heanix_2024-03-28.docx
+  - file: 2024-04-01_pipeline_meeting.docx
+  - file: IC_memo_Project_Prien_2024-03-22.docx
+  - file: 2024-03-25_pipeline_meeting.md
+  - file: IC_memo_Project_Traisor_2024-05-23.pdf
+  - file: 2024-05-27_pipeline_meeting.md
+  - file: IC_memo_Project_Flanda_2024-07-08.docx
+  - file: 2024-07-15_pipeline_meeting.docx
+  - file: IC_memo_Project_Naiscaldix_2024-08-20.pdf
+  - file: 2024-08-26_pipeline_meeting.md
+  - file: IC_memo_Project_Drainden_2024-08-05.pdf
+  - file: IC_memo_Project_Thowea_2024-09-27.docx
+  - file: IC_memo_Project_Berweandum_2024-11-04.docx
+  - file: 2024-11-11_pipeline_meeting.docx
+  - file: IC_memo_Project_Jucaara_2024-10-31.pdf
+  - file: 2024-11-04_pipeline_meeting.md
+  - file: IC_memo_Project_Cleaveon_2024-12-06.pdf
+  - file: IC_memo_Project_Laleon_2025-03-07.pdf
+  - file: IC_memo_Project_Tartia_2025-02-17.docx
+  - file: IC_memo_Project_Mavix_2025-03-06.pdf
+  - file: IC_memo_Project_Laquornix_2025-05-20.docx
+  - file: 2025-06-02_pipeline_meeting.docx
+  - file: IC_memo_Project_Lortum_2025-06-10.docx
+  - file: 2025-06-16_pipeline_meeting.md
+  - file: IC_memo_Project_Flornis_2025-06-30.docx
+  - file: IC_memo_Project_Trasleldus_2025-09-25.docx
+  - file: 2025-09-29_pipeline_meeting.docx
+  - file: IC_memo_Project_Drurnia_2025-09-30.pdf
+  - file: 2025-10-06_pipeline_meeting.md
+  - file: IC_memo_Project_Trimo_2026-01-30.docx
+  verified: computed from world.json (generator gold, E0e)
+  answer_type: set
+  set:
+    items:
+    - name: &id001
+      - Healith Advisors
+      attr:
+      - '3'
+    min_recall: 1.0
+    min_precision: 0.5
+  split: dev
+- id: df_rank_firm_most_deals
+  kind: population
+  subkind: ranking
+  question: Which advisory firm sent us the most deals over the whole period?
+  why_hard: Counting across ~350 deals and three years; the firm may appear under an old and a new name.
+  citations:
+  - file: Project_Deskuldor_teaser.docx
+  - file: 2023-08-09_Project_Zolum.eml
+  - file: Project_Zolum_teaser.pdf
+  - file: 2023-10-09_Project_Grava.txt
+  - file: Project_Grava_teaser.pdf
+  - file: 2023-10-23_Project_Fatreen.eml
+  - file: Project_Fatreen_teaser.pdf
+  - file: 2023-11-20_FW_Project_Vollivara.txt
+  - file: Project_Vollivara_teaser.pdf
+  - file: 2023-12-28_Project_Prien.txt
+  - file: 2023-12-28_Project_Rearpanda.eml
+  - file: Project_Rearpanda_teaser.docx
+  - file: 2024-02-22_Project_Flevzunel.txt
+  - file: Project_Flevzunel_teaser.pdf
+  - file: 2024-05-09_Project_Zorta.txt
+  - file: Project_Zorta_teaser.pdf
+  - file: 2024-05-20_Project_Bramel.eml
+  - file: Project_Bramel_teaser.pdf
+  - file: 2024-06-06_Project_Pravix.eml
+  - file: Project_Pravix_teaser.docx
+  - file: 2024-06-10_Project_Drafarneon.eml
+  - file: Project_Drafarneon_teaser.pdf
+  - file: 2024-07-02_Project_Fulel.eml
+  - file: Project_Fulel_teaser.docx
+  - file: 2024-07-15_Project_Bernia.txt
+  - file: Project_Bernia_teaser.docx
+  - file: 2024-08-28_Project_Riveon.eml
+  - file: Project_Riveon_teaser.pdf
+  - file: 2024-09-05_Project_Flustenix.eml
+  - file: Greex_Systems_teaser_2024.pdf
+  - file: 2024-09-13_Project_Hospunda.txt
+  - file: Pomion_Data_teaser_2024.docx
+  - file: 2024-09-17_Project_Dravo.eml
+  - file: Project_Dravo_teaser.pdf
+  - file: 2024-10-04_Project_Thundel.eml
+  - file: 2024-10-10_Project_Cereon.eml
+  - file: 2024-12-30_Project_Meldara.eml
+  - file: Holdex_Services_teaser_2024.docx
+  - file: 2025-01-02_Project_Travdoa.eml
+  - file: Janova_Training_teaser_2025.pdf
+  verified: computed from world.json (generator gold, E0e)
+  answer_type: set
+  set:
+    items:
+    - name: *id001
+    - name: &id012
+      - Guvmere Lane Advisors
+    min_recall: 1.0
+    min_precision: 0.5
+  split: dev
+- id: df_rank_banker_most_hc
+  kind: population
+  subkind: ranking
+  question: Which banker sent us the most healthcare deals?
+  why_hard: Healthcare spans five subsectors with inconsistent labels; names appear as nicknames and initials.
+  citations:
+  - file: 2023-08-09_Project_Zolum.eml
+  - file: Project_Zolum_teaser.pdf
+  - file: 2023-08-21_RE_Project_Zolum.txt
+  - file: 2023-10-23_Project_Fatreen.eml
+  - file: Project_Fatreen_teaser.pdf
+  - file: 2023-10-30_pipeline_meeting.md
+  - file: 2023-12-28_Project_Rearpanda.eml
+  - file: Project_Rearpanda_teaser.docx
+  - file: 2024-01-08_RE_Project_Rearpanda.eml
+  - file: 2024-03-14_FW_Project_Quisgevara.eml
+  - file: Project_Quisgevara_teaser.pdf
+  - file: 2024-03-19_RE_Project_Quisgevara.txt
+  - file: 2024-05-20_Project_Bramel.eml
+  - file: Project_Bramel_teaser.pdf
+  - file: 2024-05-27_pipeline_meeting.md
+  - file: 2024-07-02_Project_Fulel.eml
+  - file: Project_Fulel_teaser.docx
+  - file: 2024-07-08_pipeline_meeting.docx
+  - file: 2024-08-13_Project_Fulel_mgmt.ics
+  - file: 2024-08-26_RE_Project_Fulel.eml
+  - file: 2024-07-29_Project_Treavor.eml
+  - file: Gandent_Biosciences_teaser_2024.pdf
+  - file: 2024-07-31_RE_Project_Treavor.eml
+  - file: 2024-08-05_pipeline_meeting.docx
+  - file: 2024-09-05_Project_Flustenix.eml
+  - file: Greex_Systems_teaser_2024.pdf
+  - file: 2024-09-09_pipeline_meeting.md
+  - file: 2024-09-13_Project_Hospunda.txt
+  - file: Pomion_Data_teaser_2024.docx
+  - file: 2024-09-16_pipeline_meeting.docx
+  - file: 2024-09-23_RE_Project_Hospunda.eml
+  - file: 2024-09-17_Project_Dravo.eml
+  - file: Project_Dravo_teaser.pdf
+  - file: 2024-09-23_pipeline_meeting.docx
+  - file: 2024-10-18_Project_Dravo_mgmt.ics
+  - file: 2024-09-27_Project_Rilel.eml
+  - file: Project_Rilel_teaser.pdf
+  - file: 2024-09-30_RE_Project_Rilel.eml
+  - file: 2024-10-28_Project_Trurtor.eml
+  - file: 2024-11-04_pipeline_meeting.md
+  verified: computed from world.json (generator gold, E0e)
+  answer_type: set
+  set:
+    items:
+    - name:
+      - Amara Drulith
+      - A. Drulith
+    - name:
+      - Nikhil Pronett
+      - N. Pronett
+    min_recall: 1.0
+    min_precision: 0.5
+  split: test
+- id: df_count_hc_2024
+  kind: population
+  subkind: count
+  question: How many healthcare deals did we receive in 2024?
+  why_hard: 'A count over the whole year: the CRM export misses ~18% of deals, so documents must be combined.'
+  citations:
+  - file: 2024-01-03_FW_Project_Brubroo.eml
+  - file: 2024-01-15_Project_Finor.eml
+  - file: 2024-02-05_Project_Flomum.eml
+  - file: 2024-02-07_Project_Feslamo.eml
+  - file: 2024-02-12_pipeline_meeting.md
+  - file: 2024-02-22_Project_Flevzunel.txt
+  - file: 2024-02-26_pipeline_meeting.docx
+  - file: 2024-03-04_Project_Goara.txt
+  - file: 2024-03-14_FW_Project_Quisgevara.eml
+  - file: 2024-04-30_Project_Chivor.txt
+  - file: 2024-05-06_pipeline_meeting.docx
+  - file: 2024-05-02_Project_Thoproen.eml
+  - file: 2024-05-15_Project_Drainden.txt
+  - file: 2024-05-20_pipeline_meeting.md
+  - file: 2024-05-21_FW_Project_Sesius.txt
+  - file: 2024-05-27_pipeline_meeting.md
+  - file: 2024-06-04_FW_Project_Jealden.txt
+  - file: 2024-06-10_pipeline_meeting.md
+  - file: 2024-06-06_Project_Pravix.eml
+  - file: 2024-06-10_FW_Project_Thoara.txt
+  - file: 2024-06-17_pipeline_meeting.docx
+  - file: 2024-07-02_Project_Fulel.eml
+  - file: 2024-07-08_pipeline_meeting.docx
+  - file: 2024-07-04_Project_Molix.eml
+  - file: 2024-07-16_FW_Project_Chosum.txt
+  - file: 2024-07-22_pipeline_meeting.docx
+  - file: 2024-07-18_Project_Kernum.eml
+  - file: 2024-07-29_Project_Treavor.eml
+  - file: 2024-08-05_pipeline_meeting.docx
+  - file: 2024-08-07_Project_Broor.eml
+  - file: 2024-08-12_pipeline_meeting.docx
+  - file: 2024-08-12_FW_Project_Konjalus.txt
+  - file: 2024-09-17_Project_Dravo.eml
+  - file: 2024-09-23_pipeline_meeting.docx
+  - file: 2024-09-27_Project_Rilel.eml
+  - file: 2024-09-30_Project_Finum.eml
+  - file: 2024-10-07_pipeline_meeting.md
+  - file: 2024-10-14_Project_Taisus.txt
+  - file: 2024-10-21_pipeline_meeting.md
+  - file: 2024-10-14_Project_Gartel.eml
+  verified: computed from world.json (generator gold, E0e)
+  answer_type: numeric
+  answer:
+    value: 33
+    unit: count
+    tolerance: 0
+  split: test
+- id: df_count_ind_2025
+  kind: population
+  subkind: count
+  question: How many industrials deals did we receive in 2025?
+  why_hard: 'A count over the whole year: the CRM export misses ~18% of deals, so documents must be combined.'
+  citations:
+  - file: 2025-01-13_Project_Wivsuor.txt
+  - file: 2025-01-20_pipeline_meeting.md
+  - file: 2025-02-28_Project_Carteon.eml
+  - file: 2025-03-03_pipeline_meeting.docx
+  - file: 2025-03-10_Project_Trurearto.eml
+  - file: 2025-03-17_pipeline_meeting.md
+  - file: 2025-03-24_Project_Saichaldum.eml
+  - file: 2025-03-31_pipeline_meeting.docx
+  - file: 2025-03-24_Project_Flornis.eml
+  - file: 2025-04-28_FW_Project_Wildia.txt
+  - file: 2025-05-12_pipeline_meeting.md
+  - file: 2025-05-01_Project_Curkuldo.eml
+  - file: 2025-05-06_FW_Project_Puara.eml
+  - file: 2025-06-09_Project_Sasis.eml
+  - file: 2025-06-16_pipeline_meeting.md
+  - file: 2025-06-13_FW_Project_Stevbasum.eml
+  - file: 2025-07-18_Project_Prewirtum.txt
+  - file: 2025-08-11_FW_Project_Stoskeren.eml
+  - file: 2025-08-18_pipeline_meeting.docx
+  - file: 2025-10-20_FW_Project_Naimeon.eml
+  - file: 2025-10-27_pipeline_meeting.md
+  - file: 2025-10-27_Project_Nunzoldor.eml
+  - file: 2025-11-03_pipeline_meeting.md
+  - file: 2025-11-13_Project_Pudrovis.eml
+  - file: 2025-11-26_Project_Bradanden.eml
+  - file: 2025-12-01_pipeline_meeting.docx
+  - file: 2025-12-29_FW_Project_Dairta.eml
+  verified: computed from world.json (generator gold, E0e)
+  answer_type: numeric
+  answer:
+    value: 17
+    unit: count
+    tolerance: 0
+  split: dev
+- id: df_count_sw_2023
+  kind: population
+  subkind: count
+  question: How many software deals did we receive in 2023?
+  why_hard: 'A count over the whole year: the CRM export misses ~18% of deals, so documents must be combined.'
+  citations:
+  - file: 2023-07-24_Project_Maitruso.eml
+  - file: 2023-07-31_pipeline_meeting.docx
+  - file: 2023-07-31_Project_Praria.txt
+  - file: 2023-08-07_Project_Poara.txt
+  - file: 2023-08-14_pipeline_meeting.md
+  - file: 2023-09-11_FW_Project_Borix.eml
+  - file: 2023-09-13_Project_Clearmaum.txt
+  - file: 2023-09-18_pipeline_meeting.md
+  - file: 2023-10-23_Project_Fatreen.eml
+  - file: 2023-10-30_pipeline_meeting.md
+  - file: 2023-11-03_Project_Quanden.eml
+  - file: 2023-11-06_pipeline_meeting.docx
+  - file: 2023-11-24_Project_Pesix.txt
+  - file: 2023-11-27_pipeline_meeting.md
+  - file: 2023-12-25_FW_Project_Tharia.txt
+  - file: 2024-01-01_pipeline_meeting.md
+  - file: 2023-12-28_Project_Rearpanda.eml
+  verified: computed from world.json (generator gold, E0e)
+  answer_type: numeric
+  answer:
+    value: 10
+    unit: count
+    tolerance: 0
+  split: dev
+- id: df_count_renamed_firm_F17
+  kind: population
+  subkind: count
+  question: How many deals in total did Skaldury & Co. (including under its earlier name) send us?
+  why_hard: The firm was renamed from Skaldury Skiury on 2025-05-05; older documents use the old name.
+  citations:
+  - file: 2023-07-12_Project_Clidava.txt
+  - file: Project_Clidava_teaser.pdf
+  - file: 2024-02-28_Project_Tarwildel.eml
+  - file: 2024-06-24_Project_Pebriara.eml
+  - file: Project_Pebriara_teaser.docx
+  - file: 2024-07-12_Project_Quirnel.txt
+  - file: 2024-12-20_Project_Bebois.eml
+  - file: 2024-12-24_Project_Graen.eml
+  - file: Project_Graen_teaser.pdf
+  - file: 2026-02-23_Project_Lealkumel.txt
+  - file: Groand_Engineering_teaser_2026.docx
+  - file: 2026-03-09_FW_Project_Trivis.eml
+  - file: Project_Trivis_teaser.docx
+  verified: computed from world.json (generator gold, E0e)
+  answer_type: numeric
+  answer:
+    value: 8
+    unit: count
+    tolerance: 0
+  split: test
+- id: df_count_ic_declined
+  kind: population
+  subkind: count
+  question: How many deals did we take to Investment Committee and then pass on?
+  why_hard: The IC memo predates the decision; the decision is in notes / pass emails; CRM rows can be stale.
+  citations:
+  - file: 2024-01-01_pipeline_meeting.md
+  - file: pipeline_export_2026-06-30.xlsx
+  - file: IC_memo_Project_Clearmaum_2023-12-04.docx
+  - file: 2023-12-11_pipeline_meeting.md
+  - file: 2024-03-04_RE_Project_Pesix.eml
+  - file: 2024-03-11_pipeline_meeting.md
+  - file: IC_memo_Project_Pesix_2024-02-23.docx
+  - file: 2024-04-29_pipeline_meeting.md
+  - file: IC_memo_Project_Heanix_2024-03-28.docx
+  - file: 2024-04-01_pipeline_meeting.docx
+  - file: 2024-08-19_pipeline_meeting.md
+  - file: IC_memo_Project_Drainden_2024-08-05.pdf
+  - file: 2024-11-06_RE_Project_Jucaara.eml
+  - file: 2024-11-11_pipeline_meeting.docx
+  - file: IC_memo_Project_Jucaara_2024-10-31.pdf
+  - file: 2024-11-04_pipeline_meeting.md
+  - file: 2024-12-10_RE_Project_Cleaveon.eml
+  - file: 2024-12-16_pipeline_meeting.md
+  - file: IC_memo_Project_Cleaveon_2024-12-06.pdf
+  - file: 2025-10-10_RE_Project_Drurnia.eml
+  - file: 2025-10-13_pipeline_meeting.docx
+  - file: IC_memo_Project_Drurnia_2025-09-30.pdf
+  - file: 2025-10-06_pipeline_meeting.md
+  verified: computed from world.json (generator gold, E0e)
+  answer_type: numeric
+  answer:
+    value: 7
+    unit: count
+    tolerance: 0
+  split: dev
+- id: df_hop_deals_by_later_movers
+  kind: population
+  subkind: multi_hop
+  question: Which deals were sent to us by bankers who later moved to Guvmere Lane Advisors? Name the deal and the banker.
+  why_hard: Needs banker moves (announcements or changed signatures) joined back to deals sent from their previous firm.
+  citations:
+  - file: 2024-10-14_FW_Project_Tealcoor.eml
+  - file: Staelle_Labs_teaser_2024.docx
+  - file: Staelle_Labs_teaser_2024.pdf
+  - file: 2024-10-21_pipeline_meeting.md
+  - file: 2024-11-05_RE_Project_Tealcoor.eml
+  - file: 2024-11-06_Project_Quedumeon.eml
+  - file: 2024-11-11_pipeline_meeting.docx
+  - file: 2024-11-11_RE_Project_Quedumeon.eml
+  - file: 2024-11-08_FW_Project_Pornix.eml
+  - file: Project_Pornix_teaser.pdf
+  - file: 2024-11-18_RE_Project_Pornix.eml
+  - file: 2024-12-04_RE_Project_Pornix.eml
+  verified: computed from world.json (generator gold, E0e)
+  answer_type: set
+  set:
+    items:
+    - name:
+      - Project Tealcoor
+      - Tealcoor
+      - Staelle Labs
+      attr:
+      - Isabel Bosant
+      - Izzy Bosant
+      - I. Bosant
+      - Joseph Tornury
+      - Joe Tornury
+      - J. Tornury
+    - name:
+      - Project Quedumeon
+      - Quedumeon
+      - Dandica Systems
+      attr:
+      - Joseph Tornury
+      - Joe Tornury
+      - J. Tornury
+    - name:
+      - Project Pornix
+      - Pornix
+      - Holdex Technologies
+      attr:
+      - Joseph Tornury
+      - Joe Tornury
+      - J. Tornury
+    min_recall: 1.0
+    min_precision: 0.8
+  split: dev
+- id: df_hop_movers_both_sides
+  kind: population
+  subkind: multi_hop
+  question: Which bankers sent us deals both before and after moving to a different advisory firm, and which firms did they
+    move between?
+  why_hard: Moves are visible only through announcements (half of them) or a changed email domain / signature.
+  citations:
+  - file: 2023-09-25_Project_Fendum.txt
+  - file: 2023-09-29_RE_Project_Fendum.txt
+  - file: 2023-10-02_pipeline_meeting.docx
+  - file: 2023-10-23_Project_Fendum_mgmt.ics
+  - file: 2023-11-13_RE_Project_Fendum.eml
+  - file: 2024-02-28_Project_Tarwildel.eml
+  - file: 2024-03-18_RE_Project_Tarwildel.eml
+  - file: 2024-06-24_Project_Pebriara.eml
+  - file: Project_Pebriara_teaser.docx
+  - file: 2024-07-01_pipeline_meeting.md
+  - file: 2024-07-12_Project_Quirnel.txt
+  - file: 2024-09-11_RE_Project_Quirnel.eml
+  - file: 2024-08-22_Project_Greara.txt
+  - file: Project_Greara_teaser.docx
+  - file: 2024-08-26_pipeline_meeting.md
+  - file: 2024-12-20_Project_Bebois.eml
+  - file: 2024-12-26_RE_Project_Bebois.eml
+  - file: 2024-12-30_pipeline_meeting.docx
+  - file: 2024-12-24_Project_Graen.eml
+  - file: Project_Graen_teaser.pdf
+  - file: 2025-01-30_RE_Project_Graen.txt
+  - file: 2025-02-17_Project_Skeazeavia.txt
+  - file: 2025-02-24_pipeline_meeting.md
+  - file: 2025-03-10_RE_Project_Skeazeavia.txt
+  - file: 2025-06-13_FW_Project_Stevbasum.eml
+  - file: Project_Stevbasum_teaser.docx
+  - file: 2025-06-16_pipeline_meeting.md
+  - file: 2025-06-23_RE_Project_Stevbasum.txt
+  - file: 2026-01-07_FW_Project_Cimum.eml
+  - file: 2026-01-12_pipeline_meeting.docx
+  - file: 2026-01-22_RE_Project_Cimum.eml
+  - file: Dandica_Engineering_teaser_2026.docx
+  - file: 2026-03-02_pipeline_meeting.docx
+  - file: 2026-03-12_FW_Project_Naiseon.txt
+  - file: Jusium_Supply_teaser_2026.docx
+  - file: 2026-04-03_RE_Project_Naiseon.eml
+  verified: computed from world.json (generator gold, E0e)
+  answer_type: set
+  set:
+    items:
+    - name:
+      - Kwame Cherane
+      - K. Cherane
+      attr: &id013
+      - Keane Clernell & Co.
+    - name:
+      - Hugo Thaock
+      - H. Thaock
+      attr: &id014
+      - Waove Daimith
+    - name:
+      - Gregory Clolmere
+      - Greg Clolmere
+      - G. Clolmere
+      attr: &id016
+      - Mortane Chenane
+    min_recall: 1.0
+    min_precision: 0.8
+  split: test
+- id: df_hop_merged_firm_nda
+  kind: population
+  subkind: multi_hop
+  question: Before Drosove Brasane was folded into Woisk Wilorne, which of the deals it sent us got past NDA, and what happened
+    to each?
+  why_hard: The firm stops existing mid-period; its bankers' later mail comes from the acquirer.
+  citations:
+  - file: 2024-11-11_pipeline_meeting.docx
+  - file: pipeline_export_2026-06-30.xlsx
+  - file: 2024-10-24_RE_Project_Stosbous.eml
+  - file: 2024-10-28_pipeline_meeting.docx
+  - file: 2025-02-10_pipeline_meeting.docx
+  verified: computed from world.json (generator gold, E0e)
+  answer_type: set
+  set:
+    items:
+    - name:
+      - Project Stosbous
+      - Stosbous
+      - Flaldane Medical
+      attr:
+      - pass
+    - name:
+      - Project Corus
+      - Corus
+      - Groand Industries
+      attr:
+      - pass
+    min_recall: 1.0
+    min_precision: 0.8
+  split: dev
+- id: df_hop_reshows
+  kind: population
+  subkind: multi_hop
+  question: Which companies were brought to us twice, by different bankers? For each, who sent the later version?
+  why_hard: The two shows use different project codenames; the link is the company name (notes / named teasers / CRM).
+  citations:
+  - file: 2024-05-20_pipeline_meeting.md
+  - file: 2024-05-15_Project_Drainden.txt
+  - file: IC_memo_Project_Drainden_2024-08-05.pdf
+  - file: pipeline_export_2026-06-30.xlsx
+  - file: 2024-09-02_pipeline_meeting.md
+  - file: Greex_Industries_teaser_2024.pdf
+  - file: 2024-10-21_pipeline_meeting.md
+  - file: 2024-10-14_Project_Taisus.txt
+  - file: Brunix_Labs_teaser_2024.docx
+  - file: 2025-01-06_pipeline_meeting.md
+  - file: Holdex_Services_teaser_2024.docx
+  - file: 2025-02-10_pipeline_meeting.docx
+  - file: 2025-02-07_FW_Project_Drartel.eml
+  - file: Liand_Advisors_teaser_2025.pdf
+  - file: 2025-02-24_pipeline_meeting.md
+  - file: 2025-02-17_Project_Skeazeavia.txt
+  - file: 2025-06-16_pipeline_meeting.md
+  - file: Vurnium_Supply_teaser_2025.docx
+  - file: 2025-10-13_pipeline_meeting.docx
+  - file: Jusium_Care_teaser_2025.pdf
+  - file: Jusium_Care_teaser_2025.docx
+  - file: 2025-11-03_pipeline_meeting.md
+  - file: IC_memo_Project_Waldis_2026-01-26.pdf
+  - file: 2025-11-24_pipeline_meeting.md
+  - file: Foand_Services_teaser_2025.docx
+  - file: 2026-03-30_pipeline_meeting.md
+  - file: Veent_Utility_Services_teaser_2026.pdf
+  - file: 2026-04-06_pipeline_meeting.docx
+  - file: Groand_Data_teaser_2026.pdf
+  - file: 2026-04-13_pipeline_meeting.md
+  verified: computed from world.json (generator gold, E0e)
+  answer_type: set
+  set:
+    items:
+    - name:
+      - Dandica Clinical
+      attr:
+      - Katherine Flearnery
+      - Kate Flearnery
+    - name:
+      - Greex Industries
+      attr:
+      - Nikhil Skevock
+      - N. Skevock
+    - name:
+      - Lailica Clinics
+      attr:
+      - Jennifer Quulett
+      - Jen Quulett
+      - J. Quulett
+    - name:
+      - Brunix Labs
+      attr:
+      - James Cundard
+      - Jim Cundard
+      - Jamie Cundard
+      - J. Cundard
+    - name:
+      - Holdex Services
+      attr:
+      - Farah Stesane
+      - F. Stesane
+    - name:
+      - Liand Advisors
+      attr:
+      - Arjun Zeamisk
+      - A. Zeamisk
+    - name:
+      - Gandent Services
+      attr:
+      - Gregory Clolmere
+      - Greg Clolmere
+      - G. Clolmere
+    - name:
+      - Vurnium Supply
+      attr:
+      - Isabel Bosant
+      - Izzy Bosant
+      - I. Bosant
+    - name:
+      - Jusium Care
+      attr:
+      - Anthony Nenury
+      - Tony Nenury
+      - A. Nenury
+    - name:
+      - Holdex Technologies
+      attr:
+      - Abigail Ralove
+      - Abby Ralove
+      - A. Ralove
+    - name:
+      - Foand Services
+      attr:
+      - Helena Hewick
+      - H. Hewick
+    - name:
+      - Veent Utility Services
+      attr:
+      - Hugo Zonow
+      - H. Zonow
+    - name:
+      - Groand Data
+      attr:
+      - Victoria Lumow
+      - Tori Lumow
+      - V. Lumow
+    - name:
+      - Stuent Health Systems
+      attr:
+      - Thomas Dranow
+      - Tom Dranow
+    min_recall: 1.0
+    min_precision: 0.8
+  split: dev
+- id: df_temporal_hcsvc_reasons_2024
+  kind: population
+  subkind: temporal
+  question: What reasons did we give for passing on healthcare services deals decided in 2024? List each distinct reason.
+  why_hard: Year of decision (not arrival); reasons scattered across notes, pass emails and CRM picklist values.
+  citations:
+  - file: 2024-03-18_pipeline_meeting.md
+  - file: 2024-06-17_pipeline_meeting.docx
+  - file: 2024-08-26_RE_Project_Fulel.eml
+  - file: 2024-09-02_pipeline_meeting.md
+  - file: 2024-08-16_RE_Project_Broor.eml
+  - file: 2024-08-19_pipeline_meeting.md
+  - file: 2024-10-07_pipeline_meeting.md
+  - file: 2024-12-23_RE_Project_Taisus.txt
+  - file: 2024-12-30_pipeline_meeting.docx
+  - file: 2024-12-30_RE_Project_Lelden.txt
+  - file: 2025-01-06_pipeline_meeting.md
+  verified: computed from world.json (generator gold, E0e)
+  answer_type: set
+  set:
+    items:
+    - &id002
+      - customer concentration
+      - concentration
+      - top customer
+    - &id003
+      - cyclical
+      - cyclicality
+      - cycle
+    - &id004
+      - growth
+    - &id007
+      - mandate
+      - sector fit
+      - strategy
+      - not a fit
+      - fit
+    - &id008
+      - market
+      - competitive
+      - competition
+      - headwinds
+      - commoditiz
+      - commoditis
+    - &id005
+      - regulatory
+      - reimbursement
+      - regulation
+    - &id006
+      - too small
+      - size
+      - sub-scale
+      - subscale
+      - small
+    - &id010
+      - valuation
+      - price
+      - expensive
+      - multiple
+    min_recall: 1.0
+    min_precision: 0.7
+  split: dev
+- id: df_temporal_hcsvc_reasons_2025
+  kind: population
+  subkind: temporal
+  question: What reasons did we give for passing on healthcare services deals decided in 2025? List each distinct reason.
+  why_hard: Year of decision (not arrival); reasons scattered across notes, pass emails and CRM picklist values.
+  citations:
+  - file: 2025-01-27_pipeline_meeting.md
+  - file: 2025-03-17_pipeline_meeting.md
+  - file: 2025-10-20_RE_Project_Tepruor.eml
+  - file: 2025-10-27_pipeline_meeting.md
+  - file: 2025-12-29_pipeline_meeting.docx
+  verified: computed from world.json (generator gold, E0e)
+  answer_type: set
+  set:
+    items:
+    - *id002
+    - *id003
+    - *id004
+    - &id009
+      - quality of earnings
+      - qoe
+      - add-backs
+      - addbacks
+      - earnings quality
+    - *id005
+    - *id006
+    min_recall: 1.0
+    min_precision: 0.7
+  split: test
+- id: df_temporal_hc_reasons_2024
+  kind: population
+  subkind: temporal
+  question: What reasons did we give for passing on healthcare deals decided in 2024? List each distinct reason.
+  why_hard: Year of decision (not arrival); reasons scattered across notes, pass emails and CRM picklist values.
+  citations:
+  - file: 2024-02-12_pipeline_meeting.md
+  - file: 2024-02-14_RE_Project_Feslamo.txt
+  - file: 2024-02-19_pipeline_meeting.md
+  - file: 2024-03-18_pipeline_meeting.md
+  - file: 2024-03-22_RE_Project_Goara.eml
+  - file: 2024-03-25_pipeline_meeting.md
+  - file: 2024-08-19_pipeline_meeting.md
+  - file: 2024-08-22_RE_Project_Sesius.txt
+  - file: 2024-08-26_pipeline_meeting.md
+  - file: 2024-06-17_pipeline_meeting.docx
+  - file: 2024-06-21_RE_Project_Thoara.eml
+  - file: 2024-06-24_pipeline_meeting.docx
+  - file: 2024-08-26_RE_Project_Fulel.eml
+  - file: 2024-09-02_pipeline_meeting.md
+  - file: 2024-07-29_pipeline_meeting.md
+  - file: 2024-08-05_pipeline_meeting.docx
+  - file: 2024-08-16_RE_Project_Broor.eml
+  - file: 2024-10-28_pipeline_meeting.docx
+  - file: 2024-10-07_pipeline_meeting.md
+  - file: 2024-10-15_RE_Project_Finum.txt
+  - file: 2024-10-21_pipeline_meeting.md
+  - file: 2024-12-23_RE_Project_Taisus.txt
+  - file: 2024-12-30_pipeline_meeting.docx
+  - file: 2024-10-18_RE_Project_Gartel.eml
+  - file: 2024-11-11_pipeline_meeting.docx
+  - file: 2024-11-18_RE_Project_Trurtor.eml
+  - file: 2024-12-30_RE_Project_Lelden.txt
+  - file: 2025-01-06_pipeline_meeting.md
+  verified: computed from world.json (generator gold, E0e)
+  answer_type: set
+  set:
+    items:
+    - *id002
+    - *id003
+    - *id004
+    - &id011
+      - management
+      - succession
+    - *id007
+    - *id008
+    - *id009
+    - *id005
+    - - too large
+      - too big
+      - size
+      - equity check
+      - large
+    - *id006
+    - *id010
+    min_recall: 1.0
+    min_precision: 0.7
+  split: test
+- id: df_temporal_hc_reasons_2025
+  kind: population
+  subkind: temporal
+  question: What reasons did we give for passing on healthcare deals decided in 2025? List each distinct reason.
+  why_hard: Year of decision (not arrival); reasons scattered across notes, pass emails and CRM picklist values.
+  citations:
+  - file: 2025-01-27_pipeline_meeting.md
+  - file: 2025-02-04_RE_Project_Graivkeum.txt
+  - file: 2025-05-13_RE_Project_Flaivis.eml
+  - file: 2025-05-19_pipeline_meeting.docx
+  - file: 2025-03-17_pipeline_meeting.md
+  - file: 2025-04-17_RE_Project_Prernix.eml
+  - file: 2025-05-12_pipeline_meeting.md
+  - file: 2025-04-21_RE_Project_Chemia.eml
+  - file: 2025-05-26_RE_Project_Dumpuma.eml
+  - file: 2025-06-02_pipeline_meeting.docx
+  - file: 2025-05-19_RE_Project_Tuneavara.txt
+  - file: 2025-05-19_RE_Project_Grandix.txt
+  - file: 2025-06-16_RE_Project_Graisa.txt
+  - file: 2025-06-23_pipeline_meeting.docx
+  - file: 2025-08-11_RE_Project_Praiseon.eml
+  - file: 2025-08-18_pipeline_meeting.docx
+  - file: 2025-08-25_RE_Project_Wirnum.txt
+  - file: 2025-09-01_pipeline_meeting.docx
+  - file: 2025-09-15_pipeline_meeting.md
+  - file: 2025-11-10_pipeline_meeting.md
+  - file: 2025-10-20_RE_Project_Tepruor.eml
+  - file: 2025-10-06_pipeline_meeting.md
+  - file: 2025-10-27_pipeline_meeting.md
+  - file: 2025-10-24_RE_Project_Havgesus.eml
+  - file: 2025-12-01_pipeline_meeting.docx
+  - file: 2025-11-27_RE_Project_Hundix.txt
+  - file: 2025-12-04_RE_Project_Kumelara.eml
+  - file: 2025-12-08_pipeline_meeting.md
+  - file: 2025-12-29_pipeline_meeting.docx
+  verified: computed from world.json (generator gold, E0e)
+  answer_type: set
+  set:
+    items:
+    - *id002
+    - *id003
+    - *id004
+    - *id011
+    - *id007
+    - *id008
+    - *id009
+    - *id005
+    - *id006
+    - *id010
+    min_recall: 1.0
+    min_precision: 0.7
+  split: dev
+- id: df_temporal_top_reason_2024
+  kind: population
+  subkind: temporal
+  question: What was the single most common reason we passed on deals decided in 2024?
+  why_hard: Needs every pass decision of the year with all of its (often multiple) reasons.
+  citations:
+  - file: 2024-03-11_pipeline_meeting.md
+  - file: 2024-01-11_RE_Project_Skinor.txt
+  - file: 2024-01-15_pipeline_meeting.docx
+  - file: 2024-02-19_pipeline_meeting.md
+  - file: 2024-01-22_pipeline_meeting.md
+  - file: 2024-04-29_pipeline_meeting.md
+  - file: 2024-02-26_RE_Project_Tharia.eml
+  - file: 2024-03-04_pipeline_meeting.md
+  - file: 2024-01-02_RE_Project_Vaiflalor.eml
+  - file: 2024-01-08_pipeline_meeting.md
+  - file: 2024-02-12_pipeline_meeting.md
+  - file: 2024-02-05_pipeline_meeting.docx
+  - file: 2024-01-22_RE_Project_Skirel.eml
+  - file: 2024-03-25_pipeline_meeting.md
+  - file: 2024-04-08_pipeline_meeting.md
+  - file: 2024-03-18_pipeline_meeting.md
+  - file: 2024-04-01_pipeline_meeting.docx
+  - file: 2024-02-14_RE_Project_Feslamo.txt
+  - file: 2024-03-04_RE_Project_Mipairnus.eml
+  - file: 2024-03-22_RE_Project_Goara.eml
+  - file: 2024-04-02_RE_Project_Cealtaisix.eml
+  - file: 2024-04-01_RE_Project_Kuvara.eml
+  - file: 2024-03-27_RE_Project_Zamix.eml
+  - file: 2024-04-15_RE_Project_Volix.txt
+  - file: 2024-04-22_pipeline_meeting.docx
+  - file: 2024-04-15_pipeline_meeting.docx
+  - file: 2024-04-09_RE_Project_Mailwaseon.eml
+  - file: 2024-05-20_RE_Project_Triis.eml
+  - file: 2024-04-11_RE_Project_Duranen.txt
+  - file: 2024-05-06_pipeline_meeting.docx
+  - file: 2024-06-10_pipeline_meeting.md
+  - file: 2024-05-13_pipeline_meeting.md
+  - file: 2024-05-17_RE_Project_Zorta.eml
+  - file: 2024-05-20_pipeline_meeting.md
+  - file: 2024-06-03_pipeline_meeting.md
+  - file: 2024-08-19_pipeline_meeting.md
+  - file: 2024-06-24_pipeline_meeting.docx
+  - file: 2024-08-22_RE_Project_Sesius.txt
+  - file: 2024-08-26_pipeline_meeting.md
+  - file: 2024-08-12_pipeline_meeting.docx
+  verified: computed from world.json (generator gold, E0e)
+  answer_type: set
+  set:
+    items:
+    - *id010
+    min_recall: 1.0
+    min_precision: 0.5
+  split: test
+- id: df_temporal_top_reason_2025
+  kind: population
+  subkind: temporal
+  question: What was the single most common reason we passed on deals decided in 2025?
+  why_hard: Needs every pass decision of the year with all of its (often multiple) reasons.
+  citations:
+  - file: 2025-03-14_RE_Project_Rorfineon.txt
+  - file: 2025-03-17_pipeline_meeting.md
+  - file: 2025-01-27_pipeline_meeting.md
+  - file: 2025-01-30_RE_Project_Graen.txt
+  - file: 2025-02-03_pipeline_meeting.md
+  - file: 2025-02-10_pipeline_meeting.docx
+  - file: 2025-01-06_RE_Project_Bronvortis.txt
+  - file: 2025-01-13_pipeline_meeting.docx
+  - file: 2025-02-04_RE_Project_Graivkeum.txt
+  - file: 2025-01-20_pipeline_meeting.md
+  - file: 2025-02-10_RE_Project_Farteon.eml
+  - file: 2025-02-17_pipeline_meeting.md
+  - file: 2025-01-23_RE_Project_Wivsuor.txt
+  - file: 2025-02-17_RE_Project_Thanara.eml
+  - file: 2025-02-24_pipeline_meeting.md
+  - file: 2025-03-03_pipeline_meeting.docx
+  - file: 2025-05-13_RE_Project_Flaivis.eml
+  - file: 2025-05-19_pipeline_meeting.docx
+  - file: 2025-04-21_pipeline_meeting.md
+  - file: 2025-03-21_RE_Project_Bonbolel.txt
+  - file: 2025-03-24_pipeline_meeting.docx
+  - file: 2025-03-31_pipeline_meeting.docx
+  - file: 2025-04-17_RE_Project_Prernix.eml
+  - file: 2025-05-12_pipeline_meeting.md
+  - file: 2025-04-14_pipeline_meeting.md
+  - file: 2025-04-14_RE_Project_Faira.eml
+  - file: 2025-04-21_RE_Project_Chemia.eml
+  - file: 2025-04-14_RE_Project_Gremfoo.eml
+  - file: 2025-04-28_pipeline_meeting.md
+  - file: 2025-06-09_pipeline_meeting.docx
+  - file: 2025-04-30_RE_Project_Vencarnix.eml
+  - file: 2025-05-08_RE_Project_Wildia.eml
+  - file: 2025-05-26_RE_Project_Dumpuma.eml
+  - file: 2025-06-02_pipeline_meeting.docx
+  - file: 2025-05-19_RE_Project_Tuneavara.txt
+  - file: 2025-05-19_RE_Project_Grandix.txt
+  - file: 2025-06-16_pipeline_meeting.md
+  - file: 2025-06-20_RE_Project_Chumis.eml
+  - file: 2025-06-23_pipeline_meeting.docx
+  - file: 2025-06-16_RE_Project_Graisa.txt
+  verified: computed from world.json (generator gold, E0e)
+  answer_type: set
+  set:
+    items:
+    - *id010
+    min_recall: 1.0
+    min_precision: 0.5
+  split: dev
+- id: df_sim_0_daniel_joett
+  kind: similar_named
+  subkind: disambiguation
+  question: List every deal that Daniel Joett (of Pramisk Gate Advisors) sent us.
+  why_hard: Danielle Joett is a different banker with a near-identical name; both appear under nicknames.
+  citations:
+  - file: 2024-04-30_Project_Chivor.txt
+  - file: Truldora_Health_Systems_teaser_2024.pdf
+  - file: 2024-05-06_pipeline_meeting.docx
+  - file: 2024-09-30_Project_Finum.eml
+  - file: Project_Finum_teaser.pdf
+  - file: 2024-10-07_pipeline_meeting.md
+  - file: 2024-10-15_RE_Project_Finum.txt
+  - file: Project_Kuleon_teaser.docx
+  - file: 2025-03-17_pipeline_meeting.md
+  - file: 2025-03-21_Project_Prernix.eml
+  - file: 2025-03-24_pipeline_meeting.docx
+  - file: 2025-04-17_RE_Project_Prernix.eml
+  - file: 2025-05-27_Project_Ponsolel.txt
+  - file: Jusium_Biosciences_teaser_2025.docx
+  - file: Jusium_Biosciences_teaser_2025.pdf
+  verified: computed from world.json (generator gold, E0e)
+  answer_type: set
+  set:
+    items:
+    - - Project Chivor
+      - Chivor
+      - Truldora Health Systems
+    - - Project Finum
+      - Finum
+      - Quamara Devices
+    - - Project Kuleon
+      - Kuleon
+      - Rurtora Clinics
+    - - Project Prernix
+      - Prernix
+      - Veent Bio
+    - - Project Ponsolel
+      - Ponsolel
+      - Jusium Biosciences
+    min_recall: 1.0
+    min_precision: 1.0
+  split: dev
+- id: df_sim_0_danielle_joett
+  kind: similar_named
+  subkind: disambiguation
+  question: List every deal that Danielle Joett (of Davett Pamade) sent us.
+  why_hard: Daniel Joett is a different banker with a near-identical name; both appear under nicknames.
+  citations:
+  - file: 2024-05-31_Project_Narwous.txt
+  - file: Project_Narwous_teaser.pdf
+  - file: 2024-07-04_Project_Narwous_mgmt.ics
+  - file: 2025-07-18_Project_Prewirtum.txt
+  - file: 2026-01-15_Project_Nacoix.eml
+  - file: Project_Nacoix_teaser.pdf
+  - file: 2026-01-19_pipeline_meeting.docx
+  - file: 2026-01-22_FW_Project_Roszenus.eml
+  - file: Project_Roszenus_teaser.docx
+  - file: 2026-02-02_RE_Project_Roszenus.eml
+  - file: 2026-04-02_Project_Thelquovix.txt
+  - file: Leldelle_Supply_teaser_2026.pdf
+  - file: 2026-04-06_pipeline_meeting.docx
+  - file: 2026-04-20_RE_Project_Thelquovix.eml
+  verified: computed from world.json (generator gold, E0e)
+  answer_type: set
+  set:
+    items:
+    - - Project Narwous
+      - Narwous
+      - Jirent Supply
+    - - Project Prewirtum
+      - Prewirtum
+      - Claix Engineering
+    - - Project Nacoix
+      - Nacoix
+      - Vavova Engineering
+    - - Project Roszenus
+      - Roszenus
+      - Pomion Manufacturing
+    - - Project Thelquovix
+      - Thelquovix
+      - Leldelle Supply
+    min_recall: 1.0
+    min_precision: 1.0
+  split: test
+- id: df_sim_1_christopher_deldove
+  kind: similar_named
+  subkind: disambiguation
+  question: List every deal that Christopher Deldove (of Fulury Advisors) sent us.
+  why_hard: Christine Deldove is a different banker with a near-identical name; both appear under nicknames.
+  citations:
+  - file: 2024-07-24_FW_Project_Brildix.eml
+  - file: 2024-07-29_pipeline_meeting.md
+  - file: 2024-08-12_RE_Project_Brildix.eml
+  - file: 2026-02-16_FW_Project_Stondor.eml
+  - file: 2026-02-23_pipeline_meeting.md
+  - file: 2026-03-13_RE_Project_Stondor.eml
+  verified: computed from world.json (generator gold, E0e)
+  answer_type: set
+  set:
+    items:
+    - - Project Brildix
+      - Brildix
+      - Rurtora Data
+    - - Project Stondor
+      - Stondor
+      - Stevent Cloud
+    min_recall: 1.0
+    min_precision: 1.0
+  split: test
+- id: df_sim_1_christine_deldove
+  kind: similar_named
+  subkind: disambiguation
+  question: List every deal that Christine Deldove (of Floorne Street Advisory) sent us.
+  why_hard: Christopher Deldove is a different banker with a near-identical name; both appear under nicknames.
+  citations:
+  - file: Project_Choldel_teaser.docx
+  - file: 2025-12-22_pipeline_meeting.docx
+  verified: computed from world.json (generator gold, E0e)
+  answer_type: set
+  set:
+    items:
+    - - Project Choldel
+      - Choldel
+      - Janova Brands
+    min_recall: 1.0
+    min_precision: 1.0
+  split: dev
+- id: df_sim_2_katherine_flearnery
+  kind: similar_named
+  subkind: disambiguation
+  question: List every deal that Katherine Flearnery (of Stortant Capital Advisors) sent us.
+  why_hard: Katarina Fleirnery is a different banker with a near-identical name; both appear under nicknames.
+  citations:
+  - file: 2024-05-15_Project_Drainden.txt
+  - file: 2024-05-20_pipeline_meeting.md
+  - file: 2024-05-28_RE_Project_Drainden.txt
+  - file: 2024-06-18_Project_Drainden_mgmt.ics
+  - file: IC_memo_Project_Drainden_2024-08-05.pdf
+  - file: 2024-05-21_FW_Project_Sesius.txt
+  - file: Kaindix_Bio_Services_teaser_2024.pdf
+  - file: 2024-05-27_pipeline_meeting.md
+  - file: 2024-07-01_Project_Sesius_mgmt.ics
+  - file: 2024-08-22_RE_Project_Sesius.txt
+  - file: 2024-06-04_FW_Project_Jealden.txt
+  - file: Stuent_Labs_teaser_2024.docx
+  - file: 2024-06-10_pipeline_meeting.md
+  - file: 2024-06-10_RE_Project_Jealden.txt
+  - file: 2025-01-15_FW_Project_Neasus.eml
+  - file: Project_Neasus_teaser.pdf
+  - file: 2025-07-23_Project_Praiseon.eml
+  - file: 2025-07-28_pipeline_meeting.md
+  - file: 2025-08-11_RE_Project_Praiseon.eml
+  verified: computed from world.json (generator gold, E0e)
+  answer_type: set
+  set:
+    items:
+    - - Project Drainden
+      - Drainden
+      - Dandica Clinical
+    - - Project Sesius
+      - Sesius
+      - Kaindix Bio Services
+    - - Project Jealden
+      - Jealden
+      - Stuent Labs
+    - - Project Neasus
+      - Neasus
+      - Raldora Pharma Services
+    - - Project Praiseon
+      - Praiseon
+      - Claix Research
+    min_recall: 1.0
+    min_precision: 1.0
+  split: dev
+- id: df_sim_2_katarina_fleirnery
+  kind: similar_named
+  subkind: disambiguation
+  question: List every deal that Katarina Fleirnery (of Teard Mews Advisors) sent us.
+  why_hard: Katherine Flearnery is a different banker with a near-identical name; both appear under nicknames.
+  citations:
+  - file: 2024-01-15_Project_Finor.eml
+  - file: 2024-01-25_RE_Project_Finor.eml
+  - file: 2024-12-30_Project_Graivkeum.eml
+  - file: 2025-02-04_RE_Project_Graivkeum.txt
+  verified: computed from world.json (generator gold, E0e)
+  answer_type: set
+  set:
+    items:
+    - - Project Finor
+      - Finor
+      - Brunix Labs
+    - - Project Graivkeum
+      - Graivkeum
+      - Cairium Life Sciences
+    min_recall: 1.0
+    min_precision: 1.0
+  split: test
+- id: df_sim_3_thomas_dranow
+  kind: similar_named
+  subkind: disambiguation
+  question: List every deal that Thomas Dranow (of Jevade Securities) sent us.
+  why_hard: Tomas Dranow is a different banker with a near-identical name at the same firm; both appear under nicknames.
+  citations:
+  - file: 2023-10-31_Project_Thertis.eml
+  - file: Project_Thertis_teaser.docx
+  - file: 2023-11-06_pipeline_meeting.docx
+  - file: 2023-12-18_Project_Thertis_mgmt.ics
+  - file: IC_memo_Project_Thertis_2024-02-19.docx
+  - file: 2025-07-28_Project_Jartus.txt
+  - file: Project_Jartus_teaser.docx
+  - file: 2025-08-04_pipeline_meeting.md
+  - file: 2025-10-15_FW_Project_Havgesus.txt
+  - file: Skernelle_Health_Systems_teaser_2025.pdf
+  - file: 2025-10-24_RE_Project_Havgesus.eml
+  - file: 2025-11-17_FW_Project_Deldara.eml
+  - file: Harnent_Group_teaser_2025 (1).pdf
+  - file: Harnent_Group_teaser_2025.pdf
+  - file: 2025-12-01_RE_Project_Deldara.eml
+  - file: 2026-03-02_Project_Giwonden.eml
+  - file: Zairnion_Group_teaser_2026.pdf
+  - file: 2026-03-09_pipeline_meeting.docx
+  - file: 2026-03-16_RE_Project_Giwonden.eml
+  - file: 2026-03-19_Project_Damis.txt
+  - file: Project_Damis_teaser.pdf
+  - file: 2026-05-04_Project_Damis_mgmt.ics
+  - file: 2026-04-06_Project_Rendara.txt
+  - file: 2026-04-13_pipeline_meeting.md
+  - file: 2026-04-15_RE_Project_Rendara.txt
+  verified: computed from world.json (generator gold, E0e)
+  answer_type: set
+  set:
+    items:
+    - - Project Thertis
+      - Thertis
+      - Kartara Biosciences
+    - - Project Jartus
+      - Jartus
+      - Vurnium Solutions
+    - - Project Havgesus
+      - Havgesus
+      - Skernelle Health Systems
+    - - Project Deldara
+      - Deldara
+      - Harnent Group
+    - - Project Giwonden
+      - Giwonden
+      - Zairnion Group
+    - - Project Damis
+      - Damis
+      - Nailion Research
+    - - Project Rendara
+      - Rendara
+      - Stuent Health Systems
+    min_recall: 1.0
+    min_precision: 1.0
+  split: dev
+- id: df_sim_3_tomas_dranow
+  kind: similar_named
+  subkind: disambiguation
+  question: List every deal that Tomas Dranow (of Jevade Securities) sent us.
+  why_hard: Thomas Dranow is a different banker with a near-identical name at the same firm; both appear under nicknames.
+  citations:
+  - file: 2023-10-09_FW_Project_Darnus.txt
+  - file: Foand_Group_teaser_2023.pdf
+  - file: 2023-10-16_pipeline_meeting.md
+  - file: 2023-11-09_Project_Darnus_mgmt.ics
+  - file: 2023-11-16_RE_Project_Darnus.eml
+  - file: 2024-07-18_Project_Kernum.eml
+  - file: 2024-07-22_pipeline_meeting.docx
+  - file: 2024-07-22_RE_Project_Kernum.txt
+  verified: computed from world.json (generator gold, E0e)
+  answer_type: set
+  set:
+    items:
+    - - Project Darnus
+      - Darnus
+      - Foand Group
+    - - Project Kernum
+      - Kernum
+      - Flaldane Therapy Group
+    min_recall: 1.0
+    min_precision: 1.0
+  split: test
+- id: df_all_valuation_sw
+  kind: list_all
+  subkind: completeness
+  question: List all software deals where valuation / price was one of the reasons we passed.
+  why_hard: 'Completeness: the reason is often secondary (not in the CRM picklist) and only in prose.'
+  citations:
+  - file: 2023-09-11_pipeline_meeting.docx
+  - file: 2024-01-01_pipeline_meeting.md
+  - file: 2023-11-23_RE_Project_Quanden.eml
+  - file: 2023-11-27_pipeline_meeting.md
+  - file: 2024-02-26_RE_Project_Tharia.eml
+  - file: 2024-03-04_pipeline_meeting.md
+  - file: 2024-03-25_pipeline_meeting.md
+  - file: 2024-08-21_RE_Project_Kavel.txt
+  - file: 2024-08-26_pipeline_meeting.md
+  - file: 2024-10-17_RE_Project_Delen.eml
+  - file: 2024-10-21_pipeline_meeting.md
+  - file: 2024-11-05_RE_Project_Tealcoor.eml
+  - file: 2024-11-11_pipeline_meeting.docx
+  - file: 2024-12-04_RE_Project_Pornix.eml
+  - file: 2024-12-09_pipeline_meeting.docx
+  - file: 2024-11-25_RE_Project_Queris.eml
+  - file: 2024-12-02_pipeline_meeting.md
+  - file: 2024-12-16_RE_Project_Kidondus.eml
+  - file: 2024-12-30_pipeline_meeting.docx
+  - file: 2024-12-18_RE_Project_Hivkeara.eml
+  - file: 2025-02-17_RE_Project_Thanara.eml
+  - file: 2025-02-24_pipeline_meeting.md
+  - file: 2025-10-10_RE_Project_Drurnia.eml
+  - file: 2025-10-13_pipeline_meeting.docx
+  - file: 2026-04-20_RE_Project_Charo.eml
+  - file: 2026-04-27_pipeline_meeting.md
+  - file: 2026-04-23_RE_Project_Mepreo.txt
+  - file: 2026-05-18_pipeline_meeting.docx
+  - file: 2026-06-29_pipeline_meeting.md
+  verified: computed from world.json (generator gold, E0e)
+  answer_type: set
+  set:
+    items:
+    - - Project Poara
+      - Poara
+      - Kaindix Systems
+    - - Project Clearmaum
+      - Clearmaum
+      - Janova Technologies
+    - - Project Quanden
+      - Quanden
+      - Reanium Software
+    - - Project Tharia
+      - Tharia
+      - Nalora Cloud
+    - - Project Skaum
+      - Skaum
+      - Lailica Systems
+    - - Project Kavel
+      - Kavel
+      - Greex Cloud
+    - - Project Delen
+      - Delen
+      - Jusium Cloud
+    - - Project Tealcoor
+      - Tealcoor
+      - Staelle Labs
+    - - Project Pornix
+      - Pornix
+      - Holdex Technologies
+    - - Project Queris
+      - Queris
+      - Waindara Technologies
+    - - Project Kidondus
+      - Kidondus
+      - Staelle Cloud
+    - - Project Hivkeara
+      - Hivkeara
+      - Vavova Cloud
+    - - Project Thanara
+      - Thanara
+      - Flimova Data
+    - - Project Drurnia
+      - Drurnia
+      - Leica Data
+    - - Project Charo
+      - Charo
+      - Groand Data
+    - - Project Mepreo
+      - Mepreo
+      - Groand Systems
+    - - Project Clunis
+      - Clunis
+      - Valdand Data
+    - - Project Ponara
+      - Ponara
+      - Raldora Technologies
+    min_recall: 0.9
+    min_precision: 0.8
+  split: dev
+- id: df_all_concentration_bs
+  kind: list_all
+  subkind: completeness
+  question: List all business services deals where customer concentration was one of the reasons we passed.
+  why_hard: 'Completeness: the reason is often secondary (not in the CRM picklist) and only in prose.'
+  citations:
+  - file: 2024-01-02_RE_Project_Vaiflalor.eml
+  - file: 2024-01-08_pipeline_meeting.md
+  - file: 2024-08-26_pipeline_meeting.md
+  - file: 2025-02-10_RE_Project_Farteon.eml
+  - file: 2025-02-17_pipeline_meeting.md
+  - file: 2025-01-27_pipeline_meeting.md
+  - file: 2025-03-21_RE_Project_Bonbolel.txt
+  - file: 2025-03-24_pipeline_meeting.docx
+  - file: 2025-09-15_pipeline_meeting.md
+  - file: 2025-11-05_RE_Project_Pocunia.txt
+  - file: 2025-11-10_pipeline_meeting.md
+  - file: 2026-04-13_pipeline_meeting.md
+  verified: computed from world.json (generator gold, E0e)
+  answer_type: set
+  set:
+    items:
+    - - Project Vaiflalor
+      - Vaiflalor
+      - Kartara Group
+    - - Project Drafarneon
+      - Drafarneon
+      - Pomion Services
+    - - Project Farteon
+      - Farteon
+      - Rurtora Group
+    - - Project Prelia
+      - Prelia
+      - Foand Services
+    - - Project Bonbolel
+      - Bonbolel
+      - Liand Solutions
+    - - Project Trunlasus
+      - Trunlasus
+      - Saindica Group
+    - - Project Pocunia
+      - Pocunia
+      - Harnent Services
+    - - Project Giwonden
+      - Giwonden
+      - Zairnion Group
+    min_recall: 1.0
+    min_precision: 0.8
+  split: dev
+- id: df_all_regulatory_hc
+  kind: list_all
+  subkind: completeness
+  question: List all healthcare deals where regulatory / reimbursement risk was one of the reasons we passed.
+  why_hard: 'Completeness: the reason is often secondary (not in the CRM picklist) and only in prose.'
+  citations:
+  - file: 2023-08-21_RE_Project_Zolum.txt
+  - file: 2023-08-28_pipeline_meeting.docx
+  - file: 2023-09-13_RE_Project_Quemsertus.eml
+  - file: 2023-09-18_pipeline_meeting.md
+  - file: 2024-02-14_RE_Project_Feslamo.txt
+  - file: 2024-02-19_pipeline_meeting.md
+  - file: 2024-03-22_RE_Project_Goara.eml
+  - file: 2024-03-25_pipeline_meeting.md
+  - file: 2024-06-17_pipeline_meeting.docx
+  - file: 2024-07-29_pipeline_meeting.md
+  - file: 2025-06-23_pipeline_meeting.docx
+  - file: 2025-08-25_RE_Project_Wirnum.txt
+  - file: 2025-09-01_pipeline_meeting.docx
+  - file: 2025-09-15_pipeline_meeting.md
+  - file: 2025-10-24_RE_Project_Havgesus.eml
+  - file: 2025-10-27_pipeline_meeting.md
+  - file: 2025-12-01_pipeline_meeting.docx
+  - file: 2025-12-29_pipeline_meeting.docx
+  - file: 2026-01-26_pipeline_meeting.md
+  - file: 2026-03-09_pipeline_meeting.docx
+  verified: computed from world.json (generator gold, E0e)
+  answer_type: set
+  set:
+    items:
+    - - Project Zolum
+      - Zolum
+      - Dandica Clinical
+    - - Project Quemsertus
+      - Quemsertus
+      - Valdand Biosciences
+    - - Project Feslamo
+      - Feslamo
+      - Leldelle Surgical
+    - - Project Goara
+      - Goara
+      - Caldara Life Sciences
+    - - Project Pravix
+      - Pravix
+      - Claix Health
+    - - Project Molix
+      - Molix
+      - Ceartora Pharma Services
+    - - Project Ponsolel
+      - Ponsolel
+      - Jusium Biosciences
+    - - Project Wirnum
+      - Wirnum
+      - Nalora Devices
+    - - Project Jartel
+      - Jartel
+      - Jertion Clinical Software
+    - - Project Havgesus
+      - Havgesus
+      - Skernelle Health Systems
+    - - Project Domix
+      - Domix
+      - Quolent Life Sciences
+    - - Project Wildis
+      - Wildis
+      - Tandora Health
+    - - Project Boreon
+      - Boreon
+      - Thenova Labs
+    - - Project Faineon
+      - Faineon
+      - Garnand Devices
+    min_recall: 1.0
+    min_precision: 0.8
+  split: test
+- id: df_all_qoe
+  kind: list_all
+  subkind: completeness
+  question: List all deals where quality of earnings was one of the reasons we passed.
+  why_hard: 'Completeness: the reason is often secondary (not in the CRM picklist) and only in prose.'
+  citations:
+  - file: 2023-08-28_RE_Project_Maitruso.eml
+  - file: 2023-09-11_pipeline_meeting.docx
+  - file: 2023-08-14_pipeline_meeting.md
+  - file: 2023-11-16_RE_Project_Darnus.eml
+  - file: 2023-11-20_pipeline_meeting.md
+  - file: 2024-01-22_pipeline_meeting.md
+  - file: 2024-02-26_RE_Project_Tharia.eml
+  - file: 2024-03-04_pipeline_meeting.md
+  - file: 2024-02-05_pipeline_meeting.docx
+  - file: 2024-03-18_pipeline_meeting.md
+  - file: 2024-04-02_RE_Project_Cealtaisix.eml
+  - file: 2024-04-08_pipeline_meeting.md
+  - file: 2024-06-10_pipeline_meeting.md
+  - file: 2024-09-16_pipeline_meeting.docx
+  - file: 2024-08-26_pipeline_meeting.md
+  - file: 2024-08-12_RE_Project_Brildix.eml
+  - file: 2024-08-19_pipeline_meeting.md
+  - file: 2024-11-18_pipeline_meeting.md
+  - file: 2024-10-28_pipeline_meeting.docx
+  - file: 2024-12-10_RE_Project_Cleaveon.eml
+  - file: 2024-12-16_pipeline_meeting.md
+  - file: 2024-11-05_RE_Project_Tealcoor.eml
+  - file: 2024-11-11_pipeline_meeting.docx
+  - file: 2024-12-30_pipeline_meeting.docx
+  - file: 2025-01-27_pipeline_meeting.md
+  - file: 2025-02-10_pipeline_meeting.docx
+  - file: 2025-04-21_pipeline_meeting.md
+  - file: 2025-04-17_RE_Project_Prernix.eml
+  - file: 2025-05-12_pipeline_meeting.md
+  - file: 2025-06-16_pipeline_meeting.md
+  - file: 2025-08-25_pipeline_meeting.md
+  - file: 2025-10-10_RE_Project_Drurnia.eml
+  - file: 2025-10-13_pipeline_meeting.docx
+  - file: 2025-10-20_RE_Project_Tepruor.eml
+  - file: 2025-10-27_pipeline_meeting.md
+  - file: 2026-01-15_RE_Project_Zoshiix.txt
+  - file: 2026-02-23_pipeline_meeting.md
+  - file: 2026-03-16_pipeline_meeting.md
+  - file: 2026-04-13_pipeline_meeting.md
+  - file: 2026-05-11_RE_Project_Clera.eml
+  verified: computed from world.json (generator gold, E0e)
+  answer_type: set
+  set:
+    items:
+    - - Project Maitruso
+      - Maitruso
+      - Quolent Systems
+    - - Project Praria
+      - Praria
+      - Skernelle Technologies
+    - - Project Fondo
+      - Fondo
+      - Foand Brands
+    - - Project Darnus
+      - Darnus
+      - Foand Group
+    - - Project Brildus
+      - Brildus
+      - Levent Solutions
+    - - Project Gearneon
+      - Gearneon
+      - Valdane Foods
+    - - Project Tharia
+      - Tharia
+      - Nalora Cloud
+    - - Project Wunzeix
+      - Wunzeix
+      - Flaldane Solutions
+    - - Project Velden
+      - Velden
+      - Stevent Labs
+    - - Project Cealtaisix
+      - Cealtaisix
+      - Fleldex Technologies
+    - - Project Quurtonda
+      - Quurtonda
+      - Vearova Services
+    - - Project Quirnel
+      - Quirnel
+      - Nairent Services
+    - - Project Bernia
+      - Bernia
+      - Waldand Education
+    - - Project Brildix
+      - Brildix
+      - Rurtora Data
+    - - Project Wonel
+      - Wonel
+      - Seand Components
+    - - Project Dravo
+      - Dravo
+      - Veent Research
+    - - Project Cleaveon
+      - Cleaveon
+      - Stevent Services
+    - - Project Tealcoor
+      - Tealcoor
+      - Staelle Labs
+    - - Project Penwandeon
+      - Penwandeon
+      - Stevent Bio
+    - - Project Jorneon
+      - Jorneon
+      - Stuent Education
+    - - Project Stesen
+      - Stesen
+      - Stuent Care
+    - - Project Corus
+      - Corus
+      - Groand Industries
+    - - Project Travdoa
+      - Travdoa
+      - Janova Training
+    - - Project Standis
+      - Standis
+      - Jusium Foods
+    - - Project Prernix
+      - Prernix
+      - Veent Bio
+    - - Project Puldis
+      - Puldis
+      - Kartara Advisors
+    - - Project Chefortum
+      - Chefortum
+      - Garnand Services
+    - - Project Thenzolden
+      - Thenzolden
+      - Keldium Foods
+    - - Project Drurnia
+      - Drurnia
+      - Leica Data
+    - - Project Tepruor
+      - Tepruor
+      - Nairent Medical Group
+    - - Project Rifandis
+      - Rifandis
+      - Jusium Solutions
+    - - Project Zoshiix
+      - Zoshiix
+      - Mondent Services
+    - - Project Vaclomus
+      - Vaclomus
+      - Brunix Risk Services
+    - - Project Stondor
+      - Stondor
+      - Stevent Cloud
+    - - Project Giwonden
+      - Giwonden
+      - Zairnion Group
+    - - Project Clera
+      - Clera
+      - Liand Life Sciences
+    - - Project Widrumel
+      - Widrumel
+      - Janova Clinical
+    min_recall: 0.9
+    min_precision: 0.8
+  split: dev
+- id: df_all_management_2025
+  kind: list_all
+  subkind: completeness
+  question: List all deals decided in 2025 where management concerns was one of the reasons we passed.
+  why_hard: 'Completeness: the reason is often secondary (not in the CRM picklist) and only in prose.'
+  citations:
+  - file: 2025-03-14_RE_Project_Rorfineon.txt
+  - file: 2025-03-17_pipeline_meeting.md
+  - file: 2025-05-13_RE_Project_Flaivis.eml
+  - file: 2025-05-19_pipeline_meeting.docx
+  - file: 2025-06-09_pipeline_meeting.docx
+  - file: 2025-08-18_pipeline_meeting.docx
+  - file: 2025-11-10_pipeline_meeting.md
+  verified: computed from world.json (generator gold, E0e)
+  answer_type: set
+  set:
+    items:
+    - - Project Rorfineon
+      - Rorfineon
+      - Vavova Learning
+    - - Project Flaivis
+      - Flaivis
+      - Reanium Medical Products
+    - - Project Clostivel
+      - Clostivel
+      - Brunix Services
+    - - Project Prihaimis
+      - Prihaimis
+      - Mondent Goods
+    - - Project Wetromum
+      - Wetromum
+      - Wosand Health Systems
+    min_recall: 1.0
+    min_precision: 0.8
+  split: dev
+- id: df_all_lost_strategic
+  kind: list_all
+  subkind: completeness
+  question: Which deals did we lose to a strategic buyer, and who won each?
+  why_hard: Winners are named only in pipeline notes.
+  citations:
+  - file: 2024-08-05_pipeline_meeting.docx
+  - file: 2024-09-09_pipeline_meeting.md
+  - file: 2024-11-18_pipeline_meeting.md
+  - file: 2026-02-02_pipeline_meeting.docx
+  verified: computed from world.json (generator gold, E0e)
+  answer_type: set
+  set:
+    items:
+    - name:
+      - Project Flanda
+      - Flanda
+      - Faivova Brands
+      attr:
+      - Clairtix Holdings
+    - name:
+      - Project Naiscaldix
+      - Naiscaldix
+      - Seand Supply
+      attr:
+      - Fliane Health
+    - name:
+      - Project Berweandum
+      - Berweandum
+      - Staelle Services
+      attr:
+      - Heldix Software
+    - name:
+      - Project Waldis
+      - Waldis
+      - Holdex Technologies
+      attr:
+      - Fliane Health
+    min_recall: 1.0
+    min_precision: 0.8
+  split: test
+- id: df_all_won
+  kind: list_all
+  subkind: completeness
+  question: Which deals did we win (sign) over the period, and which banker brought each one?
+  why_hard: Signed deals are recorded in notes; the CRM row may be stale.
+  citations:
+  - file: 2024-03-25_pipeline_meeting.md
+  - file: pipeline_export_2026-06-30.xlsx
+  - file: 2023-10-31_Project_Thertis.eml
+  - file: Project_Thertis_teaser.docx
+  - file: 2023-11-06_pipeline_meeting.docx
+  - file: 2023-12-18_Project_Thertis_mgmt.ics
+  - file: IC_memo_Project_Thertis_2024-02-19.docx
+  - file: 2024-02-05_pipeline_meeting.docx
+  - file: 2023-11-02_FW_Project_Nandix.txt
+  - file: Project_Nandix_teaser.pdf
+  - file: 2023-12-04_Project_Nandix_mgmt.ics
+  - file: IC_memo_Project_Nandix_2024-01-25.pdf
+  - file: 2024-04-29_pipeline_meeting.md
+  - file: 2023-12-28_Project_Prien.txt
+  - file: 2024-01-01_pipeline_meeting.md
+  - file: 2024-01-29_Project_Prien_mgmt.ics
+  - file: IC_memo_Project_Prien_2024-03-22.docx
+  - file: 2024-06-03_pipeline_meeting.md
+  - file: 2024-02-13_Project_Traisor.eml
+  - file: Rurtora_Labs_teaser_2024.pdf
+  - file: 2024-02-19_pipeline_meeting.md
+  - file: 2024-03-21_Project_Traisor_mgmt.ics
+  - file: IC_memo_Project_Traisor_2024-05-23.pdf
+  - file: 2024-10-21_pipeline_meeting.md
+  - file: 2024-06-17_Project_Thowea.eml
+  - file: Project_Thowea_teaser.pdf
+  - file: 2024-07-03_RE_Project_Thowea.eml
+  - file: 2024-08-14_Project_Thowea_mgmt.ics
+  - file: IC_memo_Project_Thowea_2024-09-27.docx
+  - file: 2025-07-07_pipeline_meeting.md
+  - file: 2025-03-24_Project_Lortum.txt
+  - file: Truldora_Infrastructure_teaser_2025.docx
+  - file: 2025-03-31_pipeline_meeting.docx
+  - file: 2025-04-28_Project_Lortum_mgmt.ics
+  - file: IC_memo_Project_Lortum_2025-06-10.docx
+  - file: 2026-02-16_pipeline_meeting.docx
+  - file: 2025-10-27_Project_Nunzoldor.eml
+  - file: Project_Nunzoldor_teaser.docx
+  - file: 2025-11-03_pipeline_meeting.md
+  - file: 2025-12-18_Project_Nunzoldor_mgmt.ics
+  verified: computed from world.json (generator gold, E0e)
+  answer_type: set
+  set:
+    items:
+    - name:
+      - Project Thertis
+      - Thertis
+      - Kartara Biosciences
+      attr:
+      - Thomas Dranow
+      - Tom Dranow
+    - name:
+      - Project Nandix
+      - Nandix
+      - Selex Risk Services
+      attr:
+      - Bruno Broress
+      - B. Broress
+      - Diego Floldane
+      - D. Floldane
+    - name:
+      - Project Prien
+      - Prien
+      - Foand Training
+      attr:
+      - Rosalind Clartery
+      - R. Clartery
+    - name:
+      - Project Traisor
+      - Traisor
+      - Rurtora Labs
+      attr:
+      - Joseph Baivcombe
+      - Joe Baivcombe
+      - J. Baivcombe
+    - name:
+      - Project Thowea
+      - Thowea
+      - Flimova Advisors
+      attr:
+      - Ingrid Druvery
+      - I. Druvery
+    - name:
+      - Project Lortum
+      - Lortum
+      - Truldora Infrastructure
+      attr:
+      - Hugo Zonow
+      - H. Zonow
+      - Pavel Juock
+      - P. Juock
+    - name:
+      - Project Nunzoldor
+      - Nunzoldor
+      - Jirent Engineering
+      attr:
+      - Joseph Meett
+      - Joe Meett
+      - J. Meett
+    - name:
+      - Project Somturtus
+      - Somturtus
+      - Zelent Components
+      attr:
+      - Joseph Meett
+      - Joe Meett
+      - J. Meett
+    - name:
+      - Project Jirtus
+      - Jirtus
+      - Woelle Infrastructure
+      attr:
+      - Matthew Newick
+      - Matt Newick
+      - M. Newick
+    - name:
+      - Project Trerix
+      - Trerix
+      - Holdex Payments
+      attr:
+      - Arjun Zeamisk
+      - A. Zeamisk
+    min_recall: 1.0
+    min_precision: 0.8
+  split: test
+- id: df_all_phone_conf
+  kind: list_all
+  subkind: completeness
+  question: Which deals came to us by phone or at a conference rather than by email, and who brought them?
+  why_hard: These deals have no banker email at all; they surface only in pipeline notes (and maybe the CRM).
+  citations:
+  - file: Project_Deskuldor_teaser.docx
+  - file: 2023-07-24_pipeline_meeting.docx
+  - file: 2023-11-13_pipeline_meeting.docx
+  - file: Project_Naiscaldix_teaser.docx
+  - file: 2024-05-13_pipeline_meeting.md
+  - file: 2024-06-20_Project_Naiscaldix_mgmt.ics
+  - file: IC_memo_Project_Naiscaldix_2024-08-20.pdf
+  - file: Project_Jorneon_teaser.pdf
+  - file: 2024-11-11_pipeline_meeting.docx
+  - file: Project_Kuleon_teaser.docx
+  - file: 2025-03-17_pipeline_meeting.md
+  - file: Project_Skovix_teaser.docx
+  - file: 2025-04-14_pipeline_meeting.md
+  - file: Cairium_Brands_teaser_2025.pdf
+  - file: 2025-05-12_pipeline_meeting.md
+  - file: 2025-09-15_pipeline_meeting.md
+  - file: Holdex_Learning_teaser_2025.pdf
+  - file: 2025-10-20_pipeline_meeting.md
+  - file: Valdand_Software_teaser_2025.docx
+  - file: 2025-11-10_pipeline_meeting.md
+  - file: Project_Domix_teaser.pdf
+  - file: 2025-11-17_pipeline_meeting.docx
+  - file: Project_Choldel_teaser.docx
+  - file: 2025-12-22_pipeline_meeting.docx
+  - file: Project_Cocloso_teaser.pdf
+  - file: 2026-01-19_pipeline_meeting.docx
+  - file: 2026-02-09_pipeline_meeting.docx
+  - file: Dandica_Engineering_teaser_2026.docx
+  - file: 2026-03-02_pipeline_meeting.docx
+  - file: Project_Namen_teaser.pdf
+  - file: 2026-04-13_pipeline_meeting.md
+  - file: 2026-05-20_Project_Namen_mgmt.ics
+  verified: computed from world.json (generator gold, E0e)
+  answer_type: set
+  set:
+    items:
+    - name:
+      - Project Deskuldor
+      - Deskuldor
+      - Seand Learning
+      attr:
+      - Rosalind Clartery
+      - R. Clartery
+    - name:
+      - Project Nevgeamus
+      - Nevgeamus
+      - Groand Goods
+      attr:
+      - Ingrid Grandith
+      - I. Grandith
+    - name:
+      - Project Naiscaldix
+      - Naiscaldix
+      - Seand Supply
+      attr:
+      - Deborah Trondery
+      - Deb Trondery
+      - D. Trondery
+      - Nikhil Skevock
+      - N. Skevock
+    - name:
+      - Project Jorneon
+      - Jorneon
+      - Stuent Education
+      attr:
+      - Charles Baswick
+      - Charlie Baswick
+      - C. Baswick
+    - name:
+      - Project Kuleon
+      - Kuleon
+      - Rurtora Clinics
+      attr:
+      - Daniel Joett
+      - Dan Joett
+    - name:
+      - Project Skovix
+      - Skovix
+      - Seand Services
+      attr:
+      - Nikhil Skevock
+      - N. Skevock
+    - name:
+      - Project Reandix
+      - Reandix
+      - Cairium Brands
+      attr:
+      - Alexander Cheasove
+      - Alex Cheasove
+      - A. Cheasove
+    - name:
+      - Project Jogama
+      - Jogama
+      - Levent Training
+      attr:
+      - Andrew Wevcombe
+      - Andy Wevcombe
+      - Drew Wevcombe
+      - A. Wevcombe
+    - name:
+      - Project Mearor
+      - Mearor
+      - Holdex Learning
+      attr:
+      - Rosalind Clartery
+      - R. Clartery
+    - name:
+      - Project Brearnis
+      - Brearnis
+      - Valdand Software
+      attr:
+      - Ingrid Druvery
+      - I. Druvery
+    - name:
+      - Project Domix
+      - Domix
+      - Quolent Life Sciences
+      attr:
+      - Amara Drulith
+      - A. Drulith
+    - name:
+      - Project Choldel
+      - Choldel
+      - Janova Brands
+      attr:
+      - Christine Deldove
+      - Chris Deldove
+    - name:
+      - Project Cocloso
+      - Cocloso
+      - Tandora Industries
+      attr:
+      - Andrew Nealade
+      - Andy Nealade
+      - Drew Nealade
+      - A. Nealade
+    - name:
+      - Project Vaclomus
+      - Vaclomus
+      - Brunix Risk Services
+      attr:
+      - Bruno Broress
+      - B. Broress
+    - name:
+      - Project Skaimum
+      - Skaimum
+      - Dandica Engineering
+      attr:
+      - Gregory Clolmere
+      - Greg Clolmere
+      - G. Clolmere
+    - name:
+      - Project Namen
+      - Namen
+      - Valdane Data
+      attr:
+      - Ingrid Druvery
+      - I. Druvery
+    min_recall: 0.9
+    min_precision: 0.8
+  split: test
+- id: df_all_reason_unrecorded
+  kind: list_all
+  subkind: completeness
+  question: For which passed deals was no reason ever recorded?
+  why_hard: 'Absence question: requires checking every document that could carry a reason.'
+  citations:
+  - file: 2024-01-08_pipeline_meeting.md
+  - file: pipeline_export_2026-06-30.xlsx
+  - file: 2024-01-08_RE_Project_Rearpanda.eml
+  - file: 2024-01-25_RE_Project_Finor.eml
+  - file: 2024-02-05_pipeline_meeting.docx
+  - file: 2024-02-12_RE_Project_Lolel.txt
+  - file: 2024-02-19_pipeline_meeting.md
+  - file: 2024-03-19_RE_Project_Quisgevara.txt
+  - file: 2024-03-25_pipeline_meeting.md
+  - file: 2024-05-10_RE_Project_Fonia.txt
+  - file: 2024-05-20_RE_Project_Reawoldor.txt
+  - file: 2024-06-10_RE_Project_Jealden.txt
+  - file: 2024-06-17_pipeline_meeting.docx
+  - file: 2024-07-22_RE_Project_Kernum.txt
+  - file: 2024-07-29_pipeline_meeting.md
+  - file: 2024-09-16_pipeline_meeting.docx
+  - file: 2024-10-16_RE_Project_Prunkesus.eml
+  - file: 2024-12-16_pipeline_meeting.md
+  - file: 2025-03-10_RE_Project_Thondus.txt
+  - file: 2025-03-17_pipeline_meeting.md
+  - file: 2025-05-12_RE_Project_Skeava.eml
+  - file: 2025-05-19_pipeline_meeting.docx
+  - file: 2025-05-21_RE_Project_Puara.txt
+  - file: 2025-06-02_pipeline_meeting.docx
+  - file: 2025-07-07_RE_Project_Pardeandia.eml
+  - file: 2025-07-14_pipeline_meeting.md
+  - file: 2025-09-01_RE_Project_Buhernis.txt
+  - file: 2025-09-15_pipeline_meeting.md
+  - file: 2026-04-15_RE_Project_Rendara.txt
+  - file: 2026-04-20_pipeline_meeting.docx
+  - file: 2026-05-15_RE_Project_Batemeon.eml
+  - file: 2026-07-06_pipeline_meeting.docx
+  verified: computed from world.json (generator gold, E0e)
+  answer_type: set
+  set:
+    items:
+    - - Project Relpuara
+      - Relpuara
+      - Nailion Group
+    - - Project Rearpanda
+      - Rearpanda
+      - Valdane Cloud
+    - - Project Finor
+      - Finor
+      - Brunix Labs
+    - - Project Lolel
+      - Lolel
+      - Valdand Field Services
+    - - Project Quisgevara
+      - Quisgevara
+      - Rurtora Health
+    - - Project Fonia
+      - Fonia
+      - Vearova Education
+    - - Project Reawoldor
+      - Reawoldor
+      - Nairent Technologies
+    - - Project Jealden
+      - Jealden
+      - Stuent Labs
+    - - Project Kernum
+      - Kernum
+      - Flaldane Therapy Group
+    - - Project Riveon
+      - Riveon
+      - Skernelle Training
+    - - Project Prunkesus
+      - Prunkesus
+      - Jusium Environmental
+    - - Project Raimor
+      - Raimor
+      - Chartex Medical
+    - - Project Thondus
+      - Thondus
+      - Zairnion Software
+    - - Project Skeava
+      - Skeava
+      - Valdand Learning
+    - - Project Puara
+      - Puara
+      - Vearova Manufacturing
+    - - Project Pardeandia
+      - Pardeandia
+      - Stuent Services
+    - - Project Buhernis
+      - Buhernis
+      - Levent Data
+    - - Project Rendara
+      - Rendara
+      - Stuent Health Systems
+    - - Project Batemeon
+      - Batemeon
+      - Veent Services
+    - - Project Worteon
+      - Worteon
+      - Fovora Services
+    min_recall: 0.9
+    min_precision: 0.5
+  split: test
+- id: df_conf_crm_sector_vs_teaser
+  kind: conflict
+  subkind: crm_vs_teaser
+  question: Which deals have a sector in the CRM export that disagrees with the sector stated in their teaser? Give the true
+    sector.
+  why_hard: Includes the planted mislabels and natural label drift (e.g. a healthcare IT deal filed as software).
+  citations:
+  - file: 2023-07-12_Project_Comhendia.txt
+  - file: Project_Comhendia_teaser.docx
+  - file: pipeline_export_2026-06-30.xlsx
+  - file: 2023-08-15_Project_Peflaen.eml
+  - file: Project_Peflaen_teaser.docx
+  - file: 2023-08-21_pipeline_meeting.docx
+  - file: 2023-10-24_Project_Brildus.eml
+  - file: Project_Brildus_teaser.pdf
+  - file: 2023-10-30_pipeline_meeting.md
+  - file: 2024-04-30_Project_Chivor.txt
+  - file: Truldora_Health_Systems_teaser_2024.pdf
+  - file: 2024-05-06_pipeline_meeting.docx
+  - file: 2024-05-02_Project_Reawoldor.eml
+  - file: Nairent_Technologies_teaser_2024.docx
+  - file: 2024-05-02_Project_Thoproen.eml
+  - file: Project_Thoproen_teaser.pdf
+  - file: Project_Thoproen_teaser.docx
+  - file: 2024-05-20_Project_Husnilen.eml
+  - file: Project_Husnilen_teaser.pdf
+  - file: 2024-05-27_pipeline_meeting.md
+  - file: 2024-07-16_FW_Project_Chosum.txt
+  - file: Project_Chosum_teaser.docx
+  - file: 2024-07-22_pipeline_meeting.docx
+  - file: 2024-08-26_FW_Project_Sirsavus.eml
+  - file: Greex_Industries_teaser_2024.pdf
+  - file: 2024-09-02_pipeline_meeting.md
+  - file: 2024-08-28_Project_Riveon.eml
+  - file: Project_Riveon_teaser.pdf
+  - file: 2025-01-15_FW_Project_Neasus.eml
+  - file: Project_Neasus_teaser.pdf
+  - file: 2025-03-31_Project_Themara.eml
+  - file: Project_Themara_teaser.docx
+  - file: 2025-05-27_Project_Graisa.eml
+  - file: Project_Graisa_teaser.docx
+  - file: 2025-11-13_Project_Pudrovis.eml
+  - file: Project_Pudrovis_teaser.pdf
+  - file: 2025-12-11_FW_Project_Cairtix.txt
+  - file: Zelent_Payments_teaser_2025.docx
+  verified: computed from world.json (generator gold, E0e)
+  answer_type: set
+  set:
+    items:
+    - name:
+      - Project Comhendia
+      - Comhendia
+      - Greex Industries
+      attr:
+      - Industrials
+      - Specialty distribution
+    - name:
+      - Project Peflaen
+      - Peflaen
+      - Zairnion Medical Group
+      attr:
+      - Healthcare
+      - HC services
+    - name:
+      - Project Brildus
+      - Brildus
+      - Levent Solutions
+      attr:
+      - Business Services
+      - Testing & inspection
+    - name:
+      - Project Chivor
+      - Chivor
+      - Truldora Health Systems
+      attr:
+      - Healthcare
+      - Healthcare IT
+    - name:
+      - Project Reawoldor
+      - Reawoldor
+      - Nairent Technologies
+      attr:
+      - Software
+      - Vertical software
+    - name:
+      - Project Thoproen
+      - Thoproen
+      - Skernelle Health
+      attr:
+      - Healthcare
+      - HC services
+    - name:
+      - Project Husnilen
+      - Husnilen
+      - Wendara Utility Services
+      attr:
+      - Infrastructure Services
+      - Environmental services
+    - name:
+      - Project Chosum
+      - Chosum
+      - Waindara Health Systems
+      attr:
+      - Healthcare
+      - Healthcare IT
+    - name:
+      - Project Sirsavus
+      - Sirsavus
+      - Greex Industries
+      attr:
+      - Industrials
+      - Specialty distribution
+    - name:
+      - Project Riveon
+      - Riveon
+      - Skernelle Training
+      attr:
+      - Education
+      - Workforce training
+    - name:
+      - Project Neasus
+      - Neasus
+      - Raldora Pharma Services
+      attr:
+      - Healthcare
+      - Pharma services
+    - name:
+      - Project Themara
+      - Themara
+      - Jirent Software
+      attr:
+      - Software
+      - Vertical software
+    - name:
+      - Project Graisa
+      - Graisa
+      - Nalora Clinical Software
+      attr:
+      - Healthcare
+      - Healthcare IT
+    - name:
+      - Project Pudrovis
+      - Pudrovis
+      - Garnand Engineering
+      attr:
+      - Industrials
+      - Industrial services
+    - name:
+      - Project Cairtix
+      - Cairtix
+      - Zelent Payments
+      attr:
+      - Financial Services
+      - Payments
+    min_recall: 1.0
+    min_precision: 0.8
+  split: test
+- id: df_conf_crm_reason_vs_notes
+  kind: conflict
+  subkind: crm_vs_notes
+  question: For which deals does the pass reason in the CRM export contradict what the pipeline notes say, and what was the
+    real reason?
+  why_hard: The later, explicit source (the notes after the decision) is the truth; the CRM picklist value is wrong.
+  citations:
+  - file: 2025-06-30_pipeline_meeting.docx
+  - file: 2024-03-04_RE_Project_Mipairnus.eml
+  - file: 2024-03-11_pipeline_meeting.md
+  - file: 2026-02-09_pipeline_meeting.docx
+  - file: 2024-03-27_RE_Project_Zamix.eml
+  - file: 2024-04-01_pipeline_meeting.docx
+  - file: 2024-02-05_pipeline_meeting.docx
+  - file: 2023-08-15_RE_Project_Sovara.eml
+  - file: 2023-08-21_pipeline_meeting.docx
+  - file: 2025-11-17_pipeline_meeting.docx
+  - file: 2024-10-17_RE_Project_Delen.eml
+  - file: 2024-10-21_pipeline_meeting.md
+  verified: computed from world.json (generator gold, E0e)
+  answer_type: set
+  set:
+    items:
+    - name:
+      - Project Stevbasum
+      - Stevbasum
+      - Liand Supply
+      attr:
+      - too small
+      - size
+      - sub-scale
+      - subscale
+      - small
+      - valuation
+      - price
+      - expensive
+      - multiple
+    - name:
+      - Project Mipairnus
+      - Mipairnus
+      - Quolent Advisors
+      attr:
+      - too large
+      - too big
+      - size
+      - equity check
+      - large
+    - name:
+      - Project Roszenus
+      - Roszenus
+      - Pomion Manufacturing
+      attr:
+      - too small
+      - size
+      - sub-scale
+      - subscale
+      - small
+    - name:
+      - Project Zamix
+      - Zamix
+      - Vurnium Industries
+      attr:
+      - cyclical
+      - cyclicality
+      - cycle
+    - name:
+      - Project Fleandis
+      - Fleandis
+      - Selex Cloud
+      attr:
+      - too large
+      - too big
+      - size
+      - equity check
+      - large
+      - mandate
+      - sector fit
+      - strategy
+      - not a fit
+      - fit
+    - name:
+      - Project Sovara
+      - Sovara
+      - Seand Group
+      attr:
+      - growth
+      - market
+      - competitive
+      - competition
+      - headwinds
+      - commoditiz
+      - commoditis
+    - name:
+      - Project Clovgearna
+      - Clovgearna
+      - Zairnion Co.
+      attr:
+      - mandate
+      - sector fit
+      - strategy
+      - not a fit
+      - fit
+      - growth
+    - name:
+      - Project Delen
+      - Delen
+      - Jusium Cloud
+      attr:
+      - valuation
+      - price
+      - expensive
+      - multiple
+    min_recall: 1.0
+    min_precision: 0.8
+  split: test
+- id: df_conf_crm_wrong_banker
+  kind: conflict
+  subkind: crm_vs_email
+  question: For which deals does the CRM export credit a different banker than the one who actually sent the deal? Who really
+    sent it?
+  why_hard: The CRM names a colleague at the right firm; only the original email / notes show the true sender.
+  citations:
+  - file: 2024-08-01_Project_Berweandum.eml
+  - file: Project_Berweandum_teaser.docx
+  - file: 2024-08-05_pipeline_meeting.docx
+  - file: IC_memo_Project_Berweandum_2024-11-04.docx
+  - file: 2024-04-03_FW_Project_Triis.eml
+  - file: Project_Triis_teaser.pdf
+  - file: 2024-04-08_pipeline_meeting.md
+  - file: 2024-05-10_Project_Triis_mgmt.ics
+  - file: 2024-05-20_RE_Project_Triis.eml
+  - file: 2023-07-24_Project_Maitruso.eml
+  - file: Project_Maitruso_teaser.docx
+  - file: 2023-07-31_pipeline_meeting.docx
+  - file: 2023-08-28_RE_Project_Maitruso.eml
+  - file: 2024-04-04_FW_Project_Duranen.eml
+  - file: Gandent_Services_teaser_2024.pdf
+  - file: 2024-04-11_RE_Project_Duranen.txt
+  - file: 2025-05-30_Project_Wuvdailara.eml
+  - file: Project_Wuvdailara_teaser.docx
+  - file: 2025-06-02_pipeline_meeting.docx
+  - file: 2025-06-05_RE_Project_Wuvdailara.txt
+  verified: computed from world.json (generator gold, E0e)
+  answer_type: set
+  set:
+    items:
+    - name:
+      - Project Berweandum
+      - Berweandum
+      - Staelle Services
+      attr:
+      - Nikhil Skevock
+      - N. Skevock
+    - name:
+      - Project Triis
+      - Triis
+      - Lailica Manufacturing
+      attr:
+      - Theodore Skertess
+      - Theo Skertess
+      - T. Skertess
+    - name:
+      - Project Maitruso
+      - Maitruso
+      - Quolent Systems
+      attr:
+      - Ingrid Druvery
+      - I. Druvery
+    - name:
+      - Project Duranen
+      - Duranen
+      - Gandent Services
+      attr:
+      - Wen Staisett
+      - W. Staisett
+    - name:
+      - Project Wuvdailara
+      - Wuvdailara
+      - Valdand Co.
+      attr:
+      - Wen Staisett
+      - W. Staisett
+    min_recall: 1.0
+    min_precision: 0.8
+  split: test
+- id: df_conf_crm_stale_hc
+  kind: conflict
+  subkind: stale_crm
+  question: Which healthcare deals are still shown as Active in the CRM export even though they were already decided? What
+    actually happened?
+  why_hard: The CRM row froze at an earlier stage; the outcome is in notes or a pass email.
+  citations:
+  - file: 2023-08-21_RE_Project_Zolum.txt
+  - file: 2023-08-28_pipeline_meeting.docx
+  - file: 2024-02-12_pipeline_meeting.md
+  - file: 2024-07-29_pipeline_meeting.md
+  - file: 2024-09-02_pipeline_meeting.md
+  - file: 2024-10-28_pipeline_meeting.docx
+  - file: 2025-10-06_pipeline_meeting.md
+  - file: 2026-06-01_pipeline_meeting.docx
+  - file: 2026-06-15_RE_Project_Learfinix.eml
+  - file: 2026-06-22_pipeline_meeting.docx
+  verified: computed from world.json (generator gold, E0e)
+  answer_type: set
+  set:
+    items:
+    - name:
+      - Project Zolum
+      - Zolum
+      - Dandica Clinical
+      attr:
+      - pass
+    - name:
+      - Project Brubroo
+      - Brubroo
+      - Quolent Health Data
+      attr:
+      - pass
+    - name:
+      - Project Chosum
+      - Chosum
+      - Waindara Health Systems
+      attr:
+      - pass
+    - name:
+      - Project Konjalus
+      - Konjalus
+      - Jirent Life Sciences
+      attr:
+      - pass
+    - name:
+      - Project Dravo
+      - Dravo
+      - Veent Research
+      attr:
+      - pass
+    - name:
+      - Project Chekenum
+      - Chekenum
+      - Pomion Labs
+      attr:
+      - pass
+    - name:
+      - Project Damis
+      - Damis
+      - Nailion Research
+      attr:
+      - pass
+    - name:
+      - Project Learfinix
+      - Learfinix
+      - Staelle Clinics
+      attr:
+      - pass
+    min_recall: 1.0
+    min_precision: 0.8
+  split: dev
+- id: df_conf_crm_stale_industrials
+  kind: conflict
+  subkind: stale_crm
+  question: Which industrials deals does the CRM export still show as Active although they had already been decided, and what
+    actually happened?
+  why_hard: The CRM row froze at an earlier stage; the outcome is in notes or a pass email.
+  citations:
+  - file: 2024-04-15_pipeline_meeting.docx
+  - file: 2024-04-09_RE_Project_Mailwaseon.eml
+  - file: 2024-08-12_pipeline_meeting.docx
+  - file: 2024-12-24_RE_Project_Dolzamum.eml
+  - file: 2024-12-30_pipeline_meeting.docx
+  - file: 2025-05-21_RE_Project_Puara.txt
+  - file: 2025-06-02_pipeline_meeting.docx
+  - file: 2026-05-25_pipeline_meeting.docx
+  verified: computed from world.json (generator gold, E0e)
+  answer_type: set
+  set:
+    items:
+    - name:
+      - Project Quano
+      - Quano
+      - Vurnium Supply
+      attr:
+      - pass
+    - name:
+      - Project Mailwaseon
+      - Mailwaseon
+      - Cairium Manufacturing
+      attr:
+      - pass
+    - name:
+      - Project Narwous
+      - Narwous
+      - Jirent Supply
+      attr:
+      - pass
+    - name:
+      - Project Dolzamum
+      - Dolzamum
+      - Flaldane Industries
+      attr:
+      - pass
+    - name:
+      - Project Puara
+      - Puara
+      - Vearova Manufacturing
+      attr:
+      - pass
+    - name:
+      - Project Somturtus
+      - Somturtus
+      - Zelent Components
+      attr:
+      - won
+    min_recall: 1.0
+    min_precision: 0.8
+  split: test
+- id: df_conf_crm_stale_software
+  kind: conflict
+  subkind: stale_crm
+  question: Which software deals does the CRM export still show as Active although they had already been decided, and what
+    actually happened?
+  why_hard: The CRM row froze at an earlier stage; the outcome is in notes or a pass email.
+  citations:
+  - file: 2024-06-03_pipeline_meeting.md
+  - file: 2024-07-22_pipeline_meeting.docx
+  - file: 2024-11-05_RE_Project_Tealcoor.eml
+  - file: 2024-11-11_pipeline_meeting.docx
+  - file: 2025-03-24_pipeline_meeting.docx
+  - file: 2025-06-20_RE_Project_Chumis.eml
+  - file: 2025-06-23_pipeline_meeting.docx
+  - file: 2026-06-29_pipeline_meeting.md
+  verified: computed from world.json (generator gold, E0e)
+  answer_type: set
+  set:
+    items:
+    - name:
+      - Project Traisor
+      - Traisor
+      - Rurtora Labs
+      attr:
+      - won
+    - name:
+      - Project Kalara
+      - Kalara
+      - Hortova Labs
+      attr:
+      - withdr
+    - name:
+      - Project Tealcoor
+      - Tealcoor
+      - Staelle Labs
+      attr:
+      - pass
+    - name:
+      - Project Tartia
+      - Tartia
+      - Faivova Cloud
+      attr:
+      - lost
+    - name:
+      - Project Chumis
+      - Chumis
+      - Veent Cloud
+      attr:
+      - pass
+    - name:
+      - Project Ponara
+      - Ponara
+      - Raldora Technologies
+      attr:
+      - pass
+    min_recall: 1.0
+    min_precision: 0.8
+  split: test
+- id: df_conf_crm_stale_business
+  kind: conflict
+  subkind: stale_crm
+  question: Which business services deals does the CRM export still show as Active although they had already been decided,
+    and what actually happened?
+  why_hard: The CRM row froze at an earlier stage; the outcome is in notes or a pass email.
+  citations:
+  - file: 2023-08-09_RE_Project_Zelis.eml
+  - file: 2023-08-14_pipeline_meeting.md
+  - file: 2023-11-13_RE_Project_Fendum.eml
+  - file: 2023-11-20_pipeline_meeting.md
+  - file: 2024-01-02_RE_Project_Vaiflalor.eml
+  - file: 2024-01-08_pipeline_meeting.md
+  - file: 2024-03-18_RE_Project_Tarwildel.eml
+  - file: 2024-03-25_pipeline_meeting.md
+  - file: 2024-12-26_RE_Project_Staldia.eml
+  - file: 2024-12-30_pipeline_meeting.docx
+  - file: 2025-03-10_RE_Project_Skeazeavia.txt
+  - file: 2025-03-17_pipeline_meeting.md
+  - file: 2025-07-07_RE_Project_Pardeandia.eml
+  - file: 2025-07-14_pipeline_meeting.md
+  - file: 2025-11-10_pipeline_meeting.md
+  verified: computed from world.json (generator gold, E0e)
+  answer_type: set
+  set:
+    items:
+    - name:
+      - Project Zelis
+      - Zelis
+      - Janova Solutions
+      attr:
+      - pass
+    - name:
+      - Project Fendum
+      - Fendum
+      - Keldium Solutions
+      attr:
+      - pass
+    - name:
+      - Project Vaiflalor
+      - Vaiflalor
+      - Kartara Group
+      attr:
+      - pass
+    - name:
+      - Project Tarwildel
+      - Tarwildel
+      - Holdex Services
+      attr:
+      - pass
+    - name:
+      - Project Staldia
+      - Staldia
+      - Raldora Group
+      attr:
+      - pass
+    - name:
+      - Project Skeazeavia
+      - Skeazeavia
+      - Gandent Services
+      attr:
+      - pass
+    - name:
+      - Project Pardeandia
+      - Pardeandia
+      - Stuent Services
+      attr:
+      - pass
+    - name:
+      - Project Hartor
+      - Hartor
+      - Brunix Group
+      attr:
+      - pass
+    min_recall: 1.0
+    min_precision: 0.8
+  split: dev
+- id: df_conf_crm_sector_hc
+  kind: conflict
+  subkind: crm_vs_teaser
+  question: Which healthcare deals are filed under a non-healthcare sector in the CRM export?
+  why_hard: The teaser shows the true (healthcare) subsector; the CRM label points elsewhere.
+  citations:
+  - file: 2023-08-15_Project_Peflaen.eml
+  - file: Project_Peflaen_teaser.docx
+  - file: 2023-08-21_pipeline_meeting.docx
+  - file: pipeline_export_2026-06-30.xlsx
+  - file: 2024-04-30_Project_Chivor.txt
+  - file: Truldora_Health_Systems_teaser_2024.pdf
+  - file: 2024-05-06_pipeline_meeting.docx
+  - file: 2024-05-02_Project_Thoproen.eml
+  - file: Project_Thoproen_teaser.pdf
+  - file: Project_Thoproen_teaser.docx
+  - file: 2024-07-16_FW_Project_Chosum.txt
+  - file: Project_Chosum_teaser.docx
+  - file: 2024-07-22_pipeline_meeting.docx
+  - file: 2025-01-15_FW_Project_Neasus.eml
+  - file: Project_Neasus_teaser.pdf
+  - file: 2025-05-27_Project_Graisa.eml
+  - file: Project_Graisa_teaser.docx
+  verified: computed from world.json (generator gold, E0e)
+  answer_type: set
+  set:
+    items:
+    - name:
+      - Project Peflaen
+      - Peflaen
+      - Zairnion Medical Group
+      attr:
+      - HC services
+      - healthcare
+      - provider
+    - name:
+      - Project Chivor
+      - Chivor
+      - Truldora Health Systems
+      attr:
+      - Healthcare IT
+      - healthcare
+      - company
+    - name:
+      - Project Thoproen
+      - Thoproen
+      - Skernelle Health
+      attr:
+      - HC services
+      - healthcare
+      - provider
+    - name:
+      - Project Chosum
+      - Chosum
+      - Waindara Health Systems
+      attr:
+      - Healthcare IT
+      - healthcare
+      - provider
+    - name:
+      - Project Neasus
+      - Neasus
+      - Raldora Pharma Services
+      attr:
+      - Pharma services
+      - healthcare
+      - developers
+    - name:
+      - Project Graisa
+      - Graisa
+      - Nalora Clinical Software
+      attr:
+      - Healthcare IT
+      - healthcare
+      - provider
+    min_recall: 1.0
+    min_precision: 0.8
+  split: dev
+- id: df_conf_crm_missing_count
+  kind: conflict
+  subkind: crm_completeness
+  question: How many of the deals we received over the period are missing from the final CRM export entirely?
+  why_hard: Requires reconciling every deal seen in mail / notes / teasers against the export.
+  citations:
+  - file: 2023-07-31_Project_Fondo.txt
+  - file: 2023-08-07_pipeline_meeting.md
+  - file: 2023-08-07_Project_Poara.txt
+  - file: 2023-08-14_pipeline_meeting.md
+  - file: 2023-08-18_Project_Driel.eml
+  - file: 2023-08-21_Project_Tharix.eml
+  - file: 2023-10-20_Project_Zevasus.txt
+  - file: 2023-10-23_pipeline_meeting.md
+  - file: 2023-10-23_Project_Fatreen.eml
+  - file: 2023-10-30_pipeline_meeting.md
+  - file: 2023-10-27_FW_Project_Gulel.eml
+  - file: 2023-11-02_FW_Project_Nandix.txt
+  - file: 2023-11-03_Project_Quanden.eml
+  - file: 2023-11-06_pipeline_meeting.docx
+  - file: 2023-11-13_pipeline_meeting.docx
+  - file: 2023-12-04_Project_Teven.eml
+  - file: 2023-12-11_pipeline_meeting.md
+  - file: 2023-12-28_Project_Rearpanda.eml
+  - file: 2024-01-15_Project_Finor.eml
+  - file: 2024-01-29_FW_Project_Velden.eml
+  - file: 2024-02-05_Project_Flomum.eml
+  - file: 2024-02-07_Project_Feslamo.eml
+  - file: 2024-02-12_pipeline_meeting.md
+  - file: 2024-02-12_Project_Vaprova.txt
+  - file: 2024-03-14_FW_Project_Quisgevara.eml
+  - file: 2024-03-28_Project_Flanda.txt
+  - file: 2024-04-29_Project_Quurtonda.txt
+  - file: 2024-05-06_pipeline_meeting.docx
+  verified: computed from world.json (generator gold, E0e)
+  answer_type: numeric
+  answer:
+    value: 64
+    unit: count
+    tolerance: 0
+  split: dev
+- id: df_hop_all_moves
+  kind: population
+  subkind: multi_hop
+  question: Which bankers changed advisory firm during the period, and which firm did each join?
+  why_hard: Half the moves are announced; the rest show only as a new signature / email domain on later mail.
+  citations:
+  - file: 2024-02-22_Project_Flevzunel.txt
+  - file: Project_Flevzunel_teaser.pdf
+  - file: 2024-02-26_pipeline_meeting.docx
+  - file: 2024-06-06_Project_Pravix.eml
+  - file: Project_Pravix_teaser.docx
+  - file: 2024-06-10_pipeline_meeting.md
+  - file: 2024-06-11_RE_Project_Pravix.txt
+  - file: 2024-08-22_Project_Greara.txt
+  - file: Project_Greara_teaser.docx
+  - file: 2024-08-26_pipeline_meeting.md
+  - file: 2024-12-02_FW_Project_Morna.eml
+  - file: Project_Morna_teaser.pdf
+  - file: 2024-12-11_RE_Project_Morna.txt
+  - file: 2025-02-17_Project_Skeazeavia.txt
+  - file: 2025-02-24_pipeline_meeting.md
+  - file: 2025-03-10_RE_Project_Skeazeavia.txt
+  - file: 2025-02-28_Project_Thondus.eml
+  - file: Project_Thondus_teaser.docx
+  - file: 2025-03-10_RE_Project_Thondus.txt
+  - file: 2025-06-13_FW_Project_Stevbasum.eml
+  - file: Project_Stevbasum_teaser.docx
+  - file: 2025-06-16_pipeline_meeting.md
+  - file: 2025-06-23_RE_Project_Stevbasum.txt
+  - file: 2025-07-07_FW_Project_Remfaix.eml
+  - file: Brunix_Solutions_teaser_2025.pdf
+  - file: 2025-08-18_RE_Project_Remfaix.eml
+  - file: 2025-07-10_Project_Tureon.eml
+  - file: 2025-07-14_pipeline_meeting.md
+  - file: 2025-07-28_RE_Project_Tureon.txt
+  - file: 2025-10-03_Project_Clurtor.txt
+  - file: Project_Clurtor_teaser.pdf
+  - file: 2025-10-24_Project_Clurtor_mgmt.ics
+  - file: 2025-11-10_Project_Clovgearna.txt
+  - file: Zairnion_Co._teaser_2025.docx
+  - file: 2025-11-17_pipeline_meeting.docx
+  - file: 2026-01-07_FW_Project_Cimum.eml
+  - file: 2026-01-12_pipeline_meeting.docx
+  - file: 2026-01-22_RE_Project_Cimum.eml
+  - file: 2026-02-23_FW_Project_Jirtus.eml
+  - file: Woelle_Infrastructure_teaser_2026.docx
+  verified: computed from world.json (generator gold, E0e)
+  answer_type: set
+  set:
+    items:
+    - name:
+      - Joseph Tornury
+      - Joe Tornury
+      - J. Tornury
+      attr: *id012
+    - name:
+      - Ivo Josow
+      - I. Josow
+      attr: *id012
+    - name:
+      - Priyanka Thenury
+      - Pri Thenury
+      - P. Thenury
+      attr: *id012
+    - name:
+      - Jennifer Caldith
+      - Jen Caldith
+      - J. Caldith
+      attr:
+      - Soane Capital
+    - name:
+      - Kwame Cherane
+      - K. Cherane
+      attr: *id013
+    - name:
+      - Deborah Thairwick
+      - Deb Thairwick
+      - D. Thairwick
+      attr:
+      - Levade Kornett
+    - name:
+      - Hugo Thaock
+      - H. Thaock
+      attr: *id014
+    - name:
+      - Matthew Newick
+      - Matt Newick
+      - M. Newick
+      attr:
+      - Davett Pamade
+    - name:
+      - Paloma Weade
+      - P. Weade
+      attr: *id014
+    - name:
+      - Timothy Quunade
+      - Tim Quunade
+      - T. Quunade
+      attr: &id015
+      - Kaard Hill Capital
+    - name:
+      - Elizabeth Quinwick
+      - Liz Quinwick
+      - Beth Quinwick
+      - E. Quinwick
+      attr:
+      - Floorne Street Advisory
+    - name:
+      - Mohammed Heanett
+      - Mo Heanett
+      - M. Heanett
+      attr: *id015
+    - name:
+      - Thomas Skuove
+      - Tom Skuove
+      - T. Skuove
+      attr: *id001
+    - name:
+      - Gregory Clolmere
+      - Greg Clolmere
+      - G. Clolmere
+      attr: *id016
+    min_recall: 1.0
+    min_precision: 0.8
+  split: test
+- id: df_rank_top_competitor
+  kind: population
+  subkind: ranking
+  question: Which competing private equity firm did we run into most often on deals where we submitted an IOI?
+  why_hard: Competitors are named only in IC memos and notes, and only for some deals.
+  citations:
+  - file: IC_memo_Project_Stovo_2023-11-08.pdf
+  - file: 2023-11-27_pipeline_meeting.md
+  - file: IC_memo_Project_Clearmaum_2023-12-04.docx
+  - file: 2024-01-01_pipeline_meeting.md
+  - file: IC_memo_Project_Thertis_2024-02-19.docx
+  - file: IC_memo_Project_Cholel_2024-02-02.docx
+  - file: 2024-02-12_pipeline_meeting.md
+  - file: IC_memo_Project_Nandix_2024-01-25.pdf
+  - file: 2024-02-19_pipeline_meeting.md
+  - file: IC_memo_Project_Vollivara_2024-02-23.pdf
+  - file: 2024-03-18_pipeline_meeting.md
+  - file: IC_memo_Project_Prien_2024-03-22.docx
+  - file: IC_memo_Project_Traisor_2024-05-23.pdf
+  - file: IC_memo_Project_Drainden_2024-08-05.pdf
+  - file: IC_memo_Project_Thowea_2024-09-27.docx
+  - file: 2024-09-30_pipeline_meeting.docx
+  - file: IC_memo_Project_Berweandum_2024-11-04.docx
+  - file: 2024-11-18_pipeline_meeting.md
+  - file: IC_memo_Project_Cleaveon_2024-12-06.pdf
+  - file: IC_memo_Project_Laleon_2025-03-07.pdf
+  - file: 2025-04-07_pipeline_meeting.md
+  - file: IC_memo_Project_Tartia_2025-02-17.docx
+  - file: 2025-03-24_pipeline_meeting.docx
+  - file: IC_memo_Project_Mavix_2025-03-06.pdf
+  - file: IC_memo_Project_Laquornix_2025-05-20.docx
+  - file: 2025-06-09_pipeline_meeting.docx
+  - file: IC_memo_Project_Lortum_2025-06-10.docx
+  - file: IC_memo_Project_Flornis_2025-06-30.docx
+  - file: 2025-07-28_pipeline_meeting.md
+  - file: 2025-06-16_pipeline_meeting.md
+  - file: IC_memo_Project_Trasleldus_2025-09-25.docx
+  - file: 2025-11-03_pipeline_meeting.md
+  - file: IC_memo_Project_Trimo_2026-01-30.docx
+  - file: 2026-02-09_pipeline_meeting.docx
+  - file: IC_memo_Project_Nunzoldor_2026-01-30.docx
+  - file: IC_memo_Project_Waldis_2026-01-26.pdf
+  - file: 2026-02-02_pipeline_meeting.docx
+  - file: IC_memo_Project_Somturtus_2026-05-11.pdf
+  - file: 2026-05-18_pipeline_meeting.docx
+  - file: IC_memo_Project_Jirtus_2026-05-28.docx
+  verified: computed from world.json (generator gold, E0e)
+  answer_type: set
+  set:
+    items:
+    - - Drarnex Capital
+    min_recall: 1.0
+    min_precision: 0.5
+  split: test
+- id: df_temporal_valuation_count_2024
+  kind: population
+  subkind: temporal
+  question: How many deals did we pass on in 2024 with valuation / price as one of the reasons?
+  why_hard: Year of decision; valuation is often a secondary reason given only in prose.
+  citations:
+  - file: 2024-02-19_pipeline_meeting.md
+  - file: 2024-04-29_pipeline_meeting.md
+  - file: 2024-02-26_RE_Project_Tharia.eml
+  - file: 2024-03-04_pipeline_meeting.md
+  - file: 2024-03-25_pipeline_meeting.md
+  - file: 2024-02-12_pipeline_meeting.md
+  - file: 2024-04-01_pipeline_meeting.docx
+  - file: 2024-05-20_RE_Project_Triis.eml
+  - file: 2024-08-19_pipeline_meeting.md
+  - file: 2024-06-03_pipeline_meeting.md
+  - file: 2024-08-22_RE_Project_Sesius.txt
+  - file: 2024-08-26_pipeline_meeting.md
+  - file: 2024-07-22_pipeline_meeting.docx
+  - file: 2024-06-17_pipeline_meeting.docx
+  - file: 2024-08-26_RE_Project_Fulel.eml
+  - file: 2024-09-02_pipeline_meeting.md
+  - file: 2024-07-29_pipeline_meeting.md
+  - file: 2024-11-06_RE_Project_Jucaara.eml
+  - file: 2024-11-11_pipeline_meeting.docx
+  - file: 2024-08-21_RE_Project_Kavel.txt
+  - file: 2024-09-16_pipeline_meeting.docx
+  - file: 2024-09-13_RE_Project_Climel.eml
+  - file: 2024-10-17_RE_Project_Delen.eml
+  - file: 2024-10-21_pipeline_meeting.md
+  - file: 2024-10-28_pipeline_meeting.docx
+  - file: 2024-11-05_RE_Project_Tealcoor.eml
+  - file: 2024-12-23_RE_Project_Taisus.txt
+  - file: 2024-12-30_pipeline_meeting.docx
+  - file: 2024-10-18_RE_Project_Gartel.eml
+  - file: 2024-12-04_RE_Project_Pornix.eml
+  - file: 2024-12-09_pipeline_meeting.docx
+  - file: 2024-11-25_RE_Project_Queris.eml
+  - file: 2024-12-02_pipeline_meeting.md
+  - file: 2024-12-16_RE_Project_Kidondus.eml
+  - file: 2024-12-12_RE_Project_Bruldara.eml
+  - file: 2024-12-16_pipeline_meeting.md
+  - file: 2024-12-18_RE_Project_Hivkeara.eml
+  - file: 2024-12-26_RE_Project_Staldia.eml
+  - file: 2024-12-30_RE_Project_Lelden.txt
+  - file: 2025-01-06_pipeline_meeting.md
+  verified: computed from world.json (generator gold, E0e)
+  answer_type: numeric
+  answer:
+    value: 33
+    unit: count
+    tolerance: 0
+  split: test
+- id: df_temporal_valuation_count_2025
+  kind: population
+  subkind: temporal
+  question: How many deals did we pass on in 2025 with valuation / price as one of the reasons?
+  why_hard: Year of decision; valuation is often a secondary reason given only in prose.
+  citations:
+  - file: 2025-02-10_pipeline_meeting.docx
+  - file: 2025-01-27_pipeline_meeting.md
+  - file: 2025-02-17_RE_Project_Thanara.eml
+  - file: 2025-02-24_pipeline_meeting.md
+  - file: 2025-05-13_RE_Project_Flaivis.eml
+  - file: 2025-05-19_pipeline_meeting.docx
+  - file: 2025-05-19_RE_Project_Tuneavara.txt
+  - file: 2025-06-02_pipeline_meeting.docx
+  - file: 2025-06-16_RE_Project_Graisa.txt
+  - file: 2025-06-23_pipeline_meeting.docx
+  - file: 2025-06-16_pipeline_meeting.md
+  - file: 2025-06-30_pipeline_meeting.docx
+  - file: 2025-10-10_RE_Project_Drurnia.eml
+  - file: 2025-10-13_pipeline_meeting.docx
+  - file: 2025-09-15_pipeline_meeting.md
+  - file: 2025-11-10_pipeline_meeting.md
+  - file: 2025-10-28_RE_Project_Tondix.eml
+  - file: 2025-11-03_pipeline_meeting.md
+  - file: 2025-12-08_pipeline_meeting.md
+  - file: 2025-12-01_pipeline_meeting.docx
+  - file: 2025-11-27_RE_Project_Hundix.txt
+  - file: 2025-12-22_pipeline_meeting.docx
+  verified: computed from world.json (generator gold, E0e)
+  answer_type: numeric
+  answer:
+    value: 21
+    unit: count
+    tolerance: 0
+  split: dev
+- id: df_hop_renamed_firm_nda_F19
+  kind: population
+  subkind: multi_hop
+  question: Which deals from Quurnorne & Co. (formerly Quurnorne Chevane Advisors) got past NDA, and which banker sent each?
+  why_hard: Old and new firm names and email domains both occur.
+  citations:
+  - file: 2025-03-17_pipeline_meeting.md
+  - file: 2025-03-03_Project_Greandia.txt
+  - file: Project_Greandia_teaser.docx
+  - file: 2026-04-20_pipeline_meeting.docx
+  - file: 2026-04-03_Project_Clera.txt
+  - file: Project_Clera_teaser.pdf
+  - file: 2026-04-06_pipeline_meeting.docx
+  - file: 2026-05-11_RE_Project_Clera.eml
+  verified: computed from world.json (generator gold, E0e)
+  answer_type: set
+  set:
+    items:
+    - name:
+      - Project Greandia
+      - Greandia
+      - Staelle Solutions
+      attr:
+      - Priyanka Bortith
+      - Pri Bortith
+      - P. Bortith
+    - name:
+      - Project Clera
+      - Clera
+      - Liand Life Sciences
+      attr:
+      - Paloma Jenett
+      - P. Jenett
+    min_recall: 1.0
+    min_precision: 0.8
+  split: test

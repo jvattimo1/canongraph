@@ -1,0 +1,258 @@
+[
+ {
+  "doc": "corvid_overview.md",
+  "rel": "uses",
+  "from": "Corvid Health",
+  "to": "Snowflake",
+  "sentence": "The company runs its data warehouse on Snowflake.",
+  "via_reference": true
+ },
+ {
+  "doc": "corvid_overview.md",
+  "rel": "uses",
+  "from": "Corvid Health",
+  "to": "PostgreSQL",
+  "sentence": "Its claims engine is backed by PostgreSQL.",
+  "via_reference": true
+ },
+ {
+  "doc": "corvid_overview.md",
+  "rel": "works_at",
+  "from": "Elena Vasquez",
+  "to": "Corvid Health",
+  "sentence": "Ms. Elena Vasquez founded Corvid Health in 2014 and serves as its chief executive.",
+  "via_reference": false
+ },
+ {
+  "doc": "corvid_overview.md",
+  "rel": "works_at",
+  "from": "David Oyelaran",
+  "to": "Corvid Health",
+  "sentence": "Mr. David Oyelaran joined the company as CFO in 2021.",
+  "via_reference": true
+ },
+ {
+  "doc": "corvid_overview.md",
+  "rel": "works_at",
+  "from": "Priya Raman",
+  "to": "Corvid Health",
+  "sentence": "Ms. Priya Raman is its CTO.",
+  "via_reference": true
+ },
+ {
+  "doc": "corvid_overview.md",
+  "rel": "works_at",
+  "from": "Marcus Lind",
+  "to": "Corvid Health",
+  "sentence": "Mr. Marcus Lind leads the data team at the company.",
+  "via_reference": true
+ },
+ {
+  "doc": "corvid_overview.md",
+  "rel": "competes_with",
+  "from": "Corvid Health",
+  "to": "ClaimRiver",
+  "sentence": "Corvid Health competes most directly with ClaimRiver and Meditrack.",
+  "via_reference": false
+ },
+ {
+  "doc": "corvid_overview.md",
+  "rel": "competes_with",
+  "from": "Corvid Health",
+  "to": "Meditrack",
+  "sentence": "Corvid Health competes most directly with ClaimRiver and Meditrack.",
+  "via_reference": false
+ },
+ {
+  "doc": "corvid_overview.md",
+  "rel": "uses",
+  "from": "Meditrack",
+  "to": "Microsoft Azure",
+  "sentence": "It runs entirely on Microsoft Azure.",
+  "via_reference": true
+ },
+ {
+  "doc": "deal_process.md",
+  "rel": "works_at",
+  "from": "Sandra Cho",
+  "to": "Halcyon Ridge Partners",
+  "sentence": "Sandra Cho, a partner at Halcyon Ridge Partners, leads the deal team.",
+  "via_reference": false
+ },
+ {
+  "doc": "deal_process.md",
+  "rel": "works_at",
+  "from": "Tomas Berg",
+  "to": "Halcyon Ridge Partners",
+  "sentence": "Tomas Berg works alongside her as a vice president at the firm.",
+  "via_reference": true
+ },
+ {
+  "doc": "deal_process.md",
+  "rel": "advises",
+  "from": "Tallis Advisory",
+  "to": "Halcyon Ridge Partners",
+  "sentence": "Tallis Advisory advises Halcyon Ridge Partners on the transaction.",
+  "via_reference": false
+ },
+ {
+  "doc": "deal_process.md",
+  "rel": "works_at",
+  "from": "James Whitfield",
+  "to": "Tallis Advisory",
+  "sentence": "James Whitfield is a managing director at the boutique.",
+  "via_reference": true
+ },
+ {
+  "doc": "deal_process.md",
+  "rel": "advises",
+  "from": "Baird & Lowell",
+  "to": "Corvid Health",
+  "sentence": "Corvid Health has engaged Baird & Lowell as legal counsel.",
+  "via_reference": false
+ },
+ {
+  "doc": "deal_process.md",
+  "rel": "advises",
+  "from": "Kinsman Group",
+  "to": "Halcyon Ridge Partners",
+  "sentence": "Kinsman Group was hired by the sponsor to perform the quality of earnings review.",
+  "via_reference": true
+ },
+ {
+  "doc": "deal_process.md",
+  "rel": "advises",
+  "from": "Pell Harbor Securities",
+  "to": "Northgate Capital",
+  "sentence": "Northgate Capital, another bidder, has retained Pell Harbor Securities.",
+  "via_reference": false
+ },
+ {
+  "doc": "deal_process.md",
+  "rel": "works_at",
+  "from": "Lena Moss",
+  "to": "Northgate Capital",
+  "sentence": "Its operating partner, Lena Moss, previously ran a medical billing company.",
+  "via_reference": true
+ },
+ {
+  "doc": "deal_process.md",
+  "rel": "competes_with",
+  "from": "Northgate Capital",
+  "to": "Halcyon Ridge Partners",
+  "sentence": "Northgate Capital has competed with Halcyon Ridge Partners in two prior healthcare software auctions.",
+  "via_reference": false
+ },
+ {
+  "doc": "tech_dd.md",
+  "rel": "uses",
+  "from": "Corvid Health",
+  "to": "AWS",
+  "sentence": "Corvid Health hosts its claims platform on AWS.",
+  "via_reference": false
+ },
+ {
+  "doc": "tech_dd.md",
+  "rel": "uses",
+  "from": "Corvid Health",
+  "to": "dbt",
+  "sentence": "The company also uses dbt for data transformations.",
+  "via_reference": true
+ },
+ {
+  "doc": "tech_dd.md",
+  "rel": "works_at",
+  "from": "Priya Raman",
+  "to": "Corvid Health",
+  "sentence": "She has run engineering at Corvid Health since 2019.",
+  "via_reference": true
+ },
+ {
+  "doc": "tech_dd.md",
+  "rel": "works_at",
+  "from": "Aisha Noor",
+  "to": "Brightwave Consulting",
+  "sentence": "Aisha Noor is a contractor employed by Brightwave Consulting.",
+  "via_reference": false
+ },
+ {
+  "doc": "tech_dd.md",
+  "rel": "uses",
+  "from": "Corvid Health",
+  "to": "Okta",
+  "sentence": "Corvid Health relies on Okta for single sign-on.",
+  "via_reference": false
+ },
+ {
+  "doc": "tech_dd.md",
+  "rel": "uses",
+  "from": "Corvid Health",
+  "to": "CrowdStrike",
+  "sentence": "It also depends on CrowdStrike for endpoint protection.",
+  "via_reference": true
+ },
+ {
+  "doc": "expert_call_notes.txt",
+  "rel": "works_at",
+  "from": "Rachel Imbert",
+  "to": "St. Aldric Health System",
+  "sentence": "Ms. Rachel Imbert is VP of Revenue Cycle at St. Aldric Health System.",
+  "via_reference": false
+ },
+ {
+  "doc": "expert_call_notes.txt",
+  "rel": "uses",
+  "from": "St. Aldric Health System",
+  "to": "Epic",
+  "sentence": "St. Aldric Health System runs Epic as its EHR.",
+  "via_reference": false
+ },
+ {
+  "doc": "expert_call_notes.txt",
+  "rel": "competes_with",
+  "from": "Corvid Health",
+  "to": "ClaimRiver",
+  "sentence": "She said Corvid Health competes with ClaimRiver on every renewal.",
+  "via_reference": false
+ },
+ {
+  "doc": "expert_call_notes.txt",
+  "rel": "uses",
+  "from": "ClaimRiver",
+  "to": "Google Cloud",
+  "sentence": "According to her, ClaimRiver recently moved its platform to Google Cloud.",
+  "via_reference": false
+ },
+ {
+  "doc": "expert_call_notes.txt",
+  "rel": "works_at",
+  "from": "Harlan Voss",
+  "to": "Wexford Medical Center",
+  "sentence": "Mr. Harlan Voss, director of patient financial services at Wexford Medical Center, joined the second call.",
+  "via_reference": false
+ },
+ {
+  "doc": "expert_call_notes.txt",
+  "rel": "uses",
+  "from": "Wexford Medical Center",
+  "to": "Cerner",
+  "sentence": "The hospital runs its patient billing on Cerner.",
+  "via_reference": true
+ },
+ {
+  "doc": "expert_call_notes.txt",
+  "rel": "competes_with",
+  "from": "Meditrack",
+  "to": "Corvid Health",
+  "sentence": "It competes with Corvid Health on price.",
+  "via_reference": true
+ },
+ {
+  "doc": "expert_call_notes.txt",
+  "rel": "works_at",
+  "from": "Owen Pratt",
+  "to": "Meditrack",
+  "sentence": "Its CEO, Owen Pratt, visited Wexford Medical Center in June to pitch a pilot.",
+  "via_reference": true
+ }
+]

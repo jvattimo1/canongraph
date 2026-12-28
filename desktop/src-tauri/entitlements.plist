@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!--
+  Hardened-runtime entitlements for a Developer ID build (desktop/build.sh, CG_SIGN_IDENTITY).
+  Applied to the app, the frozen engine (cg-sidecar), cg-ocr and llama-server. Not sandboxed.
+  Was deliberately empty until calls2b (live recording) added the two below. Measured 2026-09-27 with the hardened runtime ON (ad-hoc, which additionally
+  needed disable-library-validation only because an ad-hoc signature has no Team ID): the frozen
+  engine passed desktop/smoke_frozen.py (GLiNER2 + reranker on onnxruntime, OCR via cg-ocr) and
+  llama-server generated on Metal. No JIT, no unsigned executable memory, no DYLD_ variables are
+  used; with a Developer ID every nested library is signed by the same team in build.sh step 3a,
+  so library validation holds without an exception.
+-->
+<plist version="1.0">
+<dict>
+  <!-- calls2b: under the hardened runtime (Developer ID builds) the microphone and the calendar
+       are refused without these, whatever TCC says. System audio (process taps) needs no
+       entitlement, only the NSAudioCaptureUsageDescription purpose string. -->
+  <key>com.apple.security.device.audio-input</key>
+  <true/>
+  <key>com.apple.security.personal-information.calendars</key>
+  <true/>
+</dict>
+</plist>

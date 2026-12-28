@@ -1,0 +1,5 @@
+{
+  "_comment": "The anonymous 'app opened' count (src/usage.rs, include_str!). While api_key is the placeholder, this build sends nothing, ever. The project key is write-only and public by design.",
+  "host": "https://us.i.posthog.com",
+  "api_key": "__POSTHOG_PROJECT_API_KEY__"
+}

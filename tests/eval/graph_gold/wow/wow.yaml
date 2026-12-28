@@ -1,0 +1,652 @@
+id: wow
+file: '*'
+doc_type: synthetic_corpus
+scope: full
+subject: Tern Ocean Analytics
+entities:
+- name: Tern Ocean Analytics
+  type: organization
+  aliases:
+  - Tern Ocean Analytics Limited
+  - Tern Ocean
+  - TernOcean
+  - TERN OCEAN
+- name: Tern Ocean Holdings Ltd
+  type: organization
+  aliases:
+  - Tern Ocean Holdings
+- name: Harbourline Capital
+  type: organization
+  aliases: []
+- name: Grayfield Advisory
+  type: organization
+  aliases: []
+- name: Harrowgate Shipping
+  type: organization
+  aliases:
+  - Harrowgate Shipping Limited
+- name: Mistral Tankers AS
+  type: organization
+  aliases:
+  - Mistral Tankers
+- name: Kowloon Bay Logistics
+  type: organization
+  aliases: []
+- name: Atlantic Reefer Lines
+  type: organization
+  aliases: []
+- name: Baltic Ferries Group
+  type: organization
+  aliases: []
+- name: Coral Sea Marine Insurance
+  type: organization
+  aliases: []
+- name: Nordvik Offshore
+  type: organization
+  aliases: []
+- name: Port of Valletta Authority
+  type: organization
+  aliases: []
+- name: Sundaland Bunkering Pte Ltd
+  type: organization
+  aliases:
+  - Sundaland Bunkering
+- name: Meridian Freight
+  type: organization
+  aliases: []
+- name: Lysander Marine Insurance
+  type: organization
+  aliases: []
+- name: Seaquell Systems
+  type: organization
+  aliases:
+  - Seaquell
+- name: OrbitMarine
+  type: organization
+  aliases:
+  - Orbit Marine
+- name: Tidecrest Data
+  type: organization
+  aliases: []
+- name: Brightwake
+  type: organization
+  aliases: []
+- name: Oceanfeed AIS
+  type: organization
+  aliases: []
+- name: Atlassian
+  type: organization
+  aliases: []
+- name: CNCF
+  type: organization
+  aliases: []
+- name: Dana Whitfield
+  type: person
+  aliases: []
+- name: Marcus Oyelaran
+  type: person
+  aliases: []
+- name: Elif Sandoval
+  type: person
+  aliases: []
+- name: Henrik Lund
+  type: person
+  aliases: []
+- name: Priya Raman
+  type: person
+  aliases: []
+- name: Rachel Osei
+  type: person
+  aliases: []
+- name: Oliver Pike
+  type: person
+  aliases: []
+- name: Sana Qureshi
+  type: person
+  aliases: []
+- name: Ben Achterberg
+  type: person
+  aliases: []
+- name: VesselWatch
+  type: product
+  aliases: []
+- name: PortPulse
+  type: product
+  aliases: []
+- name: SanctionScreen
+  type: product
+  aliases: []
+- name: SeaquellTrack
+  type: product
+  aliases: []
+- name: OrbitView
+  type: product
+  aliases: []
+- name: WaveAIS
+  type: product
+  aliases: []
+- name: Brightwake Risk
+  type: product
+  aliases: []
+- name: AWS
+  type: technology
+  aliases:
+  - Amazon Web Services
+  - Amazon Web Services (AWS)
+- name: PostgreSQL
+  type: technology
+  aliases: []
+- name: Apache Kafka
+  type: technology
+  aliases:
+  - Kafka
+- name: Snowflake
+  type: technology
+  aliases: []
+- name: Python
+  type: technology
+  aliases: []
+- name: Go
+  type: technology
+  aliases: []
+- name: React
+  type: technology
+  aliases: []
+- name: Terraform
+  type: technology
+  aliases: []
+- name: Datadog
+  type: technology
+  aliases: []
+- name: Kubernetes
+  type: technology
+  aliases: []
+- name: Salesforce
+  type: technology
+  aliases: []
+- name: Zendesk
+  type: technology
+  aliases: []
+- name: Jira
+  type: technology
+  aliases: []
+- name: United Kingdom
+  type: place
+  aliases: []
+- name: Norway
+  type: place
+  aliases: []
+- name: Hong Kong
+  type: place
+  aliases: []
+- name: Denmark
+  type: place
+  aliases: []
+- name: Sweden
+  type: place
+  aliases: []
+- name: Singapore
+  type: place
+  aliases: []
+- name: Malta
+  type: place
+  aliases: []
+- name: Greece
+  type: place
+  aliases: []
+- name: United States
+  type: place
+  aliases: []
+- name: Southampton
+  type: place
+  aliases: []
+- name: Oslo
+  type: place
+  aliases: []
+- name: HGS VesselWatch Renewal
+  type: opportunity
+  aliases: []
+- name: Mistral Fleet Expansion
+  type: opportunity
+  aliases: []
+- name: Kowloon Port Analytics
+  type: opportunity
+  aliases: []
+- name: ARL Sanctions Upgrade
+  type: opportunity
+  aliases: []
+- name: Baltic Ferries Pilot
+  type: opportunity
+  aliases: []
+- name: Coral Sea Risk Feed
+  type: opportunity
+  aliases: []
+- name: Nordvik Offshore Monitoring
+  type: opportunity
+  aliases: []
+- name: Valletta Port Data
+  type: opportunity
+  aliases: []
+- name: Sundaland Compliance
+  type: opportunity
+  aliases: []
+- name: Meridian Freight Tracking
+  type: opportunity
+  aliases: []
+- name: Platform Unification
+  type: project
+  aliases:
+  - Platform Unification project
+- name: Project Albatross
+  type: project
+  aliases: []
+- name: ARR
+  type: metric
+  aliases: []
+- name: Net revenue retention
+  type: metric
+  aliases: []
+- name: Gross margin
+  type: metric
+  aliases: []
+- name: Logo churn
+  type: metric
+  aliases: []
+- name: Engineering headcount
+  type: metric
+  aliases: []
+- name: Kestrel Bulk Carriers
+  type: organization
+  aliases: []
+acceptable:
+- Project Albatross
+- Platform Unification
+not_nodes:
+- Board
+- the Company
+- Supplier
+- Customer
+- Pipeline
+- Competitors
+- CEO
+- CFO
+- CTO
+- Q3
+- FY27 budget
+- Product
+- Live
+- Beta
+- High
+- Low
+- Medium
+- Subscription
+- Shipowner
+- Closed Won
+- Negotiation
+relations:
+- from: Dana Whitfield
+  rel: works_at
+  to: Tern Ocean Analytics
+- from: Marcus Oyelaran
+  rel: works_at
+  to: Tern Ocean Analytics
+- from: Elif Sandoval
+  rel: works_at
+  to: Tern Ocean Analytics
+- from: Priya Raman
+  rel: works_at
+  to: Harbourline Capital
+- from: Rachel Osei
+  rel: works_at
+  to: Grayfield Advisory
+- from: Henrik Lund
+  rel:
+  - works_at
+  - member_of
+  to: Tern Ocean Analytics
+- from: Oliver Pike
+  rel: works_at
+  to: Tern Ocean Analytics
+- from: Sana Qureshi
+  rel: works_at
+  to: Tern Ocean Analytics
+- from: Ben Achterberg
+  rel: works_at
+  to: Tern Ocean Analytics
+- from: Seaquell Systems
+  rel:
+  - competitor_of
+  - competes_with
+  to: Tern Ocean Analytics
+- from: OrbitMarine
+  rel:
+  - competitor_of
+  - competes_with
+  to: Tern Ocean Analytics
+- from: Tidecrest Data
+  rel:
+  - competitor_of
+  - competes_with
+  to: Tern Ocean Analytics
+- from: Brightwake
+  rel:
+  - competitor_of
+  - competes_with
+  to: Tern Ocean Analytics
+- from: Harrowgate Shipping
+  rel: customer_of
+  to: Tern Ocean Analytics
+- from: Atlantic Reefer Lines
+  rel: customer_of
+  to: Tern Ocean Analytics
+- from: Sundaland Bunkering Pte Ltd
+  rel: customer_of
+  to: Tern Ocean Analytics
+- from: Lysander Marine Insurance
+  rel: customer_of
+  to: Tern Ocean Analytics
+- from: Oceanfeed AIS
+  rel: supplier_of
+  to: Tern Ocean Analytics
+- from: Tern Ocean Analytics
+  rel: part_of
+  to: Tern Ocean Holdings Ltd
+- from: Harbourline Capital
+  rel: investor_in
+  to: Tern Ocean Holdings Ltd
+- from: Tern Ocean Analytics
+  rel: located_in
+  to: Southampton
+- from: Tern Ocean Analytics
+  rel:
+  - uses
+  - built_with
+  to: AWS
+- from: Tern Ocean Analytics
+  rel:
+  - uses
+  - built_with
+  to: PostgreSQL
+- from: Tern Ocean Analytics
+  rel:
+  - uses
+  - built_with
+  to: Apache Kafka
+- from: Tern Ocean Analytics
+  rel:
+  - uses
+  - built_with
+  to: Snowflake
+- from: Tern Ocean Analytics
+  rel:
+  - uses
+  - built_with
+  to: Python
+- from: Tern Ocean Analytics
+  rel:
+  - uses
+  - built_with
+  to: Go
+- from: Tern Ocean Analytics
+  rel:
+  - uses
+  - built_with
+  to: React
+- from: Tern Ocean Analytics
+  rel:
+  - uses
+  - built_with
+  to: Terraform
+- from: Tern Ocean Analytics
+  rel:
+  - uses
+  - built_with
+  to: Datadog
+- from: Tern Ocean Analytics
+  rel:
+  - uses
+  - built_with
+  to: Kubernetes
+- from: Tern Ocean Analytics
+  rel:
+  - uses
+  - built_with
+  to: Salesforce
+- from: Tern Ocean Analytics
+  rel:
+  - uses
+  - built_with
+  to: Zendesk
+- from: Tern Ocean Analytics
+  rel:
+  - uses
+  - built_with
+  to: Jira
+- from: Tern Ocean Analytics
+  rel:
+  - owns
+  - provides
+  to: VesselWatch
+- from: Tern Ocean Analytics
+  rel:
+  - owns
+  - provides
+  to: PortPulse
+- from: Tern Ocean Analytics
+  rel:
+  - owns
+  - provides
+  to: SanctionScreen
+- from: Seaquell Systems
+  rel:
+  - owns
+  - provides
+  to: SeaquellTrack
+- from: OrbitMarine
+  rel:
+  - owns
+  - provides
+  to: OrbitView
+- from: Tidecrest Data
+  rel:
+  - owns
+  - provides
+  to: WaveAIS
+- from: Brightwake
+  rel:
+  - owns
+  - provides
+  to: Brightwake Risk
+- from: Seaquell Systems
+  rel: located_in
+  to: Norway
+- from: OrbitMarine
+  rel: located_in
+  to: Greece
+- from: Tidecrest Data
+  rel: located_in
+  to: United States
+- from: Brightwake
+  rel: located_in
+  to: Singapore
+- from: Harrowgate Shipping
+  rel: located_in
+  to: United Kingdom
+- from: Atlantic Reefer Lines
+  rel: located_in
+  to: Denmark
+- from: Sundaland Bunkering Pte Ltd
+  rel: located_in
+  to: Singapore
+- from: Lysander Marine Insurance
+  rel: located_in
+  to: United Kingdom
+- from: HGS VesselWatch Renewal
+  rel:
+  - for_account
+  - targets
+  to: Harrowgate Shipping
+- from: Mistral Fleet Expansion
+  rel:
+  - for_account
+  - targets
+  to: Mistral Tankers AS
+- from: Kowloon Port Analytics
+  rel:
+  - for_account
+  - targets
+  to: Kowloon Bay Logistics
+- from: ARL Sanctions Upgrade
+  rel:
+  - for_account
+  - targets
+  to: Atlantic Reefer Lines
+- from: Baltic Ferries Pilot
+  rel:
+  - for_account
+  - targets
+  to: Baltic Ferries Group
+- from: Coral Sea Risk Feed
+  rel:
+  - for_account
+  - targets
+  to: Coral Sea Marine Insurance
+- from: Nordvik Offshore Monitoring
+  rel:
+  - for_account
+  - targets
+  to: Nordvik Offshore
+- from: Valletta Port Data
+  rel:
+  - for_account
+  - targets
+  to: Port of Valletta Authority
+- from: Sundaland Compliance
+  rel:
+  - for_account
+  - targets
+  to: Sundaland Bunkering Pte Ltd
+- from: Meridian Freight Tracking
+  rel:
+  - for_account
+  - targets
+  to: Meridian Freight
+- from: HGS VesselWatch Renewal
+  rel: owned_by
+  to: Oliver Pike
+- from: Mistral Fleet Expansion
+  rel: owned_by
+  to: Sana Qureshi
+- from: Kowloon Port Analytics
+  rel: owned_by
+  to: Ben Achterberg
+- from: ARL Sanctions Upgrade
+  rel: owned_by
+  to: Oliver Pike
+- from: Baltic Ferries Pilot
+  rel: owned_by
+  to: Sana Qureshi
+- from: Coral Sea Risk Feed
+  rel: owned_by
+  to: Ben Achterberg
+- from: Nordvik Offshore Monitoring
+  rel: owned_by
+  to: Sana Qureshi
+- from: Valletta Port Data
+  rel: owned_by
+  to: Oliver Pike
+- from: Sundaland Compliance
+  rel: owned_by
+  to: Ben Achterberg
+- from: Meridian Freight Tracking
+  rel: owned_by
+  to: Oliver Pike
+- from: Elif Sandoval
+  rel: leads
+  to: Platform Unification
+- from: ARR
+  rel: measures
+  to: Tern Ocean Analytics
+- from: Net revenue retention
+  rel: measures
+  to: Tern Ocean Analytics
+- from: Gross margin
+  rel: measures
+  to: Tern Ocean Analytics
+- from: Logo churn
+  rel: measures
+  to: Tern Ocean Analytics
+- from: Engineering headcount
+  rel: measures
+  to: Tern Ocean Analytics
+- from: Kestrel Bulk Carriers
+  rel: customer_of
+  to: Tern Ocean Analytics
+properties:
+- entity: Dana Whitfield
+  prop: role
+  value: CEO
+- entity: Marcus Oyelaran
+  prop: role
+  value: CFO
+- entity: Elif Sandoval
+  prop: role
+  value: CTO
+- entity: Henrik Lund
+  prop: role
+  value: Chair
+- entity: Rachel Osei
+  prop: role
+  value: Partner
+- entity: Tern Ocean Analytics
+  prop: headquarters
+  value: Southampton
+- entity: Tern Ocean Analytics
+  prop: founded
+  value: '2014'
+- entity: ARR
+  prop: value
+  value: $24.1M
+- entity: Net revenue retention
+  prop: value
+  value: 108%
+- entity: Gross margin
+  prop: value
+  value: 71%
+- entity: Logo churn
+  prop: value
+  value: 6.2%
+- entity: Engineering headcount
+  prop: value
+  value: '48'
+- entity: HGS VesselWatch Renewal
+  prop: stage
+  value: Closed Won
+- entity: Mistral Fleet Expansion
+  prop: stage
+  value: Negotiation
+- entity: Kowloon Port Analytics
+  prop: amount
+  value: '185000'
+- entity: Coral Sea Risk Feed
+  prop: stage
+  value: Closed Lost
+- entity: Seaquell Systems
+  prop: pricing
+  value: Per vessel
+- entity: Tidecrest Data
+  prop: overlap
+  value: High
+- entity: VesselWatch
+  prop: availability
+  value: 99.9%
+- entity: PortPulse
+  prop: availability
+  value: 99.5%
+- entity: Kubernetes
+  prop: category
+  value: Container orchestration
+- entity: Jira
+  prop: vendor
+  value: Atlassian
+metrics: []

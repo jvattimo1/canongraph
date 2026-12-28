@@ -1,0 +1,48 @@
+# Deal-flow corpus generator spec — FROZEN before any CanonGraph run on the corpus.
+# Changing anything here (or lexicon.py) makes a different world: bump `version` and regenerate gold.
+version: 3
+seed: 4242
+period: {start: "2023-07-01", end: "2026-06-30"}     # ~3 years of inbound deal flow
+crm_snapshot: "2026-06-30"                           # CRM export date (period end)
+crm_old_snapshot: "2025-01-15"                       # an older partial CSV export also lands in the corpus
+
+world:
+  deals: 340                   # original inbound deals (re-shows are added on top)
+  reshows: 14                  # companies re-marketed 9-20 months later by a different banker
+  banker_movers: 14            # bankers who change firm mid-period (3 of them to lexicon.MOVE_TARGET)
+  co_sourced_rate: 0.08        # deals with two source bankers
+  phone_only_rate: 0.05        # deals that arrive by phone / at a conference (no banker email)
+  reason_unrecorded_rate: 0.04 # passed deals whose reason was never written down anywhere
+  multi_reason: {1: 0.55, 2: 0.35, 3: 0.10}
+  competitors_known_rate: 0.6  # for deals reaching IOI or later
+
+noise:                         # applied when RENDERING documents (the world itself is clean)
+  crm_missing_rate: 0.18       # deal absent from the final CRM export
+  crm_stale_rate: 0.12         # CRM row frozen at an earlier stage (status/stage out of date)
+  crm_reason_blank_rate: 0.25  # passed deals with blank / "Other" reason in CRM (reason only in prose)
+  crm_mislabel_count: 12       # CRM sector contradicts the teaser (true sector = teaser / world)
+  crm_wrong_reason_count: 8    # CRM primary reason later contradicted by notes (truth = later notes)
+  crm_wrong_banker_count: 5    # CRM credits the wrong banker at the right firm (truth = email)
+  forward_rate: 0.25           # inbound email saved as an internal forward ("FW:") with quoted original
+  reply_chain_rate: 0.15       # banker follow-up saved as a reply chain
+  eml_rate: 0.6                # .eml vs .txt for saved mail
+  nickname_rate: 0.45          # mentions that use a nickname / initial instead of the full name
+  typo_rate: 0.04              # mentions with a misspelt surname
+  teaser_rate: 0.72            # deals with a teaser one-pager
+  teaser_named_rate: 0.3       # teasers that name the company (others are codename-only)
+  duplicate_teaser_count: 12   # teasers saved twice (other format / second advisor / "(1)" copy)
+  pass_email_rate: 0.6         # passed deals with a pass email to the banker
+  pass_email_vague_rate: 0.35  # pass emails that give no specific reason
+  notes_arrival_rate: 0.6      # weekly notes mention a new arrival
+  notes_stage_rate: 0.6        # weekly notes mention a stage change
+  notes_decision_rate: 0.8     # weekly notes mention a decision (forced to 1 when no other carrier)
+  notes_skip_weeks: 8          # weeks with no pipeline meeting (holidays)
+  calendar_rate: 0.8           # management meetings that appear in a calendar export / invite
+  old_firm_name_rate: 0.3      # after a rename/merger, documents that still use the old firm name
+
+prose:                         # LLM rendering (claude -p, sonnet); everything else is templated
+  model: sonnet
+  docs: [weekly_notes, ic_memo, banker_email_prose, pass_email_prose]
+  banker_email_prose_rate: 0.3
+  pass_email_prose_rate: 0.3
+  max_attempts: 3              # regenerate a document that fails verification; then template fallback

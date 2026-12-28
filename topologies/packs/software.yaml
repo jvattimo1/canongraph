@@ -1,0 +1,112 @@
+# Software pack — activated when a memory's documents are about building software
+# (canongraph/packs.py). Types never claim a word a core type owns; relationships may point at core
+# types. Descriptions are GLiNER2 prompts: each says what counts and what does not.
+pack: software
+label: Software
+summary: "Repositories, services, APIs, modules, bugs, pull requests and technologies."
+detect:
+  # A document signals this pack by its FILE (name or extension) or by >= 3 distinct text cues.
+  extensions: [.py, .js, .ts, .tsx, .jsx, .go, .rs, .java, .kt, .rb, .php, .c, .h, .cpp, .cs, .swift, .sql, .sh, .ipynb]
+  filenames: [readme, package.json, pyproject.toml, requirements.txt, cargo.toml, go.mod, dockerfile, makefile, changelog, contributing, setup.py, pom.xml]
+  cues: ['```', '\bpull request\b', '\bcommits?\b', '\bendpoints?\b', '\bAPIs?\b', '\brepo(sitory|sitories)?\b',
+         '\bstack ?trace\b', '\bdeploy(ed|ment|s)?\b', '\bbugs?\b', '\bmerged? into\b', '\bCI\b', '\bnpm\b',
+         '\bpip install\b', '\bfunction\b', '\bmodule\b', '\bSDK\b', '\bbackend\b', '\bfrontend\b']
+entities:
+  - key: repository
+    label: Repository
+    description: >-
+      A named code repository or codebase, e.g. 'canongraph', 'desktop/app', a GitHub repo. Not a
+      single file.
+    properties: [name, url, language, owner]
+    property_descriptions:
+      url: "its web address, exactly as written"
+      language: "the main programming language"
+      owner: "the person or team that owns it"
+    resolution_keys: [name]
+  - key: service
+    label: Service
+    description: >-
+      A named running software component or system that serves requests — a backend service,
+      server, worker, daemon or app backend, e.g. 'billing service', 'llama-server'.
+    properties: [name, status, owner, runtime]
+    property_descriptions:
+      status: "e.g. running, deprecated, planned"
+      owner: "the team or person that runs it"
+      runtime: "what it runs on, e.g. Kubernetes, Lambda, a VM"
+    resolution_keys: [name]
+    single_valued: [status]
+  - key: api_endpoint
+    label: ApiEndpoint
+    description: >-
+      A named API endpoint, route or remote call, e.g. 'POST /api/v1/search', '/v1/tables/query',
+      'GetUser RPC'.
+    properties: [name, method, auth]
+    property_descriptions:
+      method: "the HTTP method or call style, e.g. GET, POST, RPC"
+      auth: "what authentication it needs"
+    resolution_keys: [name]
+  - key: module
+    label: Module
+    description: >-
+      A named source-code module, package, file, class or function, e.g. 'linker.py',
+      'SqliteLogStore', 'auto_schema'.
+    properties: [name, language, path, summary]
+    property_descriptions:
+      language: "its programming language"
+      path: "its path in the repository"
+      summary: "what it does, in one sentence"
+    resolution_keys: [name]
+  - key: bug
+    label: Bug
+    description: >-
+      A named or numbered defect, bug, regression or incident in software, e.g. 'login timeout on
+      Safari', 'issue #412'.
+    properties: [name, severity, status, summary]
+    property_descriptions:
+      severity: "how serious it is, e.g. low, medium, high, critical, P0"
+      status: "e.g. open, fixed, won't fix"
+      summary: "the defect, in one sentence"
+    resolution_keys: [name]
+    single_valued: [status, severity]
+  - key: pull_request
+    label: PullRequest
+    description: >-
+      A named or numbered pull request, merge request or patch, e.g. 'PR #1024', 'fix the redact
+      race'.
+    properties: [name, status, author, merged_at]
+    property_descriptions:
+      status: "e.g. open, merged, closed"
+      author: "who opened it"
+      merged_at: "when it was merged, as written"
+    resolution_keys: [name]
+    single_valued: [status]
+  - key: technology
+    label: Technology
+    description: >-
+      A named technical building block — a programming language, framework, library, database,
+      cloud platform, protocol or engineering tool, e.g. PostgreSQL, React, Kubernetes.
+    properties: [name, category, vendor, version]
+    property_descriptions:
+      category: "what kind of technology, e.g. database, programming language, framework, cloud service"
+      vendor: "the organization or community that makes it"
+      version: "a version number or release, exactly as written"
+    resolution_keys: [name]
+relationships:
+  - {key: contains, from: repository, to: module, rel_type: CONTAINS,
+     description: "A repository contains a module, package or file."}
+  - {key: exposes, from: service, to: api_endpoint, rel_type: EXPOSES,
+     description: "A service exposes or serves an API endpoint."}
+  - {key: built_with, from: service, to: technology, rel_type: BUILT_WITH,
+     description: "A service is built with, runs on or depends on a technology."}
+  - {key: uses, from: organization, to: technology, rel_type: USES,
+     description: "An organization or team uses or runs on a technology."}
+  - {key: provides, from: organization, to: service, rel_type: PROVIDES,
+     description: "An organization provides, offers or operates a service."}
+  - {key: fixes, from: pull_request, to: bug, rel_type: FIXES,
+     description: "A pull request fixes or closes a bug."}
+  - {key: opened, from: person, to: pull_request, rel_type: OPENED,
+     description: "A person opened, wrote or authored a pull request."}
+  - {key: affects, from: bug, to: service, rel_type: AFFECTS,
+     description: "A bug affects or breaks a service."}
+  - {key: belongs_to, from: repository, to: project, rel_type: BELONGS_TO, exclusive: true,
+     description: "A repository is the code of a project."}

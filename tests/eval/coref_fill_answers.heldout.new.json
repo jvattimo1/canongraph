@@ -1,0 +1,1424 @@
+{
+ "answers": {
+  "0ed407b067491f3a508cad7b": {
+   "model_id": "qwen3.5-4b-q4km",
+   "output": {
+    "properties": [
+     {
+      "property": "employer",
+      "quote": "The company was founded in 1987 by the Brennan family.",
+      "value": "Brennan Cold Chain"
+     }
+    ],
+    "relations": []
+   },
+   "usage": {
+    "completion_tokens": 69,
+    "prompt_tokens": 439,
+    "prompt_tokens_details": {
+     "cached_tokens": 72
+    },
+    "total_tokens": 508
+   }
+  },
+  "117665ec68c1c8dc9bd3569b": {
+   "model_id": "qwen3.5-4b-q4km",
+   "output": {
+    "properties": [
+     {
+      "property": "role",
+      "quote": "Mei Tan, a principal at Bitwise Partners, led the fieldwork over three weeks in August.",
+      "value": "principal"
+     }
+    ],
+    "relations": [
+     {
+      "from": "Mei Tan",
+      "quote": "Mei Tan, a principal at Bitwise Partners, led the fieldwork over three weeks in August.",
+      "rel": "works_at",
+      "to": "Bitwise Partners"
+     }
+    ]
+   },
+   "usage": {
+    "completion_tokens": 137,
+    "prompt_tokens": 430,
+    "prompt_tokens_details": {
+     "cached_tokens": 73
+    },
+    "total_tokens": 567
+   }
+  },
+  "1b394835de72ad03e4e12fe0": {
+   "model_id": "qwen3.5-4b-q4km",
+   "output": {
+    "properties": [],
+    "relations": [
+     {
+      "from": "Brennan Cold Chain",
+      "quote": "Hannah Stroud reported that Oakmere Capital has engaged Rowan & Pike to advise on its proposed acquisition of Brennan Cold Chain.",
+      "rel": "competes_with",
+      "to": "Oakmere Capital"
+     },
+     {
+      "from": "Brennan Cold Chain",
+      "quote": "Ian Carr confirmed that his team will coordinate closely with Dunmore Legal, which represents the company.",
+      "rel": "competes_with",
+      "to": "Dunmore Legal"
+     },
+     {
+      "from": "Brennan Cold Chain",
+      "quote": "At the lenders' request, Brennan Cold Chain has engaged Greyfield Consulting to prepare a vendor due diligence report for Oakmere Capital and the other bidders.",
+      "rel": "competes_with",
+      "to": "Greyfield Consulting"
+     },
+     {
+      "from": "Brennan Cold Chain",
+      "quote": "Hannah Stroud reported that Oakmere Capital has engaged Rowan & Pike to advise on its proposed acquisition of Brennan Cold Chain.",
+      "rel": "competes_with",
+      "to": "Oakmere Capital"
+     }
+    ]
+   },
+   "usage": {
+    "completion_tokens": 300,
+    "prompt_tokens": 632,
+    "prompt_tokens_details": {
+     "cached_tokens": 67
+    },
+    "total_tokens": 932
+   }
+  },
+  "1dd02a9e53a819212d242c4f": {
+   "model_id": "qwen3.5-4b-q4km",
+   "output": {
+    "properties": [
+     {
+      "property": "role",
+      "quote": "Laura Finch has been the company's CEO since 2019.",
+      "value": "CEO"
+     }
+    ],
+    "relations": []
+   },
+   "usage": {
+    "completion_tokens": 64,
+    "prompt_tokens": 449,
+    "prompt_tokens_details": {
+     "cached_tokens": 72
+    },
+    "total_tokens": 513
+   }
+  },
+  "24ed6ef73df2bc99402c52bf": {
+   "model_id": "qwen3.5-4b-q4km",
+   "output": {
+    "properties": [
+     {
+      "property": "role",
+      "quote": "Paul Adeyemi (CFO)",
+      "value": "CFO"
+     }
+    ],
+    "relations": []
+   },
+   "usage": {
+    "completion_tokens": 58,
+    "prompt_tokens": 454,
+    "prompt_tokens_details": {
+     "cached_tokens": 67
+    },
+    "total_tokens": 512
+   }
+  },
+  "2d41e696da85365a7bc2338c": {
+   "model_id": "qwen3.5-4b-q4km",
+   "output": {
+    "properties": [],
+    "relations": [
+     {
+      "from": "Oakmere Capital",
+      "quote": "Hannah Stroud reported that Oakmere Capital has engaged Rowan & Pike to advise on its proposed acquisition of Brennan Cold Chain.",
+      "rel": "advises",
+      "to": "Brennan Cold Chain"
+     },
+     {
+      "from": "Oakmere Capital",
+      "quote": "Ian Carr confirmed that his team will coordinate closely with Dunmore Legal, which represents the company.",
+      "rel": "competes_with",
+      "to": "Dunmore Legal"
+     },
+     {
+      "from": "Oakmere Capital",
+      "quote": "At the lenders' request, Brennan Cold Chain has engaged Greyfield Consulting to prepare a vendor due diligence report for Oakmere Capital and the other bidders.",
+      "rel": "competes_with",
+      "to": "Greyfield Consulting"
+     }
+    ]
+   },
+   "usage": {
+    "completion_tokens": 226,
+    "prompt_tokens": 628,
+    "prompt_tokens_details": {
+     "cached_tokens": 67
+    },
+    "total_tokens": 854
+   }
+  },
+  "2db6178ab40ef56d0cbdccf9": {
+   "model_id": "qwen3.5-4b-q4km",
+   "output": {
+    "properties": [
+     {
+      "property": "category",
+      "quote": "The company relies on Okta for identity management",
+      "value": "identity management"
+     }
+    ],
+    "relations": [
+     {
+      "from": "Brennan Cold Chain",
+      "quote": "The company relies on Okta for identity management",
+      "rel": "uses",
+      "to": "Okta"
+     }
+    ]
+   },
+   "usage": {
+    "completion_tokens": 116,
+    "prompt_tokens": 415,
+    "prompt_tokens_details": {
+     "cached_tokens": 73
+    },
+    "total_tokens": 531
+   }
+  },
+  "349e524be4acc39803c50d4f": {
+   "model_id": "qwen3.5-4b-q4km",
+   "output": {
+    "properties": [
+     {
+      "property": "kind",
+      "quote": "The company's main competitors are Frostline Logistics and Polar Route",
+      "value": "company"
+     },
+     {
+      "property": "role_in_deal",
+      "quote": "The company's main competitors are Frostline Logistics and Polar Route",
+      "value": "competitor"
+     }
+    ],
+    "relations": [
+     {
+      "from": "Frostline Logistics",
+      "quote": "The company's main competitors are Frostline Logistics and Polar Route",
+      "rel": "competes_with",
+      "to": "Polar Route"
+     }
+    ]
+   },
+   "usage": {
+    "completion_tokens": 170,
+    "prompt_tokens": 586,
+    "prompt_tokens_details": {
+     "cached_tokens": 72
+    },
+    "total_tokens": 756
+   }
+  },
+  "39ca8a27cda6cd637cf0d56f": {
+   "model_id": "qwen3.5-4b-q4km",
+   "output": {
+    "properties": [
+     {
+      "property": "role",
+      "quote": "she mentioned that Derek Oman, previously at Frostline Logistics, now runs operations at Polar Route.",
+      "value": "runs operations"
+     }
+    ],
+    "relations": [
+     {
+      "from": "Derek Oman",
+      "quote": "she mentioned that Derek Oman, previously at Frostline Logistics, now runs operations at Polar Route.",
+      "rel": "works_at",
+      "to": "Polar Route"
+     }
+    ]
+   },
+   "usage": {
+    "completion_tokens": 132,
+    "prompt_tokens": 585,
+    "prompt_tokens_details": {
+     "cached_tokens": 72
+    },
+    "total_tokens": 717
+   }
+  },
+  "3fc6684f7fc399e463f6abd3": {
+   "model_id": "qwen3.5-4b-q4km",
+   "output": {
+    "properties": [
+     {
+      "property": "employer",
+      "quote": "Hannah Stroud (Oakmere Capital)",
+      "value": "Oakmere Capital"
+     }
+    ],
+    "relations": [
+     {
+      "from": "Hannah Stroud",
+      "quote": "Hannah Stroud (Oakmere Capital)",
+      "rel": "works_at",
+      "to": "Oakmere Capital"
+     }
+    ]
+   },
+   "usage": {
+    "completion_tokens": 115,
+    "prompt_tokens": 451,
+    "prompt_tokens_details": {
+     "cached_tokens": 67
+    },
+    "total_tokens": 566
+   }
+  },
+  "41afc31cb71bb6dc536e05b4": {
+   "model_id": "qwen3.5-4b-q4km",
+   "output": {
+    "properties": [],
+    "relations": [
+     {
+      "from": "Oakmere Capital",
+      "quote": "Oakmere Capital engaged Bitwise Partners to run this technology review.",
+      "rel": "advises",
+      "to": "Bitwise Partners"
+     }
+    ]
+   },
+   "usage": {
+    "completion_tokens": 76,
+    "prompt_tokens": 548,
+    "prompt_tokens_details": {
+     "cached_tokens": 73
+    },
+    "total_tokens": 624
+   }
+  },
+  "420d643394de9a983bd6ffda": {
+   "model_id": "qwen3.5-4b-q4km",
+   "output": {
+    "properties": [],
+    "relations": [
+     {
+      "from": "Oakmere Capital",
+      "quote": "Oakmere Capital competes with Ridgeline Partners for the asset",
+      "rel": "competes_with",
+      "to": "Ridgeline Partners"
+     }
+    ]
+   },
+   "usage": {
+    "completion_tokens": 79,
+    "prompt_tokens": 552,
+    "prompt_tokens_details": {
+     "cached_tokens": 73
+    },
+    "total_tokens": 631
+   }
+  },
+  "457b0e6ceea712864c5e75a7": {
+   "model_id": "qwen3.5-4b-q4km",
+   "output": {
+    "properties": [
+     {
+      "property": "role_in_deal",
+      "quote": "Raj Pillai leads IT at Brennan Cold Chain; he joined from Coldmark Systems in 2022.",
+      "value": "adviser"
+     }
+    ],
+    "relations": [
+     {
+      "from": "Coldmark Systems",
+      "quote": "Raj Pillai leads IT at Brennan Cold Chain; he joined from Coldmark Systems in 2022.",
+      "rel": "competes_with",
+      "to": "Brennan Cold Chain"
+     }
+    ]
+   },
+   "usage": {
+    "completion_tokens": 149,
+    "prompt_tokens": 549,
+    "prompt_tokens_details": {
+     "cached_tokens": 73
+    },
+    "total_tokens": 698
+   }
+  },
+  "57ea04cb28b0af5b682f3cbc": {
+   "model_id": "qwen3.5-4b-q4km",
+   "output": {
+    "properties": [],
+    "relations": [
+     {
+      "from": "Polar Route",
+      "quote": "Laura Finch noted that the company wins against Polar Route in most regional tenders but loses national accounts to Frostline Logistics.",
+      "rel": "competes_with",
+      "to": "Northfield Grocers"
+     },
+     {
+      "from": "Polar Route",
+      "quote": "Laura Finch noted that the company wins against Polar Route in most regional tenders but loses national accounts to Frostline Logistics.",
+      "rel": "competes_with",
+      "to": "Frostline Logistics"
+     },
+     {
+      "from": "Polar Route",
+      "quote": "Northfield Grocers is a customer of both Brennan Cold Chain and Polar Route.",
+      "rel": "competes_with",
+      "to": "Northfield Grocers"
+     },
+     {
+      "from": "Polar Route",
+      "quote": "Northfield Grocers is a customer of both Brennan Cold Chain and Polar Route.",
+      "rel": "competes_with",
+      "to": "Frostline Logistics"
+     }
+    ]
+   },
+   "usage": {
+    "completion_tokens": 274,
+    "prompt_tokens": 609,
+    "prompt_tokens_details": {
+     "cached_tokens": 67
+    },
+    "total_tokens": 883
+   }
+  },
+  "5cee78da15b03720ff28a11c": {
+   "model_id": "qwen3.5-4b-q4km",
+   "output": {
+    "properties": [
+     {
+      "property": "kind",
+      "quote": "Laura Finch has been the company's CEO since 2019. She joined from Frostline Logistics, where she ran the Chicago region.",
+      "value": "company"
+     },
+     {
+      "property": "role_in_deal",
+      "quote": "Laura Finch has been the company's CEO since 2019.",
+      "value": "CEO"
+     },
+     {
+      "property": "headquarters",
+      "quote": "She joined from Frostline Logistics, where she ran the Chicago region.",
+      "value": "Chicago"
+     }
+    ],
+    "relations": []
+   },
+   "usage": {
+    "completion_tokens": 167,
+    "prompt_tokens": 585,
+    "prompt_tokens_details": {
+     "cached_tokens": 72
+    },
+    "total_tokens": 752
+   }
+  },
+  "601105958ff70da270778bbe": {
+   "model_id": "qwen3.5-4b-q4km",
+   "output": {
+    "properties": []
+   },
+   "usage": {
+    "completion_tokens": 10,
+    "prompt_tokens": 370,
+    "prompt_tokens_details": {
+     "cached_tokens": 72
+    },
+    "total_tokens": 380
+   }
+  },
+  "61bc65102c40e3deabbed1aa": {
+   "model_id": "qwen3.5-4b-q4km",
+   "output": {
+    "properties": [
+     {
+      "property": "kind",
+      "quote": "Ms. Morrow joined Frostline Logistics from Polar Route in 2016 and left in 2024",
+      "value": "company"
+     }
+    ],
+    "relations": [
+     {
+      "from": "Frostline Logistics",
+      "quote": "Ms. Morrow joined Frostline Logistics from Polar Route in 2016 and left in 2024",
+      "rel": "competes_with",
+      "to": "Polar Route"
+     },
+     {
+      "from": "Frostline Logistics",
+      "quote": "she said Frostline Logistics loses deals to Brennan Cold Chain on service quality in the Midwest",
+      "rel": "competes_with",
+      "to": "Brennan Cold Chain"
+     },
+     {
+      "from": "Frostline Logistics",
+      "quote": "she mentioned that Derek Oman, previously at Frostline Logistics, now runs operations at Polar Route",
+      "rel": "competes_with",
+      "to": "Polar Route"
+     },
+     {
+      "from": "Frostline Logistics",
+      "quote": "Frostline Logistics runs its fleet telematics on Geotab",
+      "rel": "uses",
+      "to": "Geotab"
+     }
+    ]
+   },
+   "usage": {
+    "completion_tokens": 325,
+    "prompt_tokens": 774,
+    "prompt_tokens_details": {
+     "cached_tokens": 72
+    },
+    "total_tokens": 1099
+   }
+  },
+  "636e6cfd8540882849f0ad6b": {
+   "model_id": "qwen3.5-4b-q4km",
+   "output": {
+    "properties": [],
+    "relations": [
+     {
+      "from": "Ian Carr",
+      "quote": "Ian Carr (Rowan & Pike)",
+      "rel": "works_at",
+      "to": "Rowan & Pike"
+     }
+    ]
+   },
+   "usage": {
+    "completion_tokens": 70,
+    "prompt_tokens": 444,
+    "prompt_tokens_details": {
+     "cached_tokens": 67
+    },
+    "total_tokens": 514
+   }
+  },
+  "644d68abceee47e7487c40fb": {
+   "model_id": "qwen3.5-4b-q4km",
+   "output": {
+    "properties": [
+     {
+      "property": "role",
+      "quote": "Paul Adeyemi, the company's CFO, was previously an audit manager at Kellner & Voss.",
+      "value": "CFO"
+     },
+     {
+      "property": "role",
+      "quote": "Paul Adeyemi, the company's CFO, was previously an audit manager at Kellner & Voss.",
+      "value": "audit manager"
+     }
+    ],
+    "relations": [
+     {
+      "from": "Paul Adeyemi",
+      "quote": "Paul Adeyemi, the company's CFO, was previously an audit manager at Kellner & Voss.",
+      "rel": "works_at",
+      "to": "Kellner & Voss"
+     }
+    ]
+   },
+   "usage": {
+    "completion_tokens": 196,
+    "prompt_tokens": 459,
+    "prompt_tokens_details": {
+     "cached_tokens": 72
+    },
+    "total_tokens": 655
+   }
+  },
+  "656817dd0d32ec6c78967e00": {
+   "model_id": "qwen3.5-4b-q4km",
+   "output": {
+    "properties": [
+     {
+      "property": "role",
+      "quote": "Stanton Brooks as its financial adviser",
+      "value": "financial adviser"
+     }
+    ],
+    "relations": [
+     {
+      "from": "Stanton Brooks",
+      "quote": "the latter has hired Stanton Brooks as its financial adviser",
+      "rel": "works_at",
+      "to": "Ridgeline Partners"
+     }
+    ]
+   },
+   "usage": {
+    "completion_tokens": 115,
+    "prompt_tokens": 431,
+    "prompt_tokens_details": {
+     "cached_tokens": 73
+    },
+    "total_tokens": 546
+   }
+  },
+  "666580f25e74348db34c2c67": {
+   "model_id": "qwen3.5-4b-q4km",
+   "output": {
+    "properties": [],
+    "relations": [
+     {
+      "from": "Polar Route",
+      "quote": "Polar Route uses the same vendor.",
+      "rel": "uses",
+      "to": "Samsara"
+     }
+    ]
+   },
+   "usage": {
+    "completion_tokens": 70,
+    "prompt_tokens": 584,
+    "prompt_tokens_details": {
+     "cached_tokens": 73
+    },
+    "total_tokens": 654
+   }
+  },
+  "6f9445955dbb8853d1995780": {
+   "model_id": "qwen3.5-4b-q4km",
+   "output": {
+    "properties": [
+     {
+      "property": "kind",
+      "quote": "Paul Adeyemi, the company's CFO, was previously an audit manager at Kellner & Voss.",
+      "value": "audit manager"
+     }
+    ],
+    "relations": []
+   },
+   "usage": {
+    "completion_tokens": 73,
+    "prompt_tokens": 598,
+    "prompt_tokens_details": {
+     "cached_tokens": 72
+    },
+    "total_tokens": 671
+   }
+  },
+  "787eefd5ff18169d0e4a11a4": {
+   "model_id": "qwen3.5-4b-q4km",
+   "output": {
+    "properties": [
+     {
+      "property": "value",
+      "quote": "The board approved a 4% rate increase for contracts renewing in Q1.",
+      "value": "4%"
+     },
+     {
+      "property": "period",
+      "quote": "The board approved a 4% rate increase for contracts renewing in Q1.",
+      "value": "Q1"
+     }
+    ],
+    "relations": [
+     {
+      "from": "rate increase",
+      "quote": "The board approved a 4% rate increase for contracts renewing in Q1.",
+      "rel": "measures",
+      "to": "Polar Route"
+     }
+    ]
+   },
+   "usage": {
+    "completion_tokens": 170,
+    "prompt_tokens": 480,
+    "prompt_tokens_details": {
+     "cached_tokens": 67
+    },
+    "total_tokens": 650
+   }
+  },
+  "870b7e4cf5439050f8b6d70b": {
+   "model_id": "qwen3.5-4b-q4km",
+   "output": {
+    "properties": [],
+    "relations": []
+   },
+   "usage": {
+    "completion_tokens": 16,
+    "prompt_tokens": 509,
+    "prompt_tokens_details": {
+     "cached_tokens": 67
+    },
+    "total_tokens": 525
+   }
+  },
+  "8bf763731ad4ce2f26bc2552": {
+   "model_id": "qwen3.5-4b-q4km",
+   "output": {
+    "properties": [
+     {
+      "property": "role",
+      "quote": "Raj Pillai leads IT at Brennan Cold Chain",
+      "value": "IT"
+     },
+     {
+      "property": "employer",
+      "quote": "Raj Pillai leads IT at Brennan Cold Chain",
+      "value": "Brennan Cold Chain"
+     }
+    ],
+    "relations": [
+     {
+      "from": "Raj Pillai",
+      "quote": "Raj Pillai leads IT at Brennan Cold Chain",
+      "rel": "works_at",
+      "to": "Brennan Cold Chain"
+     }
+    ]
+   },
+   "usage": {
+    "completion_tokens": 162,
+    "prompt_tokens": 435,
+    "prompt_tokens_details": {
+     "cached_tokens": 73
+    },
+    "total_tokens": 597
+   }
+  },
+  "8e2279e2c6c010122dd1e2af": {
+   "model_id": "qwen3.5-4b-q4km",
+   "output": {
+    "properties": [
+     {
+      "property": "role_in_deal",
+      "quote": "the latter has hired Stanton Brooks as its financial adviser",
+      "value": "adviser"
+     }
+    ],
+    "relations": [
+     {
+      "from": "Ridgeline Partners",
+      "quote": "Oakmere Capital competes with Ridgeline Partners for the asset",
+      "rel": "competes_with",
+      "to": "Oakmere Capital"
+     }
+    ]
+   },
+   "usage": {
+    "completion_tokens": 127,
+    "prompt_tokens": 559,
+    "prompt_tokens_details": {
+     "cached_tokens": 73
+    },
+    "total_tokens": 686
+   }
+  },
+  "91046def1f3565c3dc8de830": {
+   "model_id": "qwen3.5-4b-q4km",
+   "output": {
+    "properties": [
+     {
+      "property": "kind",
+      "quote": "Security at Brennan Cold Chain is adequate for its size.",
+      "value": "company"
+     },
+     {
+      "property": "role_in_deal",
+      "quote": "Security at Brennan Cold Chain is adequate for its size.",
+      "value": "none"
+     },
+     {
+      "property": "headquarters",
+      "quote": "Security at Brennan Cold Chain is adequate for its size.",
+      "value": "none"
+     }
+    ],
+    "relations": [
+     {
+      "from": "Brennan Cold Chain",
+      "quote": "The company relies on Okta for identity management, although MFA is not enforced for warehouse terminals.",
+      "rel": "uses",
+      "to": "Okta"
+     }
+    ]
+   },
+   "usage": {
+    "completion_tokens": 206,
+    "prompt_tokens": 431,
+    "prompt_tokens_details": {
+     "cached_tokens": 73
+    },
+    "total_tokens": 637
+   }
+  },
+  "913485d67e0161c5d3d8bdd2": {
+   "model_id": "qwen3.5-4b-q4km",
+   "output": {
+    "properties": [],
+    "relations": [
+     {
+      "from": "Brennan Cold Chain",
+      "quote": "Brennan Cold Chain runs its warehouse management on Manhattan WMS.",
+      "rel": "uses",
+      "to": "Manhattan WMS"
+     },
+     {
+      "from": "Brennan Cold Chain",
+      "quote": "Its transport management system is Oracle TMS, which the company hosts on Microsoft Azure.",
+      "rel": "uses",
+      "to": "Oracle TMS"
+     },
+     {
+      "from": "Brennan Cold Chain",
+      "quote": "The company's fleet telematics run on Samsara, and Polar Route uses the same vendor.",
+      "rel": "competes_with",
+      "to": "Polar Route"
+     }
+    ]
+   },
+   "usage": {
+    "completion_tokens": 201,
+    "prompt_tokens": 591,
+    "prompt_tokens_details": {
+     "cached_tokens": 73
+    },
+    "total_tokens": 792
+   }
+  },
+  "94243f633785fd144c3af845": {
+   "model_id": "qwen3.5-4b-q4km",
+   "output": {
+    "properties": [],
+    "relations": [
+     {
+      "from": "Polar Route",
+      "quote": "Polar Route is itself a customer of Coldmark Systems.",
+      "rel": "uses",
+      "to": "Coldmark Systems"
+     }
+    ]
+   },
+   "usage": {
+    "completion_tokens": 71,
+    "prompt_tokens": 442,
+    "prompt_tokens_details": {
+     "cached_tokens": 72
+    },
+    "total_tokens": 513
+   }
+  },
+  "a4944214910d3c04575cfafc": {
+   "model_id": "qwen3.5-4b-q4km",
+   "output": {
+    "properties": [],
+    "relations": [
+     {
+      "from": "Brennan Cold Chain",
+      "quote": "Brennan Cold Chain operates 22 temperature-controlled warehouses",
+      "rel": "uses",
+      "to": "temperature-controlled warehouses"
+     }
+    ]
+   },
+   "usage": {
+    "completion_tokens": 74,
+    "prompt_tokens": 432,
+    "prompt_tokens_details": {
+     "cached_tokens": 72
+    },
+    "total_tokens": 506
+   }
+  },
+  "b571bfb9d64e63be5fa7f77a": {
+   "model_id": "qwen3.5-4b-q4km",
+   "output": {
+    "properties": [],
+    "relations": [
+     {
+      "from": "Hannah Stroud",
+      "quote": "Hannah Stroud reported that Oakmere Capital has engaged Rowan & Pike to advise on its proposed acquisition of Brennan Cold Chain.",
+      "rel": "works_at",
+      "to": "Oakmere Capital"
+     }
+    ]
+   },
+   "usage": {
+    "completion_tokens": 89,
+    "prompt_tokens": 517,
+    "prompt_tokens_details": {
+     "cached_tokens": 67
+    },
+    "total_tokens": 606
+   }
+  },
+  "b6a17ed24b8aaca87eb1e448": {
+   "model_id": "qwen3.5-4b-q4km",
+   "output": {
+    "properties": [
+     {
+      "property": "role",
+      "quote": "Present: Laura Finch (CEO)",
+      "value": "CEO"
+     }
+    ],
+    "relations": []
+   },
+   "usage": {
+    "completion_tokens": 56,
+    "prompt_tokens": 444,
+    "prompt_tokens_details": {
+     "cached_tokens": 67
+    },
+    "total_tokens": 500
+   }
+  },
+  "b72c9c1cc1c47ca14053fd89": {
+   "model_id": "qwen3.5-4b-q4km",
+   "output": {
+    "properties": [
+     {
+      "property": "kind",
+      "quote": "Laura Finch noted that the company wins against Polar Route in most regional tenders but loses national accounts to Frostline Logistics.",
+      "value": "company"
+     },
+     {
+      "property": "role_in_deal",
+      "quote": "Laura Finch noted that the company wins against Polar Route in most regional tenders but loses national accounts to Frostline Logistics.",
+      "value": "competitor"
+     },
+     {
+      "property": "role_in_deal",
+      "quote": "Laura Finch noted that the company wins against Polar Route in most regional tenders but loses national accounts to Frostline Logistics.",
+      "value": "competitor"
+     },
+     {
+      "property": "role_in_deal",
+      "quote": "Laura Finch noted that the company wins against Polar Route in most regional tenders but loses national accounts to Frostline Logistics.",
+      "value": "competitor"
+     }
+    ],
+    "relations": [
+     {
+      "from": "Frostline Logistics",
+      "quote": "Laura Finch noted that the company wins against Polar Route in most regional tenders but loses national accounts to Frostline Logistics.",
+      "rel": "competes_with",
+      "to": "Polar Route"
+     },
+     {
+      "from": "Frostline Logistics",
+      "quote": "Laura Finch noted that the company wins against Polar Route in most regional tenders but loses national accounts to Frostline Logistics.",
+      "rel": "competes_with",
+      "to": "Northfield Grocers"
+     },
+     {
+      "from": "Frostline Logistics",
+      "quote": "Laura Finch noted that the company wins against Polar Route in most regional tenders but loses national accounts to Frostline Logistics.",
+      "rel": "competes_with",
+      "to": "Northfield Grocers"
+     }
+    ]
+   },
+   "usage": {
+    "completion_tokens": 448,
+    "prompt_tokens": 615,
+    "prompt_tokens_details": {
+     "cached_tokens": 67
+    },
+    "total_tokens": 1063
+   }
+  },
+  "b84d3062e2c1f9fc37c0b294": {
+   "model_id": "qwen3.5-4b-q4km",
+   "output": {
+    "properties": [
+     {
+      "property": "category",
+      "quote": "Its transport management system is Oracle TMS, which the company hosts on Microsoft Azure.",
+      "value": "cloud platform"
+     }
+    ],
+    "relations": [
+     {
+      "from": "Polar Route",
+      "quote": "Its transport management system is Oracle TMS, which the company hosts on Microsoft Azure.",
+      "rel": "uses",
+      "to": "Microsoft Azure"
+     }
+    ]
+   },
+   "usage": {
+    "completion_tokens": 124,
+    "prompt_tokens": 456,
+    "prompt_tokens_details": {
+     "cached_tokens": 73
+    },
+    "total_tokens": 580
+   }
+  },
+  "b98b13b0bc1e3b8692d94bf3": {
+   "model_id": "qwen3.5-4b-q4km",
+   "output": {
+    "properties": [
+     {
+      "property": "kind",
+      "quote": "Mei Tan, a principal at Bitwise Partners, led the fieldwork over three weeks in August.",
+      "value": "private equity fund"
+     }
+    ],
+    "relations": [
+     {
+      "from": "Bitwise Partners",
+      "quote": "Oakmere Capital engaged Bitwise Partners to run this technology review.",
+      "rel": "advises",
+      "to": "Oakmere Capital"
+     }
+    ]
+   },
+   "usage": {
+    "completion_tokens": 130,
+    "prompt_tokens": 548,
+    "prompt_tokens_details": {
+     "cached_tokens": 73
+    },
+    "total_tokens": 678
+   }
+  },
+  "c35ac78cd436d5e31882b323": {
+   "model_id": "qwen3.5-4b-q4km",
+   "output": {
+    "properties": [
+     {
+      "property": "owner",
+      "quote": "At the lenders' request, Brennan Cold Chain has engaged Greyfield Consulting to prepare a vendor due diligence report for Oakmere Capital and the other bidders.",
+      "value": "Greyfield Consulting"
+     },
+     {
+      "property": "status",
+      "quote": "At the lenders' request, Brennan Cold Chain has engaged Greyfield Consulting to prepare a vendor due diligence report for Oakmere Capital and the other bidders.",
+      "value": "not started"
+     },
+     {
+      "property": "due",
+      "quote": "At the lenders' request, Brennan Cold Chain has engaged Greyfield Consulting to prepare a vendor due diligence report for Oakmere Capital and the other bidders.",
+      "value": "not stated"
+     },
+     {
+      "property": "summary",
+      "quote": "At the lenders' request, Brennan Cold Chain has engaged Greyfield Consulting to prepare a vendor due diligence report for Oakmere Capital and the other bidders.",
+      "value": "to prepare a vendor due diligence report for Oakmere Capital and the other bidders"
+     }
+    ],
+    "relations": [
+     {
+      "from": "Hannah Stroud",
+      "quote": "Hannah Stroud reported that Oakmere Capital has engaged Rowan & Pike to advise on its proposed acquisition of Brennan Cold Chain.",
+      "rel": "owns_workstream",
+      "to": "vendor due diligence report"
+     }
+    ]
+   },
+   "usage": {
+    "completion_tokens": 347,
+    "prompt_tokens": 496,
+    "prompt_tokens_details": {
+     "cached_tokens": 67
+    },
+    "total_tokens": 843
+   }
+  },
+  "c58134e9fa8a6f0a4630e055": {
+   "model_id": "qwen3.5-4b-q4km",
+   "output": {
+    "properties": [
+     {
+      "property": "role_in_deal",
+      "quote": "she said Frostline Logistics loses deals to Brennan Cold Chain on service quality in the Midwest, but usually wins on price for national grocery chains.",
+      "value": "competitor"
+     }
+    ],
+    "relations": [
+     {
+      "from": "Brennan Cold Chain",
+      "quote": "she said Frostline Logistics loses deals to Brennan Cold Chain on service quality in the Midwest, but usually wins on price for national grocery chains.",
+      "rel": "competes_with",
+      "to": "Frostline Logistics"
+     }
+    ]
+   },
+   "usage": {
+    "completion_tokens": 159,
+    "prompt_tokens": 776,
+    "prompt_tokens_details": {
+     "cached_tokens": 72
+    },
+    "total_tokens": 935
+   }
+  },
+  "ca9d8571c5ecd42253511f57": {
+   "model_id": "qwen3.5-4b-q4km",
+   "output": {
+    "properties": [
+     {
+      "property": "maturity",
+      "quote": "The WMS instance is ten years old, and it has not been patched since 2023.",
+      "value": "legacy"
+     }
+    ],
+    "relations": [
+     {
+      "from": "Polar Route",
+      "quote": "Polar Route uses the same vendor.",
+      "rel": "uses",
+      "to": "Manhattan WMS"
+     }
+    ]
+   },
+   "usage": {
+    "completion_tokens": 122,
+    "prompt_tokens": 463,
+    "prompt_tokens_details": {
+     "cached_tokens": 73
+    },
+    "total_tokens": 585
+   }
+  },
+  "d1ac73e986c04a44f7dcb74f": {
+   "model_id": "qwen3.5-4b-q4km",
+   "output": {
+    "properties": [
+     {
+      "property": "role_in_deal",
+      "quote": "The company's main competitors are Frostline Logistics and Polar Route",
+      "value": "competitor"
+     },
+     {
+      "property": "role_in_deal",
+      "quote": "while Harvest Table Foods and Northfield Grocers are its two largest customers",
+      "value": "customer"
+     }
+    ],
+    "relations": [
+     {
+      "from": "Northfield Grocers",
+      "quote": "The company's main competitors are Frostline Logistics and Polar Route",
+      "rel": "competes_with",
+      "to": "Frostline Logistics"
+     },
+     {
+      "from": "Northfield Grocers",
+      "quote": "The company's main competitors are Frostline Logistics and Polar Route",
+      "rel": "competes_with",
+      "to": "Polar Route"
+     }
+    ]
+   },
+   "usage": {
+    "completion_tokens": 230,
+    "prompt_tokens": 589,
+    "prompt_tokens_details": {
+     "cached_tokens": 72
+    },
+    "total_tokens": 819
+   }
+  },
+  "d1e31ad0c493846df2237ef4": {
+   "model_id": "qwen3.5-4b-q4km",
+   "output": {
+    "properties": [
+     {
+      "property": "kind",
+      "quote": "Brennan Cold Chain operates 22 temperature-controlled warehouses and a fleet of 410 reefer trucks across the Midwest.",
+      "value": "company"
+     },
+     {
+      "property": "kind",
+      "quote": "The company was founded in 1987 by the Brennan family.",
+      "value": "company"
+     }
+    ],
+    "relations": []
+   },
+   "usage": {
+    "completion_tokens": 120,
+    "prompt_tokens": 475,
+    "prompt_tokens_details": {
+     "cached_tokens": 72
+    },
+    "total_tokens": 595
+   }
+  },
+  "d9ccd74b1272d65a85632ddc": {
+   "model_id": "qwen3.5-4b-q4km",
+   "output": {
+    "properties": [
+     {
+      "property": "kind",
+      "quote": "Raj Pillai leads IT at Brennan Cold Chain",
+      "value": "IT"
+     }
+    ],
+    "relations": [
+     {
+      "from": "Brennan Cold Chain",
+      "quote": "Raj Pillai leads IT at Brennan Cold Chain",
+      "rel": "competes_with",
+      "to": "Coldmark Systems"
+     }
+    ]
+   },
+   "usage": {
+    "completion_tokens": 118,
+    "prompt_tokens": 553,
+    "prompt_tokens_details": {
+     "cached_tokens": 73
+    },
+    "total_tokens": 671
+   }
+  },
+  "dcd4b5f9cb9a1e0730bd21ea": {
+   "model_id": "qwen3.5-4b-q4km",
+   "output": {
+    "properties": [
+     {
+      "property": "kind",
+      "quote": "Hannah Stroud (Oakmere Capital)",
+      "value": "person"
+     }
+    ],
+    "relations": []
+   },
+   "usage": {
+    "completion_tokens": 58,
+    "prompt_tokens": 579,
+    "prompt_tokens_details": {
+     "cached_tokens": 67
+    },
+    "total_tokens": 637
+   }
+  },
+  "e1e83c7840f49fdf8e883f1c": {
+   "model_id": "qwen3.5-4b-q4km",
+   "output": {
+    "properties": [
+     {
+      "property": "kind",
+      "quote": "Ms. Morrow joined Frostline Logistics from Polar Route in 2016",
+      "value": "company"
+     }
+    ],
+    "relations": [
+     {
+      "from": "Polar Route",
+      "quote": "Ms. Morrow joined Frostline Logistics from Polar Route in 2016",
+      "rel": "competes_with",
+      "to": "Brennan Cold Chain"
+     }
+    ]
+   },
+   "usage": {
+    "completion_tokens": 131,
+    "prompt_tokens": 768,
+    "prompt_tokens_details": {
+     "cached_tokens": 72
+    },
+    "total_tokens": 899
+   }
+  },
+  "e3859ec0bfa38990a9702948": {
+   "model_id": "qwen3.5-4b-q4km",
+   "output": {
+    "properties": [
+     {
+      "property": "role_in_deal",
+      "quote": "Polar Route is itself a customer of Coldmark Systems",
+      "value": "customer"
+     }
+    ],
+    "relations": [
+     {
+      "from": "Polar Route",
+      "quote": "The company's main competitors are Frostline Logistics and Polar Route",
+      "rel": "competes_with",
+      "to": "Frostline Logistics"
+     },
+     {
+      "from": "Polar Route",
+      "quote": "The company's main competitors are Frostline Logistics and Polar Route",
+      "rel": "competes_with",
+      "to": "Northfield Grocers"
+     }
+    ]
+   },
+   "usage": {
+    "completion_tokens": 182,
+    "prompt_tokens": 581,
+    "prompt_tokens_details": {
+     "cached_tokens": 72
+    },
+    "total_tokens": 763
+   }
+  },
+  "e9d913f29050bfb54df62919": {
+   "model_id": "qwen3.5-4b-q4km",
+   "output": {
+    "properties": [
+     {
+      "property": "role_in_deal",
+      "quote": "Northfield Grocers is a customer of both Brennan Cold Chain and Polar Route.",
+      "value": "customer"
+     }
+    ],
+    "relations": [
+     {
+      "from": "Northfield Grocers",
+      "quote": "Laura Finch noted that the company wins against Polar Route in most regional tenders but loses national accounts to Frostline Logistics.",
+      "rel": "competes_with",
+      "to": "Polar Route"
+     },
+     {
+      "from": "Northfield Grocers",
+      "quote": "Laura Finch noted that the company wins against Polar Route in most regional tenders but loses national accounts to Frostline Logistics.",
+      "rel": "competes_with",
+      "to": "Frostline Logistics"
+     },
+     {
+      "from": "Northfield Grocers",
+      "quote": "Northfield Grocers is a customer of both Brennan Cold Chain and Polar Route.",
+      "rel": "competes_with",
+      "to": "Polar Route"
+     }
+    ]
+   },
+   "usage": {
+    "completion_tokens": 263,
+    "prompt_tokens": 619,
+    "prompt_tokens_details": {
+     "cached_tokens": 67
+    },
+    "total_tokens": 882
+   }
+  },
+  "eb0c53669bc4d9175c7ccd66": {
+   "model_id": "qwen3.5-4b-q4km",
+   "output": {
+    "properties": [
+     {
+      "property": "kind",
+      "quote": "The company's main competitors are Frostline Logistics and Polar Route",
+      "value": "company"
+     },
+     {
+      "property": "role_in_deal",
+      "quote": "The company's main competitors are Frostline Logistics and Polar Route",
+      "value": "competitor"
+     },
+     {
+      "property": "role_in_deal",
+      "quote": "while Harvest Table Foods and Northfield Grocers are its two largest customers",
+      "value": "customer"
+     }
+    ],
+    "relations": [
+     {
+      "from": "Harvest Table Foods",
+      "quote": "The company's main competitors are Frostline Logistics and Polar Route",
+      "rel": "competes_with",
+      "to": "Frostline Logistics"
+     },
+     {
+      "from": "Harvest Table Foods",
+      "quote": "The company's main competitors are Frostline Logistics and Polar Route",
+      "rel": "competes_with",
+      "to": "Polar Route"
+     }
+    ]
+   },
+   "usage": {
+    "completion_tokens": 269,
+    "prompt_tokens": 586,
+    "prompt_tokens_details": {
+     "cached_tokens": 72
+    },
+    "total_tokens": 855
+   }
+  },
+  "f4f0e2c2b135cd32edfd05ae": {
+   "model_id": "qwen3.5-4b-q4km",
+   "output": {
+    "properties": [
+     {
+      "property": "role",
+      "quote": "Expert: Gail Morrow, former VP Operations, Frostline Logistics",
+      "value": "VP Operations"
+     },
+     {
+      "property": "employer",
+      "quote": "Expert: Gail Morrow, former VP Operations, Frostline Logistics",
+      "value": "Frostline Logistics"
+     }
+    ],
+    "relations": []
+   },
+   "usage": {
+    "completion_tokens": 109,
+    "prompt_tokens": 588,
+    "prompt_tokens_details": {
+     "cached_tokens": 67
+    },
+    "total_tokens": 697
+   }
+  },
+  "f7c13593b75b2268d506a4b9": {
+   "model_id": "qwen3.5-4b-q4km",
+   "output": {
+    "properties": [
+     {
+      "property": "category",
+      "quote": "The company's fleet telematics run on Samsara, and Polar Route uses the same vendor.",
+      "value": "fleet telematics"
+     }
+    ],
+    "relations": [
+     {
+      "from": "Polar Route",
+      "quote": "The company's fleet telematics run on Samsara, and Polar Route uses the same vendor.",
+      "rel": "uses",
+      "to": "Samsara"
+     }
+    ]
+   },
+   "usage": {
+    "completion_tokens": 132,
+    "prompt_tokens": 461,
+    "prompt_tokens_details": {
+     "cached_tokens": 73
+    },
+    "total_tokens": 593
+   }
+  },
+  "fe1e9d5b37e2ada5dc8c0543": {
+   "model_id": "qwen3.5-4b-q4km",
+   "output": {
+    "properties": [],
+    "relations": []
+   },
+   "usage": {
+    "completion_tokens": 18,
+    "prompt_tokens": 457,
+    "prompt_tokens_details": {
+     "cached_tokens": 67
+    },
+    "total_tokens": 475
+   }
+  }
+ },
+ "model_id": "qwen3.5-4b-q4km",
+ "prompt": "new"
+}

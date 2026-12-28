@@ -1,0 +1,1342 @@
+{
+ "answers": {
+  "02b41356254fff7bfb605955": {
+   "model_id": "qwen3.5-4b-q4km",
+   "output": {
+    "properties": [
+     {
+      "property": "employer",
+      "quote": "She has run engineering at Corvid Health since 2019.",
+      "value": "Corvid Health"
+     }
+    ],
+    "relations": []
+   },
+   "usage": {
+    "completion_tokens": 67,
+    "prompt_tokens": 438,
+    "prompt_tokens_details": {
+     "cached_tokens": 62
+    },
+    "total_tokens": 505
+   }
+  },
+  "09d0fc0ad17e194d338e40b7": {
+   "model_id": "qwen3.5-4b-q4km",
+   "output": {
+    "properties": [
+     {
+      "property": "kind",
+      "quote": "Corvid Health competes most directly with ClaimRiver and Meditrack.",
+      "value": "unknown"
+     },
+     {
+      "property": "role_in_deal",
+      "quote": "Corvid Health competes most directly with ClaimRiver and Meditrack.",
+      "value": "competitor"
+     },
+     {
+      "property": "headquarters",
+      "quote": "Corvid Health competes most directly with ClaimRiver and Meditrack.",
+      "value": "unknown"
+     }
+    ],
+    "relations": []
+   },
+   "usage": {
+    "completion_tokens": 156,
+    "prompt_tokens": 568,
+    "prompt_tokens_details": {
+     "cached_tokens": 58
+    },
+    "total_tokens": 724
+   }
+  },
+  "0ac888d5db8c6f30e1c01846": {
+   "model_id": "qwen3.5-4b-q4km",
+   "output": {
+    "properties": [],
+    "relations": [
+     {
+      "from": "Elena Vasquez",
+      "quote": "Ms. Elena Vasquez founded Corvid Health in 2014 and serves as its chief executive.",
+      "rel": "works_at",
+      "to": "Corvid Health"
+     },
+     {
+      "from": "David Oyelaran",
+      "quote": "Mr. David Oyelaran joined the company as CFO in 2021.",
+      "rel": "works_at",
+      "to": "Corvid Health"
+     },
+     {
+      "from": "Priya Raman",
+      "quote": "Ms. Priya Raman is its CTO.",
+      "rel": "works_at",
+      "to": "Corvid Health"
+     },
+     {
+      "from": "Marcus Lind",
+      "quote": "Mr. Marcus Lind leads the data team at the company.",
+      "rel": "works_at",
+      "to": "Corvid Health"
+     }
+    ]
+   },
+   "usage": {
+    "completion_tokens": 250,
+    "prompt_tokens": 464,
+    "prompt_tokens_details": {
+     "cached_tokens": 57
+    },
+    "total_tokens": 714
+   }
+  },
+  "0f9120d13e83441d62096bad": {
+   "model_id": "qwen3.5-4b-q4km",
+   "output": {
+    "properties": [
+     {
+      "property": "role",
+      "quote": "Mr. David Oyelaran joined the company as CFO in 2021.",
+      "value": "CFO"
+     }
+    ],
+    "relations": []
+   },
+   "usage": {
+    "completion_tokens": 68,
+    "prompt_tokens": 450,
+    "prompt_tokens_details": {
+     "cached_tokens": 57
+    },
+    "total_tokens": 518
+   }
+  },
+  "1cc3164edad3d06f4d753d90": {
+   "model_id": "qwen3.5-4b-q4km",
+   "output": {
+    "properties": [
+     {
+      "property": "kind",
+      "quote": "Corvid Health is a revenue cycle management software provider headquartered in Nashville.",
+      "value": "revenue cycle management software provider"
+     },
+     {
+      "property": "headquarters",
+      "quote": "Corvid Health is a revenue cycle management software provider headquartered in Nashville.",
+      "value": "Nashville"
+     }
+    ],
+    "relations": [
+     {
+      "from": "Corvid Health",
+      "quote": "Corvid Health is a revenue cycle management software provider headquartered in Nashville.",
+      "rel": "uses",
+      "to": "Snowflake"
+     },
+     {
+      "from": "Corvid Health",
+      "quote": "Corvid Health is a revenue cycle management software provider headquartered in Nashville.",
+      "rel": "uses",
+      "to": "PostgreSQL"
+     },
+     {
+      "from": "Corvid Health",
+      "quote": "It serves roughly 140 hospital systems and grew recurring revenue 31% in FY25.",
+      "rel": "uses",
+      "to": "Snowflake"
+     },
+     {
+      "from": "Corvid Health",
+      "quote": "Its claims engine is backed by PostgreSQL.",
+      "rel": "uses",
+      "to": "PostgreSQL"
+     }
+    ]
+   },
+   "usage": {
+    "completion_tokens": 334,
+    "prompt_tokens": 445,
+    "prompt_tokens_details": {
+     "cached_tokens": 57
+    },
+    "total_tokens": 779
+   }
+  },
+  "251dd720ec59fc066f07055d": {
+   "model_id": "qwen3.5-4b-q4km",
+   "output": {
+    "properties": [
+     {
+      "property": "kind",
+      "quote": "Mr. Harlan Voss, director of patient financial services at Wexford Medical Center, joined the second call.",
+      "value": "hospital"
+     },
+     {
+      "property": "role_in_deal",
+      "quote": "Mr. Harlan Voss, director of patient financial services at Wexford Medical Center, joined the second call.",
+      "value": "target"
+     },
+     {
+      "property": "role_in_deal",
+      "quote": "Mr. Harlan Voss, director of patient financial services at Wexford Medical Center, joined the second call.",
+      "value": "competitor"
+     },
+     {
+      "property": "role_in_deal",
+      "quote": "Mr. Harlan Voss, director of patient financial services at Wexford Medical Center, joined the second call.",
+      "value": "customer"
+     }
+    ],
+    "relations": [
+     {
+      "from": "Wexford Medical Center",
+      "quote": "Mr. Harlan Voss, director of patient financial services at Wexford Medical Center, joined the second call.",
+      "rel": "competes_with",
+      "to": "Corvid Health"
+     },
+     {
+      "from": "Wexford Medical Center",
+      "quote": "Mr. Harlan Voss, director of patient financial services at Wexford Medical Center, joined the second call.",
+      "rel": "competes_with",
+      "to": "St. Aldric Health System"
+     },
+     {
+      "from": "Wexford Medical Center",
+      "quote": "Mr. Harlan Voss, director of patient financial services at Wexford Medical Center, joined the second call.",
+      "rel": "competes_with",
+      "to": "Corvid Health"
+     },
+     {
+      "from": "Wexford Medical Center",
+      "quote": "Mr. Harlan Voss, director of patient financial services at Wexford Medical Center, joined the second call.",
+      "rel": "competes_with",
+      "to": "St. Aldric Health System"
+     }
+    ]
+   },
+   "usage": {
+    "completion_tokens": 520,
+    "prompt_tokens": 802,
+    "prompt_tokens_details": {
+     "cached_tokens": 62
+    },
+    "total_tokens": 1322
+   }
+  },
+  "27f5f1eedbac250455e1a890": {
+   "model_id": "qwen3.5-4b-q4km",
+   "output": {
+    "properties": [
+     {
+      "property": "kind",
+      "quote": "Meditrack is venture-backed and growing quickly.",
+      "value": "venture-backed"
+     },
+     {
+      "property": "role_in_deal",
+      "quote": "It runs entirely on Microsoft Azure.",
+      "value": "uses"
+     },
+     {
+      "property": "role_in_deal",
+      "quote": "Win rates against both rivals have held near 45% over the last eight quarters.",
+      "value": "competitor"
+     }
+    ],
+    "relations": [
+     {
+      "from": "Meditrack",
+      "quote": "Corvid Health competes most directly with ClaimRiver and Meditrack.",
+      "rel": "competes_with",
+      "to": "ClaimRiver"
+     }
+    ]
+   },
+   "usage": {
+    "completion_tokens": 214,
+    "prompt_tokens": 574,
+    "prompt_tokens_details": {
+     "cached_tokens": 58
+    },
+    "total_tokens": 788
+   }
+  },
+  "28dcd07bff3fc1282e936314": {
+   "model_id": "qwen3.5-4b-q4km",
+   "output": {
+    "properties": [
+     {
+      "property": "role",
+      "quote": "James Whitfield is a managing director at the boutique.",
+      "value": "managing director"
+     },
+     {
+      "property": "employer",
+      "quote": "James Whitfield is a managing director at the boutique.",
+      "value": "Tallis Advisory"
+     }
+    ],
+    "relations": [
+     {
+      "from": "James Whitfield",
+      "quote": "James Whitfield is a managing director at the boutique.",
+      "rel": "works_at",
+      "to": "Tallis Advisory"
+     }
+    ]
+   },
+   "usage": {
+    "completion_tokens": 159,
+    "prompt_tokens": 457,
+    "prompt_tokens_details": {
+     "cached_tokens": 58
+    },
+    "total_tokens": 616
+   }
+  },
+  "37340ca7bd2102a01aeee30b": {
+   "model_id": "qwen3.5-4b-q4km",
+   "output": {
+    "properties": [
+     {
+      "property": "kind",
+      "quote": "She has run engineering at Corvid Health since 2019.",
+      "value": "company"
+     }
+    ],
+    "relations": [
+     {
+      "from": "Corvid Health",
+      "quote": "Aisha Noor is a contractor employed by Brightwave Consulting.",
+      "rel": "competes_with",
+      "to": "Brightwave Consulting"
+     }
+    ]
+   },
+   "usage": {
+    "completion_tokens": 123,
+    "prompt_tokens": 558,
+    "prompt_tokens_details": {
+     "cached_tokens": 62
+    },
+    "total_tokens": 681
+   }
+  },
+  "535061188471e7d9c1736289": {
+   "model_id": "qwen3.5-4b-q4km",
+   "output": {
+    "properties": [
+     {
+      "property": "role",
+      "quote": "Tomas Berg works alongside her as a vice president at the firm.",
+      "value": "vice president"
+     },
+     {
+      "property": "employer",
+      "quote": "Tomas Berg works alongside her as a vice president at the firm.",
+      "value": "Halcyon Ridge Partners"
+     }
+    ],
+    "relations": [
+     {
+      "from": "Tomas Berg",
+      "quote": "Tomas Berg works alongside her as a vice president at the firm.",
+      "rel": "works_at",
+      "to": "Halcyon Ridge Partners"
+     }
+    ]
+   },
+   "usage": {
+    "completion_tokens": 170,
+    "prompt_tokens": 414,
+    "prompt_tokens_details": {
+     "cached_tokens": 58
+    },
+    "total_tokens": 584
+   }
+  },
+  "579d9e03ac2036e8413b8426": {
+   "model_id": "qwen3.5-4b-q4km",
+   "output": {
+    "properties": [
+     {
+      "property": "category",
+      "quote": "The company runs its data warehouse on Snowflake.",
+      "value": "data warehouse"
+     }
+    ],
+    "relations": [
+     {
+      "from": "Corvid Health",
+      "quote": "The company runs its data warehouse on Snowflake.",
+      "rel": "uses",
+      "to": "Snowflake"
+     }
+    ]
+   },
+   "usage": {
+    "completion_tokens": 110,
+    "prompt_tokens": 407,
+    "prompt_tokens_details": {
+     "cached_tokens": 57
+    },
+    "total_tokens": 517
+   }
+  },
+  "5a6937fbd085b12a13127ea7": {
+   "model_id": "qwen3.5-4b-q4km",
+   "output": {
+    "properties": [
+     {
+      "property": "role_in_deal",
+      "quote": "Corvid Health has engaged Baird & Lowell as legal counsel.",
+      "value": "adviser"
+     }
+    ],
+    "relations": []
+   },
+   "usage": {
+    "completion_tokens": 67,
+    "prompt_tokens": 621,
+    "prompt_tokens_details": {
+     "cached_tokens": 58
+    },
+    "total_tokens": 688
+   }
+  },
+  "5d30433752e535573c71f754": {
+   "model_id": "qwen3.5-4b-q4km",
+   "output": {
+    "properties": [
+     {
+      "property": "category",
+      "quote": "Corvid Health relies on Okta for single sign-on.",
+      "value": "single sign-on"
+     }
+    ],
+    "relations": [
+     {
+      "from": "Corvid Health",
+      "quote": "Corvid Health relies on Okta for single sign-on.",
+      "rel": "uses",
+      "to": "Okta"
+     }
+    ]
+   },
+   "usage": {
+    "completion_tokens": 117,
+    "prompt_tokens": 395,
+    "prompt_tokens_details": {
+     "cached_tokens": 57
+    },
+    "total_tokens": 512
+   }
+  },
+  "60b6181cbcf35b775d604150": {
+   "model_id": "qwen3.5-4b-q4km",
+   "output": {
+    "properties": [
+     {
+      "property": "kind",
+      "quote": "Corvid Health hosts its claims platform on AWS.",
+      "value": "company"
+     }
+    ],
+    "relations": [
+     {
+      "from": "Corvid Health",
+      "quote": "Corvid Health hosts its claims platform on AWS.",
+      "rel": "uses",
+      "to": "AWS"
+     },
+     {
+      "from": "Corvid Health",
+      "quote": "The company also uses dbt for data transformations.",
+      "rel": "uses",
+      "to": "dbt"
+     }
+    ]
+   },
+   "usage": {
+    "completion_tokens": 162,
+    "prompt_tokens": 452,
+    "prompt_tokens_details": {
+     "cached_tokens": 62
+    },
+    "total_tokens": 614
+   }
+  },
+  "642d70148ade9aaf555e5c98": {
+   "model_id": "qwen3.5-4b-q4km",
+   "output": {
+    "properties": [],
+    "relations": [
+     {
+      "from": "Corvid Health",
+      "quote": "Corvid Health relies on Okta for single sign-on.",
+      "rel": "uses",
+      "to": "Okta"
+     },
+     {
+      "from": "Corvid Health",
+      "quote": "It also depends on CrowdStrike for endpoint protection.",
+      "rel": "uses",
+      "to": "CrowdStrike"
+     }
+    ]
+   },
+   "usage": {
+    "completion_tokens": 122,
+    "prompt_tokens": 410,
+    "prompt_tokens_details": {
+     "cached_tokens": 57
+    },
+    "total_tokens": 532
+   }
+  },
+  "6917c4a521a5013ba7ef64d4": {
+   "model_id": "qwen3.5-4b-q4km",
+   "output": {
+    "properties": [
+     {
+      "property": "role_in_deal",
+      "quote": "Halcyon Ridge Partners is evaluating a majority recapitalization of Corvid Health.",
+      "value": "target"
+     },
+     {
+      "property": "kind",
+      "quote": "Sandra Cho, a partner at Halcyon Ridge Partners, leads the deal team.",
+      "value": "partner"
+     },
+     {
+      "property": "kind",
+      "quote": "Tomas Berg works alongside her as a vice president at the firm.",
+      "value": "vice president"
+     }
+    ],
+    "relations": []
+   },
+   "usage": {
+    "completion_tokens": 158,
+    "prompt_tokens": 541,
+    "prompt_tokens_details": {
+     "cached_tokens": 58
+    },
+    "total_tokens": 699
+   }
+  },
+  "7940d85237a7c63826484fd4": {
+   "model_id": "qwen3.5-4b-q4km",
+   "output": {
+    "properties": [
+     {
+      "property": "category",
+      "quote": "Corvid Health hosts its claims platform on AWS.",
+      "value": "cloud platform"
+     }
+    ],
+    "relations": [
+     {
+      "from": "Corvid Health",
+      "quote": "Corvid Health hosts its claims platform on AWS.",
+      "rel": "uses",
+      "to": "AWS"
+     }
+    ]
+   },
+   "usage": {
+    "completion_tokens": 111,
+    "prompt_tokens": 409,
+    "prompt_tokens_details": {
+     "cached_tokens": 62
+    },
+    "total_tokens": 520
+   }
+  },
+  "794ff85624f41c40fedc3026": {
+   "model_id": "qwen3.5-4b-q4km",
+   "output": {
+    "properties": [],
+    "relations": []
+   },
+   "usage": {
+    "completion_tokens": 19,
+    "prompt_tokens": 428,
+    "prompt_tokens_details": {
+     "cached_tokens": 57
+    },
+    "total_tokens": 447
+   }
+  },
+  "84589c7e9417b22762577827": {
+   "model_id": "qwen3.5-4b-q4km",
+   "output": {
+    "properties": [
+     {
+      "property": "role",
+      "quote": "Ms. Priya Raman is its CTO.",
+      "value": "CTO"
+     }
+    ],
+    "relations": []
+   },
+   "usage": {
+    "completion_tokens": 61,
+    "prompt_tokens": 450,
+    "prompt_tokens_details": {
+     "cached_tokens": 57
+    },
+    "total_tokens": 511
+   }
+  },
+  "8c0b5d8dd6e6bee613f4687d": {
+   "model_id": "qwen3.5-4b-q4km",
+   "output": {
+    "properties": [
+     {
+      "property": "category",
+      "quote": "It runs entirely on Microsoft Azure.",
+      "value": "cloud platform"
+     }
+    ],
+    "relations": [
+     {
+      "from": "Meditrack",
+      "quote": "Meditrack is venture-backed and growing quickly. It runs entirely on Microsoft Azure.",
+      "rel": "uses",
+      "to": "Microsoft Azure"
+     }
+    ]
+   },
+   "usage": {
+    "completion_tokens": 117,
+    "prompt_tokens": 419,
+    "prompt_tokens_details": {
+     "cached_tokens": 58
+    },
+    "total_tokens": 536
+   }
+  },
+  "8cef7ea9fe00e309ca2bd390": {
+   "model_id": "qwen3.5-4b-q4km",
+   "output": {
+    "properties": [
+     {
+      "property": "category",
+      "quote": "Its claims engine is backed by PostgreSQL.",
+      "value": "database"
+     }
+    ],
+    "relations": [
+     {
+      "from": "Corvid Health",
+      "quote": "Its claims engine is backed by PostgreSQL.",
+      "rel": "uses",
+      "to": "PostgreSQL"
+     }
+    ]
+   },
+   "usage": {
+    "completion_tokens": 105,
+    "prompt_tokens": 404,
+    "prompt_tokens_details": {
+     "cached_tokens": 57
+    },
+    "total_tokens": 509
+   }
+  },
+  "9068277117b9afeb70b6f3d7": {
+   "model_id": "qwen3.5-4b-q4km",
+   "output": {
+    "properties": [
+     {
+      "property": "summary",
+      "quote": "# Corvid Health: Technology Due Diligence Findings",
+      "value": "Technology Due Diligence Findings for Corvid Health"
+     }
+    ]
+   },
+   "usage": {
+    "completion_tokens": 63,
+    "prompt_tokens": 371,
+    "prompt_tokens_details": {
+     "cached_tokens": 62
+    },
+    "total_tokens": 434
+   }
+  },
+  "98072eba3deebee202a881cb": {
+   "model_id": "qwen3.5-4b-q4km",
+   "output": {
+    "properties": [
+     {
+      "property": "role_in_deal",
+      "quote": "Corvid Health competes most directly with ClaimRiver and Meditrack.",
+      "value": "competitor"
+     }
+    ],
+    "relations": [
+     {
+      "from": "Corvid Health",
+      "quote": "Corvid Health competes most directly with ClaimRiver and Meditrack.",
+      "rel": "competes_with",
+      "to": "ClaimRiver"
+     },
+     {
+      "from": "Corvid Health",
+      "quote": "Corvid Health competes most directly with ClaimRiver and Meditrack.",
+      "rel": "competes_with",
+      "to": "Meditrack"
+     }
+    ]
+   },
+   "usage": {
+    "completion_tokens": 187,
+    "prompt_tokens": 574,
+    "prompt_tokens_details": {
+     "cached_tokens": 57
+    },
+    "total_tokens": 761
+   }
+  },
+  "9cdfe3401f5fe26b09b255a3": {
+   "model_id": "qwen3.5-4b-q4km",
+   "output": {
+    "properties": [
+     {
+      "property": "role_in_deal",
+      "quote": "Tallis Advisory advises Halcyon Ridge Partners on the transaction.",
+      "value": "adviser"
+     },
+     {
+      "property": "kind",
+      "quote": "Tallis Advisory advises Halcyon Ridge Partners on the transaction.",
+      "value": "boutique"
+     }
+    ],
+    "relations": [
+     {
+      "from": "Tallis Advisory",
+      "quote": "Tallis Advisory advises Halcyon Ridge Partners on the transaction.",
+      "rel": "advises",
+      "to": "Halcyon Ridge Partners"
+     }
+    ]
+   },
+   "usage": {
+    "completion_tokens": 167,
+    "prompt_tokens": 621,
+    "prompt_tokens_details": {
+     "cached_tokens": 58
+    },
+    "total_tokens": 788
+   }
+  },
+  "9f034a13d63a2541ad8501cc": {
+   "model_id": "qwen3.5-4b-q4km",
+   "output": {
+    "properties": [
+     {
+      "property": "role",
+      "quote": "Mr. Harlan Voss, director of patient financial services at Wexford Medical Center, joined the second call.",
+      "value": "director of patient financial services"
+     },
+     {
+      "property": "employer",
+      "quote": "Mr. Harlan Voss, director of patient financial services at Wexford Medical Center, joined the second call.",
+      "value": "Wexford Medical Center"
+     }
+    ],
+    "relations": [
+     {
+      "from": "Harlan Voss",
+      "quote": "Mr. Harlan Voss, director of patient financial services at Wexford Medical Center, joined the second call.",
+      "rel": "works_at",
+      "to": "Wexford Medical Center"
+     }
+    ]
+   },
+   "usage": {
+    "completion_tokens": 204,
+    "prompt_tokens": 578,
+    "prompt_tokens_details": {
+     "cached_tokens": 58
+    },
+    "total_tokens": 782
+   }
+  },
+  "ab3afc6827560a784f572651": {
+   "model_id": "qwen3.5-4b-q4km",
+   "output": {
+    "properties": [
+     {
+      "property": "role_in_deal",
+      "quote": "Northgate Capital, another bidder, has retained Pell Harbor Securities.",
+      "value": "bidder"
+     }
+    ],
+    "relations": [
+     {
+      "from": "Northgate Capital",
+      "quote": "Northgate Capital, another bidder, has retained Pell Harbor Securities.",
+      "rel": "advises",
+      "to": "Pell Harbor Securities"
+     },
+     {
+      "from": "Northgate Capital",
+      "quote": "Northgate Capital has competed with Halcyon Ridge Partners in two prior healthcare software auctions.",
+      "rel": "competes_with",
+      "to": "Halcyon Ridge Partners"
+     },
+     {
+      "from": "Northgate Capital",
+      "quote": "Its operating partner, Lena Moss, previously ran a medical billing company.",
+      "rel": "competes_with",
+      "to": "Halcyon Ridge Partners"
+     }
+    ]
+   },
+   "usage": {
+    "completion_tokens": 243,
+    "prompt_tokens": 562,
+    "prompt_tokens_details": {
+     "cached_tokens": 58
+    },
+    "total_tokens": 805
+   }
+  },
+  "b805cd22481a1b7ebad3720b": {
+   "model_id": "qwen3.5-4b-q4km",
+   "output": {
+    "properties": [
+     {
+      "property": "role",
+      "quote": "Sandra Cho, a partner at Halcyon Ridge Partners, leads the deal team.",
+      "value": "partner"
+     }
+    ],
+    "relations": [
+     {
+      "from": "Sandra Cho",
+      "quote": "Sandra Cho, a partner at Halcyon Ridge Partners, leads the deal team.",
+      "rel": "works_at",
+      "to": "Halcyon Ridge Partners"
+     }
+    ]
+   },
+   "usage": {
+    "completion_tokens": 131,
+    "prompt_tokens": 414,
+    "prompt_tokens_details": {
+     "cached_tokens": 58
+    },
+    "total_tokens": 545
+   }
+  },
+  "ba3e636559ce2322d970254c": {
+   "model_id": "qwen3.5-4b-q4km",
+   "output": {
+    "properties": [],
+    "relations": []
+   },
+   "usage": {
+    "completion_tokens": 18,
+    "prompt_tokens": 440,
+    "prompt_tokens_details": {
+     "cached_tokens": 57
+    },
+    "total_tokens": 458
+   }
+  },
+  "c6a993c3749f087f122b115c": {
+   "model_id": "qwen3.5-4b-q4km",
+   "output": {
+    "properties": [
+     {
+      "property": "role_in_deal",
+      "quote": "Tallis Advisory advises Halcyon Ridge Partners on the transaction.",
+      "value": "advised"
+     }
+    ],
+    "relations": [
+     {
+      "from": "Halcyon Ridge Partners",
+      "quote": "Tallis Advisory advises Halcyon Ridge Partners on the transaction.",
+      "rel": "advises",
+      "to": "Tallis Advisory"
+     }
+    ]
+   },
+   "usage": {
+    "completion_tokens": 126,
+    "prompt_tokens": 631,
+    "prompt_tokens_details": {
+     "cached_tokens": 58
+    },
+    "total_tokens": 757
+   }
+  },
+  "c72f674999c859003a82829f": {
+   "model_id": "qwen3.5-4b-q4km",
+   "output": {
+    "properties": [
+     {
+      "property": "category",
+      "quote": "According to her, ClaimRiver recently moved its platform to Google Cloud.",
+      "value": "cloud platform"
+     }
+    ],
+    "relations": []
+   },
+   "usage": {
+    "completion_tokens": 64,
+    "prompt_tokens": 560,
+    "prompt_tokens_details": {
+     "cached_tokens": 58
+    },
+    "total_tokens": 624
+   }
+  },
+  "cb08ec1d168e9880f45df928": {
+   "model_id": "qwen3.5-4b-q4km",
+   "output": {
+    "properties": [
+     {
+      "property": "category",
+      "quote": "It also depends on CrowdStrike for endpoint protection.",
+      "value": "endpoint protection"
+     }
+    ],
+    "relations": [
+     {
+      "from": "Corvid Health",
+      "quote": "It also depends on CrowdStrike for endpoint protection.",
+      "rel": "uses",
+      "to": "CrowdStrike"
+     }
+    ]
+   },
+   "usage": {
+    "completion_tokens": 113,
+    "prompt_tokens": 397,
+    "prompt_tokens_details": {
+     "cached_tokens": 57
+    },
+    "total_tokens": 510
+   }
+  },
+  "cb582866f8de430c1333638e": {
+   "model_id": "qwen3.5-4b-q4km",
+   "output": {
+    "properties": [
+     {
+      "property": "role",
+      "quote": "Ms. Elena Vasquez founded Corvid Health in 2014 and serves as its chief executive.",
+      "value": "chief executive"
+     },
+     {
+      "property": "employer",
+      "quote": "Ms. Elena Vasquez founded Corvid Health in 2014 and serves as its chief executive.",
+      "value": "Corvid Health"
+     }
+    ],
+    "relations": []
+   },
+   "usage": {
+    "completion_tokens": 124,
+    "prompt_tokens": 447,
+    "prompt_tokens_details": {
+     "cached_tokens": 57
+    },
+    "total_tokens": 571
+   }
+  },
+  "cd32f7474be1b5d81a19427d": {
+   "model_id": "qwen3.5-4b-q4km",
+   "output": {
+    "properties": [
+     {
+      "property": "category",
+      "quote": "The company also uses dbt for data transformations.",
+      "value": "data transformations"
+     }
+    ],
+    "relations": [
+     {
+      "from": "Corvid Health",
+      "quote": "The company also uses dbt for data transformations.",
+      "rel": "uses",
+      "to": "dbt"
+     }
+    ]
+   },
+   "usage": {
+    "completion_tokens": 110,
+    "prompt_tokens": 414,
+    "prompt_tokens_details": {
+     "cached_tokens": 62
+    },
+    "total_tokens": 524
+   }
+  },
+  "ceab8978ab2724c5f282f186": {
+   "model_id": "qwen3.5-4b-q4km",
+   "output": {
+    "properties": [
+     {
+      "property": "role_in_deal",
+      "quote": "Northgate Capital, another bidder, has retained Pell Harbor Securities.",
+      "value": "adviser"
+     }
+    ],
+    "relations": [
+     {
+      "from": "Pell Harbor Securities",
+      "quote": "Northgate Capital, another bidder, has retained Pell Harbor Securities.",
+      "rel": "advises",
+      "to": "Northgate Capital"
+     }
+    ]
+   },
+   "usage": {
+    "completion_tokens": 126,
+    "prompt_tokens": 564,
+    "prompt_tokens_details": {
+     "cached_tokens": 58
+    },
+    "total_tokens": 690
+   }
+  },
+  "ceeb0b59f62138928ea749ce": {
+   "model_id": "qwen3.5-4b-q4km",
+   "output": {
+    "properties": [
+     {
+      "property": "role",
+      "quote": "Its operating partner, Lena Moss, previously ran a medical billing company.",
+      "value": "operating partner"
+     }
+    ],
+    "relations": []
+   },
+   "usage": {
+    "completion_tokens": 65,
+    "prompt_tokens": 426,
+    "prompt_tokens_details": {
+     "cached_tokens": 58
+    },
+    "total_tokens": 491
+   }
+  },
+  "d1f84e5fe1bfcb8f130a0a7c": {
+   "model_id": "qwen3.5-4b-q4km",
+   "output": {
+    "properties": [
+     {
+      "property": "kind",
+      "quote": "Aisha Noor is a contractor employed by Brightwave Consulting.",
+      "value": "contractor"
+     }
+    ],
+    "relations": [
+     {
+      "from": "Brightwave Consulting",
+      "quote": "Aisha Noor is a contractor employed by Brightwave Consulting.",
+      "rel": "competes_with",
+      "to": "Corvid Health"
+     }
+    ]
+   },
+   "usage": {
+    "completion_tokens": 121,
+    "prompt_tokens": 558,
+    "prompt_tokens_details": {
+     "cached_tokens": 57
+    },
+    "total_tokens": 679
+   }
+  },
+  "d2520fda50741b338528a5d8": {
+   "model_id": "qwen3.5-4b-q4km",
+   "output": {
+    "properties": [
+     {
+      "property": "value",
+      "quote": "grew recurring revenue 31% in FY25",
+      "value": "31%"
+     },
+     {
+      "property": "period",
+      "quote": "grew recurring revenue 31% in FY25",
+      "value": "FY25"
+     }
+    ],
+    "relations": [
+     {
+      "from": "recurring revenue",
+      "quote": "It serves roughly 140 hospital systems and grew recurring revenue 31% in FY25.",
+      "rel": "measures",
+      "to": "Corvid Health"
+     }
+    ]
+   },
+   "usage": {
+    "completion_tokens": 177,
+    "prompt_tokens": 440,
+    "prompt_tokens_details": {
+     "cached_tokens": 57
+    },
+    "total_tokens": 617
+   }
+  },
+  "e10a4817491ff77067b7909d": {
+   "model_id": "qwen3.5-4b-q4km",
+   "output": {
+    "properties": [
+     {
+      "property": "value",
+      "quote": "Test coverage on the claims engine is roughly 62%.",
+      "value": "roughly 62%"
+     }
+    ],
+    "relations": [
+     {
+      "from": "Test coverage",
+      "quote": "Test coverage on the claims engine is roughly 62%.",
+      "rel": "measures",
+      "to": "Corvid Health"
+     }
+    ]
+   },
+   "usage": {
+    "completion_tokens": 120,
+    "prompt_tokens": 445,
+    "prompt_tokens_details": {
+     "cached_tokens": 62
+    },
+    "total_tokens": 565
+   }
+  },
+  "e68906699cd00fec7d4c14f6": {
+   "model_id": "qwen3.5-4b-q4km",
+   "output": {
+    "properties": [
+     {
+      "property": "role",
+      "quote": "Aisha Noor is a contractor employed by Brightwave Consulting.",
+      "value": "contractor"
+     },
+     {
+      "property": "employer",
+      "quote": "Aisha Noor is a contractor employed by Brightwave Consulting.",
+      "value": "Brightwave Consulting"
+     }
+    ],
+    "relations": [
+     {
+      "from": "Aisha Noor",
+      "quote": "Marcus Lind and Aisha Noor split the data engineering work.",
+      "rel": "works_at",
+      "to": "Brightwave Consulting"
+     }
+    ]
+   },
+   "usage": {
+    "completion_tokens": 164,
+    "prompt_tokens": 438,
+    "prompt_tokens_details": {
+     "cached_tokens": 62
+    },
+    "total_tokens": 602
+   }
+  },
+  "e829acf265543cf44de5032b": {
+   "model_id": "qwen3.5-4b-q4km",
+   "output": {
+    "properties": [],
+    "relations": [
+     {
+      "from": "Halcyon Ridge Partners",
+      "quote": "Northgate Capital has competed with Halcyon Ridge Partners in two prior healthcare software auctions.",
+      "rel": "competes_with",
+      "to": "Northgate Capital"
+     }
+    ]
+   },
+   "usage": {
+    "completion_tokens": 83,
+    "prompt_tokens": 572,
+    "prompt_tokens_details": {
+     "cached_tokens": 58
+    },
+    "total_tokens": 655
+   }
+  },
+  "ebd809d3aa85256f34c16fbd": {
+   "model_id": "qwen3.5-4b-q4km",
+   "output": {
+    "properties": [
+     {
+      "property": "role_in_deal",
+      "quote": "Kinsman Group was hired by the sponsor to perform the quality of earnings review.",
+      "value": "adviser"
+     }
+    ],
+    "relations": []
+   },
+   "usage": {
+    "completion_tokens": 72,
+    "prompt_tokens": 626,
+    "prompt_tokens_details": {
+     "cached_tokens": 58
+    },
+    "total_tokens": 698
+   }
+  },
+  "ee3af64646500b482ae91468": {
+   "model_id": "qwen3.5-4b-q4km",
+   "output": {
+    "properties": [
+     {
+      "property": "value",
+      "quote": "Win rates against both rivals have held near 45% over the last eight quarters.",
+      "value": "near 45%"
+     },
+     {
+      "property": "period",
+      "quote": "Win rates against both rivals have held near 45% over the last eight quarters.",
+      "value": "over the last eight quarters"
+     }
+    ],
+    "relations": [
+     {
+      "from": "Win rates",
+      "quote": "Win rates against both rivals have held near 45% over the last eight quarters.",
+      "rel": "measures",
+      "to": "Corvid Health"
+     },
+     {
+      "from": "Win rates",
+      "quote": "Win rates against both rivals have held near 45% over the last eight quarters.",
+      "rel": "measures",
+      "to": "ClaimRiver"
+     },
+     {
+      "from": "Win rates",
+      "quote": "Win rates against both rivals have held near 45% over the last eight quarters.",
+      "rel": "measures",
+      "to": "Meditrack"
+     }
+    ]
+   },
+   "usage": {
+    "completion_tokens": 294,
+    "prompt_tokens": 450,
+    "prompt_tokens_details": {
+     "cached_tokens": 58
+    },
+    "total_tokens": 744
+   }
+  },
+  "f6f67de4cef4ece255191ad2": {
+   "model_id": "qwen3.5-4b-q4km",
+   "output": {
+    "properties": [
+     {
+      "property": "role",
+      "quote": "Ms. Rachel Imbert is VP of Revenue Cycle at St. Aldric Health System.",
+      "value": "VP of Revenue Cycle"
+     },
+     {
+      "property": "employer",
+      "quote": "Ms. Rachel Imbert is VP of Revenue Cycle at St. Aldric Health System.",
+      "value": "St. Aldric Health System"
+     }
+    ],
+    "relations": []
+   },
+   "usage": {
+    "completion_tokens": 121,
+    "prompt_tokens": 573,
+    "prompt_tokens_details": {
+     "cached_tokens": 58
+    },
+    "total_tokens": 694
+   }
+  },
+  "f81a47b6ad9bcda75dd2cd34": {
+   "model_id": "qwen3.5-4b-q4km",
+   "output": {
+    "properties": [
+     {
+      "property": "kind",
+      "quote": "Ms. Rachel Imbert is VP of Revenue Cycle at St. Aldric Health System.",
+      "value": "organization"
+     }
+    ],
+    "relations": [
+     {
+      "from": "St. Aldric Health System",
+      "quote": "Ms. Rachel Imbert is VP of Revenue Cycle at St. Aldric Health System.",
+      "rel": "competes_with",
+      "to": "Corvid Health"
+     },
+     {
+      "from": "St. Aldric Health System",
+      "quote": "St. Aldric Health System runs Epic as its EHR.",
+      "rel": "uses",
+      "to": "Epic"
+     }
+    ]
+   },
+   "usage": {
+    "completion_tokens": 188,
+    "prompt_tokens": 809,
+    "prompt_tokens_details": {
+     "cached_tokens": 62
+    },
+    "total_tokens": 997
+   }
+  },
+  "fa1bf879a3de28899a1afb8c": {
+   "model_id": "qwen3.5-4b-q4km",
+   "output": {
+    "properties": [
+     {
+      "property": "role_in_deal",
+      "quote": "Halcyon Ridge Partners is evaluating a majority recapitalization of Corvid Health.",
+      "value": "evaluating"
+     },
+     {
+      "property": "kind",
+      "quote": "Sandra Cho, a partner at Halcyon Ridge Partners, leads the deal team.",
+      "value": "private equity fund"
+     },
+     {
+      "property": "role_in_deal",
+      "quote": "Sandra Cho, a partner at Halcyon Ridge Partners, leads the deal team.",
+      "value": "evaluating"
+     },
+     {
+      "property": "kind",
+      "quote": "Tomas Berg works alongside her as a vice president at the firm.",
+      "value": "private equity fund"
+     }
+    ],
+    "relations": []
+   },
+   "usage": {
+    "completion_tokens": 212,
+    "prompt_tokens": 551,
+    "prompt_tokens_details": {
+     "cached_tokens": 58
+    },
+    "total_tokens": 763
+   }
+  }
+ },
+ "model_id": "qwen3.5-4b-q4km",
+ "prompt": "old"
+}

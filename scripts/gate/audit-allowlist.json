@@ -1,0 +1,89 @@
+{
+  "_comment": "Accepted advisories. Each entry: id (or an alias), reason (required), expires (YYYY-MM-DD, at most 180 days out; an expired entry FAILS the audit stage), optional package, optional severity (rates an advisory pip-audit leaves unrated).",
+  "allow": [
+    {
+      "id": "RUSTSEC-2026-0548",
+      "package": "zip",
+      "reason": "zip is pulled in only by the updater plugin for Windows and Linux; it is not compiled into the macOS app (cargo tree -i zip is empty for this target). Fix needs zip 9, a major version the plugin does not accept yet.",
+      "expires": "2027-02-15"
+    },
+    {
+      "id": "RUSTSEC-2026-0429",
+      "package": "zip",
+      "reason": "zip is pulled in only by the updater plugin for Windows and Linux; it is not compiled into the macOS app (cargo tree -i zip is empty for this target). Fix needs zip 9, a major version the plugin does not accept yet.",
+      "expires": "2027-02-15"
+    },
+    {
+      "id": "RUSTSEC-2026-0367",
+      "package": "zip",
+      "reason": "zip is pulled in only by the updater plugin for Windows and Linux; it is not compiled into the macOS app (cargo tree -i zip is empty for this target). Fix needs zip 9, a major version the plugin does not accept yet.",
+      "expires": "2027-02-15"
+    },
+    {
+      "id": "RUSTSEC-2026-0368",
+      "package": "zip",
+      "reason": "zip is pulled in only by the updater plugin for Windows and Linux; it is not compiled into the macOS app (cargo tree -i zip is empty for this target). Fix needs zip 9, a major version the plugin does not accept yet.",
+      "expires": "2027-02-15"
+    },
+    {
+      "id": "RUSTSEC-2026-0369",
+      "package": "zip",
+      "reason": "zip is pulled in only by the updater plugin for Windows and Linux; it is not compiled into the macOS app (cargo tree -i zip is empty for this target). Fix needs zip 9, a major version the plugin does not accept yet.",
+      "expires": "2027-02-15"
+    },
+    {
+      "id": "RUSTSEC-2026-0545",
+      "package": "zip",
+      "reason": "zip is pulled in only by the updater plugin for Windows and Linux; it is not compiled into the macOS app (cargo tree -i zip is empty for this target). Fix needs zip 9, a major version the plugin does not accept yet.",
+      "expires": "2027-02-15"
+    },
+    {
+      "id": "RUSTSEC-2026-0543",
+      "package": "chrono",
+      "reason": "Unmaintained notice, not a vulnerability; a transitive dependency of Tauri with no drop-in replacement yet.",
+      "expires": "2027-02-15"
+    },
+    {
+      "id": "RUSTSEC-2024-0370",
+      "package": "proc-macro-error",
+      "reason": "Unmaintained notice, not a vulnerability; a transitive dependency of Tauri with no drop-in replacement yet.",
+      "expires": "2027-02-15"
+    },
+    {
+      "id": "RUSTSEC-2025-0081",
+      "package": "unic-char-property",
+      "reason": "Unmaintained notice, not a vulnerability; a transitive dependency of Tauri with no drop-in replacement yet.",
+      "expires": "2027-02-15"
+    },
+    {
+      "id": "RUSTSEC-2025-0075",
+      "package": "unic-char-range",
+      "reason": "Unmaintained notice, not a vulnerability; a transitive dependency of Tauri with no drop-in replacement yet.",
+      "expires": "2027-02-15"
+    },
+    {
+      "id": "RUSTSEC-2025-0080",
+      "package": "unic-common",
+      "reason": "Unmaintained notice, not a vulnerability; a transitive dependency of Tauri with no drop-in replacement yet.",
+      "expires": "2027-02-15"
+    },
+    {
+      "id": "RUSTSEC-2025-0100",
+      "package": "unic-ucd-ident",
+      "reason": "Unmaintained notice, not a vulnerability; a transitive dependency of Tauri with no drop-in replacement yet.",
+      "expires": "2027-02-15"
+    },
+    {
+      "id": "RUSTSEC-2025-0098",
+      "package": "unic-ucd-version",
+      "reason": "Unmaintained notice, not a vulnerability; a transitive dependency of Tauri with no drop-in replacement yet.",
+      "expires": "2027-02-15"
+    },
+    {
+      "id": "RUSTSEC-2024-0429",
+      "package": "glib",
+      "reason": "glib 0.18 comes with the Linux GTK backend of Tauri; it is not compiled into the macOS app.",
+      "expires": "2027-02-15"
+    }
+  ]
+}

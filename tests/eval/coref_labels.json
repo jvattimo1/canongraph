@@ -1,0 +1,2149 @@
+{
+ "about": "Hand labels for canongraph/coref.py (scripts/coref_eval.py). gold = the entity the anaphor truly refers to, or null when it must stay unresolved (no named referent / not a reference). Written before tuning the rules against them except where noted in the eval report.",
+ "corpus_entities": [
+  [
+   "Harbor Analytics",
+   "organization"
+  ],
+  [
+   "Maya Okonkwo",
+   "person"
+  ],
+  [
+   "Daniel Ferreira",
+   "person"
+  ],
+  [
+   "Priya Venkataraman",
+   "person"
+  ],
+  [
+   "Tom Albrecht",
+   "person"
+  ],
+  [
+   "Samuel Ortega",
+   "person"
+  ],
+  [
+   "Meridian Freight",
+   "organization"
+  ],
+  [
+   "Kestrel Growth Partners",
+   "organization"
+  ],
+  [
+   "Cortland Freight",
+   "organization"
+  ],
+  [
+   "Harbor Route",
+   "product"
+  ],
+  [
+   "Harbor Fleet",
+   "product"
+  ],
+  [
+   "Routewise",
+   "organization"
+  ],
+  [
+   "Axlebridge",
+   "organization"
+  ],
+  [
+   "Victor Hale",
+   "person"
+  ],
+  [
+   "Corbel Advisory",
+   "organization"
+  ],
+  [
+   "Elena Brandt",
+   "person"
+  ],
+  [
+   "Rachel Kim",
+   "person"
+  ],
+  [
+   "Northbeam Ventures",
+   "organization"
+  ],
+  [
+   "Lantern Street Partners",
+   "organization"
+  ],
+  [
+   "Ashgrove Technology Advisors",
+   "organization"
+  ],
+  [
+   "PostgreSQL",
+   "technology"
+  ],
+  [
+   "Tidewater Logistics",
+   "organization"
+  ],
+  [
+   "Northgate Distribution",
+   "organization"
+  ]
+ ],
+ "cases": [
+  {
+   "id": "s01",
+   "rule": "pron.person",
+   "text": "Maya Chen founded Harbor Analytics in 2017. She joined the company from Stripe.",
+   "entities": [
+    [
+     "Maya Chen",
+     "person"
+    ],
+    [
+     "Harbor Analytics",
+     "organization"
+    ],
+    [
+     "Stripe",
+     "organization"
+    ]
+   ],
+   "anaphor": "She",
+   "gold": "Maya Chen",
+   "note": ""
+  },
+  {
+   "id": "s02",
+   "rule": "pron.person",
+   "text": "Daniel Ferreira is the CFO. He works at Harbor Analytics.",
+   "entities": [
+    [
+     "Daniel Ferreira",
+     "person"
+    ],
+    [
+     "Harbor Analytics",
+     "organization"
+    ]
+   ],
+   "anaphor": "He",
+   "gold": "Daniel Ferreira",
+   "note": ""
+  },
+  {
+   "id": "s03",
+   "rule": "pron.person",
+   "text": "Priya Venkataraman joined in 2019, and she now leads the platform team.",
+   "entities": [
+    [
+     "Priya Venkataraman",
+     "person"
+    ]
+   ],
+   "anaphor": "she",
+   "gold": "Priya Venkataraman",
+   "note": ""
+  },
+  {
+   "id": "s04",
+   "rule": "pron.person",
+   "text": "Tom Albrecht built the enterprise book. His relationships drive renewals.",
+   "entities": [
+    [
+     "Tom Albrecht",
+     "person"
+    ]
+   ],
+   "anaphor": "His",
+   "gold": "Tom Albrecht",
+   "note": ""
+  },
+  {
+   "id": "s05",
+   "rule": "pron.person",
+   "text": "Maya Chen met Tom Albrecht in Boston. She agreed to join the board.",
+   "entities": [
+    [
+     "Maya Chen",
+     "person"
+    ],
+    [
+     "Tom Albrecht",
+     "person"
+    ]
+   ],
+   "anaphor": "She",
+   "gold": null,
+   "note": "trap: two person antecedents, gender not stated by the text"
+  },
+  {
+   "id": "s06",
+   "rule": "pron.person",
+   "text": "Ms. Maya Chen met Mr. Tom Albrecht in Boston. She agreed to join the board.",
+   "entities": [
+    [
+     "Maya Chen",
+     "person"
+    ],
+    [
+     "Tom Albrecht",
+     "person"
+    ]
+   ],
+   "anaphor": "She",
+   "gold": "Maya Chen",
+   "note": "gender explicit from honorifics"
+  },
+  {
+   "id": "s07",
+   "rule": "pron.person",
+   "text": "Maya Chen founded the business. She hired Tom Albrecht in 2020, and he now runs sales.",
+   "entities": [
+    [
+     "Maya Chen",
+     "person"
+    ],
+    [
+     "Tom Albrecht",
+     "person"
+    ]
+   ],
+   "anaphor": "he",
+   "gold": "Tom Albrecht",
+   "note": "gender explicit from an earlier pronoun"
+  },
+  {
+   "id": "s08",
+   "rule": "pron.person",
+   "text": "## Finance\n\nDaniel Ferreira presented the results.\n\n## Interview notes\n\nHe asked for a follow-up call.",
+   "entities": [
+    [
+     "Daniel Ferreira",
+     "person"
+    ]
+   ],
+   "anaphor": "He",
+   "gold": null,
+   "note": "trap: cross-heading; the speaker is not identified"
+  },
+  {
+   "id": "s09",
+   "rule": "pron.person",
+   "text": "Samuel Ortega runs operations at Meridian Freight.\n\nHe said renewals are likely.",
+   "entities": [
+    [
+     "Samuel Ortega",
+     "person"
+    ],
+    [
+     "Meridian Freight",
+     "organization"
+    ]
+   ],
+   "anaphor": "He",
+   "gold": "Samuel Ortega",
+   "note": "cross-paragraph (outside scope by design)"
+  },
+  {
+   "id": "s10",
+   "rule": "pron.person",
+   "text": "Tom Albrecht hired a new VP. Before she joined Harbor Analytics, Maya Chen ran product at Stripe.",
+   "entities": [
+    [
+     "Tom Albrecht",
+     "person"
+    ],
+    [
+     "Harbor Analytics",
+     "organization"
+    ],
+    [
+     "Maya Chen",
+     "person"
+    ],
+    [
+     "Stripe",
+     "organization"
+    ]
+   ],
+   "anaphor": "she",
+   "gold": "Maya Chen",
+   "note": "trap: cataphora"
+  },
+  {
+   "id": "s11",
+   "rule": "pron.person",
+   "text": "Samuel Ortega said, \"He answers every call within an hour.\"",
+   "entities": [
+    [
+     "Samuel Ortega",
+     "person"
+    ]
+   ],
+   "anaphor": "He",
+   "gold": null,
+   "note": "trap: quoted speech \u2014 the quoted 'he' is not the speaker"
+  },
+  {
+   "id": "s12",
+   "rule": "pron.person",
+   "text": "Rachel Kim, an independent director, said she supports the sale.",
+   "entities": [
+    [
+     "Rachel Kim",
+     "person"
+    ]
+   ],
+   "anaphor": "she",
+   "gold": "Rachel Kim",
+   "note": ""
+  },
+  {
+   "id": "s13",
+   "rule": "pron.person",
+   "text": "Victor Hale represents Northbeam Ventures. He updated the board on the process.",
+   "entities": [
+    [
+     "Victor Hale",
+     "person"
+    ],
+    [
+     "Northbeam Ventures",
+     "organization"
+    ]
+   ],
+   "anaphor": "He",
+   "gold": "Victor Hale",
+   "note": ""
+  },
+  {
+   "id": "s14",
+   "rule": "pron.person",
+   "text": "The board thanked Priya Venkataraman and asked her to present the plan.",
+   "entities": [
+    [
+     "Priya Venkataraman",
+     "person"
+    ]
+   ],
+   "anaphor": "her",
+   "gold": "Priya Venkataraman",
+   "note": ""
+  },
+  {
+   "id": "s15",
+   "rule": "pron.person",
+   "text": "Elena Brandt interviewed Samuel Ortega, and he described the rollout.",
+   "entities": [
+    [
+     "Elena Brandt",
+     "person"
+    ],
+    [
+     "Samuel Ortega",
+     "person"
+    ]
+   ],
+   "anaphor": "he",
+   "gold": "Samuel Ortega",
+   "note": "two candidates; subject/object not modelled"
+  },
+  {
+   "id": "s16",
+   "rule": "pron.person",
+   "text": "Tom Albrecht manages the Meridian Freight account himself.",
+   "entities": [
+    [
+     "Tom Albrecht",
+     "person"
+    ],
+    [
+     "Meridian Freight",
+     "organization"
+    ]
+   ],
+   "anaphor": "himself",
+   "gold": "Tom Albrecht",
+   "note": ""
+  },
+  {
+   "id": "s17",
+   "rule": "pron.plural",
+   "text": "Meridian Freight expects to renew in 2027, and they are evaluating Harbor Fleet.",
+   "entities": [
+    [
+     "Meridian Freight",
+     "organization"
+    ],
+    [
+     "Harbor Fleet",
+     "product"
+    ]
+   ],
+   "anaphor": "they",
+   "gold": "Meridian Freight",
+   "note": "org as 'they' (low confidence by design)"
+  },
+  {
+   "id": "s18",
+   "rule": "pron.plural",
+   "text": "Samuel Ortega and Tom Albrecht met in March; they agreed new pricing.",
+   "entities": [
+    [
+     "Samuel Ortega",
+     "person"
+    ],
+    [
+     "Tom Albrecht",
+     "person"
+    ]
+   ],
+   "anaphor": "they",
+   "gold": null,
+   "note": "trap: a group, not one entity"
+  },
+  {
+   "id": "s19",
+   "rule": "pron.plural",
+   "text": "Meridian Freight surveyed the drivers, and they reported fewer false alerts.",
+   "entities": [
+    [
+     "Meridian Freight",
+     "organization"
+    ]
+   ],
+   "anaphor": "they",
+   "gold": null,
+   "note": "trap: plural noun phrase in scope"
+  },
+  {
+   "id": "s20",
+   "rule": "pron.plural",
+   "text": "Rachel Kim joined the board in 2024. They chair the audit committee.",
+   "entities": [
+    [
+     "Rachel Kim",
+     "person"
+    ]
+   ],
+   "anaphor": "They",
+   "gold": "Rachel Kim",
+   "note": "singular they"
+  },
+  {
+   "id": "s21",
+   "rule": "pron.it",
+   "text": "Harbor Analytics is a Boston-based software company. It was founded in 2017.",
+   "entities": [
+    [
+     "Harbor Analytics",
+     "organization"
+    ]
+   ],
+   "anaphor": "It",
+   "gold": "Harbor Analytics",
+   "note": ""
+  },
+  {
+   "id": "s22",
+   "rule": "pron.it",
+   "text": "Axlebridge competes in telematics and bundles routing with its hardware.",
+   "entities": [
+    [
+     "Axlebridge",
+     "organization"
+    ]
+   ],
+   "anaphor": "its",
+   "gold": "Axlebridge",
+   "note": ""
+  },
+  {
+   "id": "s23",
+   "rule": "pron.it",
+   "text": "The billing system is a Rails monolith. It has not been upgraded since 2018.",
+   "entities": [
+    [
+     "Harbor Analytics",
+     "organization"
+    ]
+   ],
+   "anaphor": "It",
+   "gold": null,
+   "note": "trap: it = a non-org"
+  },
+  {
+   "id": "s24",
+   "rule": "pron.it",
+   "text": "Harbor Analytics replaced the billing system because it was slow.",
+   "entities": [
+    [
+     "Harbor Analytics",
+     "organization"
+    ]
+   ],
+   "anaphor": "it",
+   "gold": null,
+   "note": "trap: it = a non-org noun phrase in between"
+  },
+  {
+   "id": "s25",
+   "rule": "pron.it",
+   "text": "Harbor Analytics grew 29% last year. It is likely that growth slows in 2027.",
+   "entities": [
+    [
+     "Harbor Analytics",
+     "organization"
+    ]
+   ],
+   "anaphor": "It",
+   "gold": null,
+   "note": "trap: pleonastic it"
+  },
+  {
+   "id": "s26",
+   "rule": "pron.it",
+   "text": "Routewise lost the tender to Axlebridge because its pricing was higher.",
+   "entities": [
+    [
+     "Routewise",
+     "organization"
+    ],
+    [
+     "Axlebridge",
+     "organization"
+    ]
+   ],
+   "anaphor": "its",
+   "gold": "Routewise",
+   "note": "two orgs in the sentence"
+  },
+  {
+   "id": "s27",
+   "rule": "pron.it",
+   "text": "Kestrel Growth Partners is in confirmatory diligence. Its deal team meets weekly.",
+   "entities": [
+    [
+     "Kestrel Growth Partners",
+     "organization"
+    ]
+   ],
+   "anaphor": "Its",
+   "gold": "Kestrel Growth Partners",
+   "note": ""
+  },
+  {
+   "id": "s28",
+   "rule": "pron.it",
+   "text": "Maya Chen founded the business. It grew quickly.",
+   "entities": [
+    [
+     "Maya Chen",
+     "person"
+    ]
+   ],
+   "anaphor": "It",
+   "gold": null,
+   "note": "trap: previous subject is a person; referent unnamed"
+  },
+  {
+   "id": "s29",
+   "rule": "pron.it",
+   "text": "Harbor Route is the flagship product. It accounts for 70% of revenue.",
+   "entities": [
+    [
+     "Harbor Route",
+     "product"
+    ]
+   ],
+   "anaphor": "It",
+   "gold": "Harbor Route",
+   "note": "it = a product (org-only by design)"
+  },
+  {
+   "id": "s30",
+   "rule": "org.nominal",
+   "text": "Harbor Analytics sells fleet telematics. The company employs 214 people.",
+   "entities": [
+    [
+     "Harbor Analytics",
+     "organization"
+    ]
+   ],
+   "anaphor": "The company",
+   "gold": "Harbor Analytics",
+   "note": ""
+  },
+  {
+   "id": "s31",
+   "rule": "org.nominal",
+   "text": "Kestrel Growth Partners led the round. The firm has $4B under management.",
+   "entities": [
+    [
+     "Kestrel Growth Partners",
+     "organization"
+    ]
+   ],
+   "anaphor": "The firm",
+   "gold": "Kestrel Growth Partners",
+   "note": ""
+  },
+  {
+   "id": "s32",
+   "rule": "org.nominal",
+   "text": "Harbor Analytics signed Meridian Freight in 2019. The company renewed in 2025.",
+   "entities": [
+    [
+     "Harbor Analytics",
+     "organization"
+    ],
+    [
+     "Meridian Freight",
+     "organization"
+    ]
+   ],
+   "anaphor": "The company",
+   "gold": null,
+   "note": "trap: two orgs"
+  },
+  {
+   "id": "s33",
+   "rule": "org.nominal",
+   "text": "Harbor Analytics competes with Routewise. The company that wins on price is Routewise.",
+   "entities": [
+    [
+     "Harbor Analytics",
+     "organization"
+    ],
+    [
+     "Routewise",
+     "organization"
+    ]
+   ],
+   "anaphor": "The company",
+   "gold": null,
+   "note": "trap: restrictive clause introduces a new referent"
+  },
+  {
+   "id": "s34",
+   "rule": "org.nominal",
+   "text": "## Company\n\nHarbor Analytics sells fleet telematics.\n\n## Market\n\nThe company holds a 4% share.",
+   "entities": [
+    [
+     "Harbor Analytics",
+     "organization"
+    ]
+   ],
+   "anaphor": "The company",
+   "gold": "Harbor Analytics",
+   "note": "cross-heading (outside scope by design)"
+  },
+  {
+   "id": "s35",
+   "rule": "org.nominal",
+   "text": "Corbel Advisory runs the sale process. The business was founded in 2011.",
+   "entities": [
+    [
+     "Corbel Advisory",
+     "organization"
+    ]
+   ],
+   "anaphor": "The business",
+   "gold": "Corbel Advisory",
+   "note": ""
+  },
+  {
+   "id": "s36",
+   "rule": "org.nominal",
+   "text": "Harbor Analytics hosts in AWS. The company website lists 12 products.",
+   "entities": [
+    [
+     "Harbor Analytics",
+     "organization"
+    ]
+   ],
+   "anaphor": "The company",
+   "gold": "Harbor Analytics",
+   "note": "compound modifier (skipped by design)"
+  },
+  {
+   "id": "s37",
+   "rule": "org.nominal",
+   "text": "Kestrel Growth Partners is evaluating Harbor Analytics. The target has 214 employees.",
+   "entities": [
+    [
+     "Kestrel Growth Partners",
+     "organization"
+    ],
+    [
+     "Harbor Analytics",
+     "organization"
+    ]
+   ],
+   "anaphor": "The target",
+   "gold": "Harbor Analytics",
+   "note": "two orgs; 'target' semantics not modelled"
+  },
+  {
+   "id": "s38",
+   "rule": "org.nominal",
+   "text": "Maya Chen joined Harbor Analytics from Stripe in 2022, and she has run the company since 2024.",
+   "entities": [
+    [
+     "Maya Chen",
+     "person"
+    ],
+    [
+     "Harbor Analytics",
+     "organization"
+    ],
+    [
+     "Stripe",
+     "organization"
+    ]
+   ],
+   "anaphor": "the company",
+   "gold": null,
+   "note": "trap: two orgs in scope"
+  },
+  {
+   "id": "s39",
+   "rule": "def.type",
+   "text": "Harbor Route launched in 2019. The product now serves 400 carriers.",
+   "entities": [
+    [
+     "Harbor Route",
+     "product"
+    ]
+   ],
+   "anaphor": "The product",
+   "gold": "Harbor Route",
+   "note": ""
+  },
+  {
+   "id": "s40",
+   "rule": "def.type",
+   "text": "Project Bluefin started in May. The project is on budget.",
+   "entities": [
+    [
+     "Project Bluefin",
+     "project"
+    ]
+   ],
+   "anaphor": "The project",
+   "gold": "Project Bluefin",
+   "note": ""
+  },
+  {
+   "id": "s41",
+   "rule": "def.type",
+   "text": "Harbor Data Platform runs on PostgreSQL. The platform has no standby region.",
+   "entities": [
+    [
+     "Harbor Data Platform",
+     "technology"
+    ],
+    [
+     "PostgreSQL",
+     "technology"
+    ]
+   ],
+   "anaphor": "The platform",
+   "gold": "Harbor Data Platform",
+   "note": ""
+  },
+  {
+   "id": "s42",
+   "rule": "def.type",
+   "text": "Harbor Analytics runs a shared data platform built on PostgreSQL. The platform has no standby region.",
+   "entities": [
+    [
+     "Harbor Analytics",
+     "organization"
+    ],
+    [
+     "PostgreSQL",
+     "technology"
+    ]
+   ],
+   "anaphor": "The platform",
+   "gold": null,
+   "note": "trap: 'platform' is not PostgreSQL"
+  },
+  {
+   "id": "s43",
+   "rule": "def.type",
+   "text": "Harbor Route and Harbor Fleet share a cluster. The product with more revenue is Harbor Route.",
+   "entities": [
+    [
+     "Harbor Route",
+     "product"
+    ],
+    [
+     "Harbor Fleet",
+     "product"
+    ]
+   ],
+   "anaphor": "The product",
+   "gold": null,
+   "note": "trap: two same-type antecedents"
+  },
+  {
+   "id": "s44",
+   "rule": "def.type",
+   "text": "Kestrel Growth Partners signed Project Harbor in May. The deal closed in June.",
+   "entities": [
+    [
+     "Kestrel Growth Partners",
+     "organization"
+    ],
+    [
+     "Project Harbor",
+     "deal"
+    ]
+   ],
+   "anaphor": "The deal",
+   "gold": "Project Harbor",
+   "note": ""
+  },
+  {
+   "id": "s45",
+   "rule": "def.type",
+   "text": "Priya Venkataraman leads Harbor Platform. The platform team has 61 engineers.",
+   "entities": [
+    [
+     "Priya Venkataraman",
+     "person"
+    ],
+    [
+     "Harbor Platform",
+     "technology"
+    ]
+   ],
+   "anaphor": "The platform",
+   "gold": null,
+   "note": "trap: compound ('the platform team')"
+  },
+  {
+   "id": "s46",
+   "rule": "role",
+   "text": "Present: Maya Okonkwo (CEO), Daniel Ferreira (CFO).\n\nThe CFO presented the Q2 results.",
+   "entities": [
+    [
+     "Maya Okonkwo",
+     "person"
+    ],
+    [
+     "Daniel Ferreira",
+     "person"
+    ]
+   ],
+   "anaphor": "CFO",
+   "gold": "Daniel Ferreira",
+   "note": "role across paragraphs (document-wide by design)",
+   "occurrence": 2
+  },
+  {
+   "id": "s47",
+   "rule": "role",
+   "text": "Harbor Analytics hired Daniel Ferreira as CFO in 2022. The CFO reports to the board.",
+   "entities": [
+    [
+     "Harbor Analytics",
+     "organization"
+    ],
+    [
+     "Daniel Ferreira",
+     "person"
+    ]
+   ],
+   "anaphor": "CFO",
+   "gold": "Daniel Ferreira",
+   "note": "",
+   "occurrence": 2
+  },
+  {
+   "id": "s48",
+   "rule": "role",
+   "text": "Daniel Ferreira, Chief Financial Officer, presented. Covenant risk was raised by the Chief Financial Officer.",
+   "entities": [
+    [
+     "Daniel Ferreira",
+     "person"
+    ]
+   ],
+   "anaphor": "Chief Financial Officer",
+   "gold": "Daniel Ferreira",
+   "note": "",
+   "occurrence": 2
+  },
+  {
+   "id": "s49",
+   "rule": "role",
+   "text": "Maya Okonkwo (CEO) and Tom Albrecht (CEO of Harbor Labs) attended. The CEO opened the meeting.",
+   "entities": [
+    [
+     "Maya Okonkwo",
+     "person"
+    ],
+    [
+     "Tom Albrecht",
+     "person"
+    ],
+    [
+     "Harbor Labs",
+     "organization"
+    ]
+   ],
+   "anaphor": "CEO",
+   "gold": null,
+   "note": "trap: two holders",
+   "occurrence": 3
+  },
+  {
+   "id": "s50",
+   "rule": "role",
+   "text": "Maya Okonkwo is the CEO of Harbor Analytics.",
+   "entities": [
+    [
+     "Maya Okonkwo",
+     "person"
+    ],
+    [
+     "Harbor Analytics",
+     "organization"
+    ]
+   ],
+   "anaphor": "CEO",
+   "gold": null,
+   "note": "predicative, not a reference"
+  },
+  {
+   "id": "s51",
+   "rule": "role",
+   "text": "The CFO, Daniel Ferreira, presented the results.",
+   "entities": [
+    [
+     "Daniel Ferreira",
+     "person"
+    ]
+   ],
+   "anaphor": "CFO",
+   "gold": null,
+   "note": "apposition \u2014 the name is right there"
+  },
+  {
+   "id": "s52",
+   "rule": "role",
+   "text": "Harbor Analytics reported results. Priya Venkataraman (CTO) presented. Its CTO also flagged hosting risk.",
+   "entities": [
+    [
+     "Harbor Analytics",
+     "organization"
+    ],
+    [
+     "Priya Venkataraman",
+     "person"
+    ]
+   ],
+   "anaphor": "CTO",
+   "gold": "Priya Venkataraman",
+   "note": "",
+   "occurrence": 2
+  },
+  {
+   "id": "s53",
+   "rule": "role",
+   "text": "Key-person dependency on the Chief Technology Officer is high.",
+   "entities": [
+    [
+     "Priya Venkataraman",
+     "person"
+    ],
+    [
+     "Harbor Analytics",
+     "organization"
+    ]
+   ],
+   "anaphor": "Chief Technology Officer",
+   "gold": "Priya Venkataraman",
+   "note": "holder known from elsewhere (roles given)",
+   "roles": {
+    "Chief Technology Officer": [
+     "Priya Venkataraman"
+    ]
+   }
+  },
+  {
+   "id": "c01",
+   "rule": "pron.it",
+   "doc": "Harbor Analytics - Management Overview.md",
+   "anaphor": "It was founded",
+   "gold": "Harbor Analytics",
+   "note": ""
+  },
+  {
+   "id": "c02",
+   "rule": "org.nominal",
+   "doc": "Harbor Analytics - Management Overview.md",
+   "anaphor": "The company",
+   "gold": "Harbor Analytics",
+   "note": ""
+  },
+  {
+   "id": "c03",
+   "rule": "pron.it",
+   "doc": "Commercial DD - Market Summary.md",
+   "anaphor": "its hardware",
+   "gold": "Axlebridge",
+   "note": ""
+  },
+  {
+   "id": "c04",
+   "rule": "pron.person",
+   "doc": "Customer Call - Meridian Freight.txt",
+   "anaphor": "He flagged",
+   "gold": "Samuel Ortega",
+   "note": "cross-paragraph"
+  },
+  {
+   "id": "c05",
+   "rule": "pron.person",
+   "doc": "Customer Call - Meridian Freight.txt",
+   "anaphor": "he described",
+   "gold": "Samuel Ortega",
+   "note": "two persons in the sentence"
+  },
+  {
+   "id": "c06",
+   "rule": "pron.it",
+   "doc": "Tech DD - Platform Findings.md",
+   "anaphor": "it is estimated",
+   "gold": null,
+   "note": "it = the billing system"
+  },
+  {
+   "id": "c07",
+   "rule": "role",
+   "doc": "Tech DD - Platform Findings.md",
+   "anaphor": "Chief Technology Officer",
+   "gold": "Priya Venkataraman",
+   "note": "role not stated in this document"
+  },
+  {
+   "id": "c08",
+   "rule": "role",
+   "doc": "Customer Call - Meridian Freight.txt",
+   "anaphor": "Chief Operating Officer",
+   "gold": null,
+   "note": "predicative ('described as')"
+  },
+  {
+   "id": "c09",
+   "rule": "role",
+   "doc": "Harbor Analytics - Management Overview.md",
+   "anaphor": "Chief Executive Officer",
+   "gold": null,
+   "note": "'who remains Chief Executive Officer' (bare title)"
+  },
+  {
+   "id": "c10",
+   "rule": "role",
+   "doc": "Harbor Analytics - Management Overview.md",
+   "anaphor": "Chief Executive Officer",
+   "gold": null,
+   "note": "predicative ('is the')",
+   "occurrence": 2
+  },
+  {
+   "id": "c11",
+   "rule": "role",
+   "doc": "Board Minutes - Q2 2026.md",
+   "anaphor": "Chief Financial Officer",
+   "gold": null,
+   "note": "appositive ('Daniel Ferreira, Chief Financial Officer,')"
+  }
+ ],
+ "fill_labels": {
+  "e2e": {
+   "11% a year -measures-> Harbor Analytics": "wrong",
+   "Routewise -competes_with-> Harbor Route": "right",
+   "Harbor Route -competes_with-> Routewise": "right",
+   "Axlebridge -uses-> route optimisation": "wrong",
+   "optimisation quality -measures-> Harbor Route": "wrong",
+   "Harbor -competes_with-> Meridian Freight": "wrong",
+   "Meridian Freight -competes_with-> Harbor": "wrong",
+   "19% -measures-> Harbor": "wrong",
+   "52% -measures-> Harbor": "wrong",
+   "Samuel Ortega -works_at-> Meridian Freight": "right",
+   "Elena Brandt -works_at-> Kestrel Growth Partners": "right",
+   "Harbor Analytics -uses-> fleet telematics": "wrong",
+   "Harbor Analytics -uses-> route optimisation": "wrong",
+   "Daniel Ferreira -works_at-> Cortland Freight": "wrong",
+   "Tidewater Logistics -competes_with-> Northgate Distribution": "wrong",
+   "19% of recurring revenue -measures-> Meridian Freight": "wrong",
+   "Victor Hale -works_at-> Northbeam Ventures": "right",
+   "Maya Okonkwo -works_at-> Harbor Analytics": "right",
+   "19% -measures-> Meridian Freight": "wrong"
+  },
+  "anaphora": {
+   "Corvid Health -competes_with-> ClaimRiver": "right",
+   "Corvid Health -competes_with-> Meditrack": "right",
+   "Corvid Health -uses-> AWS": "right",
+   "Corvid Health -uses-> ClaimRiver": "wrong",
+   "Corvid Health -uses-> CrowdStrike": "right",
+   "Corvid Health -uses-> Okta": "right",
+   "Corvid Health -uses-> PostgreSQL": "right",
+   "Corvid Health -uses-> Snowflake": "right",
+   "Corvid Health -uses-> dbt": "right",
+   "David Oyelaran -works_at-> Corvid Health": "right",
+   "Diligence -produced-> Findings": "wrong",
+   "Elena Vasquez -works_at-> Corvid Health": "right",
+   "Halcyon Ridge Partners -advises-> Tallis Advisory": "wrong",
+   "Halcyon Ridge Partners -competes_with-> Northgate Capital": "right",
+   "Harlan Voss -works_at-> Wexford Medical Center": "right",
+   "James Whitfield -works_at-> Tallis Advisory": "right",
+   "Lena Moss -works_at-> Pell Harbor Securities": "wrong",
+   "Marcus Lind -works_at-> Brightwave Consulting": "wrong",
+   "Marcus Lind -works_at-> Corvid Health": "right",
+   "Meditrack -competes_with-> ClaimRiver": "wrong",
+   "Meditrack -competes_with-> Corvid Health": "right",
+   "Meditrack -uses-> Microsoft Azure": "right",
+   "Northgate Capital -advises-> Pell Harbor Securities": "wrong",
+   "Northgate Capital -competes_with-> Halcyon Ridge Partners": "right",
+   "Pell Harbor Securities -advises-> Northgate Capital": "right",
+   "Priya Raman -works_at-> Corvid Health": "right",
+   "Rachel Imbert -works_at-> St. Aldric Health System": "right",
+   "Sandra Cho -works_at-> Halcyon Ridge Partners": "right",
+   "St. Aldric Health System -uses-> Epic": "right",
+   "Tallis Advisory -advises-> Halcyon Ridge Partners": "right",
+   "Tomas Berg -works_at-> Halcyon Ridge Partners": "right",
+   "recurring revenue -measures-> Corvid Health": "right",
+   "ClaimRiver -competes_with-> Meditrack": "wrong",
+   "Baird & Lowell -advises-> Corvid Health": "right",
+   "Aisha Noor -works_at-> Brightwave Consulting": "right"
+  },
+  "heldout": {
+   "Bitwise Partners -advises-> Oakmere Capital": "right",
+   "Brennan Cold Chain -advises-> Greyfield Consulting": "wrong",
+   "Brennan Cold Chain -competes_with-> Greyfield Consulting": "wrong",
+   "Brennan Cold Chain -competes_with-> Oakmere Capital": "wrong",
+   "Brennan Cold Chain -competes_with-> Polar Route": "right",
+   "Brennan Cold Chain -uses-> Manhattan WMS": "right",
+   "Brennan Cold Chain -uses-> Microsoft Azure": "right",
+   "Brennan Cold Chain -uses-> Okta": "right",
+   "Brennan Cold Chain -uses-> Oracle TMS": "right",
+   "Brennan Cold Chain -uses-> Samsara": "right",
+   "Brennan Cold Chain -uses-> temperature-controlled warehouses": "wrong",
+   "Coldmark Systems -competes_with-> Brennan Cold Chain": "wrong",
+   "Derek Oman -works_at-> Polar Route": "right",
+   "Frostline Logistics -competes_with-> Brennan Cold Chain": "right",
+   "Frostline Logistics -competes_with-> Polar Route": "wrong",
+   "Frostline Logistics -uses-> Geotab": "right",
+   "Greyfield Consulting -advises-> Oakmere Capital": "wrong",
+   "Hannah Stroud -works_at-> Oakmere Capital": "right",
+   "Ian Carr -works_at-> Rowan & Pike": "right",
+   "Mei Tan -works_at-> Bitwise Partners": "right",
+   "Northfield Grocers -competes_with-> Polar Route": "wrong",
+   "Oakmere Capital -advises-> Bitwise Partners": "wrong",
+   "Oakmere Capital -advises-> Brennan Cold Chain": "wrong",
+   "Oakmere Capital -competes_with-> Greyfield Consulting": "wrong",
+   "Oakmere Capital -competes_with-> Ridgeline Partners": "right",
+   "Paul Adeyemi -works_at-> Kellner & Voss": "wrong",
+   "Polar Route -competes_with-> Frostline Logistics": "wrong",
+   "Polar Route -competes_with-> Northfield Grocers": "wrong",
+   "Polar Route -uses-> Coldmark Systems": "wrong",
+   "Polar Route -uses-> Samsara": "right",
+   "Raj Pillai -works_at-> Brennan Cold Chain": "right",
+   "Ridgeline Partners -competes_with-> Oakmere Capital": "right"
+  }
+ },
+ "heldout": [
+  {
+   "id": "h01",
+   "rule": "pron.person",
+   "text": "Dana Reyes joined Acme Logistics as CFO in 2021. She led the refinancing of the term loan in 2023.",
+   "entities": [
+    [
+     "Dana Reyes",
+     "person"
+    ],
+    [
+     "Acme Logistics",
+     "organization"
+    ]
+   ],
+   "anaphor": "She",
+   "occurrence": 1,
+   "gold": "Dana Reyes",
+   "note": "simple single person"
+  },
+  {
+   "id": "h02",
+   "rule": "pron.person",
+   "text": "Ms. Priya Patel met with Mr. Tunde Okafor to review the carve-out plan. She flagged the TSA costs as understated by roughly $2M.",
+   "entities": [
+    [
+     "Priya Patel",
+     "person"
+    ],
+    [
+     "Tunde Okafor",
+     "person"
+    ]
+   ],
+   "anaphor": "She",
+   "occurrence": 1,
+   "gold": "Priya Patel",
+   "note": "two persons; gender only from honorifics"
+  },
+  {
+   "id": "h03",
+   "rule": "pron.person",
+   "text": "Jordan Lee and Casey Brooks presented the pricing review to the investment committee. She argued that the 2025 price increases were sustainable.",
+   "entities": [
+    [
+     "Jordan Lee",
+     "person"
+    ],
+    [
+     "Casey Brooks",
+     "person"
+    ]
+   ],
+   "anaphor": "She",
+   "occurrence": 1,
+   "gold": null,
+   "note": "trap: two persons, gender not knowable"
+  },
+  {
+   "id": "h04",
+   "rule": "pron.person",
+   "text": "Before she joined Helix Health, Maria Santos ran revenue cycle operations at Crestline Partners for nine years.",
+   "entities": [
+    [
+     "Maria Santos",
+     "person"
+    ],
+    [
+     "Helix Health",
+     "organization"
+    ],
+    [
+     "Crestline Partners",
+     "organization"
+    ]
+   ],
+   "anaphor": "she",
+   "occurrence": 1,
+   "gold": "Maria Santos",
+   "note": "trap: cataphora"
+  },
+  {
+   "id": "h05",
+   "rule": "pron.person",
+   "text": "Robert Chen has run Vantage Analytics since founding it in 2014.\n\n## Key Customer Interview\n\nHe described onboarding as slow and said support tickets routinely take a week to close.",
+   "entities": [
+    [
+     "Robert Chen",
+     "person"
+    ],
+    [
+     "Vantage Analytics",
+     "organization"
+    ]
+   ],
+   "anaphor": "He",
+   "occurrence": 1,
+   "gold": null,
+   "note": "trap: heading; He = unnamed interviewed customer"
+  },
+  {
+   "id": "h06",
+   "rule": "pron.person",
+   "text": "Ms. Nina Brandt was appointed controller in March. Mr. Luis Alvarez told the board, \"She will need to rebuild the finance team before the audit.\"",
+   "entities": [
+    [
+     "Nina Brandt",
+     "person"
+    ],
+    [
+     "Luis Alvarez",
+     "person"
+    ]
+   ],
+   "anaphor": "She",
+   "occurrence": 1,
+   "gold": "Nina Brandt",
+   "note": "quoted speech; honorifics disambiguate"
+  },
+  {
+   "id": "h07",
+   "rule": "pron.person",
+   "text": "Tom Walsh, the operating partner on the deal, said of the interim CEO search, \"He needs to have run a unionized plant before.\"",
+   "entities": [
+    [
+     "Tom Walsh",
+     "person"
+    ]
+   ],
+   "anaphor": "He",
+   "occurrence": 1,
+   "gold": null,
+   "note": "trap: quoted speech, hypothetical candidate"
+  },
+  {
+   "id": "h08",
+   "rule": "pron.person",
+   "text": "Mr. Arthur Greene sold his remaining stake in Northwind Foods to Summit Ridge Capital in 2019.",
+   "entities": [
+    [
+     "Arthur Greene",
+     "person"
+    ],
+    [
+     "Northwind Foods",
+     "organization"
+    ],
+    [
+     "Summit Ridge Capital",
+     "organization"
+    ]
+   ],
+   "anaphor": "his",
+   "occurrence": 1,
+   "gold": "Arthur Greene",
+   "note": "possessive"
+  },
+  {
+   "id": "h09",
+   "rule": "pron.plural",
+   "text": "We spoke with Meridian Software's outside lawyers about the IP assignment. They confirmed that all contractor agreements include assignment clauses.",
+   "entities": [
+    [
+     "Meridian Software",
+     "organization"
+    ]
+   ],
+   "anaphor": "They",
+   "occurrence": 1,
+   "gold": null,
+   "note": "trap: plural group (lawyers), not the org"
+  },
+  {
+   "id": "h10",
+   "rule": "pron.plural",
+   "text": "Kestrel Systems reported ARR of $42M at year end. Their net revenue retention was 118%.",
+   "entities": [
+    [
+     "Kestrel Systems",
+     "organization"
+    ]
+   ],
+   "anaphor": "Their",
+   "occurrence": 1,
+   "gold": "Kestrel Systems",
+   "note": "plural pronoun for org"
+  },
+  {
+   "id": "h11",
+   "rule": "pron.plural",
+   "text": "Alex Morgan, the VP of Engineering at Kestrel Systems, has been there six years; they own the platform roadmap and the hiring plan.",
+   "entities": [
+    [
+     "Alex Morgan",
+     "person"
+    ],
+    [
+     "Kestrel Systems",
+     "organization"
+    ]
+   ],
+   "anaphor": "they",
+   "occurrence": 1,
+   "gold": "Alex Morgan",
+   "note": "singular they for person"
+  },
+  {
+   "id": "h12",
+   "rule": "pron.plural",
+   "text": "Cobalt Freight lost the Midwest contract to Ridgeway Transport after they cut rates by 9%.",
+   "entities": [
+    [
+     "Cobalt Freight",
+     "organization"
+    ],
+    [
+     "Ridgeway Transport",
+     "organization"
+    ]
+   ],
+   "anaphor": "they",
+   "occurrence": 1,
+   "gold": null,
+   "note": "trap: two orgs, ambiguous"
+  },
+  {
+   "id": "h13",
+   "rule": "pron.plural",
+   "text": "Orion Labs missed its Q3 plan. According to Sarah Kim, they expect to recover the shortfall in Q4 through delayed renewals.",
+   "entities": [
+    [
+     "Orion Labs",
+     "organization"
+    ],
+    [
+     "Sarah Kim",
+     "person"
+    ]
+   ],
+   "anaphor": "they",
+   "occurrence": 1,
+   "gold": "Orion Labs",
+   "note": "plural for org; intervening person"
+  },
+  {
+   "id": "h14",
+   "rule": "pron.plural",
+   "text": "Three of the top ten customers, including Delta Grocers, told us they are actively evaluating alternatives.",
+   "entities": [
+    [
+     "Delta Grocers",
+     "organization"
+    ]
+   ],
+   "anaphor": "they",
+   "occurrence": 1,
+   "gold": null,
+   "note": "trap: plural group of customers"
+  },
+  {
+   "id": "h15",
+   "rule": "pron.plural",
+   "text": "The sellers, Tessa Hale and Omar Rashid, expect a close by year end; their advisers at Lockwood & Co. have already circulated the SPA draft.",
+   "entities": [
+    [
+     "Tessa Hale",
+     "person"
+    ],
+    [
+     "Omar Rashid",
+     "person"
+    ],
+    [
+     "Lockwood & Co.",
+     "organization"
+    ]
+   ],
+   "anaphor": "their",
+   "occurrence": 1,
+   "gold": null,
+   "note": "trap: plural group of two persons"
+  },
+  {
+   "id": "h16",
+   "rule": "pron.plural",
+   "text": "Pinecrest Health rolled out Epic across all sites in 2023, and their clinicians now chart about 20% faster.",
+   "entities": [
+    [
+     "Pinecrest Health",
+     "organization"
+    ],
+    [
+     "Epic",
+     "product"
+    ]
+   ],
+   "anaphor": "their",
+   "occurrence": 1,
+   "gold": "Pinecrest Health",
+   "note": "plural for org, product nearby"
+  },
+  {
+   "id": "h17",
+   "rule": "pron.it",
+   "text": "Granite Bay Insurance was founded in 1998. It now writes commercial auto policies in 14 states.",
+   "entities": [
+    [
+     "Granite Bay Insurance",
+     "organization"
+    ]
+   ],
+   "anaphor": "It",
+   "occurrence": 1,
+   "gold": "Granite Bay Insurance",
+   "note": "simple org"
+  },
+  {
+   "id": "h18",
+   "rule": "pron.it",
+   "text": "Summit Ridge Capital is reviewing the Q2 accounts of Tidewater Marine. It is likely that the earnout will be restated.",
+   "entities": [
+    [
+     "Summit Ridge Capital",
+     "organization"
+    ],
+    [
+     "Tidewater Marine",
+     "organization"
+    ]
+   ],
+   "anaphor": "It",
+   "occurrence": 1,
+   "gold": null,
+   "note": "trap: pleonastic it"
+  },
+  {
+   "id": "h19",
+   "rule": "pron.it",
+   "text": "Tidewater Marine's flagship product, HullGuard, monitors vessel corrosion in real time. It accounts for 60% of revenue.",
+   "entities": [
+    [
+     "Tidewater Marine",
+     "organization"
+    ],
+    [
+     "HullGuard",
+     "product"
+    ]
+   ],
+   "anaphor": "It",
+   "occurrence": 1,
+   "gold": "HullGuard",
+   "note": "trap: it = product HullGuard, not an org (null per pron.it spec) (gold changed to the literal referent, matching s29)"
+  },
+  {
+   "id": "h20",
+   "rule": "pron.it",
+   "text": "Northstar Retail runs its warehouses on a custom WMS built in 2009. It has no automated failover and has gone down twice this year.",
+   "entities": [
+    [
+     "Northstar Retail",
+     "organization"
+    ]
+   ],
+   "anaphor": "It",
+   "occurrence": 1,
+   "gold": null,
+   "note": "trap: it = unnamed system"
+  },
+  {
+   "id": "h21",
+   "rule": "pron.it",
+   "text": "Beacon Pharma sold its generics unit to Alder Holdings in 2022 for $310M.",
+   "entities": [
+    [
+     "Beacon Pharma",
+     "organization"
+    ],
+    [
+     "Alder Holdings",
+     "organization"
+    ]
+   ],
+   "anaphor": "its",
+   "occurrence": 1,
+   "gold": "Beacon Pharma",
+   "note": "its with two orgs; subject is seller"
+  },
+  {
+   "id": "h22",
+   "rule": "pron.it",
+   "text": "Quarry Labs licensed the vision model from Sable AI shortly before it was acquired.",
+   "entities": [
+    [
+     "Quarry Labs",
+     "organization"
+    ],
+    [
+     "Sable AI",
+     "organization"
+    ]
+   ],
+   "anaphor": "it",
+   "occurrence": 1,
+   "gold": null,
+   "note": "trap: two orgs, ambiguous"
+  },
+  {
+   "id": "h23",
+   "rule": "pron.it",
+   "text": "Fenwick Dental Group operates 38 clinics across Ohio.\n\n## Market Position\n\nIt is the second-largest dental service organization in the state by clinic count.",
+   "entities": [
+    [
+     "Fenwick Dental Group",
+     "organization"
+    ]
+   ],
+   "anaphor": "It",
+   "occurrence": 1,
+   "gold": "Fenwick Dental Group",
+   "note": "heading between; still the org"
+  },
+  {
+   "id": "h24",
+   "rule": "pron.it",
+   "text": "Osprey Networks missed its covenant test in Q1, and it has since requested a waiver from its lenders.",
+   "entities": [
+    [
+     "Osprey Networks",
+     "organization"
+    ]
+   ],
+   "anaphor": "it",
+   "occurrence": 1,
+   "gold": "Osprey Networks",
+   "note": "it distinct from its"
+  },
+  {
+   "id": "h25",
+   "rule": "org.nominal",
+   "text": "Larkspur Foods is a family-owned snack maker based in Minneapolis. The company generated $85M of revenue in FY24.",
+   "entities": [
+    [
+     "Larkspur Foods",
+     "organization"
+    ]
+   ],
+   "anaphor": "The company",
+   "occurrence": 1,
+   "gold": "Larkspur Foods",
+   "note": "simple"
+  },
+  {
+   "id": "h26",
+   "rule": "org.nominal",
+   "text": "Everett Partners is evaluating a bid for Cascade Plumbing Supply. The firm expects to submit a non-binding IOI by March.",
+   "entities": [
+    [
+     "Everett Partners",
+     "organization"
+    ],
+    [
+     "Cascade Plumbing Supply",
+     "organization"
+    ]
+   ],
+   "anaphor": "The firm",
+   "occurrence": 1,
+   "gold": "Everett Partners",
+   "note": "non-obvious: firm = PE sponsor, not nearest org"
+  },
+  {
+   "id": "h27",
+   "rule": "org.nominal",
+   "text": "Meadowbrook Senior Living competes with Aspen Care in the region. Management believes the company that wins the state Medicaid contract will consolidate the market.",
+   "entities": [
+    [
+     "Meadowbrook Senior Living",
+     "organization"
+    ],
+    [
+     "Aspen Care",
+     "organization"
+    ]
+   ],
+   "anaphor": "the company",
+   "occurrence": 1,
+   "gold": null,
+   "note": "trap: restrictive 'the company that'"
+  },
+  {
+   "id": "h28",
+   "rule": "org.nominal",
+   "text": "Silverline Capital signed an LOI for Thornton Industrial Coatings in May. The target has four plants and 310 employees.",
+   "entities": [
+    [
+     "Silverline Capital",
+     "organization"
+    ],
+    [
+     "Thornton Industrial Coatings",
+     "organization"
+    ]
+   ],
+   "anaphor": "The target",
+   "occurrence": 1,
+   "gold": "Thornton Industrial Coatings",
+   "note": "target = acquired company"
+  },
+  {
+   "id": "h29",
+   "rule": "org.nominal",
+   "text": "Redwood Auto Group and Keystone Collision were both founded in the 1990s. The business has struggled with technician turnover since 2021.",
+   "entities": [
+    [
+     "Redwood Auto Group",
+     "organization"
+    ],
+    [
+     "Keystone Collision",
+     "organization"
+    ]
+   ],
+   "anaphor": "The business",
+   "occurrence": 1,
+   "gold": null,
+   "note": "trap: two orgs, ambiguous"
+  },
+  {
+   "id": "h30",
+   "rule": "org.nominal",
+   "text": "Hollis Trust is a UK housing charity operating in the North West. The organisation relies on local authority grants for 70% of its income.",
+   "entities": [
+    [
+     "Hollis Trust",
+     "organization"
+    ]
+   ],
+   "anaphor": "The organisation",
+   "occurrence": 1,
+   "gold": "Hollis Trust",
+   "note": "British spelling"
+  },
+  {
+   "id": "h31",
+   "rule": "org.nominal",
+   "text": "Anchor Point Software sells scheduling tools to field-service businesses. The business is 90% recurring revenue.",
+   "entities": [
+    [
+     "Anchor Point Software",
+     "organization"
+    ]
+   ],
+   "anaphor": "The business",
+   "occurrence": 1,
+   "gold": "Anchor Point Software",
+   "note": "'businesses' earlier is not a match"
+  },
+  {
+   "id": "h32",
+   "rule": "org.nominal",
+   "text": "Ms. Gloria Ruiz left Pioneer Freight in 2020 to join Atlas Cold Storage as CFO. The company later filed for Chapter 11.",
+   "entities": [
+    [
+     "Gloria Ruiz",
+     "person"
+    ],
+    [
+     "Pioneer Freight",
+     "organization"
+    ],
+    [
+     "Atlas Cold Storage",
+     "organization"
+    ]
+   ],
+   "anaphor": "The company",
+   "occurrence": 1,
+   "gold": null,
+   "note": "trap: two orgs, ambiguous"
+  },
+  {
+   "id": "h33",
+   "rule": "def.type",
+   "text": "Kestrel Systems launched Beacon, a demand-forecasting product, in 2023. The product now has 140 paying customers.",
+   "entities": [
+    [
+     "Kestrel Systems",
+     "organization"
+    ],
+    [
+     "Beacon",
+     "product"
+    ]
+   ],
+   "anaphor": "The product",
+   "occurrence": 1,
+   "gold": "Beacon",
+   "note": "simple product"
+  },
+  {
+   "id": "h34",
+   "rule": "def.type",
+   "text": "Project Falcon is Summit Ridge Capital's code name for the proposed carve-out of Lumen Diagnostics' imaging division. The project is expected to sign in Q2.",
+   "entities": [
+    [
+     "Project Falcon",
+     "project"
+    ],
+    [
+     "Summit Ridge Capital",
+     "organization"
+    ],
+    [
+     "Lumen Diagnostics",
+     "organization"
+    ]
+   ],
+   "anaphor": "The project",
+   "occurrence": 1,
+   "gold": "Project Falcon",
+   "note": "simple project"
+  },
+  {
+   "id": "h35",
+   "rule": "def.type",
+   "text": "Harbor Point Capital is building a veterinary services platform around Riverside Animal Hospitals. The platform has completed six add-on acquisitions since 2022.",
+   "entities": [
+    [
+     "Harbor Point Capital",
+     "organization"
+    ],
+    [
+     "Riverside Animal Hospitals",
+     "organization"
+    ]
+   ],
+   "anaphor": "The platform",
+   "occurrence": 1,
+   "gold": "Riverside Animal Hospitals",
+   "note": "non-obvious: PE 'platform' = portfolio company (org)"
+  },
+  {
+   "id": "h36",
+   "rule": "def.type",
+   "text": "Ledgerly sells two products, PayFlow and ClosePilot. The product has a 94% gross retention rate.",
+   "entities": [
+    [
+     "Ledgerly",
+     "organization"
+    ],
+    [
+     "PayFlow",
+     "product"
+    ],
+    [
+     "ClosePilot",
+     "product"
+    ]
+   ],
+   "anaphor": "The product",
+   "occurrence": 1,
+   "gold": null,
+   "note": "trap: two products, ambiguous"
+  },
+  {
+   "id": "h37",
+   "rule": "def.type",
+   "text": "Silverline Capital's acquisition of Thornton Industrial Coatings, known internally as Project Copper, was approved by the IC on 12 May. The deal includes a $15M earnout.",
+   "entities": [
+    [
+     "Silverline Capital",
+     "organization"
+    ],
+    [
+     "Thornton Industrial Coatings",
+     "organization"
+    ],
+    [
+     "Project Copper",
+     "deal"
+    ]
+   ],
+   "anaphor": "The deal",
+   "occurrence": 1,
+   "gold": "Project Copper",
+   "note": "named deal"
+  },
+  {
+   "id": "h38",
+   "rule": "def.type",
+   "text": "Birch Hill Equity closed Birch Hill Fund IV at $1.2B in 2021. The fund has deployed 70% of commitments.",
+   "entities": [
+    [
+     "Birch Hill Equity",
+     "organization"
+    ],
+    [
+     "Birch Hill Fund IV",
+     "fund"
+    ]
+   ],
+   "anaphor": "The fund",
+   "occurrence": 1,
+   "gold": "Birch Hill Fund IV",
+   "note": "simple fund"
+  },
+  {
+   "id": "h39",
+   "rule": "def.type",
+   "text": "Summit Ridge Capital manages Summit Ridge Fund II and Summit Ridge Fund III. The fund's reinvestment period ends in 2027.",
+   "entities": [
+    [
+     "Summit Ridge Capital",
+     "organization"
+    ],
+    [
+     "Summit Ridge Fund II",
+     "fund"
+    ],
+    [
+     "Summit Ridge Fund III",
+     "fund"
+    ]
+   ],
+   "anaphor": "The fund",
+   "occurrence": 1,
+   "gold": null,
+   "note": "trap: two funds, ambiguous"
+  },
+  {
+   "id": "h40",
+   "rule": "def.type",
+   "text": "Kestrel Systems completed Project Nimbus, its AWS migration, in 2023. A rewrite of the billing engine has been discussed but not approved; the project would take at least 18 months.",
+   "entities": [
+    [
+     "Kestrel Systems",
+     "organization"
+    ],
+    [
+     "Project Nimbus",
+     "project"
+    ],
+    [
+     "AWS",
+     "technology"
+    ]
+   ],
+   "anaphor": "the project",
+   "occurrence": 1,
+   "gold": null,
+   "note": "trap: refers to unnamed billing rewrite, not Project Nimbus"
+  },
+  {
+   "id": "h41",
+   "rule": "role",
+   "text": "At the Acme Logistics board meeting, Dana Reyes (CFO) presented the refinancing options. The CFO recommended a unitranche facility.",
+   "entities": [
+    [
+     "Acme Logistics",
+     "organization"
+    ],
+    [
+     "Dana Reyes",
+     "person"
+    ]
+   ],
+   "anaphor": "CFO",
+   "occurrence": 2,
+   "gold": "Dana Reyes",
+   "note": "role stated in parentheses"
+  },
+  {
+   "id": "h42",
+   "rule": "role",
+   "text": "Marcus Webb is the CEO of Tidewater Marine.",
+   "entities": [
+    [
+     "Marcus Webb",
+     "person"
+    ],
+    [
+     "Tidewater Marine",
+     "organization"
+    ]
+   ],
+   "anaphor": "CEO",
+   "occurrence": 1,
+   "gold": null,
+   "note": "trap: predicative role, not a reference"
+  },
+  {
+   "id": "h43",
+   "rule": "role",
+   "text": "Helix Health appointed Owen Fisher as Chief Technology Officer in 2022. We interviewed Helix Health's CTO about the Azure migration.",
+   "entities": [
+    [
+     "Helix Health",
+     "organization"
+    ],
+    [
+     "Owen Fisher",
+     "person"
+    ],
+    [
+     "Azure",
+     "technology"
+    ]
+   ],
+   "anaphor": "CTO",
+   "occurrence": 1,
+   "gold": "Owen Fisher",
+   "note": "non-obvious: abbreviation of stated full title, possessive"
+  },
+  {
+   "id": "h44",
+   "rule": "role",
+   "text": "Janet Cole is the CFO of Brightline Dental. We also spoke with the CFO of Harbor Point Capital, who flagged the leverage.",
+   "entities": [
+    [
+     "Janet Cole",
+     "person"
+    ],
+    [
+     "Brightline Dental",
+     "organization"
+    ],
+    [
+     "Harbor Point Capital",
+     "organization"
+    ]
+   ],
+   "anaphor": "CFO",
+   "occurrence": 2,
+   "gold": null,
+   "note": "trap: CFO of a different org, unnamed"
+  },
+  {
+   "id": "h45",
+   "rule": "role",
+   "text": "Mr. Samuel Ito, Chief Operating Officer of Northwind Foods since 2019, oversees the three plants. The Chief Operating Officer expects the Dayton line to reach capacity in 2026.",
+   "entities": [
+    [
+     "Samuel Ito",
+     "person"
+    ],
+    [
+     "Northwind Foods",
+     "organization"
+    ]
+   ],
+   "anaphor": "Chief Operating Officer",
+   "occurrence": 2,
+   "gold": "Samuel Ito",
+   "note": "full title"
+  },
+  {
+   "id": "h46",
+   "rule": "role",
+   "text": "Ellen Park (CEO, Quarry Labs) and Victor Hsu (CEO, Sable AI) signed the partnership. The CEO said integration would take six months.",
+   "entities": [
+    [
+     "Ellen Park",
+     "person"
+    ],
+    [
+     "Quarry Labs",
+     "organization"
+    ],
+    [
+     "Victor Hsu",
+     "person"
+    ],
+    [
+     "Sable AI",
+     "organization"
+    ]
+   ],
+   "anaphor": "CEO",
+   "occurrence": 3,
+   "gold": null,
+   "note": "trap: two CEOs, ambiguous"
+  },
+  {
+   "id": "h47",
+   "rule": "role",
+   "text": "Osprey Networks named Rahul Mehta CEO in January. Its CEO has since cut headcount by 15%.",
+   "entities": [
+    [
+     "Osprey Networks",
+     "organization"
+    ],
+    [
+     "Rahul Mehta",
+     "person"
+    ]
+   ],
+   "anaphor": "CEO",
+   "occurrence": 2,
+   "gold": "Rahul Mehta",
+   "note": "'its CEO'"
+  },
+  {
+   "id": "h48",
+   "rule": "role",
+   "text": "Former CFO Grant Lewis left Fenwick Dental Group in 2023. The CFO, hired from Aspen Care, started in June.",
+   "entities": [
+    [
+     "Grant Lewis",
+     "person"
+    ],
+    [
+     "Fenwick Dental Group",
+     "organization"
+    ],
+    [
+     "Aspen Care",
+     "organization"
+    ]
+   ],
+   "anaphor": "CFO",
+   "occurrence": 2,
+   "gold": null,
+   "note": "trap: new unnamed CFO, not the former one"
+  }
+ ],
+ "about_heldout": "Written by a separate agent blind to canongraph/coref.py (it saw only the rule categories and trap list). Scored separately; the rules were NOT changed after scoring it except where the eval report says so.",
+ "spotter_labels": {
+  "e2e": {
+   "Ashgrove Technology Advisors -advises-> Kestrel Growth Partners": "right",
+   "Ashgrove Technology Advisors -works_at-> Kestrel Growth Partners": "wrong",
+   "Axlebridge -competes_with-> Routewise": "wrong",
+   "Axlebridge -uses-> route optimisation": "wrong",
+   "Daniel Ferreira -works_at-> Cortland Freight": "wrong",
+   "Daniel Ferreira -works_at-> Meridian Freight": "wrong",
+   "Diligence -produced-> Platform Findings": "wrong",
+   "Harbor Analytics -uses-> fleet telematics": "wrong",
+   "Harbor Route -uses-> PostgreSQL": "right",
+   "Meridian Freight -competes_with-> Tidewater Logistics": "wrong",
+   "Meridian Freight -covers-> 1,400 trucks": "wrong",
+   "Priya Venkataraman -owns_workstream-> remediation plan": "right",
+   "Priya Venkataraman -works_at-> Northbeam Ventures": "wrong",
+   "Samuel Ortega -works_at-> Meridian Freight": "right",
+   "driver safety scoring -produced-> false alerts": "wrong",
+   "Maya Okonkwo -works_at-> Harbor Analytics": "right"
+  },
+  "anaphora": {
+   "Corvid Health -competes_with-> ClaimRiver": "right",
+   "Corvid Health -competes_with-> Meditrack": "right",
+   "Corvid Health -uses-> AWS": "right",
+   "Corvid Health -uses-> ClaimRiver": "wrong",
+   "Corvid Health -uses-> CrowdStrike": "right",
+   "Corvid Health -uses-> Okta": "right",
+   "Corvid Health -uses-> PostgreSQL": "right",
+   "Corvid Health -uses-> Snowflake": "right",
+   "Corvid Health -uses-> dbt": "right",
+   "David Oyelaran -works_at-> Corvid Health": "right",
+   "Diligence -produced-> Findings": "wrong",
+   "Elena Vasquez -works_at-> Corvid Health": "right",
+   "Halcyon Ridge Partners -advises-> Tallis Advisory": "wrong",
+   "Halcyon Ridge Partners -competes_with-> Northgate Capital": "right",
+   "Harlan Voss -works_at-> Wexford Medical Center": "right",
+   "James Whitfield -works_at-> Tallis Advisory": "right",
+   "Lena Moss -works_at-> Pell Harbor Securities": "wrong",
+   "Marcus Lind -works_at-> Brightwave Consulting": "wrong",
+   "Marcus Lind -works_at-> Corvid Health": "right",
+   "Meditrack -competes_with-> ClaimRiver": "wrong",
+   "Meditrack -competes_with-> Corvid Health": "right",
+   "Meditrack -uses-> Microsoft Azure": "right",
+   "Northgate Capital -advises-> Pell Harbor Securities": "wrong",
+   "Northgate Capital -competes_with-> Halcyon Ridge Partners": "right",
+   "Pell Harbor Securities -advises-> Northgate Capital": "right",
+   "Priya Raman -works_at-> Corvid Health": "right",
+   "Rachel Imbert -works_at-> St. Aldric Health System": "right",
+   "Sandra Cho -works_at-> Halcyon Ridge Partners": "right",
+   "St. Aldric Health System -uses-> Epic": "right",
+   "Tallis Advisory -advises-> Halcyon Ridge Partners": "right",
+   "Tomas Berg -works_at-> Halcyon Ridge Partners": "right",
+   "recurring revenue -measures-> Corvid Health": "right"
+  }
+ },
+ "about_fill_labels": "e2e: hand-judged by the engineer. anaphora: right iff in tests/eval/coref_corpus_gold.json (written blind by a separate agent; competes_with read as symmetric), except 'recurring revenue -measures-> Corvid Health' (the gold covers only works_at/advises/competes_with/uses) judged right by hand.",
+ "about_heldout_fill_labels": "heldout: right iff in tests/eval/pairs_heldout_gold.json (written blind; competes_with symmetric), every other produced relation read by hand and judged wrong. New keys from later runs are labelled the same way."
+}

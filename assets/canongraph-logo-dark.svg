@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 140" width="560" height="140" role="img" aria-label="CanonGraph">
+  <defs>
+    <linearGradient id="cgd" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#818cf8"/>
+      <stop offset="1" stop-color="#2dd4bf"/>
+    </linearGradient>
+  </defs>
+
+  <g fill="none" stroke="#64748b" stroke-width="2.2" stroke-opacity="0.7" stroke-linecap="round">
+    <line x1="72" y1="70" x2="72" y2="26"/>
+    <line x1="72" y1="70" x2="116" y2="52"/>
+    <line x1="72" y1="70" x2="104" y2="112"/>
+    <line x1="72" y1="70" x2="38" y2="110"/>
+    <line x1="72" y1="70" x2="26" y2="52"/>
+    <line x1="72" y1="26" x2="116" y2="52" stroke-opacity="0.35"/>
+    <line x1="104" y1="112" x2="38" y2="110" stroke-opacity="0.35"/>
+    <line x1="26" y1="52" x2="72" y2="26" stroke-opacity="0.35"/>
+  </g>
+  <g fill="url(#cgd)" stroke="#0d1117" stroke-width="2">
+    <circle cx="72" cy="26" r="7"/>
+    <circle cx="116" cy="52" r="7"/>
+    <circle cx="104" cy="112" r="7"/>
+    <circle cx="38" cy="110" r="7"/>
+    <circle cx="26" cy="52" r="7"/>
+  </g>
+  <circle cx="72" cy="70" r="14" fill="url(#cgd)" stroke="#0d1117" stroke-width="2.5"/>
+  <circle cx="72" cy="70" r="5.5" fill="#0d1117" fill-opacity="0.9"/>
+
+  <text x="168" y="82" font-family="ui-sans-serif, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="46" font-weight="700" letter-spacing="-0.5">
+    <tspan fill="#f1f5f9">Canon</tspan><tspan fill="#2dd4bf">Graph</tspan>
+  </text>
+  <text x="170" y="108" font-family="ui-sans-serif, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14.5" font-weight="500" letter-spacing="2.4" fill="#94a3b8">CONTEXT, REMEMBERED</text>
+</svg>

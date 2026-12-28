@@ -1,0 +1,10 @@
+---
+// Renders a document from site/content/ (synced from legal/ at build), or a placeholder.
+import { readContent, render } from "../lib/md.mjs";
+interface Props { name: string; stripTitle?: boolean }
+const { name, stripTitle = true } = Astro.props;
+let md = readContent(name);
+if (md && stripTitle) md = md.replace(/^\s*#\s+[^\n]+\n/, "");
+const html = md ? render(md) : null;
+---
+{html ? <div class="prose" set:html={html} /> : <slot />}

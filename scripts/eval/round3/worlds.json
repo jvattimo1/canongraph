@@ -1,0 +1,1808 @@
+{
+ "deals": {
+  "deal_a": {
+   "advisors": {
+    "qoe": "Trolell & Partners",
+    "tech_dd": "Skovock Technology Advisory"
+   },
+   "churn": {
+    "customer_code": "CU-A009",
+    "effective": "2026-12-31",
+    "notice_date": "2026-07-22"
+   },
+   "close": "2026-12-15",
+   "codename": "Project Romix",
+   "competitor": "Wusara Software Group",
+   "contracts": [
+    {
+     "annual_k": 190,
+     "auto_renew": false,
+     "coc": false,
+     "end": "2027-08-28",
+     "id": "C-A-107",
+     "notice_days": 180,
+     "start": "2022-11-01",
+     "supplier": "S01"
+    },
+    {
+     "annual_k": 160,
+     "auto_renew": true,
+     "coc": false,
+     "end": "2027-10-28",
+     "id": "C-A-114",
+     "notice_days": 180,
+     "start": "2024-12-01",
+     "supplier": "S02"
+    },
+    {
+     "annual_k": 545,
+     "auto_renew": false,
+     "coc": true,
+     "end": "2029-08-28",
+     "id": "C-A-121",
+     "notice_days": 90,
+     "start": "2022-04-01",
+     "supplier": "S03"
+    },
+    {
+     "annual_k": 380,
+     "auto_renew": false,
+     "coc": false,
+     "end": "2027-03-28",
+     "id": "C-A-128",
+     "notice_days": 180,
+     "start": "2021-06-01",
+     "supplier": "S04"
+    },
+    {
+     "annual_k": 730,
+     "auto_renew": true,
+     "coc": true,
+     "end": "2027-01-28",
+     "id": "C-A-135",
+     "notice_days": 90,
+     "start": "2022-01-01",
+     "supplier": "A01"
+    },
+    {
+     "annual_k": 95,
+     "auto_renew": false,
+     "coc": false,
+     "end": "2029-07-28",
+     "id": "C-A-142",
+     "notice_days": 30,
+     "start": "2023-01-01",
+     "supplier": "A02"
+    },
+    {
+     "annual_k": 325,
+     "auto_renew": true,
+     "coc": false,
+     "end": "2027-12-28",
+     "id": "C-A-149",
+     "notice_days": 90,
+     "start": "2021-08-01",
+     "supplier": "A03"
+    },
+    {
+     "annual_k": 540,
+     "auto_renew": false,
+     "coc": false,
+     "end": "2027-09-28",
+     "id": "C-A-156",
+     "notice_days": 30,
+     "start": "2021-07-01",
+     "supplier": "A04"
+    },
+    {
+     "annual_k": 250,
+     "auto_renew": false,
+     "coc": false,
+     "end": "2028-06-28",
+     "id": "C-A-163",
+     "notice_days": 180,
+     "start": "2024-04-01",
+     "supplier": "A05"
+    },
+    {
+     "annual_k": 320,
+     "auto_renew": true,
+     "coc": false,
+     "end": "2027-03-28",
+     "id": "C-A-170",
+     "notice_days": 90,
+     "start": "2024-09-01",
+     "supplier": "A06"
+    }
+   ],
+   "customers": [
+    {
+     "arr": {
+      "FY24": {
+       "Staldion Route Planner": 780
+      },
+      "FY25": {
+       "Staldion Route Planner": 920
+      }
+     },
+     "arr_total": {
+      "FY24": 780,
+      "FY25": 920
+     },
+     "brand": "Cloand",
+     "code": "CU-A001",
+     "legal": "Quorion Freight Inc.",
+     "shared": false
+    },
+    {
+     "arr": {
+      "FY24": {
+       "Staldion Dispatch": 650,
+       "Staldion Driver App": 730,
+       "Staldion Load Analytics": 210
+      },
+      "FY25": {
+       "Staldion Dispatch": 725,
+       "Staldion Driver App": 805,
+       "Staldion Load Analytics": 230
+      }
+     },
+     "arr_total": {
+      "FY24": 1590,
+      "FY25": 1760
+     },
+     "brand": "Skoica",
+     "code": "CU-A002",
+     "legal": "Meartelle Transport Group Inc.",
+     "shared": false
+    },
+    {
+     "arr": {
+      "FY24": {
+       "Staldion Route Planner": 485
+      },
+      "FY25": {
+       "Staldion Route Planner": 560
+      }
+     },
+     "arr_total": {
+      "FY24": 485,
+      "FY25": 560
+     },
+     "brand": "Bairtara Group",
+     "code": "CU-A003",
+     "legal": "Sarex Holdings Inc.",
+     "shared": true
+    },
+    {
+     "arr": {
+      "FY24": {
+       "Staldion Load Analytics": 180,
+       "Staldion Route Planner": 190
+      },
+      "FY25": {
+       "Staldion Load Analytics": 180,
+       "Staldion Route Planner": 195
+      }
+     },
+     "arr_total": {
+      "FY24": 370,
+      "FY25": 375
+     },
+     "brand": "Dosova",
+     "code": "CU-A004",
+     "legal": "Mavane Freight Inc.",
+     "shared": false
+    },
+    {
+     "arr": {
+      "FY24": {
+       "Staldion Driver App": 280,
+       "Staldion Route Planner": 370
+      },
+      "FY25": {
+       "Staldion Driver App": 315,
+       "Staldion Route Planner": 420
+      }
+     },
+     "arr_total": {
+      "FY24": 650,
+      "FY25": 735
+     },
+     "brand": "Cundara",
+     "code": "CU-A005",
+     "legal": "Quuvica Logistics LLC",
+     "shared": false
+    },
+    {
+     "arr": {
+      "FY24": {
+       "Staldion Route Planner": 2150
+      },
+      "FY25": {
+       "Staldion Route Planner": 2650
+      }
+     },
+     "arr_total": {
+      "FY24": 2150,
+      "FY25": 2650
+     },
+     "brand": "Tremara Group",
+     "code": "CU-A006",
+     "legal": "Hildova Holdings Inc.",
+     "shared": true
+    },
+    {
+     "arr": {
+      "FY24": {
+       "Staldion Dispatch": 515,
+       "Staldion Load Analytics": 570
+      },
+      "FY25": {
+       "Staldion Dispatch": 565,
+       "Staldion Load Analytics": 625
+      }
+     },
+     "arr_total": {
+      "FY24": 1085,
+      "FY25": 1190
+     },
+     "brand": "Flernora",
+     "code": "CU-A007",
+     "legal": "Bealdica Haulage Inc.",
+     "shared": false
+    },
+    {
+     "arr": {
+      "FY24": {
+       "Staldion Dispatch": 210,
+       "Staldion Route Planner": 260
+      },
+      "FY25": {
+       "Staldion Dispatch": 215,
+       "Staldion Route Planner": 275
+      }
+     },
+     "arr_total": {
+      "FY24": 470,
+      "FY25": 490
+     },
+     "brand": "Zelex Group",
+     "code": "CU-A008",
+     "legal": "Wanion Holdings Inc.",
+     "shared": true
+    },
+    {
+     "arr": {
+      "FY24": {
+       "Staldion Dispatch": 285,
+       "Staldion Driver App": 250,
+       "Staldion Load Analytics": 350
+      },
+      "FY25": {
+       "Staldion Dispatch": 330,
+       "Staldion Driver App": 295,
+       "Staldion Load Analytics": 410
+      }
+     },
+     "arr_total": {
+      "FY24": 885,
+      "FY25": 1035
+     },
+     "brand": "Drerion",
+     "code": "CU-A009",
+     "legal": "Railova Carriers LLC",
+     "shared": false
+    },
+    {
+     "arr": {
+      "FY24": {
+       "Staldion Load Analytics": 935
+      },
+      "FY25": {
+       "Staldion Load Analytics": 1140
+      }
+     },
+     "arr_total": {
+      "FY24": 935,
+      "FY25": 1140
+     },
+     "brand": "Clendent",
+     "code": "CU-A010",
+     "legal": "Cavica Transport Group Inc.",
+     "shared": false
+    },
+    {
+     "arr": {
+      "FY24": {
+       "Staldion Dispatch": 200,
+       "Staldion Driver App": 935,
+       "Staldion Route Planner": 725
+      },
+      "FY25": {
+       "Staldion Dispatch": 175,
+       "Staldion Driver App": 820,
+       "Staldion Route Planner": 640
+      }
+     },
+     "arr_total": {
+      "FY24": 1860,
+      "FY25": 1635
+     },
+     "brand": "Vumara",
+     "code": "CU-A011",
+     "legal": "Clevova Carriers LLC",
+     "shared": false
+    },
+    {
+     "arr": {
+      "FY24": {
+       "Staldion Driver App": 145,
+       "Staldion Load Analytics": 115,
+       "Staldion Route Planner": 85
+      },
+      "FY25": {
+       "Staldion Driver App": 175,
+       "Staldion Load Analytics": 130,
+       "Staldion Route Planner": 100
+      }
+     },
+     "arr_total": {
+      "FY24": 345,
+      "FY25": 405
+     },
+     "brand": "Zeanix",
+     "code": "CU-A012",
+     "legal": "Floara Haulage Inc.",
+     "shared": false
+    },
+    {
+     "arr": {
+      "FY24": {
+       "Staldion Route Planner": 735
+      },
+      "FY25": {
+       "Staldion Route Planner": 815
+      }
+     },
+     "arr_total": {
+      "FY24": 735,
+      "FY25": 815
+     },
+     "brand": "Forica",
+     "code": "CU-A013",
+     "legal": "Flaildica Carriers LLC",
+     "shared": false
+    },
+    {
+     "arr": {
+      "FY24": {
+       "Staldion Driver App": 2120
+      },
+      "FY25": {
+       "Staldion Driver App": 2435
+      }
+     },
+     "arr_total": {
+      "FY24": 2120,
+      "FY25": 2435
+     },
+     "brand": "Fearnica Group",
+     "code": "CU-A014",
+     "legal": "Tonent Holdings Inc.",
+     "shared": true
+    },
+    {
+     "arr": {
+      "FY24": {
+       "Staldion Dispatch": 265,
+       "Staldion Driver App": 420,
+       "Staldion Route Planner": 250
+      },
+      "FY25": {
+       "Staldion Dispatch": 240,
+       "Staldion Driver App": 375,
+       "Staldion Route Planner": 220
+      }
+     },
+     "arr_total": {
+      "FY24": 935,
+      "FY25": 835
+     },
+     "brand": "Vamex",
+     "code": "CU-A015",
+     "legal": "Hartion Freight Inc.",
+     "shared": false
+    },
+    {
+     "arr": {
+      "FY24": {
+       "Staldion Load Analytics": 390
+      },
+      "FY25": {
+       "Staldion Load Analytics": 350
+      }
+     },
+     "arr_total": {
+      "FY24": 390,
+      "FY25": 350
+     },
+     "brand": "Thearnix Group",
+     "code": "CU-A016",
+     "legal": "Skendelle Holdings Inc.",
+     "shared": true
+    },
+    {
+     "arr": {
+      "FY24": {
+       "Staldion Dispatch": 170,
+       "Staldion Driver App": 130
+      },
+      "FY25": {
+       "Staldion Dispatch": 190,
+       "Staldion Driver App": 150
+      }
+     },
+     "arr_total": {
+      "FY24": 300,
+      "FY25": 340
+     },
+     "brand": "Sanex",
+     "code": "CU-A017",
+     "legal": "Feova Transport Group Inc.",
+     "shared": false
+    },
+    {
+     "arr": {
+      "FY24": {
+       "Staldion Dispatch": 110,
+       "Staldion Load Analytics": 285,
+       "Staldion Route Planner": 135
+      },
+      "FY25": {
+       "Staldion Dispatch": 135,
+       "Staldion Load Analytics": 345,
+       "Staldion Route Planner": 165
+      }
+     },
+     "arr_total": {
+      "FY24": 530,
+      "FY25": 645
+     },
+     "brand": "Ziland",
+     "code": "CU-A018",
+     "legal": "Birnix Haulage Inc.",
+     "shared": false
+    },
+    {
+     "arr": {
+      "FY24": {
+       "Staldion Load Analytics": 600
+      },
+      "FY25": {
+       "Staldion Load Analytics": 545
+      }
+     },
+     "arr_total": {
+      "FY24": 600,
+      "FY25": 545
+     },
+     "brand": "Chunium",
+     "code": "CU-A019",
+     "legal": "Drumion Logistics LLC",
+     "shared": false
+    },
+    {
+     "arr": {
+      "FY24": {
+       "Staldion Load Analytics": 285
+      },
+      "FY25": {
+       "Staldion Load Analytics": 305
+      }
+     },
+     "arr_total": {
+      "FY24": 285,
+      "FY25": 305
+     },
+     "brand": "Dailand",
+     "code": "CU-A020",
+     "legal": "Traane Logistics LLC",
+     "shared": false
+    }
+   ],
+   "decommission": {
+    "date": "2027-04-30",
+    "system": "Staldion Routing Engine"
+   },
+   "expert_claim": {
+    "competitor": "Wusara Software Group",
+    "price_increase_pct": 8
+   },
+   "financials": {
+    "addbacks": {
+     "FY24A": 320,
+     "FY25A": 496,
+     "FY26B": 550,
+     "FY27P": 789
+    },
+    "arr_total_FY25": 19165,
+    "nrr_call": 112,
+    "nrr_cim": 109,
+    "plan_v1": {
+     "Adjusted EBITDA ($k)": {
+      "FY24A": 3422,
+      "FY25A": 5583,
+      "FY26B": 7808,
+      "FY27P": 9113
+     },
+     "EBITDA ($k)": {
+      "FY24A": 3102,
+      "FY25A": 5087,
+      "FY26B": 7258,
+      "FY27P": 8324
+     },
+     "Gross margin (%)": {
+      "FY24A": 67.1,
+      "FY25A": 68.1,
+      "FY26B": 74.1,
+      "FY27P": 77.1
+     },
+     "Headcount (year-end)": {
+      "FY24A": 180,
+      "FY25A": 194,
+      "FY26B": 224,
+      "FY27P": 240
+     },
+     "Recurring revenue (%)": {
+      "FY24A": 76,
+      "FY25A": 78,
+      "FY26B": 80,
+      "FY27P": 82
+     },
+     "Revenue ($k)": {
+      "FY24A": 19367,
+      "FY25A": 24571,
+      "FY26B": 29694,
+      "FY27P": 34826
+     }
+    },
+    "plan_v2": {
+     "Adjusted EBITDA ($k)": {
+      "FY24A": 3422,
+      "FY25A": 5583,
+      "FY26B": 7084,
+      "FY27P": 9113
+     },
+     "EBITDA ($k)": {
+      "FY24A": 3102,
+      "FY25A": 5087,
+      "FY26B": 6534,
+      "FY27P": 8324
+     },
+     "Gross margin (%)": {
+      "FY24A": 67.1,
+      "FY25A": 68.1,
+      "FY26B": 74.1,
+      "FY27P": 77.1
+     },
+     "Headcount (year-end)": {
+      "FY24A": 180,
+      "FY25A": 194,
+      "FY26B": 212,
+      "FY27P": 240
+     },
+     "Recurring revenue (%)": {
+      "FY24A": 76,
+      "FY25A": 78,
+      "FY26B": 80,
+      "FY27P": 82
+     },
+     "Revenue ($k)": {
+      "FY24A": 19367,
+      "FY25A": 24571,
+      "FY26B": 28659,
+      "FY27P": 33688
+     }
+    },
+    "qoe_adj_ebitda_FY25": 5023,
+    "recurring_pct_cim": 78,
+    "recurring_pct_qoe": 73
+   },
+   "fund_team": {
+    "associate": "Priya Lernett",
+    "associate_email": "plernett@tivioncap.com",
+    "partner": "Graham Chealdow",
+    "partner_email": "gchealdow@tivioncap.com",
+    "vp": "Tessa Traade",
+    "vp_email": "ttraade@tivioncap.com"
+   },
+   "intro": {
+    "ceo_intro_date": "2026-08-12",
+    "deal_email_date": "2026-07-22",
+    "expert_intro_date": "2026-08-17"
+   },
+   "key": "deal_a",
+   "letter": "A",
+   "management": {
+    "CEO": {
+     "first": "Amara",
+     "last": "Quamard",
+     "name": "Amara Quamard"
+    },
+    "CFO": {
+     "first": "Zoe",
+     "last": "Troane",
+     "name": "Zoe Troane"
+    },
+    "COO": {
+     "first": "Claire",
+     "last": "Wildant",
+     "name": "Claire Wildant"
+    },
+    "CTO": {
+     "first": "Rohan",
+     "last": "Grarmere",
+     "name": "Rohan Grarmere"
+    }
+   },
+   "migration": {
+    "cto_claim_pct": 100,
+    "tdd_pct": 65
+   },
+   "products": [
+    {
+     "name": "Staldion Dispatch",
+     "systems": [
+      "Staldion Notification Service",
+      "Staldion Payroll",
+      "Staldion Hosting Platform"
+     ]
+    },
+    {
+     "name": "Staldion Route Planner",
+     "systems": [
+      "Staldion Telematics Feed",
+      "Staldion Payroll",
+      "Staldion Support Desk",
+      "Staldion Hosting Platform"
+     ]
+    },
+    {
+     "name": "Staldion Load Analytics",
+     "systems": [
+      "Staldion Routing Engine",
+      "Staldion Notification Service",
+      "Staldion Analytics Warehouse",
+      "Staldion Support Desk"
+     ]
+    },
+    {
+     "name": "Staldion Driver App",
+     "systems": [
+      "Staldion Notification Service",
+      "Staldion Analytics Warehouse",
+      "Staldion Payment Gateway"
+     ]
+    }
+   ],
+   "received": "2026-08-03",
+   "renegotiation": {
+    "contract": "C-A-156",
+    "new_k": 745,
+    "old_k": 540,
+    "supplier": "A04"
+   },
+   "sector": "dispatch and route-planning software for freight carriers",
+   "sell_side": {
+    "firm_domain": "skaockjaimorne.com",
+    "firm_id": "F13",
+    "firm_name": "Skaock Jaimorne",
+    "lead_banker": "B051",
+    "lead_banker_name": "Charles Fildane",
+    "second_banker": "B050",
+    "second_banker_name": "Bruno Broress"
+   },
+   "supplier_risk": {
+    "A01": "LOW",
+    "A02": "MEDIUM",
+    "A03": "MEDIUM",
+    "A04": "LOW",
+    "A05": "HIGH",
+    "A06": "HIGH",
+    "S01": "LOW",
+    "S02": "LOW",
+    "S03": "LOW",
+    "S04": "MEDIUM"
+   },
+   "suppliers": [
+    {
+     "category": "Mapping API",
+     "code": "TGX",
+     "id": "S01",
+     "legal": "Treanova Geodata Inc.",
+     "shared": true,
+     "system_fn": "Routing Engine",
+     "trading": "Treanova Maps"
+    },
+    {
+     "category": "Messaging",
+     "code": "TCX",
+     "id": "S02",
+     "legal": "Tirix Communications Inc.",
+     "shared": true,
+     "system_fn": "Notification Service",
+     "trading": "Tirix Messaging"
+    },
+    {
+     "category": "Data warehouse",
+     "code": "GDX",
+     "id": "S03",
+     "legal": "Geane Data Inc.",
+     "shared": true,
+     "system_fn": "Analytics Warehouse",
+     "trading": "Geane Data"
+    },
+    {
+     "category": "ERP",
+     "code": "GBS",
+     "id": "S04",
+     "legal": "Grient Business Systems Inc.",
+     "shared": true,
+     "system_fn": "Finance Ledger",
+     "trading": "Grient ERP"
+    },
+    {
+     "category": "Identity",
+     "code": "PIX",
+     "id": "A01",
+     "legal": "Pruix Identity Inc.",
+     "shared": false,
+     "system_fn": "Single Sign-On",
+     "trading": "Pruix ID"
+    },
+    {
+     "category": "Telematics data",
+     "code": "CTX",
+     "id": "A02",
+     "legal": "Carium Telematics Inc.",
+     "shared": false,
+     "system_fn": "Telematics Feed",
+     "trading": "Carium Telematics"
+    },
+    {
+     "category": "Payroll",
+     "code": "SPB",
+     "id": "A03",
+     "legal": "Skindora Payroll Bureau Inc.",
+     "shared": false,
+     "system_fn": "Payroll",
+     "trading": "Skindora Payroll"
+    },
+    {
+     "category": "Support desk",
+     "code": "TSS",
+     "id": "A04",
+     "legal": "Thoova Service Systems Inc.",
+     "shared": false,
+     "system_fn": "Support Desk",
+     "trading": "Thoova Desk"
+    },
+    {
+     "category": "Payments",
+     "code": "DPX",
+     "id": "A05",
+     "legal": "Deanelle Payments Inc.",
+     "shared": false,
+     "system_fn": "Payment Gateway",
+     "trading": "Deanelle Pay"
+    },
+    {
+     "category": "Cloud hosting",
+     "code": "GCH",
+     "id": "A06",
+     "legal": "Govium Cloud Hosting Inc.",
+     "shared": false,
+     "system_fn": "Hosting Platform",
+     "trading": "Govium Cloud"
+    }
+   ],
+   "systems": [
+    {
+     "contract": "C-A-107",
+     "hosting": "Data centre (legacy)",
+     "name": "Staldion Routing Engine",
+     "supplier": "S01",
+     "tier": 2
+    },
+    {
+     "contract": "C-A-114",
+     "hosting": "Vendor hosted",
+     "name": "Staldion Notification Service",
+     "supplier": "S02",
+     "tier": 2
+    },
+    {
+     "contract": "C-A-121",
+     "hosting": "Our cloud tenancy",
+     "name": "Staldion Analytics Warehouse",
+     "supplier": "S03",
+     "tier": 2
+    },
+    {
+     "contract": "C-A-128",
+     "hosting": "Vendor hosted",
+     "name": "Staldion Finance Ledger",
+     "supplier": "S04",
+     "tier": 3
+    },
+    {
+     "contract": "C-A-135",
+     "hosting": "Vendor hosted",
+     "name": "Staldion Single Sign-On",
+     "supplier": "A01",
+     "tier": 2
+    },
+    {
+     "contract": "C-A-142",
+     "hosting": "Data centre (legacy)",
+     "name": "Staldion Telematics Feed",
+     "supplier": "A02",
+     "tier": 1
+    },
+    {
+     "contract": "C-A-149",
+     "hosting": "Vendor hosted",
+     "name": "Staldion Payroll",
+     "supplier": "A03",
+     "tier": 1
+    },
+    {
+     "contract": "C-A-156",
+     "hosting": "Our cloud tenancy",
+     "name": "Staldion Support Desk",
+     "supplier": "A04",
+     "tier": 3
+    },
+    {
+     "contract": "C-A-163",
+     "hosting": "Vendor hosted",
+     "name": "Staldion Payment Gateway",
+     "supplier": "A05",
+     "tier": 3
+    },
+    {
+     "contract": "C-A-170",
+     "hosting": "Our cloud tenancy",
+     "name": "Staldion Hosting Platform",
+     "supplier": "A06",
+     "tier": 1
+    }
+   ],
+   "target": {
+    "brand": "Staldion",
+    "legal": "Staldion Technologies Inc."
+   },
+   "update": "2026-09-14"
+  },
+  "deal_b": {
+   "advisors": {
+    "qoe": "Karane & Partners",
+    "tech_dd": "Zemorne Technology Advisory"
+   },
+   "churn": {
+    "customer_code": "CU-B018",
+    "effective": "2026-12-31",
+    "notice_date": "2026-07-29"
+   },
+   "close": "2027-01-29",
+   "codename": "Project Sandum",
+   "competitor": "Thernand Vet Systems",
+   "contracts": [
+    {
+     "annual_k": 830,
+     "auto_renew": true,
+     "coc": false,
+     "end": "2027-12-28",
+     "id": "C-B-107",
+     "notice_days": 90,
+     "start": "2024-05-01",
+     "supplier": "S01"
+    },
+    {
+     "annual_k": 550,
+     "auto_renew": false,
+     "coc": false,
+     "end": "2028-05-28",
+     "id": "C-B-114",
+     "notice_days": 180,
+     "start": "2023-01-01",
+     "supplier": "S02"
+    },
+    {
+     "annual_k": 290,
+     "auto_renew": true,
+     "coc": true,
+     "end": "2029-12-28",
+     "id": "C-B-121",
+     "notice_days": 60,
+     "start": "2021-11-01",
+     "supplier": "S03"
+    },
+    {
+     "annual_k": 405,
+     "auto_renew": true,
+     "coc": false,
+     "end": "2026-11-28",
+     "id": "C-B-128",
+     "notice_days": 30,
+     "start": "2022-06-01",
+     "supplier": "S04"
+    },
+    {
+     "annual_k": 255,
+     "auto_renew": false,
+     "coc": false,
+     "end": "2027-08-28",
+     "id": "C-B-135",
+     "notice_days": 30,
+     "start": "2023-01-01",
+     "supplier": "B01"
+    },
+    {
+     "annual_k": 595,
+     "auto_renew": true,
+     "coc": true,
+     "end": "2028-02-28",
+     "id": "C-B-142",
+     "notice_days": 30,
+     "start": "2024-11-01",
+     "supplier": "B02"
+    },
+    {
+     "annual_k": 80,
+     "auto_renew": true,
+     "coc": false,
+     "end": "2029-06-28",
+     "id": "C-B-149",
+     "notice_days": 30,
+     "start": "2022-09-01",
+     "supplier": "B03"
+    },
+    {
+     "annual_k": 240,
+     "auto_renew": false,
+     "coc": true,
+     "end": "2027-03-28",
+     "id": "C-B-156",
+     "notice_days": 60,
+     "start": "2022-05-01",
+     "supplier": "B04"
+    },
+    {
+     "annual_k": 875,
+     "auto_renew": false,
+     "coc": false,
+     "end": "2028-02-28",
+     "id": "C-B-163",
+     "notice_days": 30,
+     "start": "2023-01-01",
+     "supplier": "B05"
+    },
+    {
+     "annual_k": 540,
+     "auto_renew": true,
+     "coc": false,
+     "end": "2029-05-28",
+     "id": "C-B-170",
+     "notice_days": 60,
+     "start": "2023-11-01",
+     "supplier": "B06"
+    }
+   ],
+   "customers": [
+    {
+     "arr": {
+      "FY24": {
+       "Nirtent Inventory": 250,
+       "Nirtent Practice Manager": 360
+      },
+      "FY25": {
+       "Nirtent Inventory": 245,
+       "Nirtent Practice Manager": 360
+      }
+     },
+     "arr_total": {
+      "FY24": 610,
+      "FY25": 605
+     },
+     "brand": "Zelex Group",
+     "code": "CU-B001",
+     "legal": "Wanion Holdings Inc.",
+     "shared": true
+    },
+    {
+     "arr": {
+      "FY24": {
+       "Nirtent Telehealth": 550
+      },
+      "FY25": {
+       "Nirtent Telehealth": 675
+      }
+     },
+     "arr_total": {
+      "FY24": 550,
+      "FY25": 675
+     },
+     "brand": "Praora",
+     "code": "CU-B002",
+     "legal": "Moldora Pet Clinics Inc.",
+     "shared": false
+    },
+    {
+     "arr": {
+      "FY24": {
+       "Nirtent Inventory": 245,
+       "Nirtent Practice Manager": 220
+      },
+      "FY25": {
+       "Nirtent Inventory": 260,
+       "Nirtent Practice Manager": 230
+      }
+     },
+     "arr_total": {
+      "FY24": 465,
+      "FY25": 490
+     },
+     "brand": "Skoara",
+     "code": "CU-B003",
+     "legal": "Reasica Animal Hospitals LLC",
+     "shared": false
+    },
+    {
+     "arr": {
+      "FY24": {
+       "Nirtent Client Portal": 2650,
+       "Nirtent Inventory": 2950,
+       "Nirtent Telehealth": 800
+      },
+      "FY25": {
+       "Nirtent Client Portal": 2345,
+       "Nirtent Inventory": 2610,
+       "Nirtent Telehealth": 710
+      }
+     },
+     "arr_total": {
+      "FY24": 6400,
+      "FY25": 5665
+     },
+     "brand": "Coldara",
+     "code": "CU-B004",
+     "legal": "Failix Vet Partners LLC",
+     "shared": false
+    },
+    {
+     "arr": {
+      "FY24": {
+       "Nirtent Inventory": 590,
+       "Nirtent Practice Manager": 185,
+       "Nirtent Telehealth": 470
+      },
+      "FY25": {
+       "Nirtent Inventory": 590,
+       "Nirtent Practice Manager": 185,
+       "Nirtent Telehealth": 470
+      }
+     },
+     "arr_total": {
+      "FY24": 1245,
+      "FY25": 1245
+     },
+     "brand": "Dendara",
+     "code": "CU-B005",
+     "legal": "Fosium Pet Clinics Inc.",
+     "shared": false
+    },
+    {
+     "arr": {
+      "FY24": {
+       "Nirtent Client Portal": 605,
+       "Nirtent Inventory": 440,
+       "Nirtent Telehealth": 195
+      },
+      "FY25": {
+       "Nirtent Client Portal": 695,
+       "Nirtent Inventory": 500,
+       "Nirtent Telehealth": 220
+      }
+     },
+     "arr_total": {
+      "FY24": 1240,
+      "FY25": 1415
+     },
+     "brand": "Tundora",
+     "code": "CU-B006",
+     "legal": "Jeova Veterinary Group Inc.",
+     "shared": false
+    },
+    {
+     "arr": {
+      "FY24": {
+       "Nirtent Inventory": 510,
+       "Nirtent Practice Manager": 495,
+       "Nirtent Telehealth": 600
+      },
+      "FY25": {
+       "Nirtent Inventory": 480,
+       "Nirtent Practice Manager": 460,
+       "Nirtent Telehealth": 560
+      }
+     },
+     "arr_total": {
+      "FY24": 1605,
+      "FY25": 1500
+     },
+     "brand": "Vemica",
+     "code": "CU-B007",
+     "legal": "Gruane Vet Partners LLC",
+     "shared": false
+    },
+    {
+     "arr": {
+      "FY24": {
+       "Nirtent Inventory": 670
+      },
+      "FY25": {
+       "Nirtent Inventory": 780
+      }
+     },
+     "arr_total": {
+      "FY24": 670,
+      "FY25": 780
+     },
+     "brand": "Cloova",
+     "code": "CU-B008",
+     "legal": "Stiara Animal Health Inc.",
+     "shared": false
+    },
+    {
+     "arr": {
+      "FY24": {
+       "Nirtent Client Portal": 470,
+       "Nirtent Telehealth": 505
+      },
+      "FY25": {
+       "Nirtent Client Portal": 425,
+       "Nirtent Telehealth": 460
+      }
+     },
+     "arr_total": {
+      "FY24": 975,
+      "FY25": 885
+     },
+     "brand": "Stendex",
+     "code": "CU-B009",
+     "legal": "Brondova Pet Clinics Inc.",
+     "shared": false
+    },
+    {
+     "arr": {
+      "FY24": {
+       "Nirtent Inventory": 175,
+       "Nirtent Practice Manager": 400,
+       "Nirtent Telehealth": 275
+      },
+      "FY25": {
+       "Nirtent Inventory": 150,
+       "Nirtent Practice Manager": 355,
+       "Nirtent Telehealth": 245
+      }
+     },
+     "arr_total": {
+      "FY24": 850,
+      "FY25": 750
+     },
+     "brand": "Noova",
+     "code": "CU-B010",
+     "legal": "Brairnova Animal Hospitals LLC",
+     "shared": false
+    },
+    {
+     "arr": {
+      "FY24": {
+       "Nirtent Client Portal": 355,
+       "Nirtent Telehealth": 515
+      },
+      "FY25": {
+       "Nirtent Client Portal": 375,
+       "Nirtent Telehealth": 545
+      }
+     },
+     "arr_total": {
+      "FY24": 870,
+      "FY25": 920
+     },
+     "brand": "Fuova",
+     "code": "CU-B011",
+     "legal": "Skarnane Animal Hospitals LLC",
+     "shared": false
+    },
+    {
+     "arr": {
+      "FY24": {
+       "Nirtent Client Portal": 515,
+       "Nirtent Telehealth": 1610
+      },
+      "FY25": {
+       "Nirtent Client Portal": 615,
+       "Nirtent Telehealth": 1915
+      }
+     },
+     "arr_total": {
+      "FY24": 2125,
+      "FY25": 2530
+     },
+     "brand": "Somium",
+     "code": "CU-B012",
+     "legal": "Warion Veterinary Group Inc.",
+     "shared": false
+    },
+    {
+     "arr": {
+      "FY24": {
+       "Nirtent Client Portal": 190,
+       "Nirtent Inventory": 165,
+       "Nirtent Practice Manager": 45
+      },
+      "FY25": {
+       "Nirtent Client Portal": 175,
+       "Nirtent Inventory": 160,
+       "Nirtent Practice Manager": 40
+      }
+     },
+     "arr_total": {
+      "FY24": 400,
+      "FY25": 375
+     },
+     "brand": "Buldova",
+     "code": "CU-B013",
+     "legal": "Theldova Animal Health Inc.",
+     "shared": false
+    },
+    {
+     "arr": {
+      "FY24": {
+       "Nirtent Client Portal": 2555
+      },
+      "FY25": {
+       "Nirtent Client Portal": 2280
+      }
+     },
+     "arr_total": {
+      "FY24": 2555,
+      "FY25": 2280
+     },
+     "brand": "Tremara Group",
+     "code": "CU-B014",
+     "legal": "Hildova Holdings Inc.",
+     "shared": true
+    },
+    {
+     "arr": {
+      "FY24": {
+       "Nirtent Client Portal": 2135,
+       "Nirtent Practice Manager": 620
+      },
+      "FY25": {
+       "Nirtent Client Portal": 2365,
+       "Nirtent Practice Manager": 690
+      }
+     },
+     "arr_total": {
+      "FY24": 2755,
+      "FY25": 3055
+     },
+     "brand": "Bairtara Group",
+     "code": "CU-B015",
+     "legal": "Sarex Holdings Inc.",
+     "shared": true
+    },
+    {
+     "arr": {
+      "FY24": {
+       "Nirtent Client Portal": 655,
+       "Nirtent Inventory": 630
+      },
+      "FY25": {
+       "Nirtent Client Portal": 590,
+       "Nirtent Inventory": 565
+      }
+     },
+     "arr_total": {
+      "FY24": 1285,
+      "FY25": 1155
+     },
+     "brand": "Fearnica Group",
+     "code": "CU-B016",
+     "legal": "Tonent Holdings Inc.",
+     "shared": true
+    },
+    {
+     "arr": {
+      "FY24": {
+       "Nirtent Telehealth": 1170
+      },
+      "FY25": {
+       "Nirtent Telehealth": 1450
+      }
+     },
+     "arr_total": {
+      "FY24": 1170,
+      "FY25": 1450
+     },
+     "brand": "Flealova",
+     "code": "CU-B017",
+     "legal": "Zovica Veterinary Group Inc.",
+     "shared": false
+    },
+    {
+     "arr": {
+      "FY24": {
+       "Nirtent Client Portal": 980,
+       "Nirtent Telehealth": 405
+      },
+      "FY25": {
+       "Nirtent Client Portal": 1170,
+       "Nirtent Telehealth": 480
+      }
+     },
+     "arr_total": {
+      "FY24": 1385,
+      "FY25": 1650
+     },
+     "brand": "Piova",
+     "code": "CU-B018",
+     "legal": "Grelane Vet Partners LLC",
+     "shared": false
+    },
+    {
+     "arr": {
+      "FY24": {
+       "Nirtent Client Portal": 410,
+       "Nirtent Inventory": 300
+      },
+      "FY25": {
+       "Nirtent Client Portal": 505,
+       "Nirtent Inventory": 365
+      }
+     },
+     "arr_total": {
+      "FY24": 710,
+      "FY25": 870
+     },
+     "brand": "Thearnix Group",
+     "code": "CU-B019",
+     "legal": "Skendelle Holdings Inc.",
+     "shared": true
+    },
+    {
+     "arr": {
+      "FY24": {
+       "Nirtent Client Portal": 2000
+      },
+      "FY25": {
+       "Nirtent Client Portal": 1920
+      }
+     },
+     "arr_total": {
+      "FY24": 2000,
+      "FY25": 1920
+     },
+     "brand": "Bravex",
+     "code": "CU-B020",
+     "legal": "Jenara Animal Health Inc.",
+     "shared": false
+    }
+   ],
+   "decommission": {
+    "date": "2027-03-30",
+    "system": "Nirtent Routing Engine"
+   },
+   "expert_claim": {
+    "competitor": "Thernand Vet Systems",
+    "price_increase_pct": 15
+   },
+   "financials": {
+    "addbacks": {
+     "FY24A": 763,
+     "FY25A": 807,
+     "FY26B": 890,
+     "FY27P": 780
+    },
+    "arr_total_FY25": 30215,
+    "nrr_call": 113,
+    "nrr_cim": 108,
+    "plan_v1": {
+     "Adjusted EBITDA ($k)": {
+      "FY24A": 6172,
+      "FY25A": 7786,
+      "FY26B": 9472,
+      "FY27P": 14944
+     },
+     "EBITDA ($k)": {
+      "FY24A": 5409,
+      "FY25A": 6979,
+      "FY26B": 8582,
+      "FY27P": 14164
+     },
+     "Gross margin (%)": {
+      "FY24A": 68.1,
+      "FY25A": 74.0,
+      "FY26B": 73.5,
+      "FY27P": 74.3
+     },
+     "Headcount (year-end)": {
+      "FY24A": 214,
+      "FY25A": 227,
+      "FY26B": 245,
+      "FY27P": 273
+     },
+     "Recurring revenue (%)": {
+      "FY24A": 82,
+      "FY25A": 84,
+      "FY26B": 86,
+      "FY27P": 88
+     },
+     "Revenue ($k)": {
+      "FY24A": 29980,
+      "FY25A": 35970,
+      "FY26B": 42886,
+      "FY27P": 51880
+     }
+    },
+    "plan_v2": {
+     "Adjusted EBITDA ($k)": {
+      "FY24A": 6172,
+      "FY25A": 7786,
+      "FY26B": 8317,
+      "FY27P": 14944
+     },
+     "EBITDA ($k)": {
+      "FY24A": 5409,
+      "FY25A": 6979,
+      "FY26B": 7427,
+      "FY27P": 14164
+     },
+     "Gross margin (%)": {
+      "FY24A": 68.1,
+      "FY25A": 74.0,
+      "FY26B": 73.5,
+      "FY27P": 74.3
+     },
+     "Headcount (year-end)": {
+      "FY24A": 214,
+      "FY25A": 227,
+      "FY26B": 234,
+      "FY27P": 273
+     },
+     "Recurring revenue (%)": {
+      "FY24A": 82,
+      "FY25A": 84,
+      "FY26B": 86,
+      "FY27P": 88
+     },
+     "Revenue ($k)": {
+      "FY24A": 29980,
+      "FY25A": 35970,
+      "FY26B": 41236,
+      "FY27P": 50065
+     }
+    },
+    "qoe_adj_ebitda_FY25": 7237,
+    "recurring_pct_cim": 84,
+    "recurring_pct_qoe": 77
+   },
+   "fund_team": {
+    "associate": "Priya Lernett",
+    "associate_email": "plernett@tivioncap.com",
+    "partner": "Graham Chealdow",
+    "partner_email": "gchealdow@tivioncap.com",
+    "vp": "Tessa Traade",
+    "vp_email": "ttraade@tivioncap.com"
+   },
+   "intro": {
+    "ceo_intro_date": "2026-08-26",
+    "deal_email_date": "2026-08-05",
+    "expert_intro_date": "2026-08-31"
+   },
+   "key": "deal_b",
+   "letter": "B",
+   "management": {
+    "CEO": {
+     "first": "Sinead",
+     "last": "Niisk",
+     "name": "Sinead Niisk"
+    },
+    "CFO": {
+     "first": "Marta",
+     "last": "Kairnade",
+     "name": "Marta Kairnade"
+    },
+    "COO": {
+     "first": "Arjun",
+     "last": "Skumett",
+     "name": "Arjun Skumett"
+    },
+    "CTO": {
+     "first": "Ravi",
+     "last": "Jemere",
+     "name": "Ravi Jemere"
+    }
+   },
+   "migration": {
+    "cto_claim_pct": 100,
+    "tdd_pct": 60
+   },
+   "products": [
+    {
+     "name": "Nirtent Practice Manager",
+     "systems": [
+      "Nirtent Notification Service",
+      "Nirtent Support Desk"
+     ]
+    },
+    {
+     "name": "Nirtent Client Portal",
+     "systems": [
+      "Nirtent Finance Ledger",
+      "Nirtent Support Desk",
+      "Nirtent Security Monitoring",
+      "Nirtent Hosting Platform"
+     ]
+    },
+    {
+     "name": "Nirtent Inventory",
+     "systems": [
+      "Nirtent Analytics Warehouse",
+      "Nirtent Finance Ledger",
+      "Nirtent Support Desk",
+      "Nirtent Security Monitoring"
+     ]
+    },
+    {
+     "name": "Nirtent Telehealth",
+     "systems": [
+      "Nirtent Analytics Warehouse",
+      "Nirtent Customer Hub",
+      "Nirtent Payroll"
+     ]
+    }
+   ],
+   "received": "2026-08-17",
+   "renegotiation": {
+    "contract": "C-B-170",
+    "new_k": 825,
+    "old_k": 540,
+    "supplier": "B06"
+   },
+   "sector": "practice-management software for veterinary clinic groups",
+   "sell_side": {
+    "firm_domain": "keaneclernellco.com",
+    "firm_id": "F05",
+    "firm_name": "Keane Clernell & Co.",
+    "lead_banker": "B028",
+    "lead_banker_name": "Jennifer Quulett",
+    "second_banker": "B029",
+    "second_banker_name": "Omar Sescombe"
+   },
+   "supplier_risk": {
+    "B01": "LOW",
+    "B02": "LOW",
+    "B03": "LOW",
+    "B04": "HIGH",
+    "B05": "MEDIUM",
+    "B06": "LOW",
+    "S01": "LOW",
+    "S02": "HIGH",
+    "S03": "MEDIUM",
+    "S04": "LOW"
+   },
+   "suppliers": [
+    {
+     "category": "Mapping API",
+     "code": "TGX",
+     "id": "S01",
+     "legal": "Treanova Geodata Inc.",
+     "shared": true,
+     "system_fn": "Routing Engine",
+     "trading": "Treanova Maps"
+    },
+    {
+     "category": "Messaging",
+     "code": "TCX",
+     "id": "S02",
+     "legal": "Tirix Communications Inc.",
+     "shared": true,
+     "system_fn": "Notification Service",
+     "trading": "Tirix Messaging"
+    },
+    {
+     "category": "Data warehouse",
+     "code": "GDX",
+     "id": "S03",
+     "legal": "Geane Data Inc.",
+     "shared": true,
+     "system_fn": "Analytics Warehouse",
+     "trading": "Geane Data"
+    },
+    {
+     "category": "ERP",
+     "code": "GBS",
+     "id": "S04",
+     "legal": "Grient Business Systems Inc.",
+     "shared": true,
+     "system_fn": "Finance Ledger",
+     "trading": "Grient ERP"
+    },
+    {
+     "category": "Support desk",
+     "code": "DSS",
+     "id": "B01",
+     "legal": "Dralent Service Systems Inc.",
+     "shared": false,
+     "system_fn": "Support Desk",
+     "trading": "Dralent Desk"
+    },
+    {
+     "category": "Identity",
+     "code": "TIX",
+     "id": "B02",
+     "legal": "Trenova Identity Inc.",
+     "shared": false,
+     "system_fn": "Single Sign-On",
+     "trading": "Trenova ID"
+    },
+    {
+     "category": "CRM",
+     "code": "DSX",
+     "id": "B03",
+     "legal": "Daldix Software Inc.",
+     "shared": false,
+     "system_fn": "Customer Hub",
+     "trading": "Daldix CRM"
+    },
+    {
+     "category": "Security operations",
+     "code": "PSX",
+     "id": "B04",
+     "legal": "Posica Security Inc.",
+     "shared": false,
+     "system_fn": "Security Monitoring",
+     "trading": "Posica Secure"
+    },
+    {
+     "category": "Payroll",
+     "code": "RPB",
+     "id": "B05",
+     "legal": "Randelle Payroll Bureau Inc.",
+     "shared": false,
+     "system_fn": "Payroll",
+     "trading": "Randelle Payroll"
+    },
+    {
+     "category": "Cloud hosting",
+     "code": "TCH",
+     "id": "B06",
+     "legal": "Tholica Cloud Hosting Inc.",
+     "shared": false,
+     "system_fn": "Hosting Platform",
+     "trading": "Tholica Cloud"
+    }
+   ],
+   "systems": [
+    {
+     "contract": "C-B-107",
+     "hosting": "Data centre (legacy)",
+     "name": "Nirtent Routing Engine",
+     "supplier": "S01",
+     "tier": 3
+    },
+    {
+     "contract": "C-B-114",
+     "hosting": "Data centre (legacy)",
+     "name": "Nirtent Notification Service",
+     "supplier": "S02",
+     "tier": 1
+    },
+    {
+     "contract": "C-B-121",
+     "hosting": "Vendor hosted",
+     "name": "Nirtent Analytics Warehouse",
+     "supplier": "S03",
+     "tier": 2
+    },
+    {
+     "contract": "C-B-128",
+     "hosting": "Data centre (legacy)",
+     "name": "Nirtent Finance Ledger",
+     "supplier": "S04",
+     "tier": 1
+    },
+    {
+     "contract": "C-B-135",
+     "hosting": "Our cloud tenancy",
+     "name": "Nirtent Support Desk",
+     "supplier": "B01",
+     "tier": 3
+    },
+    {
+     "contract": "C-B-142",
+     "hosting": "Data centre (legacy)",
+     "name": "Nirtent Single Sign-On",
+     "supplier": "B02",
+     "tier": 2
+    },
+    {
+     "contract": "C-B-149",
+     "hosting": "Our cloud tenancy",
+     "name": "Nirtent Customer Hub",
+     "supplier": "B03",
+     "tier": 3
+    },
+    {
+     "contract": "C-B-156",
+     "hosting": "Our cloud tenancy",
+     "name": "Nirtent Security Monitoring",
+     "supplier": "B04",
+     "tier": 2
+    },
+    {
+     "contract": "C-B-163",
+     "hosting": "Our cloud tenancy",
+     "name": "Nirtent Payroll",
+     "supplier": "B05",
+     "tier": 1
+    },
+    {
+     "contract": "C-B-170",
+     "hosting": "Our cloud tenancy",
+     "name": "Nirtent Hosting Platform",
+     "supplier": "B06",
+     "tier": 2
+    }
+   ],
+   "target": {
+    "brand": "Nirtent",
+    "legal": "Nirtent Technologies Inc."
+   },
+   "update": "2026-09-21"
+  }
+ },
+ "expert": {
+  "first": "Tariq",
+  "former_employer": "Wusara Software Group",
+  "former_role": "Chief Revenue Officer",
+  "last": "Traimery",
+  "name": "Tariq Traimery",
+  "years": 6
+ },
+ "expert_network": {
+  "associate": {
+   "first": "Odette",
+   "last": "Broldury",
+   "name": "Odette Broldury"
+  },
+  "firm": "Riell Expert Network"
+ },
+ "fund_domain": "tivioncap.com",
+ "fund_name": "Tivion Capital",
+ "fund_world_version": 3,
+ "operating_partner": {
+  "first": "Bruno",
+  "last": "Mendett",
+  "name": "Bruno Mendett",
+  "title": "Operating Partner"
+ },
+ "seed": 5202610,
+ "version": 1
+}

@@ -1,0 +1,1195 @@
+{
+ "today": {
+  "findings": 94,
+  "auto": 39,
+  "auto_precision": 0.821,
+  "queue": 55,
+  "coverage": 0.34,
+  "labelled_right": 64
+ },
+ "independence": {
+  "corpus_pairwise_minhash_jaccard": {
+   "Board Minutes - Q2 2026.md ~ Commercial DD - Market Summary.md": 0.0,
+   "Board Minutes - Q2 2026.md ~ Customer Call - Meridian Freight.txt": 0.0,
+   "Board Minutes - Q2 2026.md ~ Customer Revenue - FY2026.csv": 0.0,
+   "Board Minutes - Q2 2026.md ~ Harbor Analytics - Management Overview.md": 0.0,
+   "Board Minutes - Q2 2026.md ~ Leadership Update - July 2026.md": 0.0,
+   "Board Minutes - Q2 2026.md ~ Tech DD - Platform Findings.md": 0.0,
+   "Commercial DD - Market Summary.md ~ Customer Call - Meridian Freight.txt": 0.0,
+   "Commercial DD - Market Summary.md ~ Customer Revenue - FY2026.csv": 0.0,
+   "Commercial DD - Market Summary.md ~ Harbor Analytics - Management Overview.md": 0.0,
+   "Commercial DD - Market Summary.md ~ Leadership Update - July 2026.md": 0.0,
+   "Commercial DD - Market Summary.md ~ Tech DD - Platform Findings.md": 0.0,
+   "Customer Call - Meridian Freight.txt ~ Customer Revenue - FY2026.csv": 0.0,
+   "Customer Call - Meridian Freight.txt ~ Harbor Analytics - Management Overview.md": 0.0,
+   "Customer Call - Meridian Freight.txt ~ Leadership Update - July 2026.md": 0.0,
+   "Customer Call - Meridian Freight.txt ~ Tech DD - Platform Findings.md": 0.0,
+   "Customer Revenue - FY2026.csv ~ Harbor Analytics - Management Overview.md": 0.0,
+   "Customer Revenue - FY2026.csv ~ Leadership Update - July 2026.md": 0.0,
+   "Customer Revenue - FY2026.csv ~ Tech DD - Platform Findings.md": 0.0,
+   "Harbor Analytics - Management Overview.md ~ Leadership Update - July 2026.md": 0.0,
+   "Harbor Analytics - Management Overview.md ~ Tech DD - Platform Findings.md": 0.0,
+   "Leadership Update - July 2026.md ~ Tech DD - Platform Findings.md": 0.0
+  },
+  "corpus_max_pair": 0.0,
+  "synthetic_cases": {
+   "overview_copy_renamed": {
+    "independent_sources": 1,
+    "truly_dependent": true,
+    "false_independence": false
+   },
+   "overview_v2_edited": {
+    "independent_sources": 1,
+    "truly_dependent": true,
+    "false_independence": false
+   },
+   "deck_pastes_one_paragraph": {
+    "independent_sources": 1,
+    "truly_dependent": true,
+    "false_independence": false
+   },
+   "paraphrase": {
+    "independent_sources": 2,
+    "truly_dependent": false,
+    "false_dependence": false
+   }
+  },
+  "synthetic_doc_jaccard_vs_overview": {
+   "deck_pastes_one_paragraph~overview": 0.203,
+   "overview~overview_copy_renamed": 1.0,
+   "overview~overview_v2_edited": 0.93,
+   "overview~paraphrase": 0.0
+  },
+  "context_chars": 160,
+  "corpus_false_dependence": {
+   "multi_document_claims": 19,
+   "falsely_merged": 0,
+   "examples": []
+  }
+ },
+ "scenarios": {
+  "earning": {
+   "before_spotchecks": {
+    "findings": 80,
+    "auto": 17,
+    "auto_precision": 0.941,
+    "auto_wrong": [
+     "organization: Harbor Route"
+    ],
+    "tentative": 0,
+    "tentative_precision": null,
+    "confirmed_by_spotcheck": 0,
+    "rejected_by_spotcheck": 0,
+    "queue": 63,
+    "queue_right": 45,
+    "coverage": 0.212,
+    "unguarded_in_graph_wrong": 0,
+    "unlabelled": 0
+   },
+   "spotcheck_simulation": [
+    {
+     "spotchecks": 0,
+     "findings": 80,
+     "auto": 17,
+     "auto_precision": 0.941,
+     "auto_wrong": [
+      "organization: Harbor Route"
+     ],
+     "tentative": 0,
+     "tentative_precision": null,
+     "confirmed_by_spotcheck": 0,
+     "rejected_by_spotcheck": 0,
+     "queue": 63,
+     "queue_right": 45,
+     "coverage": 0.212,
+     "unguarded_in_graph_wrong": 0,
+     "unlabelled": 0
+    },
+    {
+     "spotchecks": 5,
+     "findings": 80,
+     "auto": 14,
+     "auto_precision": 0.929,
+     "auto_wrong": [
+      "organization: Harbor Route"
+     ],
+     "tentative": 0,
+     "tentative_precision": null,
+     "confirmed_by_spotcheck": 5,
+     "rejected_by_spotcheck": 0,
+     "queue": 61,
+     "queue_right": 43,
+     "coverage": 0.237,
+     "unguarded_in_graph_wrong": 0,
+     "unlabelled": 0
+    },
+    {
+     "spotchecks": 10,
+     "findings": 80,
+     "auto": 13,
+     "auto_precision": 0.923,
+     "auto_wrong": [
+      "organization: Harbor Route"
+     ],
+     "tentative": 0,
+     "tentative_precision": null,
+     "confirmed_by_spotcheck": 10,
+     "rejected_by_spotcheck": 0,
+     "queue": 57,
+     "queue_right": 39,
+     "coverage": 0.287,
+     "unguarded_in_graph_wrong": 0,
+     "unlabelled": 0
+    },
+    {
+     "spotchecks": 20,
+     "findings": 80,
+     "auto": 11,
+     "auto_precision": 0.909,
+     "auto_wrong": [
+      "organization: Harbor Route"
+     ],
+     "tentative": 0,
+     "tentative_precision": null,
+     "confirmed_by_spotcheck": 20,
+     "rejected_by_spotcheck": 0,
+     "queue": 49,
+     "queue_right": 31,
+     "coverage": 0.388,
+     "unguarded_in_graph_wrong": 0,
+     "unlabelled": 0
+    },
+    {
+     "spotchecks": 30,
+     "findings": 80,
+     "auto": 7,
+     "auto_precision": 0.857,
+     "auto_wrong": [
+      "organization: Harbor Route"
+     ],
+     "tentative": 0,
+     "tentative_precision": null,
+     "confirmed_by_spotcheck": 28,
+     "rejected_by_spotcheck": 2,
+     "queue": 43,
+     "queue_right": 27,
+     "coverage": 0.438,
+     "unguarded_in_graph_wrong": 0,
+     "unlabelled": 0
+    },
+    {
+     "spotchecks": 38,
+     "exhausted": true,
+     "findings": 80,
+     "auto": 2,
+     "auto_precision": 1.0,
+     "auto_wrong": [],
+     "tentative": 0,
+     "tentative_precision": null,
+     "confirmed_by_spotcheck": 33,
+     "rejected_by_spotcheck": 5,
+     "queue": 40,
+     "queue_right": 26,
+     "coverage": 0.438,
+     "unguarded_in_graph_wrong": 0,
+     "unlabelled": 0
+    },
+    {
+     "promoted_at_answer": {},
+     "strata": {
+      "entity:metric": {
+       "right": 5,
+       "wrong": 0,
+       "n": 5,
+       "effective_n": 5.0,
+       "lower": 0.6069316879352633
+      },
+      "entity:organization": {
+       "right": 10,
+       "wrong": 3,
+       "n": 13,
+       "effective_n": 13.0,
+       "lower": 0.5343237101093304
+      },
+      "entity:person": {
+       "right": 13,
+       "wrong": 2,
+       "n": 15,
+       "effective_n": 15.0,
+       "lower": 0.6561566190888889
+      },
+      "entity:technology": {
+       "right": 4,
+       "wrong": 0,
+       "n": 4,
+       "effective_n": 4.0,
+       "lower": 0.5492471032892607
+      },
+      "relationship:works_at": {
+       "right": 1,
+       "wrong": 0,
+       "n": 1,
+       "effective_n": 1.0,
+       "lower": 0.22357304296162664
+      }
+     }
+    }
+   ]
+  },
+  "earning+tentative (no model)": {
+   "before_spotchecks": {
+    "findings": 80,
+    "auto": 17,
+    "auto_precision": 0.941,
+    "auto_wrong": [
+     "organization: Harbor Route"
+    ],
+    "tentative": 47,
+    "tentative_precision": 0.787,
+    "confirmed_by_spotcheck": 0,
+    "rejected_by_spotcheck": 0,
+    "queue": 16,
+    "queue_right": 8,
+    "coverage": 0.675,
+    "unguarded_in_graph_wrong": 10,
+    "unlabelled": 0
+   },
+   "spotcheck_simulation": [
+    {
+     "spotchecks": 0,
+     "findings": 80,
+     "auto": 17,
+     "auto_precision": 0.941,
+     "auto_wrong": [
+      "organization: Harbor Route"
+     ],
+     "tentative": 47,
+     "tentative_precision": 0.787,
+     "confirmed_by_spotcheck": 0,
+     "rejected_by_spotcheck": 0,
+     "queue": 16,
+     "queue_right": 8,
+     "coverage": 0.675,
+     "unguarded_in_graph_wrong": 10,
+     "unlabelled": 0
+    },
+    {
+     "spotchecks": 5,
+     "findings": 80,
+     "auto": 14,
+     "auto_precision": 0.929,
+     "auto_wrong": [
+      "organization: Harbor Route"
+     ],
+     "tentative": 45,
+     "tentative_precision": 0.8,
+     "confirmed_by_spotcheck": 4,
+     "rejected_by_spotcheck": 1,
+     "queue": 16,
+     "queue_right": 8,
+     "coverage": 0.675,
+     "unguarded_in_graph_wrong": 9,
+     "unlabelled": 0
+    },
+    {
+     "spotchecks": 10,
+     "findings": 80,
+     "auto": 14,
+     "auto_precision": 0.929,
+     "auto_wrong": [
+      "organization: Harbor Route"
+     ],
+     "tentative": 40,
+     "tentative_precision": 0.8,
+     "confirmed_by_spotcheck": 8,
+     "rejected_by_spotcheck": 2,
+     "queue": 16,
+     "queue_right": 8,
+     "coverage": 0.675,
+     "unguarded_in_graph_wrong": 8,
+     "unlabelled": 0
+    },
+    {
+     "spotchecks": 20,
+     "findings": 80,
+     "auto": 13,
+     "auto_precision": 0.923,
+     "auto_wrong": [
+      "organization: Harbor Route"
+     ],
+     "tentative": 31,
+     "tentative_precision": 0.806,
+     "confirmed_by_spotcheck": 16,
+     "rejected_by_spotcheck": 4,
+     "queue": 16,
+     "queue_right": 8,
+     "coverage": 0.675,
+     "unguarded_in_graph_wrong": 6,
+     "unlabelled": 0
+    },
+    {
+     "spotchecks": 30,
+     "findings": 80,
+     "auto": 12,
+     "auto_precision": 0.917,
+     "auto_wrong": [
+      "organization: Harbor Route"
+     ],
+     "tentative": 22,
+     "tentative_precision": 0.818,
+     "confirmed_by_spotcheck": 24,
+     "rejected_by_spotcheck": 6,
+     "queue": 16,
+     "queue_right": 8,
+     "coverage": 0.675,
+     "unguarded_in_graph_wrong": 4,
+     "unlabelled": 0
+    },
+    {
+     "spotchecks": 40,
+     "findings": 80,
+     "auto": 7,
+     "auto_precision": 0.857,
+     "auto_wrong": [
+      "organization: Harbor Route"
+     ],
+     "tentative": 17,
+     "tentative_precision": 0.882,
+     "confirmed_by_spotcheck": 32,
+     "rejected_by_spotcheck": 8,
+     "queue": 16,
+     "queue_right": 8,
+     "coverage": 0.675,
+     "unguarded_in_graph_wrong": 2,
+     "unlabelled": 0
+    },
+    {
+     "spotchecks": 50,
+     "exhausted": true,
+     "findings": 80,
+     "auto": 2,
+     "auto_precision": 1.0,
+     "auto_wrong": [],
+     "tentative": 12,
+     "tentative_precision": 1.0,
+     "confirmed_by_spotcheck": 39,
+     "rejected_by_spotcheck": 11,
+     "queue": 16,
+     "queue_right": 8,
+     "coverage": 0.662,
+     "unguarded_in_graph_wrong": 0,
+     "unlabelled": 0
+    },
+    {
+     "promoted_at_answer": {},
+     "strata": {
+      "entity:metric": {
+       "right": 5,
+       "wrong": 0,
+       "n": 5,
+       "effective_n": 5.0,
+       "lower": 0.6069316879352633
+      },
+      "entity:organization": {
+       "right": 10,
+       "wrong": 3,
+       "n": 13,
+       "effective_n": 13.0,
+       "lower": 0.5343237101093304
+      },
+      "entity:person": {
+       "right": 13,
+       "wrong": 2,
+       "n": 15,
+       "effective_n": 15.0,
+       "lower": 0.6561566190888889
+      },
+      "entity:technology": {
+       "right": 4,
+       "wrong": 0,
+       "n": 4,
+       "effective_n": 4.0,
+       "lower": 0.5492471032892607
+      },
+      "relationship:works_at": {
+       "right": 2,
+       "wrong": 0,
+       "n": 2,
+       "effective_n": 2.0,
+       "lower": 0.3683660738199477
+      }
+     }
+    }
+   ]
+  },
+  "earning+scorer": {
+   "before_spotchecks": {
+    "findings": 80,
+    "auto": 15,
+    "auto_precision": 1.0,
+    "auto_wrong": [],
+    "tentative": 0,
+    "tentative_precision": null,
+    "confirmed_by_spotcheck": 0,
+    "rejected_by_spotcheck": 0,
+    "queue": 65,
+    "queue_right": 46,
+    "coverage": 0.188,
+    "unguarded_in_graph_wrong": 0,
+    "unlabelled": 0
+   },
+   "spotcheck_simulation": [
+    {
+     "spotchecks": 0,
+     "findings": 80,
+     "auto": 15,
+     "auto_precision": 1.0,
+     "auto_wrong": [],
+     "tentative": 0,
+     "tentative_precision": null,
+     "confirmed_by_spotcheck": 0,
+     "rejected_by_spotcheck": 0,
+     "queue": 65,
+     "queue_right": 46,
+     "coverage": 0.188,
+     "unguarded_in_graph_wrong": 0,
+     "unlabelled": 0
+    },
+    {
+     "spotchecks": 5,
+     "findings": 80,
+     "auto": 12,
+     "auto_precision": 1.0,
+     "auto_wrong": [],
+     "tentative": 0,
+     "tentative_precision": null,
+     "confirmed_by_spotcheck": 5,
+     "rejected_by_spotcheck": 0,
+     "queue": 63,
+     "queue_right": 44,
+     "coverage": 0.212,
+     "unguarded_in_graph_wrong": 0,
+     "unlabelled": 0
+    },
+    {
+     "spotchecks": 10,
+     "findings": 80,
+     "auto": 11,
+     "auto_precision": 1.0,
+     "auto_wrong": [],
+     "tentative": 0,
+     "tentative_precision": null,
+     "confirmed_by_spotcheck": 10,
+     "rejected_by_spotcheck": 0,
+     "queue": 59,
+     "queue_right": 40,
+     "coverage": 0.263,
+     "unguarded_in_graph_wrong": 0,
+     "unlabelled": 0
+    },
+    {
+     "spotchecks": 20,
+     "findings": 80,
+     "auto": 9,
+     "auto_precision": 1.0,
+     "auto_wrong": [],
+     "tentative": 0,
+     "tentative_precision": null,
+     "confirmed_by_spotcheck": 20,
+     "rejected_by_spotcheck": 0,
+     "queue": 51,
+     "queue_right": 32,
+     "coverage": 0.362,
+     "unguarded_in_graph_wrong": 0,
+     "unlabelled": 0
+    },
+    {
+     "spotchecks": 30,
+     "findings": 80,
+     "auto": 4,
+     "auto_precision": 1.0,
+     "auto_wrong": [],
+     "tentative": 0,
+     "tentative_precision": null,
+     "confirmed_by_spotcheck": 29,
+     "rejected_by_spotcheck": 1,
+     "queue": 46,
+     "queue_right": 28,
+     "coverage": 0.412,
+     "unguarded_in_graph_wrong": 0,
+     "unlabelled": 0
+    },
+    {
+     "spotchecks": 33,
+     "exhausted": true,
+     "findings": 80,
+     "auto": 1,
+     "auto_precision": 1.0,
+     "auto_wrong": [],
+     "tentative": 0,
+     "tentative_precision": null,
+     "confirmed_by_spotcheck": 32,
+     "rejected_by_spotcheck": 1,
+     "queue": 46,
+     "queue_right": 28,
+     "coverage": 0.412,
+     "unguarded_in_graph_wrong": 0,
+     "unlabelled": 0
+    },
+    {
+     "promoted_at_answer": {},
+     "strata": {
+      "entity:metric": {
+       "right": 5,
+       "wrong": 0,
+       "n": 5,
+       "effective_n": 5.0,
+       "lower": 0.6069316879352633
+      },
+      "entity:organization": {
+       "right": 10,
+       "wrong": 0,
+       "n": 10,
+       "effective_n": 10.0,
+       "lower": 0.7615749051537863
+      },
+      "entity:person": {
+       "right": 12,
+       "wrong": 1,
+       "n": 13,
+       "effective_n": 13.0,
+       "lower": 0.7032466624456418
+      },
+      "entity:technology": {
+       "right": 4,
+       "wrong": 0,
+       "n": 4,
+       "effective_n": 4.0,
+       "lower": 0.5492471032892607
+      },
+      "relationship:works_at": {
+       "right": 1,
+       "wrong": 0,
+       "n": 1,
+       "effective_n": 1.0,
+       "lower": 0.22357304296162664
+      }
+     }
+    }
+   ]
+  },
+  "earning+scorer+tentative": {
+   "before_spotchecks": {
+    "findings": 80,
+    "auto": 15,
+    "auto_precision": 1.0,
+    "auto_wrong": [],
+    "tentative": 36,
+    "tentative_precision": 0.944,
+    "confirmed_by_spotcheck": 0,
+    "rejected_by_spotcheck": 0,
+    "queue": 29,
+    "queue_right": 12,
+    "coverage": 0.613,
+    "unguarded_in_graph_wrong": 2,
+    "unlabelled": 0
+   },
+   "fast_pass_before_model_lane": {
+    "findings": 80,
+    "auto": 0,
+    "auto_precision": null,
+    "auto_wrong": [],
+    "tentative": 64,
+    "tentative_precision": 0.828,
+    "confirmed_by_spotcheck": 0,
+    "rejected_by_spotcheck": 0,
+    "queue": 16,
+    "queue_right": 8,
+    "coverage": 0.662,
+    "unguarded_in_graph_wrong": 11,
+    "unlabelled": 0
+   },
+   "spotcheck_simulation": [
+    {
+     "spotchecks": 0,
+     "findings": 80,
+     "auto": 15,
+     "auto_precision": 1.0,
+     "auto_wrong": [],
+     "tentative": 36,
+     "tentative_precision": 0.944,
+     "confirmed_by_spotcheck": 0,
+     "rejected_by_spotcheck": 0,
+     "queue": 29,
+     "queue_right": 12,
+     "coverage": 0.613,
+     "unguarded_in_graph_wrong": 2,
+     "unlabelled": 0
+    },
+    {
+     "spotchecks": 5,
+     "findings": 80,
+     "auto": 12,
+     "auto_precision": 1.0,
+     "auto_wrong": [],
+     "tentative": 34,
+     "tentative_precision": 0.971,
+     "confirmed_by_spotcheck": 4,
+     "rejected_by_spotcheck": 1,
+     "queue": 29,
+     "queue_right": 12,
+     "coverage": 0.613,
+     "unguarded_in_graph_wrong": 1,
+     "unlabelled": 0
+    },
+    {
+     "spotchecks": 10,
+     "findings": 80,
+     "auto": 12,
+     "auto_precision": 1.0,
+     "auto_wrong": [],
+     "tentative": 29,
+     "tentative_precision": 0.966,
+     "confirmed_by_spotcheck": 9,
+     "rejected_by_spotcheck": 1,
+     "queue": 29,
+     "queue_right": 12,
+     "coverage": 0.613,
+     "unguarded_in_graph_wrong": 1,
+     "unlabelled": 0
+    },
+    {
+     "spotchecks": 20,
+     "findings": 80,
+     "auto": 11,
+     "auto_precision": 1.0,
+     "auto_wrong": [],
+     "tentative": 20,
+     "tentative_precision": 0.95,
+     "confirmed_by_spotcheck": 19,
+     "rejected_by_spotcheck": 1,
+     "queue": 29,
+     "queue_right": 12,
+     "coverage": 0.613,
+     "unguarded_in_graph_wrong": 1,
+     "unlabelled": 0
+    },
+    {
+     "spotchecks": 30,
+     "findings": 80,
+     "auto": 5,
+     "auto_precision": 1.0,
+     "auto_wrong": [],
+     "tentative": 16,
+     "tentative_precision": 0.938,
+     "confirmed_by_spotcheck": 29,
+     "rejected_by_spotcheck": 1,
+     "queue": 29,
+     "queue_right": 12,
+     "coverage": 0.613,
+     "unguarded_in_graph_wrong": 1,
+     "unlabelled": 0
+    },
+    {
+     "spotchecks": 38,
+     "exhausted": true,
+     "findings": 80,
+     "auto": 1,
+     "auto_precision": 1.0,
+     "auto_wrong": [],
+     "tentative": 12,
+     "tentative_precision": 1.0,
+     "confirmed_by_spotcheck": 36,
+     "rejected_by_spotcheck": 2,
+     "queue": 29,
+     "queue_right": 12,
+     "coverage": 0.613,
+     "unguarded_in_graph_wrong": 0,
+     "unlabelled": 0
+    },
+    {
+     "promoted_at_answer": {},
+     "strata": {
+      "entity:metric": {
+       "right": 5,
+       "wrong": 0,
+       "n": 5,
+       "effective_n": 5.0,
+       "lower": 0.6069316879352633
+      },
+      "entity:organization": {
+       "right": 10,
+       "wrong": 0,
+       "n": 10,
+       "effective_n": 10.0,
+       "lower": 0.7615749051537863
+      },
+      "entity:person": {
+       "right": 12,
+       "wrong": 1,
+       "n": 13,
+       "effective_n": 13.0,
+       "lower": 0.7032466624456418
+      },
+      "entity:technology": {
+       "right": 4,
+       "wrong": 0,
+       "n": 4,
+       "effective_n": 4.0,
+       "lower": 0.5492471032892607
+      },
+      "relationship:works_at": {
+       "right": 2,
+       "wrong": 0,
+       "n": 2,
+       "effective_n": 2.0,
+       "lower": 0.3683660738199477
+      }
+     }
+    }
+   ]
+  }
+ },
+ "scorer": {
+  "scored": 67,
+  "agreement_with_labels": 0.672,
+  "confusion": {
+   "right": {
+    "yes": 30,
+    "no": 18
+   },
+   "wrong": {
+    "yes": 4,
+    "no": 15
+   }
+  },
+  "median_latency_ms_score": 103.5,
+  "median_latency_ms_generate": 192.7
+ },
+ "pooled_leave_one_document_out": {
+  "per_target": {
+   "Board Minutes - Q2 2026.md": {
+    "final": {
+     "spotchecks": 12,
+     "exhausted": true,
+     "findings": 19,
+     "auto": 0,
+     "auto_precision": null,
+     "auto_wrong": [],
+     "tentative": 1,
+     "tentative_precision": 1.0,
+     "confirmed_by_spotcheck": 12,
+     "rejected_by_spotcheck": 0,
+     "queue": 6,
+     "queue_right": 4,
+     "coverage": 0.684,
+     "unguarded_in_graph_wrong": 0,
+     "unlabelled": 0
+    },
+    "promoted_at_answer": {},
+    "strata": {
+     "entity:metric": {
+      "right": 1,
+      "wrong": 0,
+      "n": 1,
+      "effective_n": 5.0,
+      "lower": 0.6069316879352633
+     },
+     "entity:organization": {
+      "right": 3,
+      "wrong": 0,
+      "n": 3,
+      "effective_n": 17.0,
+      "lower": 0.8466682437790028
+     },
+     "entity:person": {
+      "right": 7,
+      "wrong": 0,
+      "n": 7,
+      "effective_n": 18.0,
+      "lower": 0.7736104399497178
+     },
+     "entity:technology": {
+      "right": 1,
+      "wrong": 0,
+      "n": 1,
+      "effective_n": 4.0,
+      "lower": 0.5492471032892607
+     },
+     "relationship:works_at": {
+      "right": 0,
+      "wrong": 0,
+      "n": 0,
+      "effective_n": 2.0,
+      "lower": 0.3683660738199477
+     }
+    }
+   },
+   "Commercial DD - Market Summary.md": {
+    "final": {
+     "spotchecks": 7,
+     "exhausted": true,
+     "findings": 12,
+     "auto": 0,
+     "auto_precision": null,
+     "auto_wrong": [],
+     "tentative": 0,
+     "tentative_precision": null,
+     "confirmed_by_spotcheck": 7,
+     "rejected_by_spotcheck": 0,
+     "queue": 5,
+     "queue_right": 0,
+     "coverage": 0.583,
+     "unguarded_in_graph_wrong": 0,
+     "unlabelled": 0
+    },
+    "promoted_at_answer": {},
+    "strata": {
+     "entity:organization": {
+      "right": 4,
+      "wrong": 0,
+      "n": 4,
+      "effective_n": 17.0,
+      "lower": 0.8466682437790028
+     },
+     "entity:person": {
+      "right": 2,
+      "wrong": 0,
+      "n": 2,
+      "effective_n": 18.0,
+      "lower": 0.7736104399497178
+     },
+     "entity:metric": {
+      "right": 0,
+      "wrong": 0,
+      "n": 0,
+      "effective_n": 5.0,
+      "lower": 0.6069316879352633
+     },
+     "entity:technology": {
+      "right": 0,
+      "wrong": 0,
+      "n": 0,
+      "effective_n": 4.0,
+      "lower": 0.5492471032892607
+     },
+     "relationship:works_at": {
+      "right": 0,
+      "wrong": 0,
+      "n": 0,
+      "effective_n": 2.0,
+      "lower": 0.3683660738199477
+     }
+    }
+   },
+   "Customer Call - Meridian Freight.txt": {
+    "final": {
+     "spotchecks": 3,
+     "exhausted": true,
+     "findings": 14,
+     "auto": 0,
+     "auto_precision": null,
+     "auto_wrong": [],
+     "tentative": 2,
+     "tentative_precision": 1.0,
+     "confirmed_by_spotcheck": 3,
+     "rejected_by_spotcheck": 0,
+     "queue": 9,
+     "queue_right": 4,
+     "coverage": 0.357,
+     "unguarded_in_graph_wrong": 0,
+     "unlabelled": 0
+    },
+    "promoted_at_answer": {},
+    "strata": {
+     "entity:organization": {
+      "right": 1,
+      "wrong": 0,
+      "n": 1,
+      "effective_n": 17.0,
+      "lower": 0.8466682437790028
+     },
+     "entity:person": {
+      "right": 1,
+      "wrong": 0,
+      "n": 1,
+      "effective_n": 18.0,
+      "lower": 0.7736104399497178
+     },
+     "relationship:works_at": {
+      "right": 1,
+      "wrong": 0,
+      "n": 1,
+      "effective_n": 2.0,
+      "lower": 0.3683660738199477
+     },
+     "entity:metric": {
+      "right": 0,
+      "wrong": 0,
+      "n": 0,
+      "effective_n": 5.0,
+      "lower": 0.6069316879352633
+     },
+     "entity:technology": {
+      "right": 0,
+      "wrong": 0,
+      "n": 0,
+      "effective_n": 4.0,
+      "lower": 0.5492471032892607
+     }
+    }
+   },
+   "Customer Revenue - FY2026.csv": {
+    "final": {
+     "spotchecks": 0,
+     "findings": 6,
+     "auto": 0,
+     "auto_precision": null,
+     "auto_wrong": [],
+     "tentative": 6,
+     "tentative_precision": 1.0,
+     "confirmed_by_spotcheck": 0,
+     "rejected_by_spotcheck": 0,
+     "queue": 0,
+     "queue_right": 0,
+     "coverage": 1.0,
+     "unguarded_in_graph_wrong": 0,
+     "unlabelled": 0
+    },
+    "promoted_at_answer": {},
+    "strata": {
+     "entity:metric": {
+      "right": 0,
+      "wrong": 0,
+      "n": 0,
+      "effective_n": 5.0,
+      "lower": 0.6069316879352633
+     },
+     "entity:organization": {
+      "right": 0,
+      "wrong": 0,
+      "n": 0,
+      "effective_n": 17.0,
+      "lower": 0.8466682437790028
+     },
+     "entity:person": {
+      "right": 0,
+      "wrong": 0,
+      "n": 0,
+      "effective_n": 18.0,
+      "lower": 0.7736104399497178
+     },
+     "entity:technology": {
+      "right": 0,
+      "wrong": 0,
+      "n": 0,
+      "effective_n": 4.0,
+      "lower": 0.5492471032892607
+     },
+     "relationship:works_at": {
+      "right": 0,
+      "wrong": 0,
+      "n": 0,
+      "effective_n": 2.0,
+      "lower": 0.3683660738199477
+     }
+    }
+   },
+   "Harbor Analytics - Management Overview.md": {
+    "final": {
+     "spotchecks": 18,
+     "exhausted": true,
+     "findings": 25,
+     "auto": 0,
+     "auto_precision": null,
+     "auto_wrong": [],
+     "tentative": 2,
+     "tentative_precision": 1.0,
+     "confirmed_by_spotcheck": 17,
+     "rejected_by_spotcheck": 1,
+     "queue": 5,
+     "queue_right": 3,
+     "coverage": 0.76,
+     "unguarded_in_graph_wrong": 0,
+     "unlabelled": 0
+    },
+    "promoted_at_answer": {},
+    "strata": {
+     "entity:metric": {
+      "right": 3,
+      "wrong": 0,
+      "n": 3,
+      "effective_n": 5.0,
+      "lower": 0.6069316879352633
+     },
+     "entity:organization": {
+      "right": 7,
+      "wrong": 0,
+      "n": 7,
+      "effective_n": 17.0,
+      "lower": 0.8466682437790028
+     },
+     "entity:person": {
+      "right": 4,
+      "wrong": 1,
+      "n": 5,
+      "effective_n": 18.0,
+      "lower": 0.7736104399497178
+     },
+     "entity:technology": {
+      "right": 2,
+      "wrong": 0,
+      "n": 2,
+      "effective_n": 4.0,
+      "lower": 0.5492471032892607
+     },
+     "relationship:works_at": {
+      "right": 0,
+      "wrong": 0,
+      "n": 0,
+      "effective_n": 2.0,
+      "lower": 0.3683660738199477
+     }
+    }
+   },
+   "Leadership Update - July 2026.md": {
+    "final": {
+     "spotchecks": 6,
+     "exhausted": true,
+     "findings": 8,
+     "auto": 0,
+     "auto_precision": null,
+     "auto_wrong": [],
+     "tentative": 0,
+     "tentative_precision": null,
+     "confirmed_by_spotcheck": 6,
+     "rejected_by_spotcheck": 0,
+     "queue": 2,
+     "queue_right": 1,
+     "coverage": 0.75,
+     "unguarded_in_graph_wrong": 0,
+     "unlabelled": 0
+    },
+    "promoted_at_answer": {},
+    "strata": {
+     "entity:organization": {
+      "right": 1,
+      "wrong": 0,
+      "n": 1,
+      "effective_n": 17.0,
+      "lower": 0.8466682437790028
+     },
+     "entity:person": {
+      "right": 3,
+      "wrong": 0,
+      "n": 3,
+      "effective_n": 18.0,
+      "lower": 0.7736104399497178
+     },
+     "relationship:works_at": {
+      "right": 1,
+      "wrong": 0,
+      "n": 1,
+      "effective_n": 2.0,
+      "lower": 0.3683660738199477
+     },
+     "entity:metric": {
+      "right": 0,
+      "wrong": 0,
+      "n": 0,
+      "effective_n": 5.0,
+      "lower": 0.6069316879352633
+     },
+     "entity:technology": {
+      "right": 0,
+      "wrong": 0,
+      "n": 0,
+      "effective_n": 4.0,
+      "lower": 0.5492471032892607
+     }
+    }
+   },
+   "Tech DD - Platform Findings.md": {
+    "final": {
+     "spotchecks": 4,
+     "exhausted": true,
+     "findings": 11,
+     "auto": 0,
+     "auto_precision": null,
+     "auto_wrong": [],
+     "tentative": 1,
+     "tentative_precision": 1.0,
+     "confirmed_by_spotcheck": 3,
+     "rejected_by_spotcheck": 1,
+     "queue": 6,
+     "queue_right": 3,
+     "coverage": 0.364,
+     "unguarded_in_graph_wrong": 0,
+     "unlabelled": 0
+    },
+    "promoted_at_answer": {},
+    "strata": {
+     "entity:metric": {
+      "right": 1,
+      "wrong": 0,
+      "n": 1,
+      "effective_n": 5.0,
+      "lower": 0.6069316879352633
+     },
+     "entity:organization": {
+      "right": 1,
+      "wrong": 0,
+      "n": 1,
+      "effective_n": 17.0,
+      "lower": 0.8466682437790028
+     },
+     "entity:technology": {
+      "right": 1,
+      "wrong": 0,
+      "n": 1,
+      "effective_n": 4.0,
+      "lower": 0.5492471032892607
+     },
+     "entity:person": {
+      "right": 0,
+      "wrong": 0,
+      "n": 0,
+      "effective_n": 18.0,
+      "lower": 0.7736104399497178
+     },
+     "relationship:works_at": {
+      "right": 0,
+      "wrong": 0,
+      "n": 0,
+      "effective_n": 2.0,
+      "lower": 0.3683660738199477
+     }
+    }
+   }
+  },
+  "sum_before_answers": {
+   "spotchecks": 0,
+   "findings": 95,
+   "auto": 0,
+   "tentative": 62,
+   "confirmed_by_spotcheck": 0,
+   "rejected_by_spotcheck": 0,
+   "queue": 33,
+   "queue_right": 15,
+   "unguarded_in_graph_wrong": 2,
+   "unlabelled": 0
+  },
+  "sum_after_answers": {
+   "spotchecks": 50,
+   "findings": 95,
+   "auto": 0,
+   "tentative": 12,
+   "confirmed_by_spotcheck": 48,
+   "rejected_by_spotcheck": 2,
+   "queue": 33,
+   "queue_right": 15,
+   "unguarded_in_graph_wrong": 0,
+   "unlabelled": 0
+  }
+ }
+}

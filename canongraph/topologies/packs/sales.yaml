@@ -1,0 +1,44 @@
+# Sales pack — pipelines, opportunities and the accounts and people behind them (CanonGraph 2.4).
+#
+# ACTIVATED BY TABLES, NOT BY PROSE CUES. A sales pipeline lives in a spreadsheet: one row per
+# opportunity, with the account, the owner, the stage, the amount and the close date in columns.
+# The table mapper (canongraph/tabular/mapper.py) turns such a row into an `opportunity` node with
+# its cells as cited properties, related to its account and its owner. When a memory's table has an
+# Opportunity / Deal column and this pack is not active, the mapper activates it — ONE undoable
+# `topology_set` event (actor system:auto-schema, reason `pack:enable:sales`), within the auto-pack
+# budget, exactly like an evidence-driven pack. No prose cues: `detect.cues` is empty on purpose, so
+# GLiNER2 grounding (which needs two types) never activates it from text alone.
+#
+# `table_hints` are the pack's contribution to the mapper's header lexicon: which headings name the
+# row's own identity (`row_types`), and which headings name the far end of which relationship.
+pack: sales
+label: Sales pipeline
+summary: "Opportunities, their accounts and owners — for pipeline and CRM exports."
+detect:
+  extensions: []
+  filenames: []
+  cues: []
+  tables: true      # activated by canongraph/tabular/mapper.py, never by prose cues
+entities:
+  - key: opportunity
+    label: Opportunity
+    description: >-
+      A named sales opportunity in a pipeline or CRM — a potential sale to a customer account,
+      usually tracked with a stage, an amount and a close date. Not the customer itself.
+    properties: [name, stage, amount, close_date, segment]
+    property_descriptions:
+      stage: "where it stands in the sales process, e.g. qualified, proposal, negotiation, closed won, closed lost"
+      amount: "its value with currency, exactly as written"
+      close_date: "when it closed or is expected to close, as written"
+      segment: "the market segment it belongs to, e.g. enterprise, mid-market"
+    resolution_keys: [name]
+    single_valued: [stage]
+relationships:
+  - {key: for_account, from: opportunity, to: organization, rel_type: FOR_ACCOUNT, exclusive: true, description: "An opportunity is a potential sale to this customer account."}
+  - {key: owned_by, from: opportunity, to: person, rel_type: OWNED_BY, exclusive: true, description: "The salesperson or account executive who owns an opportunity."}
+table_hints:
+  row_types:
+    opportunity: ["opportunity", "opportunity name", "opportunity title", "deal", "deal name", "opp", "opp name"]
+  relations:
+    for_account: ["account", "account name", "customer", "customer name", "client", "company", "company name", "prospect", "organization", "organisation"]
+    owned_by: ["owner", "opportunity owner", "deal owner", "account owner", "sales rep", "rep", "account executive", "ae", "salesperson", "account manager"]

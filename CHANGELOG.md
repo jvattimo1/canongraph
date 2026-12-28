@@ -1,0 +1,25 @@
+# Changelog
+
+Notable changes to CanonGraph, newest first. Versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
+
+## [Unreleased]
+
+## [2.1.0]
+
+The first open-source release of the desktop app, under the MIT licence. (Versions 0.2.0 and 0.3.0 on
+PyPI were an earlier, different form of the project under Apache-2.0; see [NOTICE](NOTICE).)
+
+### What CanonGraph does
+- Imports PDFs (scans are read on the Mac), Word, PowerPoint, Excel, CSV, Markdown, transcripts and
+  call recordings into one local store per project.
+- Gives AI apps (Claude Desktop, Claude Code, Codex, Cursor) seven tools to search, read and count, with
+  the document, page, cell or minute behind every answer.
+- Keeps an Overview of each project, and remembers what earlier sessions concluded.
+- Fills your own templates from cited facts. A finished deck, memo or note works as a sample without any
+  fields in it, and the new file says what of the sample is still in it.
+- **Help**, then **Send feedback**, opens a page with an e-mail address and the public discussions.
+
+### Good to know
+- macOS on Apple silicon only. Windows is planned.
+- The list of disagreements between documents is hidden while it is reworked.
+- What does not work well yet is in [LIMITATIONS.md](LIMITATIONS.md).

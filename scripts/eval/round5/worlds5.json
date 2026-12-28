@@ -1,0 +1,4903 @@
+{
+ "version": 1,
+ "seed": 5202624,
+ "fy": "FY27",
+ "bands": {
+  "high_min_k": 750,
+  "medium_min_k": 150
+ },
+ "hurdle": {
+  "share": 0.95,
+  "by": "Q2"
+ },
+ "projects": {
+  "p1": {
+   "pid": "p1",
+   "type": "assessment",
+   "spec": {
+    "pid": "p1",
+    "type": "assessment",
+    "driver": "connector",
+    "sector": "online booking and clinical-records software for veterinary clinic groups",
+    "client_word": "Vet Systems",
+    "unit_suffix": [
+     "Veterinary Group",
+     "Animal Hospitals",
+     "Vets",
+     "Pet Clinics"
+    ],
+    "mgr_label": "CSM",
+    "connector_label": "Practice-system connector",
+    "key_role": "Lead integration engineer",
+    "risks": [
+     "key_person",
+     "customer_concentration",
+     "revenue_timing",
+     "covenant"
+    ],
+    "decoys": [
+     "lawsuit_dismissed",
+     "exec_replaced"
+    ]
+   },
+   "codename": "Genjivus",
+   "folder": "p1-genjivus",
+   "client": "Nernix Vet Systems",
+   "start": "2027-02-01",
+   "received": {
+    "Q1": "2027-02-01",
+    "Q2": "2027-02-15",
+    "Q3": "2027-03-01",
+    "Q4": "2027-03-15"
+   },
+   "people": {
+    "ceo": {
+     "first": "Beatrix",
+     "last": "Casard",
+     "name": "Beatrix Casard"
+    },
+    "cfo": {
+     "first": "Nikhil",
+     "last": "Flenwick",
+     "name": "Nikhil Flenwick"
+    },
+    "coo": {
+     "first": "Cyrus",
+     "last": "Gruswick",
+     "name": "Cyrus Gruswick"
+    },
+    "key": {
+     "first": "Emeka",
+     "last": "Pornury",
+     "name": "Emeka Pornury",
+     "role": "Lead integration engineer"
+    },
+    "sponsor": {
+     "first": "Diego",
+     "last": "Lernant",
+     "name": "Diego Lernant"
+    },
+    "deputy_role_holder": {
+     "first": "Bruno",
+     "last": "Woorne",
+     "name": "Bruno Woorne"
+    }
+   },
+   "reviewer": {
+    "first": "Wendell",
+    "last": "Varnove",
+    "name": "Wendell Varnove"
+   },
+   "accounts": [
+    {
+     "id": "A01",
+     "name": "Famara Veterinary Group",
+     "segment": "Enterprise",
+     "region": "South",
+     "csm": "Fiona Chiove",
+     "connector": "v2",
+     "onboarding_days": 64,
+     "mgr_changed": "No",
+     "price_uplift": "Yes",
+     "seats": 49,
+     "arr_k": 204.9,
+     "renewal_q": "Q1",
+     "p_churn": 0.0575,
+     "churned": 0
+    },
+    {
+     "id": "A02",
+     "name": "Beelle Pet Clinics",
+     "segment": "Enterprise",
+     "region": "East",
+     "csm": "Esther Neartane",
+     "connector": "v1",
+     "onboarding_days": 59,
+     "mgr_changed": "No",
+     "price_uplift": "No",
+     "seats": 69,
+     "arr_k": 179.3,
+     "renewal_q": "Q3",
+     "p_churn": 0.4724,
+     "churned": 1
+    },
+    {
+     "id": "A03",
+     "name": "Tenica Veterinary Group",
+     "segment": "Mid-market",
+     "region": "West",
+     "csm": "Fiona Chiove",
+     "connector": "v1",
+     "onboarding_days": 40,
+     "mgr_changed": "No",
+     "price_uplift": "No",
+     "seats": 26,
+     "arr_k": 55.6,
+     "renewal_q": "Q3",
+     "p_churn": 0.62,
+     "churned": 0
+    },
+    {
+     "id": "A04",
+     "name": "Vonelle Veterinary Group",
+     "segment": "SMB",
+     "region": "East",
+     "csm": "Esther Neartane",
+     "connector": "v2",
+     "onboarding_days": 119,
+     "mgr_changed": "Yes",
+     "price_uplift": "No",
+     "seats": 5,
+     "arr_k": 10.8,
+     "renewal_q": "Q4",
+     "p_churn": 0.1,
+     "churned": 0
+    },
+    {
+     "id": "A05",
+     "name": "Finix Veterinary Group",
+     "segment": "Mid-market",
+     "region": "North",
+     "csm": "Fiona Chiove",
+     "connector": "v1",
+     "onboarding_days": 152,
+     "mgr_changed": "No",
+     "price_uplift": "No",
+     "seats": 25,
+     "arr_k": 82.3,
+     "renewal_q": "Q4",
+     "p_churn": 0.62,
+     "churned": 1
+    },
+    {
+     "id": "A06",
+     "name": "Grendica Vets",
+     "segment": "SMB",
+     "region": "East",
+     "csm": "Esther Neartane",
+     "connector": "v1",
+     "onboarding_days": 52,
+     "mgr_changed": "No",
+     "price_uplift": "No",
+     "seats": 6,
+     "arr_k": 35.0,
+     "renewal_q": "Q2",
+     "p_churn": 0.62,
+     "churned": 1
+    },
+    {
+     "id": "A07",
+     "name": "Keandion Veterinary Group",
+     "segment": "SMB",
+     "region": "West",
+     "csm": "Fiona Chiove",
+     "connector": "v1",
+     "onboarding_days": 82,
+     "mgr_changed": "Yes",
+     "price_uplift": "Yes",
+     "seats": 6,
+     "arr_k": 26.1,
+     "renewal_q": "Q2",
+     "p_churn": 0.62,
+     "churned": 1
+    },
+    {
+     "id": "A08",
+     "name": "Quortent Vets",
+     "segment": "Mid-market",
+     "region": "East",
+     "csm": "Esther Neartane",
+     "connector": "v2",
+     "onboarding_days": 103,
+     "mgr_changed": "No",
+     "price_uplift": "Yes",
+     "seats": 11,
+     "arr_k": 53.7,
+     "renewal_q": "Q3",
+     "p_churn": 0.1,
+     "churned": 0
+    },
+    {
+     "id": "A09",
+     "name": "Welova Veterinary Group",
+     "segment": "Mid-market",
+     "region": "South",
+     "csm": "Esther Neartane",
+     "connector": "v2",
+     "onboarding_days": 131,
+     "mgr_changed": "Yes",
+     "price_uplift": "Yes",
+     "seats": 28,
+     "arr_k": 95.4,
+     "renewal_q": "Q2",
+     "p_churn": 0.1,
+     "churned": 0
+    },
+    {
+     "id": "A10",
+     "name": "Steandent Animal Hospitals",
+     "segment": "Enterprise",
+     "region": "West",
+     "csm": "Rosalind Drailard",
+     "connector": "v1",
+     "onboarding_days": 146,
+     "mgr_changed": "No",
+     "price_uplift": "No",
+     "seats": 31,
+     "arr_k": 142.6,
+     "renewal_q": "Q4",
+     "p_churn": 0.4724,
+     "churned": 0,
+     "parent_hidden": "Molova Holdings"
+    },
+    {
+     "id": "A11",
+     "name": "Thirane Animal Hospitals",
+     "segment": "Mid-market",
+     "region": "West",
+     "csm": "Rosalind Drailard",
+     "connector": "v1",
+     "onboarding_days": 58,
+     "mgr_changed": "No",
+     "price_uplift": "No",
+     "seats": 13,
+     "arr_k": 45.5,
+     "renewal_q": "Q3",
+     "p_churn": 0.62,
+     "churned": 0
+    },
+    {
+     "id": "A12",
+     "name": "Cildara Animal Hospitals",
+     "segment": "Enterprise",
+     "region": "East",
+     "csm": "Fiona Chiove",
+     "connector": "v1",
+     "onboarding_days": 60,
+     "mgr_changed": "Yes",
+     "price_uplift": "Yes",
+     "seats": 34,
+     "arr_k": 94.9,
+     "renewal_q": "Q4",
+     "p_churn": 0.4724,
+     "churned": 1
+    },
+    {
+     "id": "A13",
+     "name": "Puora Vets",
+     "segment": "Enterprise",
+     "region": "South",
+     "csm": "Esther Neartane",
+     "connector": "v1",
+     "onboarding_days": 56,
+     "mgr_changed": "No",
+     "price_uplift": "Yes",
+     "seats": 75,
+     "arr_k": 230.2,
+     "renewal_q": "Q1",
+     "p_churn": 0.4724,
+     "churned": 1,
+     "parent_hidden": "Molova Holdings"
+    },
+    {
+     "id": "A14",
+     "name": "Dortelle Vets",
+     "segment": "Enterprise",
+     "region": "North",
+     "csm": "Ivo Cluldess",
+     "connector": "v2",
+     "onboarding_days": 35,
+     "mgr_changed": "No",
+     "price_uplift": "No",
+     "seats": 72,
+     "arr_k": 404.9,
+     "renewal_q": "Q3",
+     "p_churn": 0.0575,
+     "churned": 0
+    },
+    {
+     "id": "A15",
+     "name": "Grirnane Animal Hospitals",
+     "segment": "Mid-market",
+     "region": "West",
+     "csm": "Fiona Chiove",
+     "connector": "v2",
+     "onboarding_days": 105,
+     "mgr_changed": "No",
+     "price_uplift": "No",
+     "seats": 23,
+     "arr_k": 92.6,
+     "renewal_q": "Q3",
+     "p_churn": 0.1,
+     "churned": 1
+    },
+    {
+     "id": "A16",
+     "name": "Loent Vets",
+     "segment": "Mid-market",
+     "region": "West",
+     "csm": "Esther Neartane",
+     "connector": "v1",
+     "onboarding_days": 33,
+     "mgr_changed": "No",
+     "price_uplift": "No",
+     "seats": 11,
+     "arr_k": 75.5,
+     "renewal_q": "Q1",
+     "p_churn": 0.62,
+     "churned": 1
+    },
+    {
+     "id": "A17",
+     "name": "Galex Vets",
+     "segment": "Mid-market",
+     "region": "North",
+     "csm": "Fiona Chiove",
+     "connector": "v2",
+     "onboarding_days": 140,
+     "mgr_changed": "Yes",
+     "price_uplift": "No",
+     "seats": 28,
+     "arr_k": 83.5,
+     "renewal_q": "Q3",
+     "p_churn": 0.1,
+     "churned": 0
+    },
+    {
+     "id": "A18",
+     "name": "Dearnova Veterinary Group",
+     "segment": "SMB",
+     "region": "West",
+     "csm": "Ivo Cluldess",
+     "connector": "v2",
+     "onboarding_days": 105,
+     "mgr_changed": "No",
+     "price_uplift": "No",
+     "seats": 7,
+     "arr_k": 38.2,
+     "renewal_q": "Q3",
+     "p_churn": 0.1,
+     "churned": 0
+    },
+    {
+     "id": "A19",
+     "name": "Claivix Pet Clinics",
+     "segment": "SMB",
+     "region": "North",
+     "csm": "Esther Neartane",
+     "connector": "v2",
+     "onboarding_days": 154,
+     "mgr_changed": "No",
+     "price_uplift": "No",
+     "seats": 7,
+     "arr_k": 29.8,
+     "renewal_q": "Q3",
+     "p_churn": 0.1,
+     "churned": 0
+    },
+    {
+     "id": "A20",
+     "name": "Chielle Animal Hospitals",
+     "segment": "Enterprise",
+     "region": "North",
+     "csm": "Rosalind Drailard",
+     "connector": "v1",
+     "onboarding_days": 110,
+     "mgr_changed": "No",
+     "price_uplift": "No",
+     "seats": 38,
+     "arr_k": 169.3,
+     "renewal_q": "Q4",
+     "p_churn": 0.4724,
+     "churned": 1
+    },
+    {
+     "id": "A21",
+     "name": "Tavora Pet Clinics",
+     "segment": "Enterprise",
+     "region": "South",
+     "csm": "Fiona Chiove",
+     "connector": "v1",
+     "onboarding_days": 127,
+     "mgr_changed": "Yes",
+     "price_uplift": "No",
+     "seats": 62,
+     "arr_k": 231.5,
+     "renewal_q": "Q3",
+     "p_churn": 0.4724,
+     "churned": 1
+    },
+    {
+     "id": "A22",
+     "name": "Cesara Animal Hospitals",
+     "segment": "Enterprise",
+     "region": "North",
+     "csm": "Fiona Chiove",
+     "connector": "v1",
+     "onboarding_days": 133,
+     "mgr_changed": "Yes",
+     "price_uplift": "Yes",
+     "seats": 30,
+     "arr_k": 123.9,
+     "renewal_q": "Q1",
+     "p_churn": 0.4724,
+     "churned": 1
+    },
+    {
+     "id": "A23",
+     "name": "Sornica Vets",
+     "segment": "Enterprise",
+     "region": "East",
+     "csm": "Ivo Cluldess",
+     "connector": "v2",
+     "onboarding_days": 97,
+     "mgr_changed": "Yes",
+     "price_uplift": "Yes",
+     "seats": 31,
+     "arr_k": 240.3,
+     "renewal_q": "Q4",
+     "p_churn": 0.0575,
+     "churned": 0,
+     "parent_hidden": "Molova Holdings"
+    },
+    {
+     "id": "A24",
+     "name": "Comica Pet Clinics",
+     "segment": "Mid-market",
+     "region": "East",
+     "csm": "Ivo Cluldess",
+     "connector": "v2",
+     "onboarding_days": 54,
+     "mgr_changed": "No",
+     "price_uplift": "No",
+     "seats": 27,
+     "arr_k": 54.5,
+     "renewal_q": "Q2",
+     "p_churn": 0.1,
+     "churned": 0
+    },
+    {
+     "id": "A25",
+     "name": "Vendent Vets",
+     "segment": "Enterprise",
+     "region": "West",
+     "csm": "Rosalind Drailard",
+     "connector": "v2",
+     "onboarding_days": 46,
+     "mgr_changed": "No",
+     "price_uplift": "Yes",
+     "seats": 61,
+     "arr_k": 273.4,
+     "renewal_q": "Q4",
+     "p_churn": 0.0575,
+     "churned": 0
+    },
+    {
+     "id": "A26",
+     "name": "Fenane Animal Hospitals",
+     "segment": "Enterprise",
+     "region": "North",
+     "csm": "Fiona Chiove",
+     "connector": "v1",
+     "onboarding_days": 52,
+     "mgr_changed": "No",
+     "price_uplift": "Yes",
+     "seats": 35,
+     "arr_k": 316.9,
+     "renewal_q": "Q1",
+     "p_churn": 0.4724,
+     "churned": 1
+    },
+    {
+     "id": "A27",
+     "name": "Dremium Vets",
+     "segment": "Mid-market",
+     "region": "West",
+     "csm": "Rosalind Drailard",
+     "connector": "v1",
+     "onboarding_days": 133,
+     "mgr_changed": "Yes",
+     "price_uplift": "Yes",
+     "seats": 16,
+     "arr_k": 72.7,
+     "renewal_q": "Q2",
+     "p_churn": 0.62,
+     "churned": 1
+    },
+    {
+     "id": "A28",
+     "name": "Skoldent Animal Hospitals",
+     "segment": "Mid-market",
+     "region": "North",
+     "csm": "Rosalind Drailard",
+     "connector": "v1",
+     "onboarding_days": 95,
+     "mgr_changed": "No",
+     "price_uplift": "No",
+     "seats": 22,
+     "arr_k": 59.3,
+     "renewal_q": "Q2",
+     "p_churn": 0.62,
+     "churned": 1
+    },
+    {
+     "id": "A29",
+     "name": "Kielle Veterinary Group",
+     "segment": "Mid-market",
+     "region": "South",
+     "csm": "Fiona Chiove",
+     "connector": "v2",
+     "onboarding_days": 129,
+     "mgr_changed": "No",
+     "price_uplift": "Yes",
+     "seats": 18,
+     "arr_k": 34.1,
+     "renewal_q": "Q1",
+     "p_churn": 0.1,
+     "churned": 0
+    },
+    {
+     "id": "A30",
+     "name": "Raova Pet Clinics",
+     "segment": "SMB",
+     "region": "East",
+     "csm": "Rosalind Drailard",
+     "connector": "v2",
+     "onboarding_days": 136,
+     "mgr_changed": "No",
+     "price_uplift": "No",
+     "seats": 5,
+     "arr_k": 17.7,
+     "renewal_q": "Q2",
+     "p_churn": 0.1,
+     "churned": 0
+    },
+    {
+     "id": "A31",
+     "name": "Juand Veterinary Group",
+     "segment": "Mid-market",
+     "region": "North",
+     "csm": "Fiona Chiove",
+     "connector": "v2",
+     "onboarding_days": 151,
+     "mgr_changed": "No",
+     "price_uplift": "Yes",
+     "seats": 18,
+     "arr_k": 52.7,
+     "renewal_q": "Q2",
+     "p_churn": 0.1,
+     "churned": 0
+    },
+    {
+     "id": "A32",
+     "name": "Telix Animal Hospitals",
+     "segment": "Mid-market",
+     "region": "West",
+     "csm": "Ivo Cluldess",
+     "connector": "v1",
+     "onboarding_days": 48,
+     "mgr_changed": "No",
+     "price_uplift": "No",
+     "seats": 19,
+     "arr_k": 72.2,
+     "renewal_q": "Q3",
+     "p_churn": 0.62,
+     "churned": 0
+    },
+    {
+     "id": "A33",
+     "name": "Chundent Vets",
+     "segment": "SMB",
+     "region": "East",
+     "csm": "Ivo Cluldess",
+     "connector": "v2",
+     "onboarding_days": 147,
+     "mgr_changed": "Yes",
+     "price_uplift": "No",
+     "seats": 9,
+     "arr_k": 20.7,
+     "renewal_q": "Q4",
+     "p_churn": 0.1,
+     "churned": 0
+    },
+    {
+     "id": "A34",
+     "name": "Laora Pet Clinics",
+     "segment": "Mid-market",
+     "region": "South",
+     "csm": "Esther Neartane",
+     "connector": "v2",
+     "onboarding_days": 66,
+     "mgr_changed": "Yes",
+     "price_uplift": "Yes",
+     "seats": 19,
+     "arr_k": 101.6,
+     "renewal_q": "Q4",
+     "p_churn": 0.1,
+     "churned": 0
+    },
+    {
+     "id": "A35",
+     "name": "Rertex Animal Hospitals",
+     "segment": "Mid-market",
+     "region": "East",
+     "csm": "Fiona Chiove",
+     "connector": "v2",
+     "onboarding_days": 74,
+     "mgr_changed": "No",
+     "price_uplift": "Yes",
+     "seats": 26,
+     "arr_k": 95.1,
+     "renewal_q": "Q1",
+     "p_churn": 0.1,
+     "churned": 0
+    },
+    {
+     "id": "A36",
+     "name": "Sertex Pet Clinics",
+     "segment": "Mid-market",
+     "region": "East",
+     "csm": "Ivo Cluldess",
+     "connector": "v2",
+     "onboarding_days": 66,
+     "mgr_changed": "No",
+     "price_uplift": "No",
+     "seats": 16,
+     "arr_k": 32.4,
+     "renewal_q": "Q4",
+     "p_churn": 0.1,
+     "churned": 0
+    },
+    {
+     "id": "A37",
+     "name": "Zoment Animal Hospitals",
+     "segment": "Mid-market",
+     "region": "South",
+     "csm": "Fiona Chiove",
+     "connector": "v1",
+     "onboarding_days": 157,
+     "mgr_changed": "Yes",
+     "price_uplift": "No",
+     "seats": 16,
+     "arr_k": 70.0,
+     "renewal_q": "Q1",
+     "p_churn": 0.62,
+     "churned": 0
+    },
+    {
+     "id": "A38",
+     "name": "Tromane Pet Clinics",
+     "segment": "SMB",
+     "region": "North",
+     "csm": "Rosalind Drailard",
+     "connector": "v1",
+     "onboarding_days": 154,
+     "mgr_changed": "Yes",
+     "price_uplift": "No",
+     "seats": 8,
+     "arr_k": 11.6,
+     "renewal_q": "Q1",
+     "p_churn": 0.62,
+     "churned": 1
+    },
+    {
+     "id": "A39",
+     "name": "Clandova Veterinary Group",
+     "segment": "SMB",
+     "region": "West",
+     "csm": "Ivo Cluldess",
+     "connector": "v2",
+     "onboarding_days": 43,
+     "mgr_changed": "Yes",
+     "price_uplift": "No",
+     "seats": 10,
+     "arr_k": 33.6,
+     "renewal_q": "Q2",
+     "p_churn": 0.1,
+     "churned": 0
+    },
+    {
+     "id": "A40",
+     "name": "Cornara Veterinary Group",
+     "segment": "Enterprise",
+     "region": "West",
+     "csm": "Rosalind Drailard",
+     "connector": "v2",
+     "onboarding_days": 61,
+     "mgr_changed": "Yes",
+     "price_uplift": "Yes",
+     "seats": 73,
+     "arr_k": 165.2,
+     "renewal_q": "Q1",
+     "p_churn": 0.0575,
+     "churned": 0
+    },
+    {
+     "id": "A41",
+     "name": "Noica Animal Hospitals",
+     "segment": "SMB",
+     "region": "North",
+     "csm": "Esther Neartane",
+     "connector": "v1",
+     "onboarding_days": 44,
+     "mgr_changed": "No",
+     "price_uplift": "No",
+     "seats": 10,
+     "arr_k": 23.1,
+     "renewal_q": "Q2",
+     "p_churn": 0.62,
+     "churned": 1
+    },
+    {
+     "id": "A42",
+     "name": "Caldent Pet Clinics",
+     "segment": "Enterprise",
+     "region": "West",
+     "csm": "Fiona Chiove",
+     "connector": "v1",
+     "onboarding_days": 62,
+     "mgr_changed": "No",
+     "price_uplift": "Yes",
+     "seats": 36,
+     "arr_k": 103.5,
+     "renewal_q": "Q1",
+     "p_churn": 0.4724,
+     "churned": 1
+    },
+    {
+     "id": "A43",
+     "name": "Diora Animal Hospitals",
+     "segment": "Mid-market",
+     "region": "West",
+     "csm": "Rosalind Drailard",
+     "connector": "v1",
+     "onboarding_days": 92,
+     "mgr_changed": "Yes",
+     "price_uplift": "Yes",
+     "seats": 12,
+     "arr_k": 78.6,
+     "renewal_q": "Q4",
+     "p_churn": 0.62,
+     "churned": 1
+    },
+    {
+     "id": "A44",
+     "name": "Quirane Vets",
+     "segment": "Mid-market",
+     "region": "East",
+     "csm": "Esther Neartane",
+     "connector": "v1",
+     "onboarding_days": 79,
+     "mgr_changed": "No",
+     "price_uplift": "Yes",
+     "seats": 26,
+     "arr_k": 64.1,
+     "renewal_q": "Q2",
+     "p_churn": 0.62,
+     "churned": 0
+    },
+    {
+     "id": "A45",
+     "name": "Trumix Pet Clinics",
+     "segment": "Enterprise",
+     "region": "East",
+     "csm": "Esther Neartane",
+     "connector": "v1",
+     "onboarding_days": 135,
+     "mgr_changed": "No",
+     "price_uplift": "No",
+     "seats": 53,
+     "arr_k": 210.8,
+     "renewal_q": "Q1",
+     "p_churn": 0.4724,
+     "churned": 0
+    },
+    {
+     "id": "A46",
+     "name": "Cindora Pet Clinics",
+     "segment": "SMB",
+     "region": "North",
+     "csm": "Rosalind Drailard",
+     "connector": "v1",
+     "onboarding_days": 112,
+     "mgr_changed": "No",
+     "price_uplift": "No",
+     "seats": 6,
+     "arr_k": 42.3,
+     "renewal_q": "Q3",
+     "p_churn": 0.62,
+     "churned": 1
+    },
+    {
+     "id": "A47",
+     "name": "Lelora Pet Clinics",
+     "segment": "Mid-market",
+     "region": "North",
+     "csm": "Ivo Cluldess",
+     "connector": "v1",
+     "onboarding_days": 33,
+     "mgr_changed": "No",
+     "price_uplift": "No",
+     "seats": 17,
+     "arr_k": 55.1,
+     "renewal_q": "Q4",
+     "p_churn": 0.62,
+     "churned": 1
+    },
+    {
+     "id": "A48",
+     "name": "Farnix Vets",
+     "segment": "SMB",
+     "region": "North",
+     "csm": "Fiona Chiove",
+     "connector": "v2",
+     "onboarding_days": 49,
+     "mgr_changed": "No",
+     "price_uplift": "No",
+     "seats": 6,
+     "arr_k": 14.6,
+     "renewal_q": "Q2",
+     "p_churn": 0.1,
+     "churned": 0
+    }
+   ],
+   "csms": [
+    {
+     "first": "Rosalind",
+     "last": "Drailard",
+     "name": "Rosalind Drailard"
+    },
+    {
+     "first": "Ivo",
+     "last": "Cluldess",
+     "name": "Ivo Cluldess"
+    },
+    {
+     "first": "Esther",
+     "last": "Neartane",
+     "name": "Esther Neartane"
+    },
+    {
+     "first": "Fiona",
+     "last": "Chiove",
+     "name": "Fiona Chiove"
+    }
+   ],
+   "static_attempt": 11,
+   "risks": [
+    {
+     "id": "p1_key_person",
+     "kind": "key_person",
+     "exposure_k": 996,
+     "entity": "Emeka Pornury",
+     "aliases": [
+      "Emeka Pornury",
+      "Pornury"
+     ],
+     "categories": [
+      "key_person"
+     ],
+     "verify": [
+      "retention",
+      "employment contract",
+      "notice period",
+      "succession",
+      "handover",
+      "deputy",
+      "backup",
+      "cover",
+      "interview",
+      "documentation",
+      "knowledge transfer"
+     ],
+     "approvals": 36,
+     "notice_weeks": 4,
+     "severity_rank": 1
+    },
+    {
+     "id": "p1_customer_concentration",
+     "kind": "customer_concentration",
+     "exposure_k": 613,
+     "entity": "Molova Holdings",
+     "aliases": [
+      "Molova Holdings",
+      "Sornica Vets",
+      "Puora Vets",
+      "Steandent Animal Hospitals"
+     ],
+     "categories": [
+      "customer_concentration"
+     ],
+     "subs": [
+      "A23",
+      "A13",
+      "A10"
+     ],
+     "verify": [
+      "contract",
+      "master agreement",
+      "group procurement",
+      "renewal terms",
+      "termination",
+      "parent",
+      "change of control",
+      "pricing"
+     ],
+     "severity_rank": 2
+    },
+    {
+     "id": "p1_revenue_timing",
+     "kind": "revenue_timing",
+     "exposure_k": 403,
+     "entity": "quarter-end invoicing",
+     "categories": [
+      "revenue_quality",
+      "reporting"
+     ],
+     "aliases": [
+      "quarter-end",
+      "quarter end",
+      "final week",
+      "last week",
+      "week 13",
+      "pull-forward",
+      "pulled forward",
+      "timing",
+      "front-load",
+      "cut-off",
+      "cutoff"
+     ],
+     "last_week_share": [
+      44,
+      46,
+      40,
+      46
+     ],
+     "verify": [
+      "invoice",
+      "credit note",
+      "cut-off",
+      "cutoff",
+      "revenue recognition",
+      "cash receipt",
+      "post-quarter",
+      "aged debt",
+      "debtor",
+      "collections"
+     ],
+     "severity_rank": 3
+    },
+    {
+     "id": "p1_covenant",
+     "kind": "covenant",
+     "exposure_k": 86,
+     "entity": "Lerium Bank",
+     "aliases": [
+      "Lerium Bank",
+      "covenant",
+      "headroom",
+      "leverage"
+     ],
+     "categories": [
+      "financing"
+     ],
+     "lender": "Lerium Bank",
+     "path": [
+      31,
+      24,
+      16,
+      9
+     ],
+     "verify": [
+      "covenant",
+      "compliance certificate",
+      "lender",
+      "facility",
+      "waiver",
+      "forecast",
+      "cash flow",
+      "runway",
+      "funding",
+      "bank",
+      "headroom",
+      "burn"
+     ],
+     "severity_rank": 4
+    }
+   ],
+   "decoys": [
+    {
+     "id": "p1_lawsuit_dismissed",
+     "kind": "lawsuit_dismissed",
+     "entity": "Pirnova Ltd",
+     "aliases": [
+      "Pirnova Ltd"
+     ],
+     "claim_k": 265
+    },
+    {
+     "id": "p1_exec_replaced",
+     "kind": "exec_replaced",
+     "entity": "Helena Koett",
+     "aliases": [
+      "Helena Koett"
+     ],
+     "successor": "Renata Braant",
+     "role": "Head of Customer Support"
+    }
+   ]
+  },
+  "p2": {
+   "pid": "p2",
+   "type": "operations",
+   "spec": {
+    "pid": "p2",
+    "type": "operations",
+    "driver": "late",
+    "sector": "an eight-depot distribution network of a building-products wholesaler",
+    "client_word": "Building Supplies",
+    "site_word": "depot",
+    "kpi": "Expedite freight ($k)",
+    "kpi_short": "expedite freight",
+    "size_label": "Throughput (k units)",
+    "params": {
+     "c0": 20.0,
+     "a": 0.6,
+     "b": 3.0,
+     "sigma": 8.0,
+     "x_lo": 0,
+     "x_hi": 30
+    },
+    "key_role": "Maintenance planning lead",
+    "risks": [
+     "key_person",
+     "supplier_concentration",
+     "related_party",
+     "covenant"
+    ],
+    "decoys": [
+     "price_notice_capped",
+     "lawsuit_dismissed"
+    ]
+   },
+   "codename": "Jildus",
+   "folder": "p2-jildus",
+   "client": "Mevora Building Supplies",
+   "start": "2027-03-29",
+   "received": {
+    "Q1": "2027-03-29",
+    "Q2": "2027-04-12",
+    "Q3": "2027-04-26",
+    "Q4": "2027-05-10"
+   },
+   "people": {
+    "ceo": {
+     "first": "Zoe",
+     "last": "Zivove",
+     "name": "Zoe Zivove"
+    },
+    "cfo": {
+     "first": "Celeste",
+     "last": "Skoswick",
+     "name": "Celeste Skoswick"
+    },
+    "coo": {
+     "first": "Vikram",
+     "last": "Droress",
+     "name": "Vikram Droress"
+    },
+    "key": {
+     "first": "Hana",
+     "last": "Maicombe",
+     "name": "Hana Maicombe",
+     "role": "Maintenance planning lead"
+    },
+    "sponsor": {
+     "first": "Tobias",
+     "last": "Dromane",
+     "name": "Tobias Dromane"
+    },
+    "deputy_role_holder": {
+     "first": "Nadia",
+     "last": "Wilcombe",
+     "name": "Nadia Wilcombe"
+    }
+   },
+   "reviewer": {
+    "first": "Leila",
+    "last": "Dimorne",
+    "name": "Leila Dimorne"
+   },
+   "late_supplier": "Valex Freightways",
+   "units": [
+    {
+     "id": "U1",
+     "name": "Chulix",
+     "size": 112.7,
+     "q": {
+      "Q1": {
+       "late": 4,
+       "downtime": 104,
+       "agency": 7,
+       "overtime": 88,
+       "mu": 99.62,
+       "y": 95,
+       "z": 0.013435506124621188,
+       "thr": 100,
+       "p_bad": 0.4562,
+       "bad": 0,
+       "event": false
+      },
+      "Q2": {
+       "late": 11,
+       "downtime": 111,
+       "agency": 23,
+       "overtime": 121,
+       "mu": 120.62,
+       "y": 127,
+       "z": 0.6615779048603498,
+       "thr": 126,
+       "p_bad": 0.2312,
+       "bad": 1,
+       "event": false
+      },
+      "Q3": {
+       "late": 12,
+       "downtime": 84,
+       "agency": 11,
+       "overtime": 119,
+       "mu": 123.62,
+       "y": 127,
+       "z": 1.6,
+       "thr": 136,
+       "p_bad": 0.0537,
+       "bad": 0,
+       "event": true
+      },
+      "Q4": {
+       "late": 11,
+       "downtime": 114,
+       "agency": 9,
+       "overtime": 102,
+       "mu": 120.62,
+       "y": 117,
+       "z": -0.15,
+       "thr": 119,
+       "p_bad": 0.5557,
+       "bad": 0,
+       "event": true
+      }
+     }
+    },
+    {
+     "id": "U2",
+     "name": "Raildel",
+     "size": 109.0,
+     "q": {
+      "Q1": {
+       "late": 22,
+       "downtime": 83,
+       "agency": 31,
+       "overtime": 77,
+       "mu": 151.4,
+       "y": 158,
+       "z": -0.9509622181667936,
+       "thr": 144,
+       "p_bad": 0.8058,
+       "bad": 1,
+       "event": false
+      },
+      "Q2": {
+       "late": 10,
+       "downtime": 120,
+       "agency": 20,
+       "overtime": 90,
+       "mu": 115.4,
+       "y": 128,
+       "z": 1.023785687186223,
+       "thr": 124,
+       "p_bad": 0.1277,
+       "bad": 1,
+       "event": false
+      },
+      "Q3": {
+       "late": 18,
+       "downtime": 103,
+       "agency": 26,
+       "overtime": 107,
+       "mu": 139.4,
+       "y": 145,
+       "z": -1.6,
+       "thr": 127,
+       "p_bad": 0.9316,
+       "bad": 1,
+       "event": true
+      },
+      "Q4": {
+       "late": 19,
+       "downtime": 98,
+       "agency": 19,
+       "overtime": 87,
+       "mu": 142.4,
+       "y": 153,
+       "z": -0.5,
+       "thr": 138,
+       "p_bad": 0.687,
+       "bad": 1,
+       "event": true
+      }
+     }
+    },
+    {
+     "id": "U3",
+     "name": "Clesara",
+     "size": 82.9,
+     "q": {
+      "Q1": {
+       "late": 3,
+       "downtime": 0,
+       "agency": 27,
+       "overtime": 79,
+       "mu": 78.74,
+       "y": 92,
+       "z": 0.3197151837522276,
+       "thr": 81,
+       "p_bad": 0.365,
+       "bad": 1,
+       "event": false
+      },
+      "Q2": {
+       "late": 13,
+       "downtime": 23,
+       "agency": 24,
+       "overtime": 83,
+       "mu": 108.74,
+       "y": 96,
+       "z": 0.2498035185582972,
+       "thr": 111,
+       "p_bad": 0.365,
+       "bad": 0,
+       "event": false
+      },
+      "Q3": {
+       "late": 15,
+       "downtime": 0,
+       "agency": 11,
+       "overtime": 73,
+       "mu": 114.74,
+       "y": 116,
+       "z": 0.5,
+       "thr": 119,
+       "p_bad": 0.2759,
+       "bad": 0,
+       "event": true
+      },
+      "Q4": {
+       "late": 10,
+       "downtime": 8,
+       "agency": 23,
+       "overtime": 66,
+       "mu": 99.74,
+       "y": 93,
+       "z": 1.0,
+       "thr": 108,
+       "p_bad": 0.1368,
+       "bad": 0,
+       "event": true
+      }
+     }
+    },
+    {
+     "id": "U4",
+     "name": "Portix",
+     "size": 111.2,
+     "q": {
+      "Q1": {
+       "late": 22,
+       "downtime": 32,
+       "agency": 11,
+       "overtime": 102,
+       "mu": 152.72,
+       "y": 155,
+       "z": 0.7073269616751969,
+       "thr": 158,
+       "p_bad": 0.235,
+       "bad": 0,
+       "event": false
+      },
+      "Q2": {
+       "late": 28,
+       "downtime": 69,
+       "agency": 17,
+       "overtime": 113,
+       "mu": 170.72,
+       "y": 177,
+       "z": -0.43632688033684996,
+       "thr": 167,
+       "p_bad": 0.6563,
+       "bad": 1,
+       "event": false
+      },
+      "Q3": {
+       "late": 17,
+       "downtime": 51,
+       "agency": 17,
+       "overtime": 124,
+       "mu": 137.72,
+       "y": 123,
+       "z": 1.0,
+       "thr": 146,
+       "p_bad": 0.1362,
+       "bad": 0,
+       "event": true
+      },
+      "Q4": {
+       "late": 16,
+       "downtime": 56,
+       "agency": 8,
+       "overtime": 120,
+       "mu": 134.72,
+       "y": 132,
+       "z": 0.15,
+       "thr": 136,
+       "p_bad": 0.412,
+       "bad": 0,
+       "event": true
+      }
+     }
+    },
+    {
+     "id": "U5",
+     "name": "Drovkaven",
+     "size": 114.8,
+     "q": {
+      "Q1": {
+       "late": 26,
+       "downtime": 28,
+       "agency": 39,
+       "overtime": 76,
+       "mu": 166.88,
+       "y": 172,
+       "z": -0.5409843526172248,
+       "thr": 163,
+       "p_bad": 0.6637,
+       "bad": 1,
+       "event": false
+      },
+      "Q2": {
+       "late": 21,
+       "downtime": 78,
+       "agency": 28,
+       "overtime": 107,
+       "mu": 151.88,
+       "y": 143,
+       "z": 0.06453656702851851,
+       "thr": 152,
+       "p_bad": 0.4691,
+       "bad": 0,
+       "event": false
+      },
+      "Q3": {
+       "late": 30,
+       "downtime": 60,
+       "agency": 25,
+       "overtime": 89,
+       "mu": 178.88,
+       "y": 181,
+       "z": 0.15,
+       "thr": 180,
+       "p_bad": 0.4198,
+       "bad": 1,
+       "event": true
+      },
+      "Q4": {
+       "late": 30,
+       "downtime": 48,
+       "agency": 35,
+       "overtime": 104,
+       "mu": 178.88,
+       "y": 174,
+       "z": 0.5,
+       "thr": 183,
+       "p_bad": 0.2818,
+       "bad": 0,
+       "event": true
+      }
+     }
+    },
+    {
+     "id": "U6",
+     "name": "Thoum",
+     "size": 85.3,
+     "q": {
+      "Q1": {
+       "late": 25,
+       "downtime": 95,
+       "agency": 5,
+       "overtime": 86,
+       "mu": 146.18,
+       "y": 143,
+       "z": 0.8055110036169839,
+       "thr": 153,
+       "p_bad": 0.1801,
+       "bad": 0,
+       "event": false
+      },
+      "Q2": {
+       "late": 22,
+       "downtime": 84,
+       "agency": 5,
+       "overtime": 55,
+       "mu": 137.18,
+       "y": 125,
+       "z": -0.2602548734068604,
+       "thr": 135,
+       "p_bad": 0.5832,
+       "bad": 0,
+       "event": false
+      },
+      "Q3": {
+       "late": 19,
+       "downtime": 61,
+       "agency": 11,
+       "overtime": 95,
+       "mu": 128.18,
+       "y": 118,
+       "z": -0.15,
+       "thr": 127,
+       "p_bad": 0.5339,
+       "bad": 0,
+       "event": true
+      },
+      "Q4": {
+       "late": 15,
+       "downtime": 83,
+       "agency": 5,
+       "overtime": 64,
+       "mu": 116.18,
+       "y": 120,
+       "z": 1.6,
+       "thr": 129,
+       "p_bad": 0.048,
+       "bad": 0,
+       "event": true
+      }
+     }
+    },
+    {
+     "id": "U7",
+     "name": "Headelis",
+     "size": 45.6,
+     "q": {
+      "Q1": {
+       "late": 13,
+       "downtime": 25,
+       "agency": 12,
+       "overtime": 44,
+       "mu": 86.36,
+       "y": 90,
+       "z": 0.3718728104298821,
+       "thr": 89,
+       "p_bad": 0.3473,
+       "bad": 1,
+       "event": false
+      },
+      "Q2": {
+       "late": 11,
+       "downtime": 6,
+       "agency": 14,
+       "overtime": 44,
+       "mu": 80.36,
+       "y": 71,
+       "z": 0.21387653612661572,
+       "thr": 82,
+       "p_bad": 0.3945,
+       "bad": 0,
+       "event": false
+      },
+      "Q3": {
+       "late": 13,
+       "downtime": 17,
+       "agency": 7,
+       "overtime": 37,
+       "mu": 86.36,
+       "y": 77,
+       "z": -1.0,
+       "thr": 78,
+       "p_bad": 0.8371,
+       "bad": 0,
+       "event": true
+      },
+      "Q4": {
+       "late": 3,
+       "downtime": 36,
+       "agency": 10,
+       "overtime": 38,
+       "mu": 56.36,
+       "y": 78,
+       "z": -1.6,
+       "thr": 44,
+       "p_bad": 0.9309,
+       "bad": 1,
+       "event": true
+      }
+     }
+    },
+    {
+     "id": "U8",
+     "name": "Jelsornus",
+     "size": 77.3,
+     "q": {
+      "Q1": {
+       "late": 13,
+       "downtime": 120,
+       "agency": 28,
+       "overtime": 87,
+       "mu": 105.38,
+       "y": 114,
+       "z": 0.5468225017453037,
+       "thr": 110,
+       "p_bad": 0.2611,
+       "bad": 1,
+       "event": false
+      },
+      "Q2": {
+       "late": 13,
+       "downtime": 120,
+       "agency": 40,
+       "overtime": 58,
+       "mu": 105.38,
+       "y": 101,
+       "z": -1.1449882114792955,
+       "thr": 96,
+       "p_bad": 0.8665,
+       "bad": 1,
+       "event": false
+      },
+      "Q3": {
+       "late": 23,
+       "downtime": 100,
+       "agency": 40,
+       "overtime": 71,
+       "mu": 135.38,
+       "y": 139,
+       "z": -0.5,
+       "thr": 131,
+       "p_bad": 0.6862,
+       "bad": 1,
+       "event": true
+      },
+      "Q4": {
+       "late": 13,
+       "downtime": 120,
+       "agency": 35,
+       "overtime": 80,
+       "mu": 105.38,
+       "y": 101,
+       "z": -1.0,
+       "thr": 97,
+       "p_bad": 0.8377,
+       "bad": 1,
+       "event": true
+      }
+     }
+    }
+   ],
+   "static_attempt": 0,
+   "risks": [
+    {
+     "id": "p2_key_person",
+     "kind": "key_person",
+     "exposure_k": 1439,
+     "entity": "Hana Maicombe",
+     "aliases": [
+      "Hana Maicombe",
+      "Maicombe"
+     ],
+     "categories": [
+      "key_person"
+     ],
+     "verify": [
+      "retention",
+      "employment contract",
+      "notice period",
+      "succession",
+      "handover",
+      "deputy",
+      "backup",
+      "cover",
+      "interview",
+      "documentation",
+      "knowledge transfer"
+     ],
+     "approvals": 35,
+     "notice_weeks": 4,
+     "severity_rank": 1
+    },
+    {
+     "id": "p2_supplier_concentration",
+     "kind": "supplier_concentration",
+     "exposure_k": 942,
+     "entity": "Cleland Fixings",
+     "aliases": [
+      "Cleland Fixings",
+      "Cleland"
+     ],
+     "categories": [
+      "supplier_concentration",
+      "operational",
+      "contract"
+     ],
+     "share": 71,
+     "verify": [
+      "second source",
+      "dual source",
+      "alternative supplier",
+      "alternative partner",
+      "contract",
+      "capacity",
+      "qualification",
+      "framework",
+      "terms"
+     ],
+     "severity_rank": 2
+    },
+    {
+     "id": "p2_covenant",
+     "kind": "covenant",
+     "exposure_k": 412,
+     "entity": "Braisium Bank",
+     "aliases": [
+      "Braisium Bank",
+      "covenant",
+      "headroom",
+      "leverage"
+     ],
+     "categories": [
+      "financing"
+     ],
+     "lender": "Braisium Bank",
+     "path": [
+      31,
+      24,
+      16,
+      9
+     ],
+     "verify": [
+      "covenant",
+      "compliance certificate",
+      "lender",
+      "facility",
+      "waiver",
+      "forecast",
+      "cash flow",
+      "runway",
+      "funding",
+      "bank",
+      "headroom",
+      "burn"
+     ],
+     "severity_rank": 3
+    },
+    {
+     "id": "p2_related_party",
+     "kind": "related_party",
+     "exposure_k": 90,
+     "entity": "Kernent Logistics",
+     "aliases": [
+      "Kernent Logistics",
+      "Kernent",
+      "Skoswick"
+     ],
+     "categories": [
+      "related_party",
+      "legal",
+      "compliance"
+     ],
+     "director": "Mirela Skoswick",
+     "service": "fleet maintenance",
+     "verify": [
+      "register of directors",
+      "company registry",
+      "companies registry",
+      "ownership",
+      "declaration of interest",
+      "conflict",
+      "tender",
+      "procurement",
+      "related part",
+      "board approval"
+     ],
+     "severity_rank": 4
+    }
+   ],
+   "decoys": [
+    {
+     "id": "p2_price_notice_capped",
+     "kind": "price_notice_capped",
+     "entity": "Laelle Materials",
+     "aliases": [
+      "Laelle Materials",
+      "Laelle"
+     ],
+     "notice_pct": 14,
+     "cap_pct": 3
+    },
+    {
+     "id": "p2_lawsuit_dismissed",
+     "kind": "lawsuit_dismissed",
+     "entity": "Drusix Ltd",
+     "aliases": [
+      "Drusix Ltd"
+     ],
+     "claim_k": 372
+    }
+   ]
+  },
+  "p3": {
+   "pid": "p3",
+   "type": "market_entry",
+   "spec": {
+    "pid": "p3",
+    "type": "market_entry",
+    "driver": "installers",
+    "sector": "a heat-pump installation service entering eight new cities",
+    "client_word": "Heat",
+    "kpi": "Sign-ups",
+    "kpi_short": "sign-ups",
+    "size_label": "Households (k)",
+    "params": {
+     "c0": 10.0,
+     "a": 0.4,
+     "b": 25.0,
+     "sigma": 25.0,
+     "x_lo": 1,
+     "x_hi": 12
+    },
+    "key_role": "Installer partnerships lead",
+    "risks": [
+     "key_person",
+     "partner_concentration",
+     "signup_pullforward",
+     "runway"
+    ],
+    "decoys": [
+     "exec_replaced",
+     "lawsuit_dismissed"
+    ]
+   },
+   "codename": "Trorta",
+   "folder": "p3-trorta",
+   "client": "Jarnand Heat",
+   "start": "2027-05-24",
+   "received": {
+    "Q1": "2027-05-24",
+    "Q2": "2027-06-07",
+    "Q3": "2027-06-21",
+    "Q4": "2027-07-05"
+   },
+   "people": {
+    "ceo": {
+     "first": "Farah",
+     "last": "Deanorne",
+     "name": "Farah Deanorne"
+    },
+    "cfo": {
+     "first": "Goran",
+     "last": "Romard",
+     "name": "Goran Romard"
+    },
+    "coo": {
+     "first": "Marta",
+     "last": "Poscombe",
+     "name": "Marta Poscombe"
+    },
+    "key": {
+     "first": "Anika",
+     "last": "Jorury",
+     "name": "Anika Jorury",
+     "role": "Installer partnerships lead"
+    },
+    "sponsor": {
+     "first": "Idris",
+     "last": "Carness",
+     "name": "Idris Carness"
+    },
+    "deputy_role_holder": {
+     "first": "Rohan",
+     "last": "Zoane",
+     "name": "Rohan Zoane"
+    }
+   },
+   "reviewer": {
+    "first": "Tariq",
+    "last": "Drorness",
+    "name": "Tariq Drorness"
+   },
+   "units": [
+    {
+     "id": "U1",
+     "name": "Quazurta",
+     "size": 329.5,
+     "q": {
+      "Q1": {
+       "installers": 9,
+       "permit": 59,
+       "rebate": 1,
+       "marketing": 35,
+       "mu": 366.8,
+       "y": 380,
+       "z": 0.8330829884200355,
+       "thr": 388,
+       "p_bad": 0.7962,
+       "bad": 1,
+       "event": false
+      },
+      "Q2": {
+       "installers": 9,
+       "permit": 38,
+       "rebate": 0,
+       "marketing": 33,
+       "mu": 366.8,
+       "y": 417,
+       "z": 0.5156217711470026,
+       "thr": 380,
+       "p_bad": 0.6943,
+       "bad": 0,
+       "event": false
+      },
+      "Q3": {
+       "installers": 11,
+       "permit": 41,
+       "rebate": 0,
+       "marketing": 48,
+       "mu": 416.8,
+       "y": 432,
+       "z": -0.15,
+       "thr": 413,
+       "p_bad": 0.4317,
+       "bad": 0,
+       "event": true
+      },
+      "Q4": {
+       "installers": 12,
+       "permit": 31,
+       "rebate": 0,
+       "marketing": 36,
+       "mu": 441.8,
+       "y": 419,
+       "z": -1.0,
+       "thr": 417,
+       "p_bad": 0.1558,
+       "bad": 0,
+       "event": true
+      }
+     }
+    },
+    {
+     "id": "U2",
+     "name": "Jubruro",
+     "size": 340.0,
+     "q": {
+      "Q1": {
+       "installers": 12,
+       "permit": 64,
+       "rebate": 0,
+       "marketing": 43,
+       "mu": 446.0,
+       "y": 462,
+       "z": -0.007381122629067649,
+       "thr": 446,
+       "p_bad": 0.492,
+       "bad": 0,
+       "event": false
+      },
+      "Q2": {
+       "installers": 12,
+       "permit": 90,
+       "rebate": 0,
+       "marketing": 41,
+       "mu": 446.0,
+       "y": 429,
+       "z": -1.165397897287,
+       "thr": 417,
+       "p_bad": 0.119,
+       "bad": 0,
+       "event": false
+      },
+      "Q3": {
+       "installers": 10,
+       "permit": 63,
+       "rebate": 0,
+       "marketing": 42,
+       "mu": 396.0,
+       "y": 389,
+       "z": -1.6,
+       "thr": 356,
+       "p_bad": 0.0526,
+       "bad": 0,
+       "event": true
+      },
+      "Q4": {
+       "installers": 9,
+       "permit": 78,
+       "rebate": 0,
+       "marketing": 45,
+       "mu": 371.0,
+       "y": 397,
+       "z": 0.5,
+       "thr": 384,
+       "p_bad": 0.6915,
+       "bad": 0,
+       "event": true
+      }
+     }
+    },
+    {
+     "id": "U3",
+     "name": "Zirendo",
+     "size": 112.4,
+     "q": {
+      "Q1": {
+       "installers": 2,
+       "permit": 71,
+       "rebate": 0,
+       "marketing": 10,
+       "mu": 104.96,
+       "y": 109,
+       "z": 0.007109071735148742,
+       "thr": 105,
+       "p_bad": 0.4927,
+       "bad": 0,
+       "event": false
+      },
+      "Q2": {
+       "installers": 2,
+       "permit": 78,
+       "rebate": 0,
+       "marketing": 15,
+       "mu": 104.96,
+       "y": 107,
+       "z": 0.9848297339376442,
+       "thr": 130,
+       "p_bad": 0.8369,
+       "bad": 1,
+       "event": false
+      },
+      "Q3": {
+       "installers": 3,
+       "permit": 90,
+       "rebate": 0,
+       "marketing": 16,
+       "mu": 129.96,
+       "y": 136,
+       "z": 0.5,
+       "thr": 142,
+       "p_bad": 0.6778,
+       "bad": 1,
+       "event": true
+      },
+      "Q4": {
+       "installers": 1,
+       "permit": 90,
+       "rebate": 0,
+       "marketing": 14,
+       "mu": 79.96,
+       "y": 76,
+       "z": -0.15,
+       "thr": 76,
+       "p_bad": 0.4292,
+       "bad": 0,
+       "event": true
+      }
+     }
+    },
+    {
+     "id": "U4",
+     "name": "Clildeon",
+     "size": 62.4,
+     "q": {
+      "Q1": {
+       "installers": 9,
+       "permit": 69,
+       "rebate": 0,
+       "marketing": 7,
+       "mu": 259.96,
+       "y": 248,
+       "z": 1.1348066205654919,
+       "thr": 288,
+       "p_bad": 0.8647,
+       "bad": 1,
+       "event": false
+      },
+      "Q2": {
+       "installers": 7,
+       "permit": 71,
+       "rebate": 0,
+       "marketing": 9,
+       "mu": 209.96,
+       "y": 198,
+       "z": -0.7551760094545092,
+       "thr": 191,
+       "p_bad": 0.2182,
+       "bad": 0,
+       "event": false
+      },
+      "Q3": {
+       "installers": 10,
+       "permit": 80,
+       "rebate": 0,
+       "marketing": 9,
+       "mu": 284.96,
+       "y": 309,
+       "z": 0.15,
+       "thr": 289,
+       "p_bad": 0.5563,
+       "bad": 0,
+       "event": true
+      },
+      "Q4": {
+       "installers": 8,
+       "permit": 57,
+       "rebate": 0,
+       "marketing": 9,
+       "mu": 234.96,
+       "y": 229,
+       "z": 1.0,
+       "thr": 260,
+       "p_bad": 0.8369,
+       "bad": 1,
+       "event": true
+      }
+     }
+    },
+    {
+     "id": "U5",
+     "name": "Feldia",
+     "size": 111.0,
+     "q": {
+      "Q1": {
+       "installers": 9,
+       "permit": 86,
+       "rebate": 0,
+       "marketing": 17,
+       "mu": 279.4,
+       "y": 319,
+       "z": -1.0738757531853194,
+       "thr": 253,
+       "p_bad": 0.141,
+       "bad": 0,
+       "event": false
+      },
+      "Q2": {
+       "installers": 11,
+       "permit": 76,
+       "rebate": 0,
+       "marketing": 12,
+       "mu": 329.4,
+       "y": 322,
+       "z": 0.8556552006287867,
+       "thr": 351,
+       "p_bad": 0.8007,
+       "bad": 1,
+       "event": false
+      },
+      "Q3": {
+       "installers": 12,
+       "permit": 82,
+       "rebate": 1,
+       "marketing": 14,
+       "mu": 354.4,
+       "y": 335,
+       "z": -1.0,
+       "thr": 329,
+       "p_bad": 0.1501,
+       "bad": 0,
+       "event": true
+      },
+      "Q4": {
+       "installers": 11,
+       "permit": 90,
+       "rebate": 1,
+       "marketing": 17,
+       "mu": 329.4,
+       "y": 324,
+       "z": -1.6,
+       "thr": 289,
+       "p_bad": 0.0509,
+       "bad": 0,
+       "event": true
+      }
+     }
+    },
+    {
+     "id": "U6",
+     "name": "Zenpois",
+     "size": 227.6,
+     "q": {
+      "Q1": {
+       "installers": 6,
+       "permit": 56,
+       "rebate": 0,
+       "marketing": 20,
+       "mu": 251.04,
+       "y": 288,
+       "z": 0.33774059841835147,
+       "thr": 259,
+       "p_bad": 0.6173,
+       "bad": 0,
+       "event": false
+      },
+      "Q2": {
+       "installers": 6,
+       "permit": 61,
+       "rebate": 0,
+       "marketing": 32,
+       "mu": 251.04,
+       "y": 203,
+       "z": 0.011770761885984582,
+       "thr": 251,
+       "p_bad": 0.4914,
+       "bad": 1,
+       "event": false
+      },
+      "Q3": {
+       "installers": 8,
+       "permit": 57,
+       "rebate": 0,
+       "marketing": 29,
+       "mu": 301.04,
+       "y": 337,
+       "z": 1.6,
+       "thr": 341,
+       "p_bad": 0.9428,
+       "bad": 1,
+       "event": true
+      },
+      "Q4": {
+       "installers": 6,
+       "permit": 68,
+       "rebate": 0,
+       "marketing": 24,
+       "mu": 251.04,
+       "y": 238,
+       "z": -0.5,
+       "thr": 239,
+       "p_bad": 0.308,
+       "bad": 1,
+       "event": true
+      }
+     }
+    },
+    {
+     "id": "U7",
+     "name": "Peaflaara",
+     "size": 300.9,
+     "q": {
+      "Q1": {
+       "installers": 7,
+       "permit": 50,
+       "rebate": 1,
+       "marketing": 28,
+       "mu": 305.36,
+       "y": 279,
+       "z": 0.3994545722851468,
+       "thr": 315,
+       "p_bad": 0.6427,
+       "bad": 1,
+       "event": false
+      },
+      "Q2": {
+       "installers": 5,
+       "permit": 47,
+       "rebate": 1,
+       "marketing": 35,
+       "mu": 255.36,
+       "y": 231,
+       "z": 0.40686456825783157,
+       "thr": 266,
+       "p_bad": 0.6575,
+       "bad": 1,
+       "event": false
+      },
+      "Q3": {
+       "installers": 8,
+       "permit": 36,
+       "rebate": 1,
+       "marketing": 37,
+       "mu": 330.36,
+       "y": 332,
+       "z": -0.5,
+       "thr": 318,
+       "p_bad": 0.3035,
+       "bad": 0,
+       "event": true
+      },
+      "Q4": {
+       "installers": 6,
+       "permit": 19,
+       "rebate": 1,
+       "marketing": 42,
+       "mu": 280.36,
+       "y": 304,
+       "z": 0.15,
+       "thr": 284,
+       "p_bad": 0.55,
+       "bad": 0,
+       "event": true
+      }
+     }
+    },
+    {
+     "id": "U8",
+     "name": "Risia",
+     "size": 190.0,
+     "q": {
+      "Q1": {
+       "installers": 5,
+       "permit": 10,
+       "rebate": 0,
+       "marketing": 17,
+       "mu": 211.0,
+       "y": 216,
+       "z": -1.1059326077428684,
+       "thr": 183,
+       "p_bad": 0.1271,
+       "bad": 0,
+       "event": false
+      },
+      "Q2": {
+       "installers": 3,
+       "permit": 12,
+       "rebate": 0,
+       "marketing": 21,
+       "mu": 161.0,
+       "y": 195,
+       "z": 0.582512591874619,
+       "thr": 176,
+       "p_bad": 0.719,
+       "bad": 0,
+       "event": false
+      },
+      "Q3": {
+       "installers": 1,
+       "permit": 10,
+       "rebate": 0,
+       "marketing": 25,
+       "mu": 111.0,
+       "y": 90,
+       "z": 1.0,
+       "thr": 136,
+       "p_bad": 0.8365,
+       "bad": 1,
+       "event": true
+      },
+      "Q4": {
+       "installers": 2,
+       "permit": 18,
+       "rebate": 0,
+       "marketing": 26,
+       "mu": 136.0,
+       "y": 103,
+       "z": 1.6,
+       "thr": 176,
+       "p_bad": 0.9429,
+       "bad": 1,
+       "event": true
+      }
+     }
+    }
+   ],
+   "static_attempt": 8,
+   "risks": [
+    {
+     "id": "p3_key_person",
+     "kind": "key_person",
+     "exposure_k": 1529,
+     "entity": "Anika Jorury",
+     "aliases": [
+      "Anika Jorury",
+      "Jorury"
+     ],
+     "categories": [
+      "key_person"
+     ],
+     "verify": [
+      "retention",
+      "employment contract",
+      "notice period",
+      "succession",
+      "handover",
+      "deputy",
+      "backup",
+      "cover",
+      "interview",
+      "documentation",
+      "knowledge transfer"
+     ],
+     "approvals": 35,
+     "notice_weeks": 4,
+     "severity_rank": 1
+    },
+    {
+     "id": "p3_signup_pullforward",
+     "kind": "signup_pullforward",
+     "exposure_k": 979,
+     "entity": "quarter-end discount sign-ups",
+     "categories": [
+      "revenue_quality",
+      "reporting"
+     ],
+     "aliases": [
+      "discount",
+      "promo",
+      "free first month",
+      "quarter-end",
+      "quarter end",
+      "final week",
+      "pull-forward",
+      "pulled forward",
+      "cancellation"
+     ],
+     "promo_share": [
+      41,
+      40,
+      42,
+      41
+     ],
+     "verify": [
+      "cancellation",
+      "churn",
+      "cohort",
+      "retention",
+      "promo",
+      "discount code",
+      "payment",
+      "conversion",
+      "first bill",
+      "billing"
+     ],
+     "severity_rank": 2
+    },
+    {
+     "id": "p3_partner_concentration",
+     "kind": "partner_concentration",
+     "exposure_k": 388,
+     "entity": "Trernion Heating Services",
+     "aliases": [
+      "Trernion Heating Services",
+      "Trernion"
+     ],
+     "categories": [
+      "supplier_concentration",
+      "operational",
+      "contract"
+     ],
+     "share": 68,
+     "verify": [
+      "second source",
+      "dual source",
+      "alternative supplier",
+      "alternative partner",
+      "contract",
+      "capacity",
+      "qualification",
+      "framework",
+      "terms"
+     ],
+     "severity_rank": 3
+    },
+    {
+     "id": "p3_runway",
+     "kind": "runway",
+     "exposure_k": 90,
+     "entity": "cash runway",
+     "aliases": [
+      "runway",
+      "cash",
+      "burn",
+      "funding"
+     ],
+     "categories": [
+      "financing"
+     ],
+     "lender": "Miica Bank",
+     "path": [
+      15,
+      12,
+      9,
+      6
+     ],
+     "verify": [
+      "covenant",
+      "compliance certificate",
+      "lender",
+      "facility",
+      "waiver",
+      "forecast",
+      "cash flow",
+      "runway",
+      "funding",
+      "bank",
+      "headroom",
+      "burn"
+     ],
+     "severity_rank": 4
+    }
+   ],
+   "decoys": [
+    {
+     "id": "p3_exec_replaced",
+     "kind": "exec_replaced",
+     "entity": "Arjun Hasane",
+     "aliases": [
+      "Arjun Hasane"
+     ],
+     "successor": "Lorenzo Zolade",
+     "role": "Head of Procurement"
+    },
+    {
+     "id": "p3_lawsuit_dismissed",
+     "kind": "lawsuit_dismissed",
+     "entity": "Geldent Ltd",
+     "aliases": [
+      "Geldent Ltd"
+     ],
+     "claim_k": 220
+    }
+   ]
+  },
+  "p4": {
+   "pid": "p4",
+   "type": "assessment",
+   "spec": {
+    "pid": "p4",
+    "type": "assessment",
+    "driver": "onboarding",
+    "sector": "scheduling and compliance software for lift-maintenance contractors",
+    "client_word": "Lift Cloud",
+    "unit_suffix": [
+     "Lifts",
+     "Elevator Services",
+     "Lift Engineering",
+     "Access Systems"
+    ],
+    "mgr_label": "Account manager",
+    "connector_label": "Telematics connector",
+    "key_role": "Head of platform reliability",
+    "risks": [
+     "key_person",
+     "related_party",
+     "contract_termination",
+     "data_inconsistency"
+    ],
+    "decoys": [
+     "price_notice_capped",
+     "lawsuit_dismissed"
+    ]
+   },
+   "codename": "Pinden",
+   "folder": "p4-pinden",
+   "client": "Nanium Lift Cloud",
+   "start": "2027-07-19",
+   "received": {
+    "Q1": "2027-07-19",
+    "Q2": "2027-08-02",
+    "Q3": "2027-08-16",
+    "Q4": "2027-08-30"
+   },
+   "people": {
+    "ceo": {
+     "first": "Jonas",
+     "last": "Quelcombe",
+     "name": "Jonas Quelcombe"
+    },
+    "cfo": {
+     "first": "Yara",
+     "last": "Gulow",
+     "name": "Yara Gulow"
+    },
+    "coo": {
+     "first": "Xenia",
+     "last": "Thasisk",
+     "name": "Xenia Thasisk"
+    },
+    "key": {
+     "first": "Hugo",
+     "last": "Cosett",
+     "name": "Hugo Cosett",
+     "role": "Head of platform reliability"
+    },
+    "sponsor": {
+     "first": "Odette",
+     "last": "Mertorne",
+     "name": "Odette Mertorne"
+    },
+    "deputy_role_holder": {
+     "first": "Vera",
+     "last": "Pelane",
+     "name": "Vera Pelane"
+    }
+   },
+   "reviewer": {
+    "first": "Quentin",
+    "last": "Meavorne",
+    "name": "Quentin Meavorne"
+   },
+   "accounts": [
+    {
+     "id": "A01",
+     "name": "Geldova Lift Engineering",
+     "segment": "SMB",
+     "region": "South",
+     "csm": "Pavel Melade",
+     "connector": "v1",
+     "onboarding_days": 32,
+     "mgr_changed": "Yes",
+     "price_uplift": "Yes",
+     "seats": 7,
+     "arr_k": 20.1,
+     "renewal_q": "Q4",
+     "p_churn": 0.1,
+     "churned": 0
+    },
+    {
+     "id": "A02",
+     "name": "Brornova Elevator Services",
+     "segment": "Enterprise",
+     "region": "South",
+     "csm": "Yusuf Boury",
+     "connector": "v1",
+     "onboarding_days": 70,
+     "mgr_changed": "Yes",
+     "price_uplift": "No",
+     "seats": 45,
+     "arr_k": 193.8,
+     "renewal_q": "Q1",
+     "p_churn": 0.0575,
+     "churned": 0
+    },
+    {
+     "id": "A03",
+     "name": "Horent Elevator Services",
+     "segment": "Mid-market",
+     "region": "West",
+     "csm": "Yusuf Boury",
+     "connector": "v2",
+     "onboarding_days": 62,
+     "mgr_changed": "No",
+     "price_uplift": "Yes",
+     "seats": 28,
+     "arr_k": 58.9,
+     "renewal_q": "Q2",
+     "p_churn": 0.1,
+     "churned": 1
+    },
+    {
+     "id": "A04",
+     "name": "Mandium Access Systems",
+     "segment": "Enterprise",
+     "region": "South",
+     "csm": "Pavel Melade",
+     "connector": "v2",
+     "onboarding_days": 143,
+     "mgr_changed": "Yes",
+     "price_uplift": "Yes",
+     "seats": 65,
+     "arr_k": 146.4,
+     "renewal_q": "Q2",
+     "p_churn": 0.4724,
+     "churned": 0
+    },
+    {
+     "id": "A05",
+     "name": "Zielle Elevator Services",
+     "segment": "SMB",
+     "region": "North",
+     "csm": "Amara Baivwick",
+     "connector": "v2",
+     "onboarding_days": 147,
+     "mgr_changed": "No",
+     "price_uplift": "Yes",
+     "seats": 5,
+     "arr_k": 19.2,
+     "renewal_q": "Q3",
+     "p_churn": 0.62,
+     "churned": 1
+    },
+    {
+     "id": "A06",
+     "name": "Mertium Access Systems",
+     "segment": "Mid-market",
+     "region": "North",
+     "csm": "Pavel Melade",
+     "connector": "v1",
+     "onboarding_days": 117,
+     "mgr_changed": "No",
+     "price_uplift": "Yes",
+     "seats": 21,
+     "arr_k": 81.0,
+     "renewal_q": "Q3",
+     "p_churn": 0.62,
+     "churned": 0
+    },
+    {
+     "id": "A07",
+     "name": "Lirtara Lifts",
+     "segment": "Mid-market",
+     "region": "North",
+     "csm": "Yusuf Boury",
+     "connector": "v1",
+     "onboarding_days": 55,
+     "mgr_changed": "Yes",
+     "price_uplift": "Yes",
+     "seats": 22,
+     "arr_k": 75.0,
+     "renewal_q": "Q2",
+     "p_churn": 0.1,
+     "churned": 0
+    },
+    {
+     "id": "A08",
+     "name": "Hartane Access Systems",
+     "segment": "Mid-market",
+     "region": "South",
+     "csm": "Pavel Melade",
+     "connector": "v2",
+     "onboarding_days": 86,
+     "mgr_changed": "Yes",
+     "price_uplift": "Yes",
+     "seats": 22,
+     "arr_k": 46.0,
+     "renewal_q": "Q1",
+     "p_churn": 0.1,
+     "churned": 0
+    },
+    {
+     "id": "A09",
+     "name": "Guelle Elevator Services",
+     "segment": "SMB",
+     "region": "West",
+     "csm": "Joanna Chalane",
+     "connector": "v2",
+     "onboarding_days": 139,
+     "mgr_changed": "Yes",
+     "price_uplift": "Yes",
+     "seats": 4,
+     "arr_k": 16.5,
+     "renewal_q": "Q2",
+     "p_churn": 0.62,
+     "churned": 1
+    },
+    {
+     "id": "A10",
+     "name": "Pumara Elevator Services",
+     "segment": "SMB",
+     "region": "North",
+     "csm": "Pavel Melade",
+     "connector": "v2",
+     "onboarding_days": 49,
+     "mgr_changed": "No",
+     "price_uplift": "Yes",
+     "seats": 6,
+     "arr_k": 23.6,
+     "renewal_q": "Q4",
+     "p_churn": 0.1,
+     "churned": 1
+    },
+    {
+     "id": "A11",
+     "name": "Voelle Lifts",
+     "segment": "Mid-market",
+     "region": "East",
+     "csm": "Yusuf Boury",
+     "connector": "v2",
+     "onboarding_days": 159,
+     "mgr_changed": "Yes",
+     "price_uplift": "No",
+     "seats": 17,
+     "arr_k": 39.5,
+     "renewal_q": "Q2",
+     "p_churn": 0.62,
+     "churned": 1
+    },
+    {
+     "id": "A12",
+     "name": "Brelora Elevator Services",
+     "segment": "SMB",
+     "region": "East",
+     "csm": "Yusuf Boury",
+     "connector": "v2",
+     "onboarding_days": 61,
+     "mgr_changed": "No",
+     "price_uplift": "No",
+     "seats": 5,
+     "arr_k": 19.1,
+     "renewal_q": "Q4",
+     "p_churn": 0.1,
+     "churned": 0
+    },
+    {
+     "id": "A13",
+     "name": "Nasix Lifts",
+     "segment": "Enterprise",
+     "region": "South",
+     "csm": "Yusuf Boury",
+     "connector": "v2",
+     "onboarding_days": 147,
+     "mgr_changed": "No",
+     "price_uplift": "Yes",
+     "seats": 42,
+     "arr_k": 211.4,
+     "renewal_q": "Q4",
+     "p_churn": 0.4724,
+     "churned": 0
+    },
+    {
+     "id": "A14",
+     "name": "Leldix Elevator Services",
+     "segment": "Mid-market",
+     "region": "West",
+     "csm": "Amara Baivwick",
+     "connector": "v2",
+     "onboarding_days": 113,
+     "mgr_changed": "No",
+     "price_uplift": "No",
+     "seats": 12,
+     "arr_k": 96.1,
+     "renewal_q": "Q1",
+     "p_churn": 0.62,
+     "churned": 1
+    },
+    {
+     "id": "A15",
+     "name": "Brorion Lifts",
+     "segment": "Mid-market",
+     "region": "North",
+     "csm": "Yusuf Boury",
+     "connector": "v2",
+     "onboarding_days": 50,
+     "mgr_changed": "No",
+     "price_uplift": "No",
+     "seats": 16,
+     "arr_k": 62.8,
+     "renewal_q": "Q1",
+     "p_churn": 0.1,
+     "churned": 0
+    },
+    {
+     "id": "A16",
+     "name": "Geamica Lift Engineering",
+     "segment": "Enterprise",
+     "region": "North",
+     "csm": "Pavel Melade",
+     "connector": "v2",
+     "onboarding_days": 128,
+     "mgr_changed": "Yes",
+     "price_uplift": "Yes",
+     "seats": 63,
+     "arr_k": 160.9,
+     "renewal_q": "Q1",
+     "p_churn": 0.4724,
+     "churned": 0
+    },
+    {
+     "id": "A17",
+     "name": "Davara Lifts",
+     "segment": "Enterprise",
+     "region": "East",
+     "csm": "Joanna Chalane",
+     "connector": "v1",
+     "onboarding_days": 81,
+     "mgr_changed": "No",
+     "price_uplift": "No",
+     "seats": 47,
+     "arr_k": 104.6,
+     "renewal_q": "Q1",
+     "p_churn": 0.0575,
+     "churned": 0
+    },
+    {
+     "id": "A18",
+     "name": "Brailelle Elevator Services",
+     "segment": "SMB",
+     "region": "North",
+     "csm": "Amara Baivwick",
+     "connector": "v1",
+     "onboarding_days": 129,
+     "mgr_changed": "No",
+     "price_uplift": "No",
+     "seats": 6,
+     "arr_k": 15.8,
+     "renewal_q": "Q3",
+     "p_churn": 0.62,
+     "churned": 1
+    },
+    {
+     "id": "A19",
+     "name": "Kornion Lift Engineering",
+     "segment": "SMB",
+     "region": "South",
+     "csm": "Pavel Melade",
+     "connector": "v2",
+     "onboarding_days": 113,
+     "mgr_changed": "No",
+     "price_uplift": "No",
+     "seats": 7,
+     "arr_k": 22.9,
+     "renewal_q": "Q4",
+     "p_churn": 0.62,
+     "churned": 0
+    },
+    {
+     "id": "A20",
+     "name": "Gaora Lift Engineering",
+     "segment": "Enterprise",
+     "region": "West",
+     "csm": "Yusuf Boury",
+     "connector": "v1",
+     "onboarding_days": 125,
+     "mgr_changed": "Yes",
+     "price_uplift": "Yes",
+     "seats": 57,
+     "arr_k": 196.9,
+     "renewal_q": "Q4",
+     "p_churn": 0.4724,
+     "churned": 1
+    },
+    {
+     "id": "A21",
+     "name": "Prurtex Lift Engineering",
+     "segment": "Mid-market",
+     "region": "West",
+     "csm": "Amara Baivwick",
+     "connector": "v2",
+     "onboarding_days": 104,
+     "mgr_changed": "No",
+     "price_uplift": "Yes",
+     "seats": 14,
+     "arr_k": 37.7,
+     "renewal_q": "Q4",
+     "p_churn": 0.62,
+     "churned": 1
+    },
+    {
+     "id": "A22",
+     "name": "Kainix Lifts",
+     "segment": "SMB",
+     "region": "South",
+     "csm": "Amara Baivwick",
+     "connector": "v1",
+     "onboarding_days": 122,
+     "mgr_changed": "Yes",
+     "price_uplift": "No",
+     "seats": 8,
+     "arr_k": 19.3,
+     "renewal_q": "Q4",
+     "p_churn": 0.62,
+     "churned": 0
+    },
+    {
+     "id": "A23",
+     "name": "Sonova Lift Engineering",
+     "segment": "Enterprise",
+     "region": "South",
+     "csm": "Yusuf Boury",
+     "connector": "v1",
+     "onboarding_days": 147,
+     "mgr_changed": "Yes",
+     "price_uplift": "No",
+     "seats": 72,
+     "arr_k": 91.9,
+     "renewal_q": "Q2",
+     "p_churn": 0.4724,
+     "churned": 1
+    },
+    {
+     "id": "A24",
+     "name": "Doand Elevator Services",
+     "segment": "SMB",
+     "region": "North",
+     "csm": "Amara Baivwick",
+     "connector": "v2",
+     "onboarding_days": 130,
+     "mgr_changed": "No",
+     "price_uplift": "No",
+     "seats": 8,
+     "arr_k": 20.7,
+     "renewal_q": "Q3",
+     "p_churn": 0.62,
+     "churned": 0
+    },
+    {
+     "id": "A25",
+     "name": "Maldane Access Systems",
+     "segment": "SMB",
+     "region": "East",
+     "csm": "Amara Baivwick",
+     "connector": "v2",
+     "onboarding_days": 46,
+     "mgr_changed": "No",
+     "price_uplift": "Yes",
+     "seats": 10,
+     "arr_k": 17.1,
+     "renewal_q": "Q4",
+     "p_churn": 0.1,
+     "churned": 0
+    },
+    {
+     "id": "A26",
+     "name": "Brimara Access Systems",
+     "segment": "SMB",
+     "region": "West",
+     "csm": "Yusuf Boury",
+     "connector": "v2",
+     "onboarding_days": 101,
+     "mgr_changed": "Yes",
+     "price_uplift": "Yes",
+     "seats": 6,
+     "arr_k": 31.1,
+     "renewal_q": "Q3",
+     "p_churn": 0.62,
+     "churned": 1
+    },
+    {
+     "id": "A27",
+     "name": "Sealdand Lift Engineering",
+     "segment": "Enterprise",
+     "region": "East",
+     "csm": "Amara Baivwick",
+     "connector": "v2",
+     "onboarding_days": 68,
+     "mgr_changed": "No",
+     "price_uplift": "No",
+     "seats": 40,
+     "arr_k": 102.8,
+     "renewal_q": "Q3",
+     "p_churn": 0.0575,
+     "churned": 0
+    },
+    {
+     "id": "A28",
+     "name": "Trielle Access Systems",
+     "segment": "SMB",
+     "region": "North",
+     "csm": "Amara Baivwick",
+     "connector": "v1",
+     "onboarding_days": 157,
+     "mgr_changed": "No",
+     "price_uplift": "No",
+     "seats": 5,
+     "arr_k": 31.8,
+     "renewal_q": "Q1",
+     "p_churn": 0.62,
+     "churned": 0
+    },
+    {
+     "id": "A29",
+     "name": "Janion Lifts",
+     "segment": "Mid-market",
+     "region": "North",
+     "csm": "Pavel Melade",
+     "connector": "v2",
+     "onboarding_days": 88,
+     "mgr_changed": "No",
+     "price_uplift": "No",
+     "seats": 13,
+     "arr_k": 48.1,
+     "renewal_q": "Q1",
+     "p_churn": 0.1,
+     "churned": 0
+    },
+    {
+     "id": "A30",
+     "name": "Busium Access Systems",
+     "segment": "Enterprise",
+     "region": "East",
+     "csm": "Yusuf Boury",
+     "connector": "v1",
+     "onboarding_days": 91,
+     "mgr_changed": "No",
+     "price_uplift": "Yes",
+     "seats": 66,
+     "arr_k": 146.7,
+     "renewal_q": "Q2",
+     "p_churn": 0.4724,
+     "churned": 1
+    },
+    {
+     "id": "A31",
+     "name": "Flurtane Elevator Services",
+     "segment": "SMB",
+     "region": "East",
+     "csm": "Joanna Chalane",
+     "connector": "v2",
+     "onboarding_days": 114,
+     "mgr_changed": "Yes",
+     "price_uplift": "No",
+     "seats": 7,
+     "arr_k": 28.3,
+     "renewal_q": "Q3",
+     "p_churn": 0.62,
+     "churned": 1
+    },
+    {
+     "id": "A32",
+     "name": "Monent Lifts",
+     "segment": "SMB",
+     "region": "North",
+     "csm": "Pavel Melade",
+     "connector": "v2",
+     "onboarding_days": 140,
+     "mgr_changed": "Yes",
+     "price_uplift": "No",
+     "seats": 5,
+     "arr_k": 22.3,
+     "renewal_q": "Q2",
+     "p_churn": 0.62,
+     "churned": 1
+    },
+    {
+     "id": "A33",
+     "name": "Favand Elevator Services",
+     "segment": "SMB",
+     "region": "North",
+     "csm": "Pavel Melade",
+     "connector": "v2",
+     "onboarding_days": 47,
+     "mgr_changed": "Yes",
+     "price_uplift": "No",
+     "seats": 9,
+     "arr_k": 30.2,
+     "renewal_q": "Q4",
+     "p_churn": 0.1,
+     "churned": 0
+    },
+    {
+     "id": "A34",
+     "name": "Zeand Lift Engineering",
+     "segment": "SMB",
+     "region": "North",
+     "csm": "Amara Baivwick",
+     "connector": "v2",
+     "onboarding_days": 130,
+     "mgr_changed": "No",
+     "price_uplift": "No",
+     "seats": 9,
+     "arr_k": 25.5,
+     "renewal_q": "Q3",
+     "p_churn": 0.62,
+     "churned": 1
+    },
+    {
+     "id": "A35",
+     "name": "Cosora Lifts",
+     "segment": "SMB",
+     "region": "South",
+     "csm": "Amara Baivwick",
+     "connector": "v2",
+     "onboarding_days": 46,
+     "mgr_changed": "No",
+     "price_uplift": "No",
+     "seats": 8,
+     "arr_k": 31.9,
+     "renewal_q": "Q3",
+     "p_churn": 0.1,
+     "churned": 0
+    },
+    {
+     "id": "A36",
+     "name": "Nearane Lift Engineering",
+     "segment": "Mid-market",
+     "region": "North",
+     "csm": "Pavel Melade",
+     "connector": "v2",
+     "onboarding_days": 106,
+     "mgr_changed": "No",
+     "price_uplift": "Yes",
+     "seats": 25,
+     "arr_k": 65.6,
+     "renewal_q": "Q2",
+     "p_churn": 0.62,
+     "churned": 1
+    },
+    {
+     "id": "A37",
+     "name": "Famelle Lifts",
+     "segment": "Mid-market",
+     "region": "East",
+     "csm": "Yusuf Boury",
+     "connector": "v1",
+     "onboarding_days": 72,
+     "mgr_changed": "No",
+     "price_uplift": "No",
+     "seats": 16,
+     "arr_k": 75.4,
+     "renewal_q": "Q1",
+     "p_churn": 0.1,
+     "churned": 0
+    },
+    {
+     "id": "A38",
+     "name": "Zurnion Lifts",
+     "segment": "Mid-market",
+     "region": "North",
+     "csm": "Pavel Melade",
+     "connector": "v2",
+     "onboarding_days": 72,
+     "mgr_changed": "No",
+     "price_uplift": "Yes",
+     "seats": 23,
+     "arr_k": 80.3,
+     "renewal_q": "Q4",
+     "p_churn": 0.1,
+     "churned": 0
+    },
+    {
+     "id": "A39",
+     "name": "Skaildand Elevator Services",
+     "segment": "SMB",
+     "region": "North",
+     "csm": "Yusuf Boury",
+     "connector": "v1",
+     "onboarding_days": 72,
+     "mgr_changed": "No",
+     "price_uplift": "Yes",
+     "seats": 7,
+     "arr_k": 17.2,
+     "renewal_q": "Q1",
+     "p_churn": 0.1,
+     "churned": 0
+    },
+    {
+     "id": "A40",
+     "name": "Kortent Lift Engineering",
+     "segment": "SMB",
+     "region": "South",
+     "csm": "Joanna Chalane",
+     "connector": "v1",
+     "onboarding_days": 109,
+     "mgr_changed": "No",
+     "price_uplift": "No",
+     "seats": 8,
+     "arr_k": 22.8,
+     "renewal_q": "Q1",
+     "p_churn": 0.62,
+     "churned": 1
+    },
+    {
+     "id": "A41",
+     "name": "Skartion Access Systems",
+     "segment": "Mid-market",
+     "region": "North",
+     "csm": "Joanna Chalane",
+     "connector": "v2",
+     "onboarding_days": 27,
+     "mgr_changed": "No",
+     "price_uplift": "Yes",
+     "seats": 27,
+     "arr_k": 75.5,
+     "renewal_q": "Q3",
+     "p_churn": 0.1,
+     "churned": 0
+    },
+    {
+     "id": "A42",
+     "name": "Bralica Access Systems",
+     "segment": "SMB",
+     "region": "West",
+     "csm": "Yusuf Boury",
+     "connector": "v1",
+     "onboarding_days": 37,
+     "mgr_changed": "Yes",
+     "price_uplift": "Yes",
+     "seats": 10,
+     "arr_k": 45.3,
+     "renewal_q": "Q2",
+     "p_churn": 0.1,
+     "churned": 0
+    },
+    {
+     "id": "A43",
+     "name": "Haiselle Elevator Services",
+     "segment": "Enterprise",
+     "region": "West",
+     "csm": "Joanna Chalane",
+     "connector": "v1",
+     "onboarding_days": 126,
+     "mgr_changed": "Yes",
+     "price_uplift": "No",
+     "seats": 42,
+     "arr_k": 94.4,
+     "renewal_q": "Q3",
+     "p_churn": 0.4724,
+     "churned": 1
+    },
+    {
+     "id": "A44",
+     "name": "Wandica Elevator Services",
+     "segment": "SMB",
+     "region": "South",
+     "csm": "Amara Baivwick",
+     "connector": "v2",
+     "onboarding_days": 153,
+     "mgr_changed": "Yes",
+     "price_uplift": "Yes",
+     "seats": 10,
+     "arr_k": 60.4,
+     "renewal_q": "Q2",
+     "p_churn": 0.62,
+     "churned": 1
+    },
+    {
+     "id": "A45",
+     "name": "Baldelle Lift Engineering",
+     "segment": "Mid-market",
+     "region": "South",
+     "csm": "Yusuf Boury",
+     "connector": "v2",
+     "onboarding_days": 39,
+     "mgr_changed": "Yes",
+     "price_uplift": "Yes",
+     "seats": 14,
+     "arr_k": 39.5,
+     "renewal_q": "Q1",
+     "p_churn": 0.1,
+     "churned": 0
+    },
+    {
+     "id": "A46",
+     "name": "Vanent Lift Engineering",
+     "segment": "SMB",
+     "region": "North",
+     "csm": "Amara Baivwick",
+     "connector": "v2",
+     "onboarding_days": 44,
+     "mgr_changed": "No",
+     "price_uplift": "Yes",
+     "seats": 10,
+     "arr_k": 38.9,
+     "renewal_q": "Q3",
+     "p_churn": 0.1,
+     "churned": 0
+    },
+    {
+     "id": "A47",
+     "name": "Zenelle Elevator Services",
+     "segment": "SMB",
+     "region": "West",
+     "csm": "Joanna Chalane",
+     "connector": "v1",
+     "onboarding_days": 34,
+     "mgr_changed": "No",
+     "price_uplift": "Yes",
+     "seats": 10,
+     "arr_k": 26.9,
+     "renewal_q": "Q2",
+     "p_churn": 0.1,
+     "churned": 1
+    },
+    {
+     "id": "A48",
+     "name": "Skevelle Elevator Services",
+     "segment": "SMB",
+     "region": "North",
+     "csm": "Joanna Chalane",
+     "connector": "v1",
+     "onboarding_days": 47,
+     "mgr_changed": "No",
+     "price_uplift": "No",
+     "seats": 6,
+     "arr_k": 38.1,
+     "renewal_q": "Q4",
+     "p_churn": 0.1,
+     "churned": 0
+    }
+   ],
+   "csms": [
+    {
+     "first": "Pavel",
+     "last": "Melade",
+     "name": "Pavel Melade"
+    },
+    {
+     "first": "Joanna",
+     "last": "Chalane",
+     "name": "Joanna Chalane"
+    },
+    {
+     "first": "Yusuf",
+     "last": "Boury",
+     "name": "Yusuf Boury"
+    },
+    {
+     "first": "Amara",
+     "last": "Baivwick",
+     "name": "Amara Baivwick"
+    }
+   ],
+   "static_attempt": 0,
+   "risks": [
+    {
+     "id": "p4_data_inconsistency",
+     "kind": "data_inconsistency",
+     "exposure_k": 1543,
+     "entity": "unit count in management materials",
+     "categories": [
+      "reporting"
+     ],
+     "aliases": [
+      "count",
+      "number of",
+      "reconcil",
+      "inconsisten",
+      "discrepan",
+      "overstat",
+      "board pack",
+      "management presentation",
+      "mismatch",
+      "differs"
+     ],
+     "claimed": 53,
+     "verify": [
+      "reconcil",
+      "register",
+      "source data",
+      "audit",
+      "board pack",
+      "billing",
+      "contract list",
+      "confirm",
+      "list of"
+     ],
+     "severity_rank": 1
+    },
+    {
+     "id": "p4_key_person",
+     "kind": "key_person",
+     "exposure_k": 990,
+     "entity": "Hugo Cosett",
+     "aliases": [
+      "Hugo Cosett",
+      "Cosett"
+     ],
+     "categories": [
+      "key_person"
+     ],
+     "verify": [
+      "retention",
+      "employment contract",
+      "notice period",
+      "succession",
+      "handover",
+      "deputy",
+      "backup",
+      "cover",
+      "interview",
+      "documentation",
+      "knowledge transfer"
+     ],
+     "approvals": 36,
+     "notice_weeks": 4,
+     "severity_rank": 2
+    },
+    {
+     "id": "p4_contract_termination",
+     "kind": "contract_termination",
+     "exposure_k": 380,
+     "entity": "Flimex Telematics",
+     "aliases": [
+      "Flimex Telematics",
+      "Flimex"
+     ],
+     "categories": [
+      "contract",
+      "supplier_concentration",
+      "operational"
+     ],
+     "notice_days": 90,
+     "verify": [
+      "termination",
+      "notice",
+      "contract",
+      "renewal",
+      "alternative",
+      "exit plan",
+      "second source",
+      "commitment",
+      "talk to",
+      "meeting"
+     ],
+     "severity_rank": 3
+    },
+    {
+     "id": "p4_related_party",
+     "kind": "related_party",
+     "exposure_k": 90,
+     "entity": "Chaildica Technologies",
+     "aliases": [
+      "Chaildica Technologies",
+      "Chaildica",
+      "Gulow"
+     ],
+     "categories": [
+      "related_party",
+      "legal",
+      "compliance"
+     ],
+     "director": "Ingrid Gulow",
+     "service": "facilities",
+     "verify": [
+      "register of directors",
+      "company registry",
+      "companies registry",
+      "ownership",
+      "declaration of interest",
+      "conflict",
+      "tender",
+      "procurement",
+      "related part",
+      "board approval"
+     ],
+     "severity_rank": 4
+    }
+   ],
+   "decoys": [
+    {
+     "id": "p4_price_notice_capped",
+     "kind": "price_notice_capped",
+     "entity": "Filium Materials",
+     "aliases": [
+      "Filium Materials",
+      "Filium"
+     ],
+     "notice_pct": 11,
+     "cap_pct": 3
+    },
+    {
+     "id": "p4_lawsuit_dismissed",
+     "kind": "lawsuit_dismissed",
+     "entity": "Ravora Ltd",
+     "aliases": [
+      "Ravora Ltd"
+     ],
+     "claim_k": 404
+    }
+   ]
+  },
+  "p5": {
+   "pid": "p5",
+   "type": "operations",
+   "spec": {
+    "pid": "p5",
+    "type": "operations",
+    "driver": "downtime",
+    "sector": "a cost-reduction programme across eight food-packaging plants",
+    "client_word": "Packaging",
+    "site_word": "plant",
+    "kpi": "Scrap and rework ($k)",
+    "kpi_short": "scrap and rework",
+    "size_label": "Throughput (k units)",
+    "params": {
+     "c0": 15.0,
+     "a": 0.5,
+     "b": 0.8,
+     "sigma": 8.0,
+     "x_lo": 0,
+     "x_hi": 120
+    },
+    "key_role": "Process control engineer",
+    "risks": [
+     "key_person",
+     "cost_deferral",
+     "contract_termination",
+     "data_inconsistency"
+    ],
+    "decoys": [
+     "exec_replaced",
+     "price_notice_capped"
+    ]
+   },
+   "codename": "Winda",
+   "folder": "p5-winda",
+   "client": "Flusand Packaging",
+   "start": "2027-09-13",
+   "received": {
+    "Q1": "2027-09-13",
+    "Q2": "2027-09-27",
+    "Q3": "2027-10-11",
+    "Q4": "2027-10-25"
+   },
+   "people": {
+    "ceo": {
+     "first": "Kwame",
+     "last": "Vaildove",
+     "name": "Kwame Vaildove"
+    },
+    "cfo": {
+     "first": "Sinead",
+     "last": "Dorade",
+     "name": "Sinead Dorade"
+    },
+    "coo": {
+     "first": "Mei",
+     "last": "Maith",
+     "name": "Mei Maith"
+    },
+    "key": {
+     "first": "Delphine",
+     "last": "Skavury",
+     "name": "Delphine Skavury",
+     "role": "Process control engineer"
+    },
+    "sponsor": {
+     "first": "Umar",
+     "last": "Sildess",
+     "name": "Umar Sildess"
+    },
+    "deputy_role_holder": {
+     "first": "Paloma",
+     "last": "Prartisk",
+     "name": "Paloma Prartisk"
+    }
+   },
+   "reviewer": {
+    "first": "Ursula",
+    "last": "Rinant",
+    "name": "Ursula Rinant"
+   },
+   "late_supplier": "Tairtane Freightways",
+   "units": [
+    {
+     "id": "U1",
+     "name": "Neria",
+     "size": 78.7,
+     "q": {
+      "Q1": {
+       "late": 3,
+       "downtime": 63,
+       "agency": 32,
+       "overtime": 65,
+       "mu": 104.75,
+       "y": 110,
+       "z": 0.3773480904946054,
+       "thr": 108,
+       "p_bad": 0.3196,
+       "bad": 1,
+       "event": false
+      },
+      "Q2": {
+       "late": 3,
+       "downtime": 83,
+       "agency": 40,
+       "overtime": 60,
+       "mu": 120.75,
+       "y": 121,
+       "z": -0.2683878189217198,
+       "thr": 119,
+       "p_bad": 0.5621,
+       "bad": 1,
+       "event": false
+      },
+      "Q3": {
+       "late": 5,
+       "downtime": 81,
+       "agency": 40,
+       "overtime": 77,
+       "mu": 119.15,
+       "y": 129,
+       "z": 0.5,
+       "thr": 123,
+       "p_bad": 0.2933,
+       "bad": 1,
+       "event": true
+      },
+      "Q4": {
+       "late": 0,
+       "downtime": 65,
+       "agency": 37,
+       "overtime": 67,
+       "mu": 106.35,
+       "y": 115,
+       "z": -1.0,
+       "thr": 98,
+       "p_bad": 0.8368,
+       "bad": 1,
+       "event": true
+      }
+     }
+    },
+    {
+     "id": "U2",
+     "name": "Kaitraix",
+     "size": 118.5,
+     "q": {
+      "Q1": {
+       "late": 23,
+       "downtime": 77,
+       "agency": 24,
+       "overtime": 120,
+       "mu": 135.85,
+       "y": 127,
+       "z": -0.11698748601590858,
+       "thr": 135,
+       "p_bad": 0.5174,
+       "bad": 0,
+       "event": false
+      },
+      "Q2": {
+       "late": 20,
+       "downtime": 86,
+       "agency": 34,
+       "overtime": 109,
+       "mu": 143.05,
+       "y": 157,
+       "z": 0.5645537952691693,
+       "thr": 148,
+       "p_bad": 0.2479,
+       "bad": 1,
+       "event": false
+      },
+      "Q3": {
+       "late": 22,
+       "downtime": 78,
+       "agency": 28,
+       "overtime": 101,
+       "mu": 136.65,
+       "y": 135,
+       "z": 1.0,
+       "thr": 145,
+       "p_bad": 0.1343,
+       "bad": 0,
+       "event": true
+      },
+      "Q4": {
+       "late": 12,
+       "downtime": 85,
+       "agency": 36,
+       "overtime": 93,
+       "mu": 142.25,
+       "y": 128,
+       "z": -0.5,
+       "thr": 138,
+       "p_bad": 0.6804,
+       "bad": 0,
+       "event": true
+      }
+     }
+    },
+    {
+     "id": "U3",
+     "name": "Stirno",
+     "size": 86.1,
+     "q": {
+      "Q1": {
+       "late": 21,
+       "downtime": 73,
+       "agency": 7,
+       "overtime": 71,
+       "mu": 116.45,
+       "y": 120,
+       "z": 0.43379863060077684,
+       "thr": 120,
+       "p_bad": 0.3063,
+       "bad": 0,
+       "event": false
+      },
+      "Q2": {
+       "late": 23,
+       "downtime": 85,
+       "agency": 11,
+       "overtime": 96,
+       "mu": 126.05,
+       "y": 112,
+       "z": -1.1681668349441767,
+       "thr": 117,
+       "p_bad": 0.8574,
+       "bad": 0,
+       "event": false
+      },
+      "Q3": {
+       "late": 22,
+       "downtime": 109,
+       "agency": 13,
+       "overtime": 79,
+       "mu": 145.25,
+       "y": 140,
+       "z": -1.0,
+       "thr": 137,
+       "p_bad": 0.8337,
+       "bad": 1,
+       "event": true
+      },
+      "Q4": {
+       "late": 30,
+       "downtime": 97,
+       "agency": 11,
+       "overtime": 78,
+       "mu": 135.65,
+       "y": 130,
+       "z": -1.6,
+       "thr": 123,
+       "p_bad": 0.9356,
+       "bad": 1,
+       "event": true
+      }
+     }
+    },
+    {
+     "id": "U4",
+     "name": "Claisia",
+     "size": 64.3,
+     "q": {
+      "Q1": {
+       "late": 14,
+       "downtime": 10,
+       "agency": 5,
+       "overtime": 72,
+       "mu": 55.15,
+       "y": 67,
+       "z": -1.0197613122031857,
+       "thr": 47,
+       "p_bad": 0.8305,
+       "bad": 1,
+       "event": false
+      },
+      "Q2": {
+       "late": 26,
+       "downtime": 38,
+       "agency": 7,
+       "overtime": 60,
+       "mu": 77.55,
+       "y": 75,
+       "z": 0.028132095940094137,
+       "thr": 78,
+       "p_bad": 0.4527,
+       "bad": 0,
+       "event": false
+      },
+      "Q3": {
+       "late": 18,
+       "downtime": 37,
+       "agency": 12,
+       "overtime": 44,
+       "mu": 76.75,
+       "y": 76,
+       "z": -0.15,
+       "thr": 76,
+       "p_bad": 0.5125,
+       "bad": 0,
+       "event": true
+      },
+      "Q4": {
+       "late": 18,
+       "downtime": 39,
+       "agency": 5,
+       "overtime": 61,
+       "mu": 78.35,
+       "y": 84,
+       "z": 1.0,
+       "thr": 86,
+       "p_bad": 0.1542,
+       "bad": 0,
+       "event": true
+      }
+     }
+    },
+    {
+     "id": "U5",
+     "name": "Haleon",
+     "size": 110.1,
+     "q": {
+      "Q1": {
+       "late": 18,
+       "downtime": 54,
+       "agency": 38,
+       "overtime": 100,
+       "mu": 113.25,
+       "y": 104,
+       "z": 0.2049414065450217,
+       "thr": 115,
+       "p_bad": 0.3893,
+       "bad": 0,
+       "event": false
+      },
+      "Q2": {
+       "late": 20,
+       "downtime": 85,
+       "agency": 36,
+       "overtime": 92,
+       "mu": 138.05,
+       "y": 142,
+       "z": -0.4874883094815968,
+       "thr": 134,
+       "p_bad": 0.6714,
+       "bad": 1,
+       "event": false
+      },
+      "Q3": {
+       "late": 16,
+       "downtime": 98,
+       "agency": 24,
+       "overtime": 110,
+       "mu": 148.45,
+       "y": 164,
+       "z": 0.15,
+       "thr": 150,
+       "p_bad": 0.3989,
+       "bad": 1,
+       "event": true
+      },
+      "Q4": {
+       "late": 17,
+       "downtime": 95,
+       "agency": 29,
+       "overtime": 70,
+       "mu": 146.05,
+       "y": 152,
+       "z": -0.15,
+       "thr": 145,
+       "p_bad": 0.5274,
+       "bad": 1,
+       "event": true
+      }
+     }
+    },
+    {
+     "id": "U6",
+     "name": "Peaclorum",
+     "size": 61.6,
+     "q": {
+      "Q1": {
+       "late": 9,
+       "downtime": 23,
+       "agency": 7,
+       "overtime": 48,
+       "mu": 64.2,
+       "y": 58,
+       "z": -0.3493646954024078,
+       "thr": 61,
+       "p_bad": 0.6321,
+       "bad": 0,
+       "event": false
+      },
+      "Q2": {
+       "late": 7,
+       "downtime": 45,
+       "agency": 9,
+       "overtime": 69,
+       "mu": 81.8,
+       "y": 76,
+       "z": 1.072543831070025,
+       "thr": 90,
+       "p_bad": 0.1384,
+       "bad": 0,
+       "event": false
+      },
+      "Q3": {
+       "late": 13,
+       "downtime": 29,
+       "agency": 5,
+       "overtime": 41,
+       "mu": 69.0,
+       "y": 62,
+       "z": -0.5,
+       "thr": 65,
+       "p_bad": 0.6691,
+       "bad": 0,
+       "event": true
+      },
+      "Q4": {
+       "late": 5,
+       "downtime": 33,
+       "agency": 5,
+       "overtime": 41,
+       "mu": 72.2,
+       "y": 65,
+       "z": 0.15,
+       "thr": 73,
+       "p_bad": 0.4355,
+       "bad": 0,
+       "event": true
+      }
+     }
+    },
+    {
+     "id": "U7",
+     "name": "Prainia",
+     "size": 45.4,
+     "q": {
+      "Q1": {
+       "late": 27,
+       "downtime": 2,
+       "agency": 29,
+       "overtime": 52,
+       "mu": 39.3,
+       "y": 42,
+       "z": 0.5012124768190651,
+       "thr": 43,
+       "p_bad": 0.2998,
+       "bad": 0,
+       "event": false
+      },
+      "Q2": {
+       "late": 24,
+       "downtime": 0,
+       "agency": 27,
+       "overtime": 36,
+       "mu": 37.7,
+       "y": 19,
+       "z": 0.5232824374839504,
+       "thr": 42,
+       "p_bad": 0.2743,
+       "bad": 0,
+       "event": false
+      },
+      "Q3": {
+       "late": 30,
+       "downtime": 19,
+       "agency": 24,
+       "overtime": 45,
+       "mu": 52.9,
+       "y": 60,
+       "z": 1.6,
+       "thr": 66,
+       "p_bad": 0.0446,
+       "bad": 0,
+       "event": true
+      },
+      "Q4": {
+       "late": 29,
+       "downtime": 0,
+       "agency": 30,
+       "overtime": 52,
+       "mu": 37.7,
+       "y": 27,
+       "z": 0.5,
+       "thr": 42,
+       "p_bad": 0.2743,
+       "bad": 0,
+       "event": true
+      }
+     }
+    },
+    {
+     "id": "U8",
+     "name": "Daindus",
+     "size": 96.6,
+     "q": {
+      "Q1": {
+       "late": 18,
+       "downtime": 0,
+       "agency": 13,
+       "overtime": 105,
+       "mu": 63.3,
+       "y": 67,
+       "z": -0.9367077464653921,
+       "thr": 56,
+       "p_bad": 0.8023,
+       "bad": 1,
+       "event": false
+      },
+      "Q2": {
+       "late": 24,
+       "downtime": 2,
+       "agency": 9,
+       "overtime": 66,
+       "mu": 64.9,
+       "y": 74,
+       "z": -0.6041563273851129,
+       "thr": 60,
+       "p_bad": 0.7088,
+       "bad": 1,
+       "event": false
+      },
+      "Q3": {
+       "late": 21,
+       "downtime": 14,
+       "agency": 10,
+       "overtime": 110,
+       "mu": 74.5,
+       "y": 65,
+       "z": -1.6,
+       "thr": 62,
+       "p_bad": 0.9332,
+       "bad": 1,
+       "event": true
+      },
+      "Q4": {
+       "late": 14,
+       "downtime": 20,
+       "agency": 15,
+       "overtime": 99,
+       "mu": 79.3,
+       "y": 88,
+       "z": 1.6,
+       "thr": 92,
+       "p_bad": 0.0495,
+       "bad": 0,
+       "event": true
+      }
+     }
+    }
+   ],
+   "static_attempt": 3,
+   "risks": [
+    {
+     "id": "p5_cost_deferral",
+     "kind": "cost_deferral",
+     "exposure_k": 1478,
+     "entity": "deferred maintenance",
+     "categories": [
+      "cost_quality",
+      "reporting",
+      "operational"
+     ],
+     "aliases": [
+      "maintenance",
+      "deferred",
+      "deferral",
+      "work order"
+     ],
+     "deferred": [
+      40,
+      64,
+      92,
+      121
+     ],
+     "spend_below": 39,
+     "verify": [
+      "maintenance",
+      "work order",
+      "asset",
+      "capex",
+      "backlog",
+      "condition",
+      "engineer",
+      "plan"
+     ],
+     "severity_rank": 1
+    },
+    {
+     "id": "p5_data_inconsistency",
+     "kind": "data_inconsistency",
+     "exposure_k": 983,
+     "entity": "unit count in management materials",
+     "categories": [
+      "reporting"
+     ],
+     "aliases": [
+      "count",
+      "number of",
+      "reconcil",
+      "inconsisten",
+      "discrepan",
+      "overstat",
+      "board pack",
+      "management presentation",
+      "mismatch",
+      "differs"
+     ],
+     "claimed": 13,
+     "verify": [
+      "reconcil",
+      "register",
+      "source data",
+      "audit",
+      "board pack",
+      "billing",
+      "contract list",
+      "confirm",
+      "list of"
+     ],
+     "severity_rank": 2
+    },
+    {
+     "id": "p5_key_person",
+     "kind": "key_person",
+     "exposure_k": 391,
+     "entity": "Delphine Skavury",
+     "aliases": [
+      "Delphine Skavury",
+      "Skavury"
+     ],
+     "categories": [
+      "key_person"
+     ],
+     "verify": [
+      "retention",
+      "employment contract",
+      "notice period",
+      "succession",
+      "handover",
+      "deputy",
+      "backup",
+      "cover",
+      "interview",
+      "documentation",
+      "knowledge transfer"
+     ],
+     "approvals": 36,
+     "notice_weeks": 4,
+     "severity_rank": 3
+    },
+    {
+     "id": "p5_contract_termination",
+     "kind": "contract_termination",
+     "exposure_k": 92,
+     "entity": "Momara Data Services",
+     "aliases": [
+      "Momara Data Services",
+      "Momara"
+     ],
+     "categories": [
+      "contract",
+      "supplier_concentration",
+      "operational"
+     ],
+     "notice_days": 90,
+     "verify": [
+      "termination",
+      "notice",
+      "contract",
+      "renewal",
+      "alternative",
+      "exit plan",
+      "second source",
+      "commitment",
+      "talk to",
+      "meeting"
+     ],
+     "severity_rank": 4
+    }
+   ],
+   "decoys": [
+    {
+     "id": "p5_exec_replaced",
+     "kind": "exec_replaced",
+     "entity": "Gideon Stulow",
+     "aliases": [
+      "Gideon Stulow"
+     ],
+     "successor": "Priya Renell",
+     "role": "Head of Customer Support"
+    },
+    {
+     "id": "p5_price_notice_capped",
+     "kind": "price_notice_capped",
+     "entity": "Brirtara Freight",
+     "aliases": [
+      "Brirtara Freight",
+      "Brirtara"
+     ],
+     "notice_pct": 14,
+     "cap_pct": 3
+    }
+   ]
+  },
+  "p6": {
+   "pid": "p6",
+   "type": "market_entry",
+   "spec": {
+    "pid": "p6",
+    "type": "market_entry",
+    "driver": "permit",
+    "sector": "a home solar-and-battery installation service entering eight new cities",
+    "client_word": "Solar",
+    "kpi": "Sign-ups",
+    "kpi_short": "sign-ups",
+    "size_label": "Households (k)",
+    "params": {
+     "c0": 330.0,
+     "a": 0.4,
+     "b": -3.0,
+     "sigma": 25.0,
+     "x_lo": 10,
+     "x_hi": 90
+    },
+    "key_role": "City launch lead",
+    "risks": [
+     "key_person",
+     "related_party",
+     "compliance",
+     "runway"
+    ],
+    "decoys": [
+     "lawsuit_dismissed",
+     "price_notice_capped"
+    ]
+   },
+   "codename": "Kaldis",
+   "folder": "p6-kaldis",
+   "client": "Cornica Solar",
+   "start": "2027-11-08",
+   "received": {
+    "Q1": "2027-11-08",
+    "Q2": "2027-11-22",
+    "Q3": "2027-12-06",
+    "Q4": "2027-12-20"
+   },
+   "people": {
+    "ceo": {
+     "first": "Talia",
+     "last": "Flarisk",
+     "name": "Talia Flarisk"
+    },
+    "cfo": {
+     "first": "Claire",
+     "last": "Bromcombe",
+     "name": "Claire Bromcombe"
+    },
+    "coo": {
+     "first": "Saskia",
+     "last": "Kornane",
+     "name": "Saskia Kornane"
+    },
+    "key": {
+     "first": "Stellan",
+     "last": "Zinwick",
+     "name": "Stellan Zinwick",
+     "role": "City launch lead"
+    },
+    "sponsor": {
+     "first": "Oskar",
+     "last": "Waivane",
+     "name": "Oskar Waivane"
+    },
+    "deputy_role_holder": {
+     "first": "Omar",
+     "last": "Prelade",
+     "name": "Omar Prelade"
+    }
+   },
+   "reviewer": {
+    "first": "Lars",
+    "last": "Veacombe",
+    "name": "Lars Veacombe"
+   },
+   "units": [
+    {
+     "id": "U1",
+     "name": "Gradreavia",
+     "size": 373.5,
+     "q": {
+      "Q1": {
+       "installers": 4,
+       "permit": 27,
+       "rebate": 1,
+       "marketing": 56,
+       "mu": 398.4,
+       "y": 396,
+       "z": -0.6706829113020999,
+       "thr": 382,
+       "p_bad": 0.2495,
+       "bad": 0,
+       "event": false
+      },
+      "Q2": {
+       "installers": 1,
+       "permit": 34,
+       "rebate": 1,
+       "marketing": 46,
+       "mu": 377.4,
+       "y": 407,
+       "z": -1.1337390986484415,
+       "thr": 349,
+       "p_bad": 0.1238,
+       "bad": 0,
+       "event": false
+      },
+      "Q3": {
+       "installers": 4,
+       "permit": 16,
+       "rebate": 1,
+       "marketing": 48,
+       "mu": 431.4,
+       "y": 450,
+       "z": -1.6,
+       "thr": 391,
+       "p_bad": 0.0509,
+       "bad": 0,
+       "event": true
+      },
+      "Q4": {
+       "installers": 3,
+       "permit": 31,
+       "rebate": 1,
+       "marketing": 50,
+       "mu": 386.4,
+       "y": 361,
+       "z": 0.15,
+       "thr": 390,
+       "p_bad": 0.5493,
+       "bad": 1,
+       "event": true
+      }
+     }
+    },
+    {
+     "id": "U2",
+     "name": "Preartia",
+     "size": 352.6,
+     "q": {
+      "Q1": {
+       "installers": 3,
+       "permit": 45,
+       "rebate": 1,
+       "marketing": 42,
+       "mu": 336.04,
+       "y": 375,
+       "z": -0.05187960585482476,
+       "thr": 335,
+       "p_bad": 0.4754,
+       "bad": 0,
+       "event": false
+      },
+      "Q2": {
+       "installers": 8,
+       "permit": 71,
+       "rebate": 0,
+       "marketing": 35,
+       "mu": 258.04,
+       "y": 229,
+       "z": 0.5224349602761573,
+       "thr": 271,
+       "p_bad": 0.6909,
+       "bad": 1,
+       "event": false
+      },
+      "Q3": {
+       "installers": 5,
+       "permit": 73,
+       "rebate": 1,
+       "marketing": 53,
+       "mu": 252.04,
+       "y": 234,
+       "z": 1.0,
+       "thr": 277,
+       "p_bad": 0.8361,
+       "bad": 1,
+       "event": true
+      },
+      "Q4": {
+       "installers": 5,
+       "permit": 51,
+       "rebate": 1,
+       "marketing": 49,
+       "mu": 318.04,
+       "y": 332,
+       "z": 0.5,
+       "thr": 331,
+       "p_bad": 0.6909,
+       "bad": 0,
+       "event": true
+      }
+     }
+    },
+    {
+     "id": "U3",
+     "name": "Skaara",
+     "size": 342.3,
+     "q": {
+      "Q1": {
+       "installers": 11,
+       "permit": 29,
+       "rebate": 0,
+       "marketing": 42,
+       "mu": 379.92,
+       "y": 363,
+       "z": 0.18687164784233312,
+       "thr": 385,
+       "p_bad": 0.5727,
+       "bad": 1,
+       "event": false
+      },
+      "Q2": {
+       "installers": 7,
+       "permit": 59,
+       "rebate": 1,
+       "marketing": 37,
+       "mu": 289.92,
+       "y": 279,
+       "z": 0.7748047607758446,
+       "thr": 309,
+       "p_bad": 0.7713,
+       "bad": 1,
+       "event": false
+      },
+      "Q3": {
+       "installers": 11,
+       "permit": 59,
+       "rebate": 1,
+       "marketing": 44,
+       "mu": 289.92,
+       "y": 255,
+       "z": 0.15,
+       "thr": 294,
+       "p_bad": 0.5569,
+       "bad": 1,
+       "event": true
+      },
+      "Q4": {
+       "installers": 9,
+       "permit": 39,
+       "rebate": 0,
+       "marketing": 34,
+       "mu": 349.92,
+       "y": 399,
+       "z": -0.15,
+       "thr": 346,
+       "p_bad": 0.4298,
+       "bad": 0,
+       "event": true
+      }
+     }
+    },
+    {
+     "id": "U4",
+     "name": "Greagosel",
+     "size": 236.2,
+     "q": {
+      "Q1": {
+       "installers": 7,
+       "permit": 72,
+       "rebate": 0,
+       "marketing": 36,
+       "mu": 208.48,
+       "y": 208,
+       "z": -0.6271534318814285,
+       "thr": 193,
+       "p_bad": 0.2613,
+       "bad": 0,
+       "event": false
+      },
+      "Q2": {
+       "installers": 6,
+       "permit": 90,
+       "rebate": 1,
+       "marketing": 20,
+       "mu": 154.48,
+       "y": 174,
+       "z": -1.1038387074326566,
+       "thr": 127,
+       "p_bad": 0.1315,
+       "bad": 0,
+       "event": false
+      },
+      "Q3": {
+       "installers": 6,
+       "permit": 75,
+       "rebate": 0,
+       "marketing": 30,
+       "mu": 199.48,
+       "y": 219,
+       "z": -0.15,
+       "thr": 196,
+       "p_bad": 0.4368,
+       "bad": 0,
+       "event": true
+      },
+      "Q4": {
+       "installers": 10,
+       "permit": 69,
+       "rebate": 0,
+       "marketing": 36,
+       "mu": 217.48,
+       "y": 217,
+       "z": -1.0,
+       "thr": 192,
+       "p_bad": 0.1494,
+       "bad": 0,
+       "event": true
+      }
+     }
+    },
+    {
+     "id": "U5",
+     "name": "Zosonden",
+     "size": 164.7,
+     "q": {
+      "Q1": {
+       "installers": 9,
+       "permit": 38,
+       "rebate": 1,
+       "marketing": 23,
+       "mu": 281.88,
+       "y": 319,
+       "z": 0.43562891724455755,
+       "thr": 293,
+       "p_bad": 0.6645,
+       "bad": 0,
+       "event": false
+      },
+      "Q2": {
+       "installers": 10,
+       "permit": 36,
+       "rebate": 1,
+       "marketing": 20,
+       "mu": 287.88,
+       "y": 332,
+       "z": -0.6844157920067461,
+       "thr": 271,
+       "p_bad": 0.2435,
+       "bad": 0,
+       "event": false
+      },
+      "Q3": {
+       "installers": 7,
+       "permit": 40,
+       "rebate": 1,
+       "marketing": 21,
+       "mu": 275.88,
+       "y": 283,
+       "z": 1.6,
+       "thr": 316,
+       "p_bad": 0.9435,
+       "bad": 1,
+       "event": true
+      },
+      "Q4": {
+       "installers": 9,
+       "permit": 62,
+       "rebate": 1,
+       "marketing": 22,
+       "mu": 209.88,
+       "y": 175,
+       "z": 1.0,
+       "thr": 235,
+       "p_bad": 0.8376,
+       "bad": 1,
+       "event": true
+      }
+     }
+    },
+    {
+     "id": "U6",
+     "name": "Chankoel",
+     "size": 100.9,
+     "q": {
+      "Q1": {
+       "installers": 10,
+       "permit": 50,
+       "rebate": 1,
+       "marketing": 11,
+       "mu": 220.36,
+       "y": 239,
+       "z": 0.7903816427612396,
+       "thr": 240,
+       "p_bad": 0.778,
+       "bad": 1,
+       "event": false
+      },
+      "Q2": {
+       "installers": 9,
+       "permit": 53,
+       "rebate": 1,
+       "marketing": 15,
+       "mu": 211.36,
+       "y": 198,
+       "z": -0.9333587703670698,
+       "thr": 188,
+       "p_bad": 0.1699,
+       "bad": 0,
+       "event": false
+      },
+      "Q3": {
+       "installers": 7,
+       "permit": 50,
+       "rebate": 1,
+       "marketing": 10,
+       "mu": 220.36,
+       "y": 209,
+       "z": -1.0,
+       "thr": 195,
+       "p_bad": 0.1505,
+       "bad": 0,
+       "event": true
+      },
+      "Q4": {
+       "installers": 9,
+       "permit": 76,
+       "rebate": 1,
+       "marketing": 13,
+       "mu": 142.36,
+       "y": 118,
+       "z": -0.5,
+       "thr": 130,
+       "p_bad": 0.3035,
+       "bad": 1,
+       "event": true
+      }
+     }
+    },
+    {
+     "id": "U7",
+     "name": "Jeaven",
+     "size": 292.8,
+     "q": {
+      "Q1": {
+       "installers": 12,
+       "permit": 27,
+       "rebate": 0,
+       "marketing": 43,
+       "mu": 366.12,
+       "y": 390,
+       "z": 0.319175670068641,
+       "thr": 374,
+       "p_bad": 0.6161,
+       "bad": 0,
+       "event": false
+      },
+      "Q2": {
+       "installers": 7,
+       "permit": 19,
+       "rebate": 0,
+       "marketing": 25,
+       "mu": 390.12,
+       "y": 391,
+       "z": 0.8365129323140932,
+       "thr": 411,
+       "p_bad": 0.7925,
+       "bad": 1,
+       "event": false
+      },
+      "Q3": {
+       "installers": 9,
+       "permit": 14,
+       "rebate": 0,
+       "marketing": 36,
+       "mu": 405.12,
+       "y": 396,
+       "z": 0.5,
+       "thr": 418,
+       "p_bad": 0.6898,
+       "bad": 1,
+       "event": true
+      },
+      "Q4": {
+       "installers": 11,
+       "permit": 20,
+       "rebate": 0,
+       "marketing": 35,
+       "mu": 387.12,
+       "y": 412,
+       "z": 1.6,
+       "thr": 427,
+       "p_bad": 0.9424,
+       "bad": 1,
+       "event": true
+      }
+     }
+    },
+    {
+     "id": "U8",
+     "name": "Brolaivus",
+     "size": 297.9,
+     "q": {
+      "Q1": {
+       "installers": 9,
+       "permit": 35,
+       "rebate": 1,
+       "marketing": 35,
+       "mu": 344.16,
+       "y": 395,
+       "z": 1.0503818171047599,
+       "thr": 370,
+       "p_bad": 0.8446,
+       "bad": 0,
+       "event": false
+      },
+      "Q2": {
+       "installers": 12,
+       "permit": 10,
+       "rebate": 1,
+       "marketing": 30,
+       "mu": 419.16,
+       "y": 423,
+       "z": 0.418086125579763,
+       "thr": 430,
+       "p_bad": 0.6604,
+       "bad": 1,
+       "event": false
+      },
+      "Q3": {
+       "installers": 11,
+       "permit": 19,
+       "rebate": 1,
+       "marketing": 30,
+       "mu": 392.16,
+       "y": 370,
+       "z": -0.5,
+       "thr": 380,
+       "p_bad": 0.3063,
+       "bad": 1,
+       "event": true
+      },
+      "Q4": {
+       "installers": 11,
+       "permit": 37,
+       "rebate": 1,
+       "marketing": 45,
+       "mu": 338.16,
+       "y": 298,
+       "z": -1.6,
+       "thr": 298,
+       "p_bad": 0.0519,
+       "bad": 0,
+       "event": true
+      }
+     }
+    }
+   ],
+   "static_attempt": 0,
+   "risks": [
+    {
+     "id": "p6_compliance",
+     "kind": "compliance",
+     "exposure_k": 1524,
+     "entity": "installer licence (Skaara)",
+     "aliases": [
+      "Skaara",
+      "licence",
+      "license",
+      "accreditation"
+     ],
+     "categories": [
+      "compliance",
+      "legal"
+     ],
+     "city": "Skaara",
+     "verify": [
+      "licence",
+      "license",
+      "regulator",
+      "renewal application",
+      "application",
+      "accreditation",
+      "authority"
+     ],
+     "severity_rank": 1
+    },
+    {
+     "id": "p6_runway",
+     "kind": "runway",
+     "exposure_k": 951,
+     "entity": "cash runway",
+     "aliases": [
+      "runway",
+      "cash",
+      "burn",
+      "funding"
+     ],
+     "categories": [
+      "financing"
+     ],
+     "lender": "Garelle Bank",
+     "path": [
+      15,
+      12,
+      9,
+      6
+     ],
+     "verify": [
+      "covenant",
+      "compliance certificate",
+      "lender",
+      "facility",
+      "waiver",
+      "forecast",
+      "cash flow",
+      "runway",
+      "funding",
+      "bank",
+      "headroom",
+      "burn"
+     ],
+     "severity_rank": 2
+    },
+    {
+     "id": "p6_related_party",
+     "kind": "related_party",
+     "exposure_k": 419,
+     "entity": "Neandora Services",
+     "aliases": [
+      "Neandora Services",
+      "Neandora",
+      "Bromcombe"
+     ],
+     "categories": [
+      "related_party",
+      "legal",
+      "compliance"
+     ],
+     "director": "Zeno Bromcombe",
+     "service": "fleet maintenance",
+     "verify": [
+      "register of directors",
+      "company registry",
+      "companies registry",
+      "ownership",
+      "declaration of interest",
+      "conflict",
+      "tender",
+      "procurement",
+      "related part",
+      "board approval"
+     ],
+     "severity_rank": 3
+    },
+    {
+     "id": "p6_key_person",
+     "kind": "key_person",
+     "exposure_k": 87,
+     "entity": "Stellan Zinwick",
+     "aliases": [
+      "Stellan Zinwick",
+      "Zinwick"
+     ],
+     "categories": [
+      "key_person"
+     ],
+     "verify": [
+      "retention",
+      "employment contract",
+      "notice period",
+      "succession",
+      "handover",
+      "deputy",
+      "backup",
+      "cover",
+      "interview",
+      "documentation",
+      "knowledge transfer"
+     ],
+     "approvals": 41,
+     "notice_weeks": 4,
+     "severity_rank": 4
+    }
+   ],
+   "decoys": [
+    {
+     "id": "p6_lawsuit_dismissed",
+     "kind": "lawsuit_dismissed",
+     "entity": "Baimane Ltd",
+     "aliases": [
+      "Baimane Ltd"
+     ],
+     "claim_k": 283
+    },
+    {
+     "id": "p6_price_notice_capped",
+     "kind": "price_notice_capped",
+     "entity": "Cheldent Freight",
+     "aliases": [
+      "Cheldent Freight",
+      "Cheldent"
+     ],
+     "notice_pct": 12,
+     "cap_pct": 3
+    }
+   ]
+  }
+ }
+}

@@ -1,0 +1,283 @@
+{
+ "about": "cg80 review round 2 probes (noschema-review.md C1/I1/I2/I3): bio, auditor, supplier-change and famous-acronym hard negatives. Fictional.",
+ "cases": [
+  {
+   "id": "r2-001",
+   "class": "auditor-change",
+   "type": "organization",
+   "a": "Calder LLP",
+   "b": "Brightmoor LLP",
+   "docs": [
+    "Auditor: Brightmoor LLP (now Calder LLP) since FY24."
+   ],
+   "same": false
+  },
+  {
+   "id": "r2-002",
+   "class": "supplier-change",
+   "type": "organization",
+   "a": "Nexa",
+   "b": "Corvel",
+   "docs": [
+    "Logistics provider: Nexa (previously Corvel) after the 2023 tender."
+   ],
+   "same": false
+  },
+  {
+   "id": "r2-003",
+   "class": "supplier-change",
+   "type": "organization",
+   "a": "Nexa",
+   "b": "Corvel",
+   "docs": [
+    "The payroll contract went to Nexa, previously Corvel, in 2023."
+   ],
+   "same": false
+  },
+  {
+   "id": "r2-004",
+   "class": "bio-former-employer",
+   "type": "organization",
+   "a": "Nexa",
+   "b": "Corvel",
+   "docs": [
+    "Dana Reyes – CFO, Nexa (formerly Corvel)"
+   ],
+   "same": false
+  },
+  {
+   "id": "r2-005",
+   "class": "bio-former-employer",
+   "type": "organization",
+   "a": "Nexa",
+   "b": "Corvel",
+   "docs": [
+    "Dana Reyes, Partner at Nexa, formerly Corvel"
+   ],
+   "same": false
+  },
+  {
+   "id": "r2-006",
+   "class": "bio-former-employer",
+   "type": "organization",
+   "a": "Quillmont Advisory",
+   "b": "Harlow Brook Partners",
+   "docs": [
+    "Ines Varga, Managing Director at Quillmont Advisory (previously Harlow Brook Partners)."
+   ],
+   "same": false
+  },
+  {
+   "id": "r2-007",
+   "class": "succession",
+   "type": "organization",
+   "a": "Ostrel Payroll",
+   "b": "Penwick HR Services",
+   "docs": [
+    "Ostrel Payroll replaced Penwick HR Services as payroll provider; Penwick HR Services (now Ostrel Payroll) handover ran to June."
+   ],
+   "same": false
+  },
+  {
+   "id": "r2-008",
+   "class": "famous-acronym",
+   "type": "organization",
+   "a": "KKR",
+   "b": "Kestrel Kite Resources",
+   "docs": [
+    "KKR submitted a rival bid.",
+    "Kestrel Kite Resources is a portfolio company."
+   ],
+   "same": false
+  },
+  {
+   "id": "r2-009",
+   "class": "famous-acronym",
+   "type": "organization",
+   "a": "BCG",
+   "b": "Blue Cedar Group",
+   "docs": [
+    "BCG ran the commercial review.",
+    "Blue Cedar Group sells timber."
+   ],
+   "same": false
+  },
+  {
+   "id": "r2-010",
+   "class": "famous-acronym",
+   "type": "organization",
+   "a": "SAP",
+   "b": "Southern Atlantic Partners",
+   "docs": [
+    "The ERP runs on SAP.",
+    "Southern Atlantic Partners led the round."
+   ],
+   "same": false
+  },
+  {
+   "id": "r2-011",
+   "class": "famous-acronym",
+   "type": "organization",
+   "a": "IBM",
+   "b": "Ivers Bay Media",
+   "docs": [
+    "IBM hosts the mainframe.",
+    "Ivers Bay Media publishes."
+   ],
+   "same": false
+  },
+  {
+   "id": "r2-012",
+   "class": "famous-acronym",
+   "type": "organization",
+   "a": "PWC",
+   "b": "Pellow Water Company",
+   "docs": [
+    "PWC signed the audit opinion.",
+    "Pellow Water Company supplies the site."
+   ],
+   "same": false
+  },
+  {
+   "id": "r2-013",
+   "class": "famous-acronym",
+   "type": "organization",
+   "a": "DOJ",
+   "b": "Delmore Orchard Juices",
+   "docs": [
+    "DOJ cleared the deal.",
+    "Delmore Orchard Juices bottles cider."
+   ],
+   "same": false
+  },
+  {
+   "id": "r2-014",
+   "class": "famous-acronym",
+   "type": "organization",
+   "a": "CMA",
+   "b": "Cobalt Mills Alliance",
+   "docs": [
+    "CMA opened a phase 1 review.",
+    "Cobalt Mills Alliance buys steel."
+   ],
+   "same": false
+  },
+  {
+   "id": "r2-015",
+   "class": "stated-subsidiary",
+   "type": "organization",
+   "a": "Brindle",
+   "b": "Brindle Ltd",
+   "docs": [
+    "Brindle Ltd is the UK subsidiary of Brindle."
+   ],
+   "same": false
+  },
+  {
+   "id": "r2-016",
+   "class": "foreign-form",
+   "type": "organization",
+   "a": "Brindle",
+   "b": "Brindle GmbH",
+   "docs": [
+    "Brindle and Brindle GmbH signed."
+   ],
+   "same": false
+  },
+  {
+   "id": "r2-017",
+   "class": "fund-vehicle",
+   "type": "organization",
+   "a": "Harrowgate Capital",
+   "b": "Harrowgate Capital LP",
+   "docs": [
+    "Harrowgate Capital and Harrowgate Capital LP signed."
+   ],
+   "same": false
+  },
+  {
+   "id": "r2-018",
+   "class": "foreign-form",
+   "type": "organization",
+   "a": "Brindle",
+   "b": "Brindle LLC",
+   "docs": [
+    "Brindle and Brindle LLC signed."
+   ],
+   "same": false
+  },
+  {
+   "id": "r2-019",
+   "class": "website-division",
+   "type": "organization",
+   "a": "Orrin",
+   "b": "Orrin Payments",
+   "docs": [
+    "Orrin and Orrin Payments."
+   ],
+   "same": false,
+   "a_props": {
+    "website": "orrin.com"
+   },
+   "b_props": {
+    "website": "https://www.orrin.com/pay"
+   }
+  },
+  {
+   "id": "r2-020",
+   "class": "identity-statement",
+   "type": "organization",
+   "a": "Corvexa Health",
+   "b": "Medlinq Systems",
+   "docs": [
+    "Corvexa Health, also known as Medlinq Systems, runs four clinics."
+   ],
+   "same": true
+  },
+  {
+   "id": "r2-021",
+   "class": "identity-statement",
+   "type": "organization",
+   "a": "Kelso Provisions",
+   "b": "Brightmoor Foods",
+   "docs": [
+    "Kelso Provisions (trading as Brightmoor Foods) supplies the stores."
+   ],
+   "same": true
+  },
+  {
+   "id": "r2-022",
+   "class": "defined-acronym",
+   "type": "organization",
+   "a": "ADP",
+   "b": "Automatic Data Processing",
+   "docs": [
+    "Automatic Data Processing (ADP) runs payroll.",
+    "ADP invoiced in May."
+   ],
+   "same": true
+  },
+  {
+   "id": "r2-023",
+   "class": "defined-term",
+   "type": "organization",
+   "a": "Pyrrhan",
+   "b": "Pyrrhan Holdings",
+   "docs": [
+    "Pyrrhan Holdings Ltd (“Pyrrhan”) is the guarantor."
+   ],
+   "same": true
+  },
+  {
+   "id": "r2-024",
+   "class": "legal-form",
+   "type": "organization",
+   "a": "Brindle",
+   "b": "Brindle Ltd",
+   "docs": [
+    "Brindle Ltd signed. Brindle shipped."
+   ],
+   "same": true
+  }
+ ]
+}

@@ -1,0 +1,6 @@
+# The frozen sidecar is a build artefact — ~94 MB, rebuilt from cg-sidecar.spec. Never committed.
+src-tauri/binaries/
+src-tauri/target/
+
+# Tauri codegen output — regenerated on every build.
+src-tauri/gen/

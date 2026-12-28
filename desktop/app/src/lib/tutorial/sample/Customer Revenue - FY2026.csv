@@ -1,0 +1,7 @@
+customer,segment,arr_usd,contract_end,renewal_risk
+Meridian Freight,Enterprise,1240000,2027-03-31,high
+Tidewater Logistics,Enterprise,860000,2026-12-31,medium
+Cortland Freight,Mid-market,410000,2027-06-30,low
+Bayline Carriers,Mid-market,355000,2026-11-30,medium
+Northgate Haulage,SMB,120000,2027-01-31,low
+Redfern Transport,SMB,98000,2026-10-31,high

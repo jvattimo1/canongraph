@@ -1,0 +1,15 @@
+{
+  "_comment": "THE ONLY analytics CanonGraph may send: one event, app_opened, at most once a day per install, with exactly these four properties. src/usage.rs refuses any event or property not listed here. Every property is an enum, a bounded integer or a tightly-patterned version string: there is no free-text property, so no document text, file name, path, name or query can ride along. There is no user id: the only identity is a random install id made on first run.",
+  "version": 2,
+  "events": {
+    "app_opened": {
+      "plain": "CanonGraph was opened",
+      "properties": {
+        "version": { "type": "pattern", "pattern": "^[0-9]{1,3}\\.[0-9]{1,3}\\.[0-9]{1,3}([-+][0-9A-Za-z.]{1,16})?$", "plain": "app version" },
+        "os_name": { "type": "enum", "values": ["macos", "windows", "linux", "other"], "plain": "operating system" },
+        "os_major": { "type": "int", "min": 0, "max": 999, "plain": "operating system major version" },
+        "arch": { "type": "enum", "values": ["arm64", "x86_64", "other"], "plain": "CPU architecture" }
+      }
+    }
+  }
+}

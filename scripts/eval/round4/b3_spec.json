@@ -1,0 +1,11 @@
+{
+ "note": "Arm B3 (B2 + the cg64 project ledger), declared in Round 4 Amendment 3 and Round 5 Amendment 1 BEFORE any B3 result. Frozen: changing any value is a further amendment.",
+ "arm": "B3",
+ "label": "session_ledger",
+ "env": {"CG_MCP_TOOLS": "slim", "CG_LEDGER": "on"},
+ "tools": ["map", "read", "remember", "run_script", "search", "what_changed"],
+ "writes": ["remember"],
+ "caps_chars": {"search": 6000, "read": 6000, "read_max": 12000, "expand": 6000, "map": 3500,
+                "what_changed": 4000, "run_script_result": 6000, "ledger": 8000, "instructions": 4096},
+ "extra_prompt": "Tools on this server: search (one line per hit with an id; pass expand=[id] for the full passage), read (a document, page, slide, sheet range or call minute from the text mirror), map (how things tie together and which documents to read; it never states a fact), what_changed, run_script (exact counts and sums over tables) and remember. Wherever the notes paragraph above says to save a note with `ingest_document`, save it with `remember(text, title)` instead; search finds saved notes in later sessions. This server also keeps a PROJECT LEDGER. Start every session with read(doc=\"@ledger\"): it lists what earlier sessions concluded and decided, the user's preferences, corrections and agreements, open questions, hypotheses with their evidence, forecasts with their probabilities and outcomes, and what changed since the last session. Write to it as you work with remember(text, kind=..., project=<the project's name>): kind=conclusion (cite the document: cite=\"file · locator\"), decision, preference or correction (what the user asked for or agreed; cite=\"user\"), question (left open), lesson (how to work on every project), hypothesis, prediction (p=0..1, by=<date>). Revise or answer a line with about=<its id>; add evidence with kind=for or kind=against and about=<hypothesis id>; mark it with kind=verdict (text \"supported: why\"); record what happened with kind=outcome, about=<prediction id>, p=1 or 0. The ledger is your record of the work, not evidence: cite documents for what documents state."
+}

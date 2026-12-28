@@ -1,0 +1,53 @@
+# Deals & finance pack — activated when documents discuss transactions, investment or financials.
+pack: deals
+label: Projects & finance
+summary: "Projects, funds and risks — for diligence, investing and finance work."
+detect:
+  extensions: []
+  filenames: []
+  cues: ['\bEBITDA\b', '\bARR\b', '\brevenue\b', '\bgross margin\b', '\bCIM\b', '\bLOI\b', '\bterm sheet\b', '\bvaluation\b',
+         '\b(due )?diligence\b', '\bacqui(re|sition)\b', '\binvest(or|ment|ed)s?\b', '\bfund\b', '\bIRR\b', '\bmultiple\b',
+         '\bnet revenue retention\b', '\bchurn\b', '\bcap table\b', '\bequity\b', '\bsale process\b', '\bboard\b',
+         '\brecurring revenue\b', '\bmargins?\b', '\bmarket share\b', '\bcompetitors?\b', '\bconcentration\b']
+entities:
+  - key: deal
+    label: Deal
+    description: >-
+      A named transaction — an acquisition, investment round, sale process, merger or financing,
+      e.g. 'Project Atlas', 'the Series B', 'the sale of Harbor Analytics'.
+    properties: [name, stage, value, close_date]
+    property_descriptions:
+      stage: "where it stands, e.g. sourcing, diligence, LOI, signed, closed, dead"
+      value: "its size or price with currency, exactly as stated"
+      close_date: "when it closed or is expected to, as written"
+    resolution_keys: [name]
+    single_valued: [stage]
+  - key: fund
+    label: Fund
+    description: >-
+      A named investment fund or vehicle, e.g. 'Kestrel Growth Fund III' — the fund itself, not the
+      firm that manages it.
+    properties: [name, size, vintage, manager]
+    property_descriptions:
+      size: "its committed capital with currency"
+      vintage: "its vintage year"
+      manager: "the firm that manages it"
+    resolution_keys: [name]
+  - key: risk
+    label: Risk
+    description: >-
+      A named business risk or concern raised about a company or deal, e.g. 'customer
+      concentration', 'key-person dependency'.
+    properties: [name, severity, summary, mitigation]
+    property_descriptions:
+      severity: "how serious it is, e.g. low, medium, high"
+      summary: "the risk, in one sentence"
+      mitigation: "what reduces it, as stated"
+    resolution_keys: [name]
+    single_valued: [severity]
+relationships:
+  - {key: targets, from: deal, to: organization, rel_type: TARGETS, exclusive: true, description: "A deal is to acquire, invest in or sell an organization."}
+  - {key: advises_on, from: organization, to: deal, rel_type: ADVISES_ON, description: "A firm advises on or runs a deal."}
+  - {key: invested_in, from: fund, to: organization, rel_type: INVESTED_IN, description: "A fund invested in or owns a stake in an organization."}
+  - {key: manages, from: organization, to: fund, rel_type: MANAGES, description: "A firm manages a fund."}
+  - {key: threatens, from: risk, to: organization, rel_type: THREATENS, description: "A risk threatens or concerns an organization."}

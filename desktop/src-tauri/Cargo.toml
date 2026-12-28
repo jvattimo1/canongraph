@@ -1,0 +1,70 @@
+[package]
+name = "canongraph-desktop"
+version = "2.1.0"
+edition = "2021"
+rust-version = "1.77"
+license = "MIT"
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = ["tray-icon", "image-png"] }
+tauri-plugin-shell = "2"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+# `rustls-tls` for the model downloads (Phase 5): the Hub is https-only, and rustls keeps the TLS
+# stack in-process rather than depending on whatever OpenSSL the machine has.
+reqwest = { version = "0.12", default-features = false, features = ["json", "rustls-tls"] }
+rand = "0.8"
+# Used DIRECTLY by cg_call's path validation (see resolve_api_url in src/main.rs) — the request
+# URL is built and normalized by this crate before we decide whether to allow it, so it is a
+# first-class dependency here rather than something we inherit from reqwest by accident.
+url = "2"
+tauri-plugin-dialog = "2"
+# Model-file verification (models.rs). Already in the lock file via tauri; named here because the
+# sha256 of a multi-GB download is checked by THIS crate, not inherited by accident.
+sha2 = "0.10"
+# Watched folders + the Inbox (2.1 Track B, src/watch.rs). `notify` is FSEvents on macOS (one
+# kernel stream per watched root, recursive, no polling); `ignore` is ripgrep's gitignore matcher,
+# used ONLY for `.canongraphignore` so the syntax users already know from .gitignore just works.
+notify = "8"
+ignore = "0.4"
+base64 = "0.22"
+# Analytics schema enforcement (src/usage.rs): the `pattern` property type; also plugin_check.rs.
+regex = "1"
+# In-app updates (src/updater.rs): checks the releases feed, verifies the minisign signature
+# against plugins.updater.pubkey, installs over the bundle. Its JS commands are NOT granted to the
+# webview (capabilities/main.toml); only our own `cg_update_*` commands drive it.
+tauri-plugin-updater = "2"
+
+# Live call recording (calls2b, src/recorder/). cpal (Apache-2.0) reads the microphone and the
+# aggregate device that holds the system-audio tap; the global shortcut plugin (Apache-2.0 OR MIT)
+# is registered for its RUST api only — its JS commands stay ungranted (capabilities/main.toml).
+# Pinned to 2.3.1: 2.4 requires tauri 2.12 and this app is on 2.11.
+cpal = "0.18"
+tauri-plugin-global-shortcut = "=2.3.1"
+
+[target.'cfg(target_os = "macos")'.dependencies]
+# calls2b: the Core Audio process tap (CATapDescription, aggregate device), the microphone
+# permission (AVCaptureDevice) and the opt-in calendar offer (EventKit). objc2 crates: Zlib OR
+# Apache-2.0 OR MIT — used under MIT.
+objc2 = "0.6"
+block2 = "0.6"
+objc2-foundation = "0.3"
+objc2-core-foundation = "0.3"
+objc2-core-audio = "0.3"
+objc2-av-foundation = "0.3"
+objc2-event-kit = "0.3"
+
+[dev-dependencies]
+# `tauri::test::mock_builder` — the updater tests run the real plugin against a local feed.
+tauri = { version = "2", features = ["test"] }
+
+# The shipped binary carries no debug info or symbol table (a smaller download: function names and
+# source paths are not needed at run time). `lto` also lets the linker drop dead code.
+# Behaviour is unchanged: panic strategy, overflow checks and opt-level stay at release defaults.
+[profile.release]
+strip = true
+debug = false
+lto = true

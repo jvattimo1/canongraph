@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!-- Merged by the Tauri bundler into the app's Info.plist. The purpose strings macOS shows when
+     CanonGraph first reads a protected location (a dropped file or a watched folder there). -->
+<plist version="1.0">
+<dict>
+  <key>NSDesktopFolderUsageDescription</key>
+  <string>CanonGraph reads the files and folders on your Desktop that you add or ask it to watch, to index them into your memory on this Mac. Nothing is uploaded.</string>
+  <key>NSDocumentsFolderUsageDescription</key>
+  <string>CanonGraph reads the files and folders in Documents that you add or ask it to watch, to index them into your memory on this Mac. Nothing is uploaded.</string>
+  <key>NSDownloadsFolderUsageDescription</key>
+  <string>CanonGraph reads the files in Downloads that you add or ask it to watch, to index them into your memory on this Mac. Nothing is uploaded.</string>
+  <key>NSRemovableVolumesUsageDescription</key>
+  <string>CanonGraph reads files on an external drive only when you add them or ask it to watch a folder there. Nothing is uploaded.</string>
+  <!-- calls2b: live call recording (off until the person turns it on in Settings > Calls). -->
+  <key>NSMicrophoneUsageDescription</key>
+  <string>CanonGraph records your side of a call you choose to record, to transcribe it on this Mac. Recording never starts by itself, and nothing is uploaded.</string>
+  <key>NSAudioCaptureUsageDescription</key>
+  <string>CanonGraph records the sound of a call you choose to record (the other participants), to transcribe it on this Mac. Nothing is uploaded.</string>
+  <key>NSCalendarsFullAccessUsageDescription</key>
+  <string>Only if you turn it on: CanonGraph looks at the meeting you are in (or that is starting) to offer to record it, and to fill in its title and who was invited. Your calendar is read on this Mac and never changed or uploaded.</string>
+  <key>NSCalendarsUsageDescription</key>
+  <string>Only if you turn it on: CanonGraph looks at the meetings starting now to offer to record them. Your calendar is read on this Mac and never changed or uploaded.</string>
+  <key>NSNetworkVolumesUsageDescription</key>
+  <string>CanonGraph reads files on a network drive only when you add them or ask it to watch a folder there. Nothing is uploaded.</string>
+</dict>
+</plist>

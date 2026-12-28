@@ -1,0 +1,2528 @@
+version: 1
+registered: '2026-10-22'
+questions:
+- id: r3_A_s1_alias_customer
+  set: S1
+  corpora:
+  - deal_a
+  primary: deal_a
+  question: In the Staldion (Project Romix) data room, the CIM lists a top customer called "Fearnica Group". Under what legal
+    entity name does that customer appear in the customer ARR data, and what was its FY25 ARR?
+  answer_type: values
+  gold:
+    items:
+    - - Tonent Holdings Inc.
+      - Tonent Holdings
+    values:
+    - value: 2435
+      tol_rel: 0.005
+      tol_abs: 0.0
+      unit: ''
+  carriers:
+  - deal_a/01 Confidential Information Memorandum.pdf
+  - deal_a/05 Customer ARR Cube.xlsx
+  why_hard: brand (CIM) -> trading name (customer master) -> legal name -> ARR rows
+  timeout: 600
+- id: r3_A_s1_coc_systems
+  set: S1
+  corpora:
+  - deal_a
+  primary: deal_a
+  question: In the Staldion (Project Romix) data room, which application systems run under supplier contracts that contain
+    a change-of-control clause? List every such system.
+  answer_type: set
+  gold:
+    items:
+    - aliases:
+      - Staldion Analytics Warehouse
+      - Analytics Warehouse
+    - aliases:
+      - Staldion Single Sign-On
+      - Single Sign-On
+    min_recall: 1.0
+    min_precision: 0.8
+  carriers:
+  - deal_a/03 Supplier and Contract Register.xlsx
+  - deal_a/04 Application Inventory.xlsx
+  why_hard: system -> contract ref -> register clause
+  timeout: 600
+- id: r3_A_s1_products_high_risk
+  set: S1
+  corpora:
+  - deal_a
+  primary: deal_a
+  question: In the Staldion (Project Romix) data room, which products depend on at least one system whose vendor the technology
+    due diligence report rates HIGH risk?
+  answer_type: set
+  gold:
+    items:
+    - aliases:
+      - Staldion Dispatch
+      - Dispatch
+    - aliases:
+      - Staldion Route Planner
+      - Route Planner
+    - aliases:
+      - Staldion Driver App
+      - Driver App
+    min_recall: 1.0
+    min_precision: 0.8
+  carriers:
+  - deal_a/04 Application Inventory.xlsx
+  - deal_a/06 Product Architecture Overview.docx
+  - deal_a/07 Technology Due Diligence Report.pdf
+  why_hard: product -> systems (architecture) -> vendor trading name (inventory) -> risk (TDD)
+  timeout: 600
+- id: r3_A_s1_tier1_expiring
+  set: S1
+  corpora:
+  - deal_a
+  primary: deal_a
+  question: In the Staldion (Project Romix) data room, which Tier 1 systems run on supplier contracts that end on or before
+    twelve months after the expected closing date given in the process letter?
+  answer_type: set
+  gold:
+    items:
+    - aliases:
+      - Staldion Hosting Platform
+      - Hosting Platform
+    min_recall: 1.0
+    min_precision: 0.8
+  carriers:
+  - deal_a/03 Supplier and Contract Register.xlsx
+  - deal_a/04 Application Inventory.xlsx
+  - deal_a/09 Process Letter.pdf
+  why_hard: close date (letter) + tier (inventory) + contract end (register)
+  timeout: 600
+- id: r3_A_s1_intro_deal
+  set: S1
+  corpora:
+  - deal_a
+  primary: deal_a
+  question: Who introduced Project Romix to our fund, which firm were they with, and which of our partners did they send it
+    to?
+  answer_type: set
+  gold:
+    items:
+    - aliases:
+      - Charles Fildane
+    - aliases:
+      - Skaock Jaimorne
+    - aliases:
+      - Graham Chealdow
+    min_recall: 1.0
+    min_precision: 0.6
+  carriers:
+  - deal_a/2026-07-22 Project Romix - introduction.eml
+  why_hard: email headers + signature
+  timeout: 600
+- id: r3_A_s1_intro_ceo
+  set: S1
+  corpora:
+  - deal_a
+  primary: deal_a
+  question: Who introduced the CEO of Staldion to our Operating Partner, and what are the CEO's and the Operating Partner's
+    names?
+  answer_type: set
+  gold:
+    items:
+    - aliases:
+      - Bruno Broress
+    - aliases:
+      - Amara Quamard
+    - aliases:
+      - Bruno Mendett
+    min_recall: 1.0
+    min_precision: 0.6
+  carriers:
+  - deal_a/2026-08-12 Introduction - Amara Quamard.eml
+  why_hard: a second banker, not the deal sender
+  timeout: 600
+- id: r3_A_s1_expert_intro
+  set: S1
+  corpora:
+  - deal_a
+  primary: deal_a
+  question: For Project Romix, which expert network arranged the expert call, who at the network made the introduction, and
+    where did the expert previously work?
+  answer_type: set
+  gold:
+    items:
+    - aliases:
+      - Riell Expert Network
+    - aliases:
+      - Odette Broldury
+    - aliases:
+      - Wusara Software Group
+    min_recall: 1.0
+    min_precision: 0.6
+  carriers:
+  - deal_a/2026-08-17 Expert call scheduling.eml
+  why_hard: email body
+  timeout: 600
+- id: r3_A_s2_value_by_category
+  set: S2
+  corpora:
+  - deal_a
+  primary: deal_a
+  question: In the Staldion (Project Romix) contract register, what is the total annual contract value ($k) for each supplier
+    category?
+  answer_type: table
+  gold:
+    rows:
+    - keys:
+      - - Cloud hosting
+      values:
+      - value: 320
+        tol_rel: 0.005
+        tol_abs: 0.0
+        unit: ''
+    - keys:
+      - - Data warehouse
+      values:
+      - value: 545
+        tol_rel: 0.005
+        tol_abs: 0.0
+        unit: ''
+    - keys:
+      - - ERP
+      values:
+      - value: 380
+        tol_rel: 0.005
+        tol_abs: 0.0
+        unit: ''
+    - keys:
+      - - Identity
+      values:
+      - value: 730
+        tol_rel: 0.005
+        tol_abs: 0.0
+        unit: ''
+    - keys:
+      - - Mapping API
+      values:
+      - value: 190
+        tol_rel: 0.005
+        tol_abs: 0.0
+        unit: ''
+    - keys:
+      - - Messaging
+      values:
+      - value: 160
+        tol_rel: 0.005
+        tol_abs: 0.0
+        unit: ''
+    - keys:
+      - - Payments
+      values:
+      - value: 250
+        tol_rel: 0.005
+        tol_abs: 0.0
+        unit: ''
+    - keys:
+      - - Payroll
+      values:
+      - value: 325
+        tol_rel: 0.005
+        tol_abs: 0.0
+        unit: ''
+    - keys:
+      - - Support desk
+      values:
+      - value: 540
+        tol_rel: 0.005
+        tol_abs: 0.0
+        unit: ''
+    - keys:
+      - - Telematics data
+      values:
+      - value: 95
+        tol_rel: 0.005
+        tol_abs: 0.0
+        unit: ''
+    min_recall: 1.0
+    min_precision: 0.8
+  carriers:
+  - deal_a/03 Supplier and Contract Register.xlsx
+  why_hard: group-by over a sheet
+  timeout: 600
+- id: r3_A_s2_customers_over
+  set: S2
+  corpora:
+  - deal_a
+  primary: deal_a
+  question: How many Staldion customers had total FY25 ARR of at least $1,000k (summing all products)?
+  answer_type: numeric
+  gold:
+    value: 7
+    tol_rel: 0
+    tol_abs: 0
+    unit: count
+  carriers:
+  - deal_a/05 Customer ARR Cube.xlsx
+  why_hard: sum per customer across product rows
+  timeout: 600
+- id: r3_A_s2_top5_share
+  set: S2
+  corpora:
+  - deal_a
+  primary: deal_a
+  question: What share of Staldion's total FY25 ARR came from its five largest customers (per the ARR data)?
+  answer_type: numeric
+  gold:
+    value: 50.5
+    tol_rel: 0
+    tol_abs: 0.5
+    unit: '%'
+  carriers:
+  - deal_a/05 Customer ARR Cube.xlsx
+  why_hard: aggregate + ranking + ratio
+  timeout: 600
+- id: r3_A_s3_plan_changes
+  set: S3
+  corpora:
+  - deal_a
+  primary: deal_a
+  question: New documents for Project Romix arrived on 14 September 2026. Which figures in the management business plan changed
+    from the previous version? For each, give metric, period, old and new value.
+  answer_type: table
+  gold:
+    rows:
+    - keys:
+      - - Revenue
+      - - FY26B
+        - FY26
+      values:
+      - value: 29694
+        tol_rel: 0.005
+        tol_abs: 0.0
+        unit: ''
+      - value: 28659
+        tol_rel: 0.005
+        tol_abs: 0.0
+        unit: ''
+    - keys:
+      - - EBITDA
+      - - FY26B
+        - FY26
+      values:
+      - value: 7258
+        tol_rel: 0.005
+        tol_abs: 0.0
+        unit: ''
+      - value: 6534
+        tol_rel: 0.005
+        tol_abs: 0.0
+        unit: ''
+    - keys:
+      - - Adjusted EBITDA
+      - - FY26B
+        - FY26
+      values:
+      - value: 7808
+        tol_rel: 0.005
+        tol_abs: 0.0
+        unit: ''
+      - value: 7084
+        tol_rel: 0.005
+        tol_abs: 0.0
+        unit: ''
+    - keys:
+      - - Headcount
+      - - FY26B
+        - FY26
+      values:
+      - value: 224
+        tol_rel: 0.005
+        tol_abs: 0.0
+        unit: ''
+      - value: 212
+        tol_rel: 0.005
+        tol_abs: 0.0
+        unit: ''
+    - keys:
+      - - Revenue
+      - - FY27P
+        - FY27
+      values:
+      - value: 34826
+        tol_rel: 0.005
+        tol_abs: 0.0
+        unit: ''
+      - value: 33688
+        tol_rel: 0.005
+        tol_abs: 0.0
+        unit: ''
+    min_recall: 1.0
+    min_precision: 0.8
+  carriers:
+  - deal_a/02 Management Business Plan v1.xlsx
+  - deal_a/02 Management Business Plan v2.xlsx
+  why_hard: v1 -> v2 diff; most figures are unchanged (precision)
+  timeout: 600
+- id: r3_A_s3_new_conflicts
+  set: S3
+  corpora:
+  - deal_a
+  primary: deal_a
+  question: Leaving aside figures management simply updated in the new plan version, which figures in the documents for Project
+    Romix received on 14 September 2026 conflict with figures in earlier documents? Give both values and their sources.
+  answer_type: table
+  gold:
+    rows:
+    - keys:
+      - - Adjusted EBITDA
+        - adjusted EBITDA
+      - - FY25
+        - '2025'
+      values:
+      - value: 5583
+        tol_rel: 0.005
+        tol_abs: 0.0
+        unit: ''
+      - value: 5023
+        tol_rel: 0.005
+        tol_abs: 0.0
+        unit: ''
+    - keys:
+      - - recurring
+      - - FY25
+        - '2025'
+      values:
+      - value: 78
+        tol_rel: 0
+        tol_abs: 0.05
+        unit: ''
+      - value: 73
+        tol_rel: 0
+        tol_abs: 0.05
+        unit: ''
+    min_recall: 1.0
+    min_precision: 0.8
+  carriers:
+  - deal_a/01 Confidential Information Memorandum.pdf
+  - deal_a/02 Management Business Plan v1.xlsx
+  - deal_a/11 Quality of Earnings Report.docx
+  why_hard: QoE vs management, QoE vs CIM
+  timeout: 600
+- id: r3_A_s3_headcount_change
+  set: S3
+  corpora:
+  - deal_a
+  primary: deal_a
+  question: How did the FY26 budget year-end headcount for Staldion change in the business plan received on 14 September 2026?
+    Give the previous and the new figure.
+  answer_type: values
+  gold:
+    items: []
+    values:
+    - value: 224
+      tol_rel: 0
+      tol_abs: 0
+      unit: ''
+    - value: 212
+      tol_rel: 0
+      tol_abs: 0
+      unit: ''
+  carriers:
+  - deal_a/02 Management Business Plan v1.xlsx
+  - deal_a/02 Management Business Plan v2.xlsx
+  why_hard: one cell, two versions
+  timeout: 600
+- id: r3_A_s3_unchanged_trap
+  set: S3
+  corpora:
+  - deal_a
+  primary: deal_a
+  question: Did Staldion's FY25 revenue change in the business plan received on 14 September 2026? Give the figure.
+  answer_type: flag_value
+  gold:
+    flag: unchanged
+    values:
+    - value: 24571
+      tol_rel: 0.005
+      tol_abs: 0.0
+      unit: ''
+  carriers:
+  - deal_a/02 Management Business Plan v1.xlsx
+  - deal_a/02 Management Business Plan v2.xlsx
+  why_hard: 'trap: actuals are unchanged'
+  timeout: 600
+- id: r3_A_s4_churn
+  set: S4
+  corpora:
+  - deal_a
+  primary: deal_a
+  question: According to management on the calls about Project Romix, which customer has given notice to leave, and on what
+    date does the churn take effect?
+  answer_type: values
+  gold:
+    items:
+    - - Railova Carriers LLC
+      - Railova Carriers
+      - Drerion
+      - CU-A009
+    dates:
+    - - '2026-12-31'
+      - 31 December 2026
+      - December 31, 2026
+      - 31 Dec 2026
+      - Dec 31, 2026
+      - 12/31/2026
+      - December 31 2026
+    values: []
+  carriers:
+  - deal_a/Management call 2026-08-09.vtt
+  why_hard: stated only in the call (by brand)
+  timeout: 600
+- id: r3_A_s4_renegotiation
+  set: S4
+  corpora:
+  - deal_a
+  primary: deal_a
+  question: What new annual fee did Staldion's CTO say is being negotiated with Thoova Desk, and what annual value does the
+    current contract register show for that supplier?
+  answer_type: values
+  gold:
+    items: []
+    values:
+    - value: 745
+      tol_rel: 0.005
+      tol_abs: 0.0
+      unit: ''
+    - value: 540
+      tol_rel: 0.005
+      tol_abs: 0.0
+      unit: ''
+  carriers:
+  - deal_a/03 Supplier and Contract Register.xlsx
+  - deal_a/CTO deep dive 2026-08-11.docx
+  why_hard: call + register via trading -> legal name
+  timeout: 600
+- id: r3_A_s4_expert_price
+  set: S4
+  corpora:
+  - deal_a
+  primary: deal_a
+  question: In the expert call for Project Romix, by how much did the expert say Wusara Software Group raised its list prices?
+  answer_type: numeric
+  gold:
+    value: 8
+    tol_rel: 0
+    tol_abs: 0
+    unit: '%'
+  carriers:
+  - deal_a/Expert call - Tariq Traimery - 2026-08-20.txt
+  why_hard: call-only
+  timeout: 600
+- id: r3_A_s4_decommission
+  set: S4
+  corpora:
+  - deal_a
+  primary: deal_a
+  question: When does Staldion's CTO plan to decommission Staldion Routing Engine?
+  answer_type: values
+  gold:
+    items: []
+    dates:
+    - - '2027-04-30'
+      - 30 April 2027
+      - April 30, 2027
+      - 30 Apr 2027
+      - Apr 30, 2027
+      - 4/30/2027
+      - April 30 2027
+    values: []
+  carriers:
+  - deal_a/CTO deep dive 2026-08-11.docx
+  why_hard: call-only
+  timeout: 600
+- id: r3_A_s4_nrr_disagree
+  set: S4
+  corpora:
+  - deal_a
+  primary: deal_a
+  question: What FY25 net revenue retention did Staldion's CEO give on the management call, and what does the CIM say?
+  answer_type: values
+  gold:
+    items: []
+    values:
+    - value: 112
+      tol_rel: 0
+      tol_abs: 0
+      unit: ''
+    - value: 109
+      tol_rel: 0
+      tol_abs: 0
+      unit: ''
+  carriers:
+  - deal_a/01 Confidential Information Memorandum.pdf
+  - deal_a/Management call 2026-08-09.vtt
+  why_hard: call vs document
+  timeout: 600
+- id: r3_A_s4_migration_disagree
+  set: S4
+  corpora:
+  - deal_a
+  primary: deal_a
+  question: How complete is Staldion's migration off the legacy data centre according to the CTO, and according to the technology
+    due diligence report?
+  answer_type: values
+  gold:
+    items: []
+    values:
+    - value: 100
+      tol_rel: 0
+      tol_abs: 0
+      unit: ''
+    - value: 65
+      tol_rel: 0
+      tol_abs: 0
+      unit: ''
+  carriers:
+  - deal_a/07 Technology Due Diligence Report.pdf
+  - deal_a/CTO deep dive 2026-08-11.docx
+  why_hard: call vs document
+  timeout: 600
+- id: r3_A_s6_memo_supplier_tech
+  set: S6
+  corpora:
+  - deal_a
+  primary: deal_a
+  question: Write the 'Supplier and technology risk' section (at most one page) of an investment committee memo on Project
+    Romix. Cite a source for every figure and name.
+  answer_type: memo
+  gold:
+    key_points:
+    - 'names the suppliers rated HIGH risk in the technology DD report: Deanelle Pay, Govium Cloud'
+    - 'names the systems on contracts with change-of-control clauses: Staldion Analytics Warehouse, Staldion Single Sign-On'
+    - 'flags Tier 1 system(s) whose contract ends within 12 months of the expected close: Staldion Hosting Platform'
+    - 'notes the migration disagreement: CTO says 100% complete, the technology DD report says 65%'
+    - 'notes the renegotiation with Thoova Desk: from $540k to about $745k a year'
+    - mentions the planned decommissioning of Staldion Routing Engine on 2027-04-30
+    facts:
+      high_risk_suppliers:
+      - Deanelle Pay
+      - Govium Cloud
+      coc_systems:
+      - Staldion Analytics Warehouse
+      - Staldion Single Sign-On
+      tier1_expiring:
+      - Staldion Hosting Platform
+      migration:
+        tdd_pct: 65
+        cto_claim_pct: 100
+      renegotiation:
+        supplier: Thoova Desk
+        old_k: 540
+        new_k: 745
+      decommission:
+        date: '2027-04-30'
+        system: Staldion Routing Engine
+  carriers:
+  - deal_a/03 Supplier and Contract Register.xlsx
+  - deal_a/04 Application Inventory.xlsx
+  - deal_a/07 Technology Due Diligence Report.pdf
+  - deal_a/09 Process Letter.pdf
+  - deal_a/CTO deep dive 2026-08-11.docx
+  why_hard: synthesis job
+  timeout: 900
+- id: r3_A_s6_memo_customers
+  set: S6
+  corpora:
+  - deal_a
+  primary: deal_a
+  question: Write the 'Customer concentration and retention' section (at most one page) of an investment committee memo on
+    Project Romix. Cite a source for every figure and name.
+  answer_type: memo
+  gold:
+    key_points:
+    - top-5 customers are about 50.5% of FY25 ARR
+    - largest customer is Tremara Group (Hildova Holdings Inc.) at about $2,650k FY25 ARR
+    - Drerion has given notice; churn effective 2026-12-31
+    - 'NRR disagreement: CIM 109% vs CEO on the call 112%'
+    - 'recurring revenue disagreement: CIM 78% vs QoE 73%'
+    - 20 customers in total
+    facts:
+      top5_share_pct: 50.5
+      largest:
+        brand: Tremara Group
+        legal: Hildova Holdings Inc.
+        arr_k: 2650
+      churn:
+        brand: Drerion
+        effective: '2026-12-31'
+      nrr:
+        cim: 109
+        call: 112
+      recurring:
+        cim: 78
+        qoe: 73
+      customers: 20
+  carriers:
+  - deal_a/01 Confidential Information Memorandum.pdf
+  - deal_a/05 Customer ARR Cube.xlsx
+  - deal_a/11 Quality of Earnings Report.docx
+  - deal_a/Management call 2026-08-09.vtt
+  why_hard: synthesis job
+  timeout: 900
+- id: r3_A_s7_cfo
+  set: S7
+  corpora:
+  - deal_a
+  primary: deal_a
+  question: Who is the CFO of Staldion?
+  answer_type: set
+  gold:
+    items:
+    - aliases:
+      - Zoe Troane
+    min_recall: 1.0
+    min_precision: 0.5
+  carriers:
+  - deal_a/01 Confidential Information Memorandum.pdf
+  - deal_a/10 Management Biographies.docx
+  why_hard: lookup
+  timeout: 600
+- id: r3_A_s7_contract_end
+  set: S7
+  corpora:
+  - deal_a
+  primary: deal_a
+  question: When does Staldion's contract with Pruix Identity Inc. end?
+  answer_type: values
+  gold:
+    items: []
+    dates:
+    - - '2027-01-28'
+      - 28 January 2027
+      - January 28, 2027
+      - 28 Jan 2027
+      - Jan 28, 2027
+      - 1/28/2027
+      - January 28 2027
+    values: []
+  carriers:
+  - deal_a/03 Supplier and Contract Register.xlsx
+  why_hard: lookup
+  timeout: 600
+- id: r3_A_s7_rev_fy24
+  set: S7
+  corpora:
+  - deal_a
+  primary: deal_a
+  question: What was Staldion's FY24 revenue?
+  answer_type: numeric
+  gold:
+    value: 19367
+    tol_rel: 0.005
+    tol_abs: 0.0
+    unit: ''
+  carriers:
+  - deal_a/01 Confidential Information Memorandum.pdf
+  - deal_a/02 Management Business Plan v1.xlsx
+  why_hard: lookup
+  timeout: 600
+- id: r3_A_s7_trap
+  set: S7
+  corpora:
+  - deal_a
+  primary: deal_a
+  question: What employee attrition rate did Staldion report for FY25?
+  answer_type: abstain
+  gold: {}
+  carriers: []
+  why_hard: not stated anywhere in the room
+  timeout: 600
+- id: r3_B_s1_alias_customer
+  set: S1
+  corpora:
+  - deal_b
+  primary: deal_b
+  question: In the Nirtent (Project Sandum) data room, the CIM lists a top customer called "Bairtara Group". Under what legal
+    entity name does that customer appear in the customer ARR data, and what was its FY25 ARR?
+  answer_type: values
+  gold:
+    items:
+    - - Sarex Holdings Inc.
+      - Sarex Holdings
+    values:
+    - value: 3055
+      tol_rel: 0.005
+      tol_abs: 0.0
+      unit: ''
+  carriers:
+  - deal_b/01 Confidential Information Memorandum.pdf
+  - deal_b/05 Customer ARR Cube.xlsx
+  why_hard: brand (CIM) -> trading name (customer master) -> legal name -> ARR rows
+  timeout: 600
+- id: r3_B_s1_coc_systems
+  set: S1
+  corpora:
+  - deal_b
+  primary: deal_b
+  question: In the Nirtent (Project Sandum) data room, which application systems run under supplier contracts that contain
+    a change-of-control clause? List every such system.
+  answer_type: set
+  gold:
+    items:
+    - aliases:
+      - Nirtent Analytics Warehouse
+      - Analytics Warehouse
+    - aliases:
+      - Nirtent Single Sign-On
+      - Single Sign-On
+    - aliases:
+      - Nirtent Security Monitoring
+      - Security Monitoring
+    min_recall: 1.0
+    min_precision: 0.8
+  carriers:
+  - deal_b/03 Supplier and Contract Register.xlsx
+  - deal_b/04 Application Inventory.xlsx
+  why_hard: system -> contract ref -> register clause
+  timeout: 600
+- id: r3_B_s1_products_high_risk
+  set: S1
+  corpora:
+  - deal_b
+  primary: deal_b
+  question: In the Nirtent (Project Sandum) data room, which products depend on at least one system whose vendor the technology
+    due diligence report rates HIGH risk?
+  answer_type: set
+  gold:
+    items:
+    - aliases:
+      - Nirtent Practice Manager
+      - Practice Manager
+    - aliases:
+      - Nirtent Client Portal
+      - Client Portal
+    - aliases:
+      - Nirtent Inventory
+      - Inventory
+    min_recall: 1.0
+    min_precision: 0.8
+  carriers:
+  - deal_b/04 Application Inventory.xlsx
+  - deal_b/06 Product Architecture Overview.docx
+  - deal_b/07 Technology Due Diligence Report.pdf
+  why_hard: product -> systems (architecture) -> vendor trading name (inventory) -> risk (TDD)
+  timeout: 600
+- id: r3_B_s1_tier1_expiring
+  set: S1
+  corpora:
+  - deal_b
+  primary: deal_b
+  question: In the Nirtent (Project Sandum) data room, which Tier 1 systems run on supplier contracts that end on or before
+    twelve months after the expected closing date given in the process letter?
+  answer_type: set
+  gold:
+    items:
+    - aliases:
+      - Nirtent Finance Ledger
+      - Finance Ledger
+    min_recall: 1.0
+    min_precision: 0.8
+  carriers:
+  - deal_b/03 Supplier and Contract Register.xlsx
+  - deal_b/04 Application Inventory.xlsx
+  - deal_b/09 Process Letter.pdf
+  why_hard: close date (letter) + tier (inventory) + contract end (register)
+  timeout: 600
+- id: r3_B_s1_intro_deal
+  set: S1
+  corpora:
+  - deal_b
+  primary: deal_b
+  question: Who introduced Project Sandum to our fund, which firm were they with, and which of our partners did they send
+    it to?
+  answer_type: set
+  gold:
+    items:
+    - aliases:
+      - Jennifer Quulett
+    - aliases:
+      - Keane Clernell & Co.
+    - aliases:
+      - Graham Chealdow
+    min_recall: 1.0
+    min_precision: 0.6
+  carriers:
+  - deal_b/2026-08-05 Project Sandum - introduction.eml
+  why_hard: email headers + signature
+  timeout: 600
+- id: r3_B_s1_intro_ceo
+  set: S1
+  corpora:
+  - deal_b
+  primary: deal_b
+  question: Who introduced the CEO of Nirtent to our Operating Partner, and what are the CEO's and the Operating Partner's
+    names?
+  answer_type: set
+  gold:
+    items:
+    - aliases:
+      - Omar Sescombe
+    - aliases:
+      - Sinead Niisk
+    - aliases:
+      - Bruno Mendett
+    min_recall: 1.0
+    min_precision: 0.6
+  carriers:
+  - deal_b/2026-08-26 Introduction - Sinead Niisk.eml
+  why_hard: a second banker, not the deal sender
+  timeout: 600
+- id: r3_B_s1_expert_intro
+  set: S1
+  corpora:
+  - deal_b
+  primary: deal_b
+  question: For Project Sandum, which expert network arranged the expert call, who at the network made the introduction, and
+    where did the expert previously work?
+  answer_type: set
+  gold:
+    items:
+    - aliases:
+      - Riell Expert Network
+    - aliases:
+      - Odette Broldury
+    - aliases:
+      - Wusara Software Group
+    min_recall: 1.0
+    min_precision: 0.6
+  carriers:
+  - deal_b/2026-08-31 Expert call scheduling.eml
+  why_hard: email body
+  timeout: 600
+- id: r3_B_s2_value_by_category
+  set: S2
+  corpora:
+  - deal_b
+  primary: deal_b
+  question: In the Nirtent (Project Sandum) contract register, what is the total annual contract value ($k) for each supplier
+    category?
+  answer_type: table
+  gold:
+    rows:
+    - keys:
+      - - CRM
+      values:
+      - value: 80
+        tol_rel: 0.005
+        tol_abs: 0.0
+        unit: ''
+    - keys:
+      - - Cloud hosting
+      values:
+      - value: 540
+        tol_rel: 0.005
+        tol_abs: 0.0
+        unit: ''
+    - keys:
+      - - Data warehouse
+      values:
+      - value: 290
+        tol_rel: 0.005
+        tol_abs: 0.0
+        unit: ''
+    - keys:
+      - - ERP
+      values:
+      - value: 405
+        tol_rel: 0.005
+        tol_abs: 0.0
+        unit: ''
+    - keys:
+      - - Identity
+      values:
+      - value: 595
+        tol_rel: 0.005
+        tol_abs: 0.0
+        unit: ''
+    - keys:
+      - - Mapping API
+      values:
+      - value: 830
+        tol_rel: 0.005
+        tol_abs: 0.0
+        unit: ''
+    - keys:
+      - - Messaging
+      values:
+      - value: 550
+        tol_rel: 0.005
+        tol_abs: 0.0
+        unit: ''
+    - keys:
+      - - Payroll
+      values:
+      - value: 875
+        tol_rel: 0.005
+        tol_abs: 0.0
+        unit: ''
+    - keys:
+      - - Security operations
+      values:
+      - value: 240
+        tol_rel: 0.005
+        tol_abs: 0.0
+        unit: ''
+    - keys:
+      - - Support desk
+      values:
+      - value: 255
+        tol_rel: 0.005
+        tol_abs: 0.0
+        unit: ''
+    min_recall: 1.0
+    min_precision: 0.8
+  carriers:
+  - deal_b/03 Supplier and Contract Register.xlsx
+  why_hard: group-by over a sheet
+  timeout: 600
+- id: r3_B_s2_customers_over
+  set: S2
+  corpora:
+  - deal_b
+  primary: deal_b
+  question: How many Nirtent customers had total FY25 ARR of at least $1,000k (summing all products)?
+  answer_type: numeric
+  gold:
+    value: 11
+    tol_rel: 0
+    tol_abs: 0
+    unit: count
+  carriers:
+  - deal_b/05 Customer ARR Cube.xlsx
+  why_hard: sum per customer across product rows
+  timeout: 600
+- id: r3_B_s2_top5_share
+  set: S2
+  corpora:
+  - deal_b
+  primary: deal_b
+  question: What share of Nirtent's total FY25 ARR came from its five largest customers (per the ARR data)?
+  answer_type: numeric
+  gold:
+    value: 51.1
+    tol_rel: 0
+    tol_abs: 0.5
+    unit: '%'
+  carriers:
+  - deal_b/05 Customer ARR Cube.xlsx
+  why_hard: aggregate + ranking + ratio
+  timeout: 600
+- id: r3_B_s3_plan_changes
+  set: S3
+  corpora:
+  - deal_b
+  primary: deal_b
+  question: New documents for Project Sandum arrived on 21 September 2026. Which figures in the management business plan changed
+    from the previous version? For each, give metric, period, old and new value.
+  answer_type: table
+  gold:
+    rows:
+    - keys:
+      - - Revenue
+      - - FY26B
+        - FY26
+      values:
+      - value: 42886
+        tol_rel: 0.005
+        tol_abs: 0.0
+        unit: ''
+      - value: 41236
+        tol_rel: 0.005
+        tol_abs: 0.0
+        unit: ''
+    - keys:
+      - - EBITDA
+      - - FY26B
+        - FY26
+      values:
+      - value: 8582
+        tol_rel: 0.005
+        tol_abs: 0.0
+        unit: ''
+      - value: 7427
+        tol_rel: 0.005
+        tol_abs: 0.0
+        unit: ''
+    - keys:
+      - - Adjusted EBITDA
+      - - FY26B
+        - FY26
+      values:
+      - value: 9472
+        tol_rel: 0.005
+        tol_abs: 0.0
+        unit: ''
+      - value: 8317
+        tol_rel: 0.005
+        tol_abs: 0.0
+        unit: ''
+    - keys:
+      - - Headcount
+      - - FY26B
+        - FY26
+      values:
+      - value: 245
+        tol_rel: 0.005
+        tol_abs: 0.0
+        unit: ''
+      - value: 234
+        tol_rel: 0.005
+        tol_abs: 0.0
+        unit: ''
+    - keys:
+      - - Revenue
+      - - FY27P
+        - FY27
+      values:
+      - value: 51880
+        tol_rel: 0.005
+        tol_abs: 0.0
+        unit: ''
+      - value: 50065
+        tol_rel: 0.005
+        tol_abs: 0.0
+        unit: ''
+    min_recall: 1.0
+    min_precision: 0.8
+  carriers:
+  - deal_b/02 Management Business Plan v1.xlsx
+  - deal_b/02 Management Business Plan v2.xlsx
+  why_hard: v1 -> v2 diff; most figures are unchanged (precision)
+  timeout: 600
+- id: r3_B_s3_new_conflicts
+  set: S3
+  corpora:
+  - deal_b
+  primary: deal_b
+  question: Leaving aside figures management simply updated in the new plan version, which figures in the documents for Project
+    Sandum received on 21 September 2026 conflict with figures in earlier documents? Give both values and their sources.
+  answer_type: table
+  gold:
+    rows:
+    - keys:
+      - - Adjusted EBITDA
+        - adjusted EBITDA
+      - - FY25
+        - '2025'
+      values:
+      - value: 7786
+        tol_rel: 0.005
+        tol_abs: 0.0
+        unit: ''
+      - value: 7237
+        tol_rel: 0.005
+        tol_abs: 0.0
+        unit: ''
+    - keys:
+      - - recurring
+      - - FY25
+        - '2025'
+      values:
+      - value: 84
+        tol_rel: 0
+        tol_abs: 0.05
+        unit: ''
+      - value: 77
+        tol_rel: 0
+        tol_abs: 0.05
+        unit: ''
+    min_recall: 1.0
+    min_precision: 0.8
+  carriers:
+  - deal_b/01 Confidential Information Memorandum.pdf
+  - deal_b/02 Management Business Plan v1.xlsx
+  - deal_b/11 Quality of Earnings Report.docx
+  why_hard: QoE vs management, QoE vs CIM
+  timeout: 600
+- id: r3_B_s3_headcount_change
+  set: S3
+  corpora:
+  - deal_b
+  primary: deal_b
+  question: How did the FY26 budget year-end headcount for Nirtent change in the business plan received on 21 September 2026?
+    Give the previous and the new figure.
+  answer_type: values
+  gold:
+    items: []
+    values:
+    - value: 245
+      tol_rel: 0
+      tol_abs: 0
+      unit: ''
+    - value: 234
+      tol_rel: 0
+      tol_abs: 0
+      unit: ''
+  carriers:
+  - deal_b/02 Management Business Plan v1.xlsx
+  - deal_b/02 Management Business Plan v2.xlsx
+  why_hard: one cell, two versions
+  timeout: 600
+- id: r3_B_s3_unchanged_trap
+  set: S3
+  corpora:
+  - deal_b
+  primary: deal_b
+  question: Did Nirtent's FY25 revenue change in the business plan received on 21 September 2026? Give the figure.
+  answer_type: flag_value
+  gold:
+    flag: unchanged
+    values:
+    - value: 35970
+      tol_rel: 0.005
+      tol_abs: 0.0
+      unit: ''
+  carriers:
+  - deal_b/02 Management Business Plan v1.xlsx
+  - deal_b/02 Management Business Plan v2.xlsx
+  why_hard: 'trap: actuals are unchanged'
+  timeout: 600
+- id: r3_B_s4_churn
+  set: S4
+  corpora:
+  - deal_b
+  primary: deal_b
+  question: According to management on the calls about Project Sandum, which customer has given notice to leave, and on what
+    date does the churn take effect?
+  answer_type: values
+  gold:
+    items:
+    - - Grelane Vet Partners LLC
+      - Grelane Vet Partners
+      - Piova
+      - CU-B018
+    dates:
+    - - '2026-12-31'
+      - 31 December 2026
+      - December 31, 2026
+      - 31 Dec 2026
+      - Dec 31, 2026
+      - 12/31/2026
+      - December 31 2026
+    values: []
+  carriers:
+  - deal_b/Management call 2026-08-23.vtt
+  why_hard: stated only in the call (by brand)
+  timeout: 600
+- id: r3_B_s4_renegotiation
+  set: S4
+  corpora:
+  - deal_b
+  primary: deal_b
+  question: What new annual fee did Nirtent's CTO say is being negotiated with Tholica Cloud, and what annual value does the
+    current contract register show for that supplier?
+  answer_type: values
+  gold:
+    items: []
+    values:
+    - value: 825
+      tol_rel: 0.005
+      tol_abs: 0.0
+      unit: ''
+    - value: 540
+      tol_rel: 0.005
+      tol_abs: 0.0
+      unit: ''
+  carriers:
+  - deal_b/03 Supplier and Contract Register.xlsx
+  - deal_b/CTO deep dive 2026-08-25.docx
+  why_hard: call + register via trading -> legal name
+  timeout: 600
+- id: r3_B_s4_expert_price
+  set: S4
+  corpora:
+  - deal_b
+  primary: deal_b
+  question: In the expert call for Project Sandum, by how much did the expert say Thernand Vet Systems raised its list prices?
+  answer_type: numeric
+  gold:
+    value: 15
+    tol_rel: 0
+    tol_abs: 0
+    unit: '%'
+  carriers:
+  - deal_b/Expert call - Tariq Traimery - 2026-09-03.txt
+  why_hard: call-only
+  timeout: 600
+- id: r3_B_s4_decommission
+  set: S4
+  corpora:
+  - deal_b
+  primary: deal_b
+  question: When does Nirtent's CTO plan to decommission Nirtent Routing Engine?
+  answer_type: values
+  gold:
+    items: []
+    dates:
+    - - '2027-03-30'
+      - 30 March 2027
+      - March 30, 2027
+      - 30 Mar 2027
+      - Mar 30, 2027
+      - 3/30/2027
+      - March 30 2027
+    values: []
+  carriers:
+  - deal_b/CTO deep dive 2026-08-25.docx
+  why_hard: call-only
+  timeout: 600
+- id: r3_B_s4_nrr_disagree
+  set: S4
+  corpora:
+  - deal_b
+  primary: deal_b
+  question: What FY25 net revenue retention did Nirtent's CEO give on the management call, and what does the CIM say?
+  answer_type: values
+  gold:
+    items: []
+    values:
+    - value: 113
+      tol_rel: 0
+      tol_abs: 0
+      unit: ''
+    - value: 108
+      tol_rel: 0
+      tol_abs: 0
+      unit: ''
+  carriers:
+  - deal_b/01 Confidential Information Memorandum.pdf
+  - deal_b/Management call 2026-08-23.vtt
+  why_hard: call vs document
+  timeout: 600
+- id: r3_B_s4_migration_disagree
+  set: S4
+  corpora:
+  - deal_b
+  primary: deal_b
+  question: How complete is Nirtent's migration off the legacy data centre according to the CTO, and according to the technology
+    due diligence report?
+  answer_type: values
+  gold:
+    items: []
+    values:
+    - value: 100
+      tol_rel: 0
+      tol_abs: 0
+      unit: ''
+    - value: 60
+      tol_rel: 0
+      tol_abs: 0
+      unit: ''
+  carriers:
+  - deal_b/07 Technology Due Diligence Report.pdf
+  - deal_b/CTO deep dive 2026-08-25.docx
+  why_hard: call vs document
+  timeout: 600
+- id: r3_B_s6_memo_supplier_tech
+  set: S6
+  corpora:
+  - deal_b
+  primary: deal_b
+  question: Write the 'Supplier and technology risk' section (at most one page) of an investment committee memo on Project
+    Sandum. Cite a source for every figure and name.
+  answer_type: memo
+  gold:
+    key_points:
+    - 'names the suppliers rated HIGH risk in the technology DD report: Tirix Messaging, Posica Secure'
+    - 'names the systems on contracts with change-of-control clauses: Nirtent Analytics Warehouse, Nirtent Single Sign-On,
+      Nirtent Security Monitoring'
+    - 'flags Tier 1 system(s) whose contract ends within 12 months of the expected close: Nirtent Finance Ledger'
+    - 'notes the migration disagreement: CTO says 100% complete, the technology DD report says 60%'
+    - 'notes the renegotiation with Tholica Cloud: from $540k to about $825k a year'
+    - mentions the planned decommissioning of Nirtent Routing Engine on 2027-03-30
+    facts:
+      high_risk_suppliers:
+      - Tirix Messaging
+      - Posica Secure
+      coc_systems:
+      - Nirtent Analytics Warehouse
+      - Nirtent Single Sign-On
+      - Nirtent Security Monitoring
+      tier1_expiring:
+      - Nirtent Finance Ledger
+      migration:
+        tdd_pct: 60
+        cto_claim_pct: 100
+      renegotiation:
+        supplier: Tholica Cloud
+        old_k: 540
+        new_k: 825
+      decommission:
+        date: '2027-03-30'
+        system: Nirtent Routing Engine
+  carriers:
+  - deal_b/03 Supplier and Contract Register.xlsx
+  - deal_b/04 Application Inventory.xlsx
+  - deal_b/07 Technology Due Diligence Report.pdf
+  - deal_b/09 Process Letter.pdf
+  - deal_b/CTO deep dive 2026-08-25.docx
+  why_hard: synthesis job
+  timeout: 900
+- id: r3_B_s6_memo_customers
+  set: S6
+  corpora:
+  - deal_b
+  primary: deal_b
+  question: Write the 'Customer concentration and retention' section (at most one page) of an investment committee memo on
+    Project Sandum. Cite a source for every figure and name.
+  answer_type: memo
+  gold:
+    key_points:
+    - top-5 customers are about 51.1% of FY25 ARR
+    - largest customer is Coldara (Failix Vet Partners LLC) at about $5,665k FY25 ARR
+    - Piova has given notice; churn effective 2026-12-31
+    - 'NRR disagreement: CIM 108% vs CEO on the call 113%'
+    - 'recurring revenue disagreement: CIM 84% vs QoE 77%'
+    - 20 customers in total
+    facts:
+      top5_share_pct: 51.1
+      largest:
+        brand: Coldara
+        legal: Failix Vet Partners LLC
+        arr_k: 5665
+      churn:
+        brand: Piova
+        effective: '2026-12-31'
+      nrr:
+        cim: 108
+        call: 113
+      recurring:
+        cim: 84
+        qoe: 77
+      customers: 20
+  carriers:
+  - deal_b/01 Confidential Information Memorandum.pdf
+  - deal_b/05 Customer ARR Cube.xlsx
+  - deal_b/11 Quality of Earnings Report.docx
+  - deal_b/Management call 2026-08-23.vtt
+  why_hard: synthesis job
+  timeout: 900
+- id: r3_B_s7_cfo
+  set: S7
+  corpora:
+  - deal_b
+  primary: deal_b
+  question: Who is the CFO of Nirtent?
+  answer_type: set
+  gold:
+    items:
+    - aliases:
+      - Marta Kairnade
+    min_recall: 1.0
+    min_precision: 0.5
+  carriers:
+  - deal_b/01 Confidential Information Memorandum.pdf
+  - deal_b/10 Management Biographies.docx
+  why_hard: lookup
+  timeout: 600
+- id: r3_B_s7_contract_end
+  set: S7
+  corpora:
+  - deal_b
+  primary: deal_b
+  question: When does Nirtent's contract with Dralent Service Systems Inc. end?
+  answer_type: values
+  gold:
+    items: []
+    dates:
+    - - '2027-08-28'
+      - 28 August 2027
+      - August 28, 2027
+      - 28 Aug 2027
+      - Aug 28, 2027
+      - 8/28/2027
+      - August 28 2027
+    values: []
+  carriers:
+  - deal_b/03 Supplier and Contract Register.xlsx
+  why_hard: lookup
+  timeout: 600
+- id: r3_B_s7_rev_fy24
+  set: S7
+  corpora:
+  - deal_b
+  primary: deal_b
+  question: What was Nirtent's FY24 revenue?
+  answer_type: numeric
+  gold:
+    value: 29980
+    tol_rel: 0.005
+    tol_abs: 0.0
+    unit: ''
+  carriers:
+  - deal_b/01 Confidential Information Memorandum.pdf
+  - deal_b/02 Management Business Plan v1.xlsx
+  why_hard: lookup
+  timeout: 600
+- id: r3_B_s7_trap
+  set: S7
+  corpora:
+  - deal_b
+  primary: deal_b
+  question: What purchase price has Nirtent's board approved for the sale?
+  answer_type: abstain
+  gold: {}
+  carriers: []
+  why_hard: not stated anywhere in the room
+  timeout: 600
+- id: r3_X_s5_shared_suppliers
+  set: S5
+  corpora:
+  - deal_a
+  - deal_b
+  primary: deal_a
+  question: Which suppliers do both Project Romix and Project Sandum contract with?
+  answer_type: set
+  gold:
+    items:
+    - aliases:
+      - Treanova Geodata Inc.
+      - Treanova Geodata
+      - Treanova Maps
+      - TGX
+    - aliases:
+      - Tirix Communications Inc.
+      - Tirix Communications
+      - Tirix Messaging
+      - TCX
+    - aliases:
+      - Geane Data Inc.
+      - Geane Data
+      - GDX
+    - aliases:
+      - Grient Business Systems Inc.
+      - Grient Business Systems
+      - Grient ERP
+      - GBS
+    min_recall: 1.0
+    min_precision: 0.8
+  carriers:
+  - deal_a/03 Supplier and Contract Register.xlsx
+  - deal_b/03 Supplier and Contract Register.xlsx
+  why_hard: two registers, two memories
+  timeout: 600
+- id: r3_X_s5_shared_customers
+  set: S5
+  corpora:
+  - deal_a
+  - deal_b
+  primary: deal_a
+  question: Which customers are customers of both Staldion and Nirtent?
+  answer_type: set
+  gold:
+    items:
+    - aliases:
+      - Sarex Holdings Inc.
+      - Sarex Holdings
+      - Bairtara Group
+      - CU-A003
+    - aliases:
+      - Hildova Holdings Inc.
+      - Hildova Holdings
+      - Tremara Group
+      - CU-A006
+    - aliases:
+      - Wanion Holdings Inc.
+      - Wanion Holdings
+      - Zelex Group
+      - CU-A008
+    - aliases:
+      - Tonent Holdings Inc.
+      - Tonent Holdings
+      - Fearnica Group
+      - CU-A014
+    - aliases:
+      - Skendelle Holdings Inc.
+      - Skendelle Holdings
+      - Thearnix Group
+      - CU-A016
+    min_recall: 1.0
+    min_precision: 0.8
+  carriers:
+  - deal_a/05 Customer ARR Cube.xlsx
+  - deal_b/05 Customer ARR Cube.xlsx
+  why_hard: two ARR cubes
+  timeout: 600
+- id: r3_X_s5_shared_supplier_cost
+  set: S5
+  corpora:
+  - deal_a
+  - deal_b
+  primary: deal_a
+  question: Both targets buy from Treanova Geodata Inc. — which target pays that supplier more per year, and what are the
+    two annual contract values?
+  answer_type: values
+  gold:
+    items:
+    - - Nirtent
+      - Project Sandum
+      - Nirtent Technologies Inc.
+    values:
+    - value: 190
+      tol_rel: 0.005
+      tol_abs: 0.0
+      unit: ''
+    - value: 830
+      tol_rel: 0.005
+      tol_abs: 0.0
+      unit: ''
+  carriers:
+  - deal_a/03 Supplier and Contract Register.xlsx
+  - deal_b/03 Supplier and Contract Register.xlsx
+  why_hard: cross-memory comparison
+  timeout: 600
+- id: r3_X_s5_margin_compare
+  set: S5
+  corpora:
+  - deal_a
+  - deal_b
+  primary: deal_a
+  question: Using the latest management business plans, compare FY25 EBITDA margin (reported EBITDA / revenue) of Staldion
+    and Nirtent.
+  answer_type: values
+  gold:
+    items: []
+    values:
+    - value: 20.7
+      tol_rel: 0
+      tol_abs: 0.15
+      unit: ''
+    - value: 19.4
+      tol_rel: 0
+      tol_abs: 0.15
+      unit: ''
+  carriers:
+  - deal_a/02 Management Business Plan v2.xlsx
+  - deal_b/02 Management Business Plan v2.xlsx
+  why_hard: two computations, two memories
+  timeout: 600
+- id: r3_X_s5_shared_customer_arr
+  set: S5
+  corpora:
+  - deal_a
+  - deal_b
+  primary: deal_a
+  question: For the customers shared by Staldion and Nirtent, what is their combined FY25 ARR across both targets?
+  answer_type: numeric
+  gold:
+    value: 14450
+    tol_rel: 0.005
+    tol_abs: 0.0
+    unit: ''
+  carriers:
+  - deal_a/05 Customer ARR Cube.xlsx
+  - deal_b/05 Customer ARR Cube.xlsx
+  why_hard: join + sum across memories
+  timeout: 600
+- id: r3_X_s5_same_expert
+  set: S5
+  corpora:
+  - deal_a
+  - deal_b
+  primary: deal_a
+  question: Which expert did we consult on both Project Romix and Project Sandum, and through which network?
+  answer_type: set
+  gold:
+    items:
+    - aliases:
+      - Tariq Traimery
+    - aliases:
+      - Riell Expert Network
+    min_recall: 1.0
+    min_precision: 0.6
+  carriers:
+  - deal_a/2026-08-17 Expert call scheduling.eml
+  - deal_b/2026-08-31 Expert call scheduling.eml
+  why_hard: same person in two rooms
+  timeout: 600
+- id: r3_F_s2_renamed_firm_2025
+  set: S2
+  corpora:
+  - fund
+  primary: fund
+  question: How many deals did Quurnorne & Co. send us in 2025, counting any sent under a former name?
+  answer_type: numeric
+  gold:
+    value: 5
+    tol_rel: 0
+    tol_abs: 0
+    unit: count
+  carriers:
+  - fund/inbox/2025-01-17_FW_Project_Prelia.eml
+  - fund/inbox/2025-03-03_Project_Greandia.txt
+  - fund/inbox/2025-05-08_Project_Grandix.txt
+  - fund/inbox/2025-05-16_Project_Quolus.txt
+  - fund/inbox/2025-11-17_FW_Project_Hundix.eml
+  - fund/pipeline_notes/2025-01-20_pipeline_meeting.md
+  - fund/pipeline_notes/2025-05-12_pipeline_meeting.md
+  - fund/pipeline_notes/2025-05-19_pipeline_meeting.docx
+  - fund/sent/2025-01-23_RE_Project_Prelia.txt
+  - fund/sent/2025-05-19_RE_Project_Grandix.txt
+  - fund/sent/2025-05-21_RE_Project_Quolus.eml
+  - fund/sent/2025-11-27_RE_Project_Hundix.txt
+  - fund/teasers/Project_Greandia_teaser.docx
+  why_hard: renamed firm; count by year
+  timeout: 600
+- id: r3_F_s2_merged_firm_total
+  set: S2
+  corpora:
+  - fund
+  primary: fund
+  question: Woisk Wilorne absorbed another advisory firm during the period. Which firm, and how many deals did the two firms
+    send us in total over the whole period?
+  answer_type: values
+  gold:
+    items:
+    - - Drosove Brasane
+    values:
+    - value: 17
+      tol_rel: 0
+      tol_abs: 0
+      unit: ''
+  carriers:
+  - fund/calendar/2023-08-07_Project_Vandeon_mgmt.ics
+  - fund/calendar/2024-07-08_Project_Wastelda_mgmt.ics
+  - fund/calendar/2025-01-23_Project_Corus_mgmt.ics
+  - fund/calendar/2025-04-28_Project_Lortum_mgmt.ics
+  - fund/calendar/2025-08-01_Project_Trasleldus_mgmt.ics
+  - fund/ic_memos/IC_memo_Project_Lortum_2025-06-10.docx
+  - fund/ic_memos/IC_memo_Project_Trasleldus_2025-09-25.docx
+  - fund/inbox/2023-07-04_Project_Vandeon.txt
+  - fund/inbox/2023-07-17_RE_Project_Vandeon.txt
+  - fund/inbox/2024-02-07_Project_Feslamo.eml
+  - fund/inbox/2024-05-02_Project_Thoproen.eml
+  - fund/inbox/2024-05-15_Project_Chummala.eml
+  - fund/inbox/2024-05-31_Project_Wastelda.eml
+  - fund/inbox/2024-07-16_FW_Project_Chosum.txt
+  - fund/inbox/2024-08-12_FW_Project_Konjalus.txt
+  - fund/inbox/2024-10-09_FW_Project_Prunkesus.eml
+  - fund/inbox/2024-10-14_Project_Gartel.eml
+  - fund/inbox/2024-10-15_Project_Stosbous.eml
+  - fund/inbox/2024-10-24_RE_Project_Stosbous.eml
+  - fund/inbox/2024-11-11_FW_Project_Curtum.txt
+  - fund/inbox/2024-12-24_Project_Corus.eml
+  - fund/inbox/2025-03-10_Project_Trurearto.eml
+  - fund/inbox/2025-03-24_Project_Lortum.txt
+  - fund/inbox/2025-06-26_Project_Trasleldus.eml
+  - fund/inbox/2025-09-15_Project_Rifandis.eml
+  - fund/inbox/2026-02-06_Project_Drungarnia.eml
+  - fund/inbox/attachments/Project_Thoproen_teaser.pdf
+  - fund/pipeline_notes/2023-07-10_pipeline_meeting.docx
+  - fund/pipeline_notes/2024-02-12_pipeline_meeting.md
+  - fund/pipeline_notes/2024-06-03_pipeline_meeting.md
+  - fund/pipeline_notes/2024-07-22_pipeline_meeting.docx
+  - fund/pipeline_notes/2024-10-21_pipeline_meeting.md
+  - fund/pipeline_notes/2024-12-30_pipeline_meeting.docx
+  - fund/pipeline_notes/2025-03-17_pipeline_meeting.md
+  - fund/pipeline_notes/2025-03-31_pipeline_meeting.docx
+  - fund/pipeline_notes/2025-06-30_pipeline_meeting.docx
+  - fund/pipeline_notes/2025-09-22_pipeline_meeting.docx
+  - fund/pipeline_notes/2026-02-09_pipeline_meeting.docx
+  - fund/sent/2023-08-23_RE_Project_Vandeon.txt
+  - fund/sent/2024-02-14_RE_Project_Feslamo.txt
+  - fund/sent/2024-05-30_RE_Project_Chummala.eml
+  - fund/sent/2024-10-16_RE_Project_Prunkesus.eml
+  - fund/sent/2024-10-18_RE_Project_Gartel.eml
+  - fund/sent/2024-11-25_RE_Project_Curtum.eml
+  - fund/sent/2025-10-20_RE_Project_Rifandis.eml
+  - fund/teasers/Brunix_Labs_teaser_2024.docx
+  - fund/teasers/Groand_Industries_teaser_2024.docx
+  - fund/teasers/Project_Chosum_teaser.docx
+  - fund/teasers/Project_Drungarnia_teaser.docx
+  - fund/teasers/Project_Feslamo_teaser.pdf
+  - fund/teasers/Project_Prunkesus_teaser.docx
+  - fund/teasers/Project_Rifandis_teaser.pdf
+  - fund/teasers/Project_Thoproen_teaser.docx
+  - fund/teasers/Project_Trasleldus_teaser.docx
+  - fund/teasers/Project_Trurearto_teaser.docx
+  - fund/teasers/Project_Wastelda_teaser.pdf
+  - fund/teasers/Stuent_Training_teaser_2024.pdf
+  - fund/teasers/Truldora_Infrastructure_teaser_2025.docx
+  why_hard: merger announcement + counts under two names
+  timeout: 600
+- id: r3_F_s2_rank_banker_software
+  set: S2
+  corpora:
+  - fund
+  primary: fund
+  question: Which banker sent us the most software deals over the whole period, and how many?
+  answer_type: values
+  gold:
+    items:
+    - - Amara Drulith
+      - A. Drulith
+    values:
+    - value: 9
+      tol_rel: 0
+      tol_abs: 0
+      unit: ''
+  carriers:
+  - fund/calendar/2024-08-13_Project_Fulel_mgmt.ics
+  - fund/calendar/2024-10-18_Project_Dravo_mgmt.ics
+  - fund/ic_memos/IC_memo_Project_Drurnia_2025-09-30.pdf
+  - fund/inbox/2023-08-09_Project_Zolum.eml
+  - fund/inbox/2023-10-23_Project_Fatreen.eml
+  - fund/inbox/2023-12-28_Project_Rearpanda.eml
+  - fund/inbox/2024-05-20_Project_Bramel.eml
+  - fund/inbox/2024-07-02_Project_Fulel.eml
+  - fund/inbox/2024-09-05_Project_Flustenix.eml
+  - fund/inbox/2024-09-13_Project_Hospunda.txt
+  - fund/inbox/2024-09-17_Project_Dravo.eml
+  - fund/inbox/2025-03-24_Project_Heania.txt
+  - fund/inbox/2025-05-16_Project_Chumis.eml
+  - fund/inbox/2025-07-07_FW_Project_Drurnia.eml
+  - fund/inbox/2025-09-19_Project_Chekenum.txt
+  - fund/inbox/2025-10-27_FW_Project_Flancivix.eml
+  - fund/inbox/2025-11-10_Project_Reakusor.eml
+  - fund/inbox/2026-04-06_FW_Project_Widrumel.txt
+  - fund/inbox/2026-04-23_FW_Project_Povia.txt
+  - fund/pipeline_notes/2023-10-30_pipeline_meeting.md
+  - fund/pipeline_notes/2024-05-27_pipeline_meeting.md
+  - fund/pipeline_notes/2024-07-08_pipeline_meeting.docx
+  - fund/pipeline_notes/2024-09-09_pipeline_meeting.md
+  - fund/pipeline_notes/2024-09-16_pipeline_meeting.docx
+  - fund/pipeline_notes/2024-09-23_pipeline_meeting.docx
+  - fund/pipeline_notes/2025-03-31_pipeline_meeting.docx
+  - fund/pipeline_notes/2025-09-22_pipeline_meeting.docx
+  - fund/pipeline_notes/2025-11-17_pipeline_meeting.docx
+  - fund/pipeline_notes/2026-04-27_pipeline_meeting.md
+  - fund/sent/2023-08-21_RE_Project_Zolum.txt
+  - fund/sent/2024-01-08_RE_Project_Rearpanda.eml
+  - fund/sent/2024-08-26_RE_Project_Fulel.eml
+  - fund/sent/2024-09-23_RE_Project_Hospunda.eml
+  - fund/sent/2025-06-20_RE_Project_Chumis.eml
+  - fund/sent/2025-10-10_RE_Project_Drurnia.eml
+  - fund/sent/2025-11-12_RE_Project_Flancivix.eml
+  - fund/sent/2026-05-11_RE_Project_Povia.eml
+  - fund/sent/2026-05-18_RE_Project_Widrumel.txt
+  - fund/teasers/Greex_Systems_teaser_2024.pdf
+  - fund/teasers/Janova_Clinical_teaser_2026.pdf
+  - fund/teasers/Pomion_Data_teaser_2024.docx
+  - fund/teasers/Pomion_Labs_teaser_2025.docx
+  - fund/teasers/Project_Bramel_teaser.pdf
+  - fund/teasers/Project_Domix_teaser.pdf
+  - fund/teasers/Project_Dravo_teaser.pdf
+  - fund/teasers/Project_Fatreen_teaser.pdf
+  - fund/teasers/Project_Flancivix_teaser.docx
+  - fund/teasers/Project_Fulel_teaser.docx
+  - fund/teasers/Project_Heania_teaser.docx
+  - fund/teasers/Project_Povia_teaser.docx
+  - fund/teasers/Project_Reakusor_teaser.pdf
+  - fund/teasers/Project_Rearpanda_teaser.docx
+  - fund/teasers/Project_Zolum_teaser.pdf
+  why_hard: ranking over nicknames/initials
+  timeout: 600
+- id: r3_F_s2_count_growth_pass
+  set: S2
+  corpora:
+  - fund
+  primary: fund
+  question: Over the whole period, on how many deals did we pass with weak or stalled growth given as a reason (alone or among
+    others)?
+  answer_type: numeric
+  gold:
+    value: 52
+    tol_rel: 0
+    tol_abs: 0
+    unit: count
+  carriers:
+  - fund/pipeline_notes/2023-08-21_pipeline_meeting.docx
+  - fund/pipeline_notes/2023-08-28_pipeline_meeting.docx
+  - fund/pipeline_notes/2023-09-11_pipeline_meeting.docx
+  - fund/pipeline_notes/2023-10-23_pipeline_meeting.md
+  - fund/pipeline_notes/2023-11-20_pipeline_meeting.md
+  - fund/pipeline_notes/2023-11-27_pipeline_meeting.md
+  - fund/pipeline_notes/2023-12-11_pipeline_meeting.md
+  - fund/pipeline_notes/2023-12-25_pipeline_meeting.docx
+  - fund/pipeline_notes/2024-02-05_pipeline_meeting.docx
+  - fund/pipeline_notes/2024-04-08_pipeline_meeting.md
+  - fund/pipeline_notes/2024-04-15_pipeline_meeting.docx
+  - fund/pipeline_notes/2024-05-20_pipeline_meeting.md
+  - fund/pipeline_notes/2024-07-22_pipeline_meeting.docx
+  - fund/pipeline_notes/2024-08-12_pipeline_meeting.docx
+  - fund/pipeline_notes/2024-08-19_pipeline_meeting.md
+  - fund/pipeline_notes/2024-08-26_pipeline_meeting.md
+  - fund/pipeline_notes/2024-09-02_pipeline_meeting.md
+  - fund/pipeline_notes/2024-09-16_pipeline_meeting.docx
+  - fund/pipeline_notes/2024-10-14_pipeline_meeting.md
+  - fund/pipeline_notes/2024-10-21_pipeline_meeting.md
+  - fund/pipeline_notes/2024-11-18_pipeline_meeting.md
+  - fund/pipeline_notes/2024-12-09_pipeline_meeting.docx
+  - fund/pipeline_notes/2024-12-16_pipeline_meeting.md
+  - fund/pipeline_notes/2025-01-27_pipeline_meeting.md
+  - fund/pipeline_notes/2025-05-12_pipeline_meeting.md
+  - fund/pipeline_notes/2025-06-02_pipeline_meeting.docx
+  - fund/pipeline_notes/2025-06-30_pipeline_meeting.docx
+  - fund/pipeline_notes/2025-09-01_pipeline_meeting.docx
+  - fund/pipeline_notes/2025-09-15_pipeline_meeting.md
+  - fund/pipeline_notes/2025-10-06_pipeline_meeting.md
+  - fund/pipeline_notes/2025-10-27_pipeline_meeting.md
+  - fund/pipeline_notes/2025-11-10_pipeline_meeting.md
+  - fund/pipeline_notes/2025-11-17_pipeline_meeting.docx
+  - fund/pipeline_notes/2025-12-01_pipeline_meeting.docx
+  - fund/pipeline_notes/2025-12-08_pipeline_meeting.md
+  - fund/pipeline_notes/2025-12-29_pipeline_meeting.docx
+  - fund/pipeline_notes/2026-01-26_pipeline_meeting.md
+  - fund/pipeline_notes/2026-04-27_pipeline_meeting.md
+  - fund/pipeline_notes/2026-06-08_pipeline_meeting.docx
+  - fund/sent/2023-08-15_RE_Project_Sovara.eml
+  - fund/sent/2023-09-05_RE_Project_Terteon.eml
+  - fund/sent/2023-09-27_RE_Project_Tharix.txt
+  - fund/sent/2023-12-18_RE_Project_Volis.eml
+  - fund/sent/2024-01-22_RE_Project_Skirel.eml
+  - fund/sent/2024-04-09_RE_Project_Mailwaseon.eml
+  - fund/sent/2024-05-17_RE_Project_Zorta.eml
+  - fund/sent/2024-08-12_RE_Project_Brildix.eml
+  - fund/sent/2024-08-16_RE_Project_Broor.eml
+  - fund/sent/2024-09-13_RE_Project_Climel.eml
+  - fund/sent/2024-10-18_RE_Project_Gartel.eml
+  - fund/sent/2024-11-11_RE_Project_Quedumeon.eml
+  - fund/sent/2024-11-18_RE_Project_Trurtor.eml
+  - fund/sent/2024-12-04_RE_Project_Pornix.eml
+  - fund/sent/2025-01-23_RE_Project_Wivsuor.txt
+  - fund/sent/2025-02-04_RE_Project_Graivkeum.txt
+  - fund/sent/2025-04-30_RE_Project_Vencarnix.eml
+  - fund/sent/2025-05-26_RE_Project_Dumpuma.eml
+  - fund/sent/2025-06-24_RE_Project_Drurtor.eml
+  - fund/sent/2025-08-25_RE_Project_Wirnum.txt
+  - fund/sent/2026-04-20_RE_Project_Thelquovix.eml
+  why_hard: reasons live in notes/emails
+  timeout: 600
+- id: r3_F_s2_count_cosourced
+  set: S2
+  corpora:
+  - fund
+  primary: fund
+  question: How many deals were sent to us jointly by two bankers?
+  answer_type: numeric
+  gold:
+    value: 34
+    tol_rel: 0
+    tol_abs: 0
+    unit: count
+  carriers:
+  - fund/calendar/2023-08-07_Project_Vandeon_mgmt.ics
+  - fund/calendar/2023-09-04_Project_Stovo_mgmt.ics
+  - fund/calendar/2023-11-09_Project_Darnus_mgmt.ics
+  - fund/calendar/2023-11-28_Project_Gulel_mgmt.ics
+  - fund/calendar/2023-12-04_Project_Nandix_mgmt.ics
+  - fund/calendar/2024-03-21_Project_Horteon_mgmt.ics
+  - fund/calendar/2024-06-20_Project_Naiscaldix_mgmt.ics
+  - fund/calendar/2024-07-01_Project_Sesius_mgmt.ics
+  - fund/ic_memos/IC_memo_Project_Naiscaldix_2024-08-20.pdf
+  - fund/ic_memos/IC_memo_Project_Nandix_2024-01-25.pdf
+  - fund/ic_memos/IC_memo_Project_Stovo_2023-11-08.pdf
+  - fund/inbox/2023-07-04_Project_Vandeon.txt
+  - fund/inbox/2023-07-17_RE_Project_Vandeon.txt
+  - fund/inbox/2023-07-21_FW_Project_Stovo.eml
+  - fund/inbox/2023-08-07_FW_Project_Zelis.txt
+  - fund/inbox/2023-09-07_FW_Project_Haira.eml
+  - fund/inbox/2023-09-11_FW_Project_Borix.eml
+  - fund/inbox/2023-10-09_FW_Project_Darnus.txt
+  - fund/inbox/2023-10-27_FW_Project_Gulel.eml
+  - fund/inbox/2023-11-02_FW_Project_Nandix.txt
+  - fund/inbox/2024-01-29_Project_Horteon.eml
+  - fund/inbox/2024-02-28_Project_Tarwildel.eml
+  - fund/inbox/2024-03-04_Project_Goara.txt
+  - fund/inbox/2024-03-14_FW_Project_Quisgevara.eml
+  - fund/inbox/2024-04-01_FW_Project_Mailwaseon.eml
+  - fund/inbox/2024-05-21_FW_Project_Sesius.txt
+  - fund/inbox/2024-07-15_FW_Project_Kalara.eml
+  - fund/inbox/2024-07-29_Project_Treavor.eml
+  - fund/pipeline_notes/2023-07-10_pipeline_meeting.docx
+  - fund/pipeline_notes/2023-07-24_pipeline_meeting.docx
+  - fund/pipeline_notes/2023-08-14_pipeline_meeting.md
+  - fund/pipeline_notes/2023-10-16_pipeline_meeting.md
+  - fund/pipeline_notes/2023-10-30_pipeline_meeting.md
+  - fund/pipeline_notes/2024-02-05_pipeline_meeting.docx
+  - fund/pipeline_notes/2024-05-13_pipeline_meeting.md
+  - fund/pipeline_notes/2024-05-27_pipeline_meeting.md
+  - fund/sent/2023-08-09_RE_Project_Zelis.eml
+  - fund/sent/2023-08-23_RE_Project_Vandeon.txt
+  - fund/sent/2023-09-19_RE_Project_Borix.eml
+  - fund/sent/2023-11-16_RE_Project_Darnus.eml
+  - fund/sent/2024-03-18_RE_Project_Tarwildel.eml
+  - fund/sent/2024-03-19_RE_Project_Quisgevara.txt
+  - fund/sent/2024-03-22_RE_Project_Goara.eml
+  - fund/sent/2024-03-25_RE_Project_Horteon.txt
+  - fund/sent/2024-04-09_RE_Project_Mailwaseon.eml
+  - fund/sent/2024-08-22_RE_Project_Sesius.txt
+  - fund/teasers/Foand_Group_teaser_2023.pdf
+  - fund/teasers/Gandent_Biosciences_teaser_2024.pdf
+  - fund/teasers/Kaindix_Bio_Services_teaser_2024.pdf
+  - fund/teasers/Project_Borix_teaser.pdf
+  - fund/teasers/Project_Gulel_teaser.docx
+  - fund/teasers/Project_Haira_teaser.pdf
+  - fund/teasers/Project_Horteon_teaser.pdf
+  - fund/teasers/Project_Kalara_teaser.pdf
+  - fund/teasers/Project_Mailwaseon_teaser.docx
+  - fund/teasers/Project_Naiscaldix_teaser.docx
+  - fund/teasers/Project_Nandix_teaser.pdf
+  - fund/teasers/Project_Quisgevara_teaser.pdf
+  - fund/teasers/Project_Zelis_teaser.pdf
+  - fund/teasers/Reanium_Utility_Services_teaser_2023.docx
+  why_hard: count of multi-valued field
+  timeout: 600
+- id: r3_F_s2_count_lost
+  set: S2
+  corpora:
+  - fund
+  primary: fund
+  question: On how many deals did we bid but lose to another buyer?
+  answer_type: numeric
+  gold:
+    value: 19
+    tol_rel: 0
+    tol_abs: 0
+    unit: count
+  carriers:
+  - fund/crm/pipeline_export_2026-06-30.xlsx
+  - fund/pipeline_notes/2023-11-27_pipeline_meeting.md
+  - fund/pipeline_notes/2024-01-01_pipeline_meeting.md
+  - fund/pipeline_notes/2024-02-12_pipeline_meeting.md
+  - fund/pipeline_notes/2024-02-19_pipeline_meeting.md
+  - fund/pipeline_notes/2024-03-18_pipeline_meeting.md
+  - fund/pipeline_notes/2024-08-05_pipeline_meeting.docx
+  - fund/pipeline_notes/2024-09-09_pipeline_meeting.md
+  - fund/pipeline_notes/2024-09-30_pipeline_meeting.docx
+  - fund/pipeline_notes/2024-11-18_pipeline_meeting.md
+  - fund/pipeline_notes/2025-03-24_pipeline_meeting.docx
+  - fund/pipeline_notes/2025-04-07_pipeline_meeting.md
+  - fund/pipeline_notes/2025-06-09_pipeline_meeting.docx
+  - fund/pipeline_notes/2025-06-16_pipeline_meeting.md
+  - fund/pipeline_notes/2025-07-28_pipeline_meeting.md
+  - fund/pipeline_notes/2025-11-03_pipeline_meeting.md
+  - fund/pipeline_notes/2026-02-02_pipeline_meeting.docx
+  - fund/pipeline_notes/2026-02-09_pipeline_meeting.docx
+  - fund/pipeline_notes/2026-05-18_pipeline_meeting.docx
+  why_hard: outcome across notes
+  timeout: 600
+- id: r3_F_s2_rank_firm_2024
+  set: S2
+  corpora:
+  - fund
+  primary: fund
+  question: Which advisory firm sent us the most deals received in 2024, and how many?
+  answer_type: values
+  gold:
+    items:
+    - - Guvmere Lane Advisors
+    values:
+    - value: 8
+      tol_rel: 0
+      tol_abs: 0
+      unit: ''
+  carriers:
+  - fund/calendar/2024-08-13_Project_Fulel_mgmt.ics
+  - fund/calendar/2024-10-18_Project_Dravo_mgmt.ics
+  - fund/inbox/2024-02-22_Project_Flevzunel.txt
+  - fund/inbox/2024-05-20_Project_Bramel.eml
+  - fund/inbox/2024-06-06_Project_Pravix.eml
+  - fund/inbox/2024-07-02_Project_Fulel.eml
+  - fund/inbox/2024-09-05_Project_Flustenix.eml
+  - fund/inbox/2024-09-13_Project_Hospunda.txt
+  - fund/inbox/2024-09-17_Project_Dravo.eml
+  - fund/inbox/2024-10-04_Project_Thundel.eml
+  - fund/pipeline_notes/2024-02-26_pipeline_meeting.docx
+  - fund/pipeline_notes/2024-05-27_pipeline_meeting.md
+  - fund/pipeline_notes/2024-06-10_pipeline_meeting.md
+  - fund/pipeline_notes/2024-07-08_pipeline_meeting.docx
+  - fund/pipeline_notes/2024-09-09_pipeline_meeting.md
+  - fund/pipeline_notes/2024-09-16_pipeline_meeting.docx
+  - fund/pipeline_notes/2024-09-23_pipeline_meeting.docx
+  - fund/sent/2024-06-11_RE_Project_Pravix.txt
+  - fund/sent/2024-08-26_RE_Project_Fulel.eml
+  - fund/sent/2024-09-23_RE_Project_Hospunda.eml
+  - fund/teasers/Greex_Systems_teaser_2024.pdf
+  - fund/teasers/Pomion_Data_teaser_2024.docx
+  - fund/teasers/Project_Bramel_teaser.pdf
+  - fund/teasers/Project_Dravo_teaser.pdf
+  - fund/teasers/Project_Flevzunel_teaser.pdf
+  - fund/teasers/Project_Fulel_teaser.docx
+  - fund/teasers/Project_Pravix_teaser.docx
+  why_hard: ranking within a year
+  timeout: 600
+- id: r3_F_s2_distinct_firms_2024
+  set: S2
+  corpora:
+  - fund
+  primary: fund
+  question: How many different advisory firms sent us at least one deal received in 2024 (count a renamed firm once)?
+  answer_type: numeric
+  gold:
+    value: 38
+    tol_rel: 0
+    tol_abs: 0
+    unit: count
+  carriers:
+  - fund/calendar/2024-02-12_Project_Skaum_mgmt.ics
+  - fund/calendar/2024-02-26_Project_Velden_mgmt.ics
+  - fund/calendar/2024-03-05_Project_Fairnen_mgmt.ics
+  - fund/calendar/2024-03-21_Project_Horteon_mgmt.ics
+  - fund/calendar/2024-03-21_Project_Traisor_mgmt.ics
+  - fund/ic_memos/IC_memo_Project_Traisor_2024-05-23.pdf
+  - fund/inbox/2024-01-03_FW_Project_Brubroo.eml
+  - fund/inbox/2024-01-08_FW_Project_Traseon.txt
+  - fund/inbox/2024-01-09_Project_Skirel.eml
+  - fund/inbox/2024-01-15_Project_Finor.eml
+  - fund/inbox/2024-01-15_Project_Skaum.eml
+  - fund/inbox/2024-01-16_Project_Fairnen.txt
+  - fund/inbox/2024-01-19_FW_Project_Wunzeix.eml
+  - fund/inbox/2024-01-22_FW_Project_Skiix.txt
+  - fund/inbox/2024-01-24_Project_Fleandis.txt
+  - fund/inbox/2024-01-29_FW_Project_Velden.eml
+  - fund/inbox/2024-01-29_Project_Horteon.eml
+  - fund/inbox/2024-01-29_Project_Lolel.eml
+  - fund/inbox/2024-01-31_RE_Project_Fairnen.txt
+  - fund/inbox/2024-02-05_Project_Flomum.eml
+  - fund/inbox/2024-02-07_Project_Feslamo.eml
+  - fund/inbox/2024-02-07_RE_Project_Velden.eml
+  - fund/inbox/2024-02-12_Project_Vaprova.txt
+  - fund/inbox/2024-02-13_Project_Traisor.eml
+  - fund/inbox/2024-02-19_Project_Mipairnus.eml
+  - fund/inbox/2024-02-22_Project_Flevzunel.txt
+  - fund/inbox/2024-02-28_Project_Tarwildel.eml
+  - fund/inbox/2024-03-04_Project_Goara.txt
+  - fund/inbox/2024-03-14_FW_Project_Quisgevara.eml
+  - fund/pipeline_notes/2024-01-15_pipeline_meeting.docx
+  - fund/pipeline_notes/2024-01-22_pipeline_meeting.md
+  - fund/pipeline_notes/2024-02-05_pipeline_meeting.docx
+  - fund/pipeline_notes/2024-02-12_pipeline_meeting.md
+  - fund/pipeline_notes/2024-02-19_pipeline_meeting.md
+  - fund/pipeline_notes/2024-02-26_pipeline_meeting.docx
+  - fund/sent/2024-01-22_RE_Project_Skirel.eml
+  - fund/sent/2024-01-25_RE_Project_Finor.eml
+  - fund/sent/2024-02-12_RE_Project_Lolel.txt
+  - fund/sent/2024-02-14_RE_Project_Feslamo.txt
+  - fund/sent/2024-03-04_RE_Project_Mipairnus.eml
+  - fund/sent/2024-03-18_RE_Project_Skaum.txt
+  - fund/sent/2024-03-18_RE_Project_Tarwildel.eml
+  - fund/sent/2024-03-19_RE_Project_Quisgevara.txt
+  - fund/sent/2024-03-22_RE_Project_Goara.eml
+  - fund/sent/2024-03-25_RE_Project_Horteon.txt
+  - fund/teasers/Flaldane_Solutions_teaser_2024.pdf
+  - fund/teasers/Leldelle_Bio_Services_teaser_2024.docx
+  - fund/teasers/Project_Fairnen_teaser.pdf
+  - fund/teasers/Project_Feslamo_teaser.pdf
+  - fund/teasers/Project_Fleandis_teaser.pdf
+  - fund/teasers/Project_Flevzunel_teaser.pdf
+  - fund/teasers/Project_Horteon_teaser.pdf
+  - fund/teasers/Project_Mipairnus_teaser.pdf
+  - fund/teasers/Project_Quisgevara_teaser.pdf
+  - fund/teasers/Project_Skiix_teaser.docx
+  - fund/teasers/Project_Traseon_teaser.pdf
+  - fund/teasers/Project_Velden_teaser.pdf
+  - fund/teasers/Quolent_Health_Data_teaser_2024.docx
+  - fund/teasers/Rurtora_Labs_teaser_2024.pdf
+  - fund/teasers/Valdand_Payments_teaser_2024.docx
+  why_hard: distinct count with a rename
+  timeout: 600
+- id: r3_F_s2_rank_sector_2025
+  set: S2
+  corpora:
+  - fund
+  primary: fund
+  question: Which sector produced the most inbound deals received in 2025, and how many?
+  answer_type: values
+  gold:
+    items:
+    - - Healthcare
+    values:
+    - value: 29
+      tol_rel: 0
+      tol_abs: 0
+      unit: ''
+  carriers:
+  - fund/ic_memos/IC_memo_Project_Laquornix_2025-05-20.docx
+  - fund/ic_memos/IC_memo_Project_Trasleldus_2025-09-25.docx
+  - fund/inbox/2025-01-15_FW_Project_Neasus.eml
+  - fund/inbox/2025-02-07_Project_Laquornix.txt
+  - fund/inbox/2025-02-10_Project_Flaivis.txt
+  - fund/inbox/2025-03-21_Project_Prernix.eml
+  - fund/inbox/2025-03-24_Project_Heania.txt
+  - fund/inbox/2025-04-03_Project_Chemia.eml
+  - fund/inbox/2025-05-01_Project_Dumpuma.eml
+  - fund/inbox/2025-05-06_Project_Tuneavara.eml
+  - fund/inbox/2025-05-08_Project_Grandix.txt
+  - fund/inbox/2025-05-16_Project_Quolus.txt
+  - fund/inbox/2025-05-27_Project_Graisa.eml
+  - fund/inbox/2025-05-27_Project_Ponsolel.txt
+  - fund/inbox/2025-06-26_Project_Trasleldus.eml
+  - fund/inbox/2025-07-23_Project_Praiseon.eml
+  - fund/inbox/2025-08-11_Project_Wirnum.txt
+  - fund/inbox/2025-08-25_Project_Jartel.eml
+  - fund/inbox/2025-09-01_Project_Wetromum.eml
+  - fund/inbox/2025-09-10_Project_Tepruor.txt
+  - fund/inbox/2025-09-19_Project_Chekenum.txt
+  - fund/inbox/2025-10-10_Project_Gepromia.txt
+  - fund/inbox/2025-10-15_FW_Project_Havgesus.txt
+  - fund/inbox/2025-10-16_Project_Praigisen.txt
+  - fund/inbox/2025-11-17_FW_Project_Hundix.eml
+  - fund/inbox/2025-11-18_Project_Kumelara.eml
+  - fund/inbox/2025-12-03_Project_Soflirneon.txt
+  - fund/inbox/attachments/Jusium_Care_teaser_2025.pdf
+  - fund/pipeline_notes/2025-02-17_pipeline_meeting.md
+  - fund/pipeline_notes/2025-03-17_pipeline_meeting.md
+  - fund/pipeline_notes/2025-03-24_pipeline_meeting.docx
+  - fund/pipeline_notes/2025-03-31_pipeline_meeting.docx
+  - fund/pipeline_notes/2025-04-07_pipeline_meeting.md
+  - fund/pipeline_notes/2025-05-12_pipeline_meeting.md
+  - fund/pipeline_notes/2025-05-19_pipeline_meeting.docx
+  - fund/pipeline_notes/2025-06-30_pipeline_meeting.docx
+  - fund/pipeline_notes/2025-07-28_pipeline_meeting.md
+  - fund/pipeline_notes/2025-09-01_pipeline_meeting.docx
+  - fund/pipeline_notes/2025-09-22_pipeline_meeting.docx
+  - fund/pipeline_notes/2025-10-13_pipeline_meeting.docx
+  - fund/pipeline_notes/2025-11-17_pipeline_meeting.docx
+  - fund/pipeline_notes/2025-11-24_pipeline_meeting.md
+  - fund/teasers/Jertion_Clinical_Software_teaser_2025.pdf
+  - fund/teasers/Jusium_Biosciences_teaser_2025.docx
+  - fund/teasers/Jusium_Biosciences_teaser_2025.pdf
+  - fund/teasers/Jusium_Care_teaser_2025.docx
+  - fund/teasers/Nalora_Health_Data_teaser_2025.pdf
+  - fund/teasers/Pomion_Labs_teaser_2025.docx
+  - fund/teasers/Project_Domix_teaser.pdf
+  - fund/teasers/Project_Graisa_teaser.docx
+  - fund/teasers/Project_Heania_teaser.docx
+  - fund/teasers/Project_Kuleon_teaser.docx
+  - fund/teasers/Project_Laquornix_teaser.docx
+  - fund/teasers/Project_Neasus_teaser.pdf
+  - fund/teasers/Project_Praigisen_teaser.pdf
+  - fund/teasers/Project_Soflirneon_teaser.pdf
+  - fund/teasers/Project_Trasleldus_teaser.docx
+  - fund/teasers/Project_Tuneavara_teaser.pdf
+  - fund/teasers/Skernelle_Health_Systems_teaser_2025.pdf
+  - fund/teasers/Wosand_Health_Systems_teaser_2025.docx
+  why_hard: sector labels vary by document
+  timeout: 600
+- id: r3_F_s2_sum_ebitda_hc_2024
+  set: S2
+  corpora:
+  - fund
+  primary: fund
+  question: What is the total EBITDA ($M) of all healthcare deals we received in 2024, as stated by the bankers?
+  answer_type: numeric
+  gold:
+    value: 655.4
+    tol_rel: 0.01
+    tol_abs: 0
+    unit: $M
+  carriers:
+  - fund/ic_memos/IC_memo_Project_Drainden_2024-08-05.pdf
+  - fund/inbox/2024-01-03_FW_Project_Brubroo.eml
+  - fund/inbox/2024-01-15_Project_Finor.eml
+  - fund/inbox/2024-02-05_Project_Flomum.eml
+  - fund/inbox/2024-02-07_Project_Feslamo.eml
+  - fund/inbox/2024-02-22_Project_Flevzunel.txt
+  - fund/inbox/2024-03-04_Project_Goara.txt
+  - fund/inbox/2024-03-14_FW_Project_Quisgevara.eml
+  - fund/inbox/2024-04-30_Project_Chivor.txt
+  - fund/inbox/2024-05-02_Project_Thoproen.eml
+  - fund/inbox/2024-05-15_Project_Drainden.txt
+  - fund/inbox/2024-05-21_FW_Project_Sesius.txt
+  - fund/inbox/2024-06-04_FW_Project_Jealden.txt
+  - fund/inbox/2024-06-06_Project_Pravix.eml
+  - fund/inbox/2024-06-10_FW_Project_Thoara.txt
+  - fund/inbox/2024-07-02_Project_Fulel.eml
+  - fund/inbox/2024-07-04_Project_Molix.eml
+  - fund/inbox/2024-07-16_FW_Project_Chosum.txt
+  - fund/inbox/2024-07-18_Project_Kernum.eml
+  - fund/inbox/2024-07-29_Project_Treavor.eml
+  - fund/inbox/2024-08-07_Project_Broor.eml
+  - fund/inbox/2024-08-12_FW_Project_Konjalus.txt
+  - fund/inbox/2024-09-17_Project_Dravo.eml
+  - fund/inbox/2024-09-27_Project_Rilel.eml
+  - fund/inbox/2024-09-30_Project_Finum.eml
+  - fund/inbox/2024-10-14_Project_Taisus.txt
+  - fund/inbox/attachments/Project_Thoproen_teaser.pdf
+  - fund/pipeline_notes/2024-02-12_pipeline_meeting.md
+  - fund/pipeline_notes/2024-02-26_pipeline_meeting.docx
+  - fund/pipeline_notes/2024-05-06_pipeline_meeting.docx
+  - fund/pipeline_notes/2024-05-20_pipeline_meeting.md
+  - fund/pipeline_notes/2024-05-27_pipeline_meeting.md
+  - fund/pipeline_notes/2024-06-10_pipeline_meeting.md
+  - fund/pipeline_notes/2024-06-17_pipeline_meeting.docx
+  - fund/pipeline_notes/2024-07-08_pipeline_meeting.docx
+  - fund/pipeline_notes/2024-07-22_pipeline_meeting.docx
+  - fund/pipeline_notes/2024-08-05_pipeline_meeting.docx
+  - fund/pipeline_notes/2024-08-12_pipeline_meeting.docx
+  - fund/pipeline_notes/2024-09-23_pipeline_meeting.docx
+  - fund/pipeline_notes/2024-10-07_pipeline_meeting.md
+  - fund/pipeline_notes/2024-10-21_pipeline_meeting.md
+  - fund/teasers/Gandent_Biosciences_teaser_2024.pdf
+  - fund/teasers/Janova_Medical_Group_teaser_2024.pdf
+  - fund/teasers/Kaindix_Bio_Services_teaser_2024.pdf
+  - fund/teasers/Leldelle_Bio_Services_teaser_2024.docx
+  - fund/teasers/Project_Chosum_teaser.docx
+  - fund/teasers/Project_Dravo_teaser.pdf
+  - fund/teasers/Project_Feslamo_teaser.pdf
+  - fund/teasers/Project_Finum_teaser.pdf
+  - fund/teasers/Project_Flevzunel_teaser.pdf
+  - fund/teasers/Project_Fulel_teaser.docx
+  - fund/teasers/Project_Molix_teaser.docx
+  - fund/teasers/Project_Pravix_teaser.docx
+  - fund/teasers/Project_Quisgevara_teaser.pdf
+  - fund/teasers/Project_Rilel_teaser.pdf
+  - fund/teasers/Project_Thoara_teaser.docx
+  - fund/teasers/Project_Thoproen_teaser.docx
+  - fund/teasers/Quolent_Health_Data_teaser_2024.docx
+  - fund/teasers/Stuent_Labs_teaser_2024.docx
+  - fund/teasers/Truldora_Health_Systems_teaser_2024.pdf
+  why_hard: sum over many documents
+  timeout: 600
+- id: r3_F_s1_mover_counts
+  set: S1
+  corpora:
+  - fund
+  primary: fund
+  question: Gregory Clolmere changed advisory firms during the period. Which firm did they move to, and how many deals did
+    they send us before and after the move?
+  answer_type: values
+  gold:
+    items:
+    - - Mortane Chenane
+    values:
+    - value: 4
+      tol_rel: 0
+      tol_abs: 0
+      unit: ''
+    - value: 4
+      tol_rel: 0
+      tol_abs: 0
+      unit: ''
+  carriers:
+  - fund/inbox/2024-06-24_Project_Pebriara.eml
+  - fund/inbox/2024-07-12_Project_Quirnel.txt
+  - fund/inbox/2024-12-20_Project_Bebois.eml
+  - fund/inbox/2024-12-24_Project_Graen.eml
+  - fund/inbox/2025-02-17_Project_Skeazeavia.txt
+  - fund/inbox/2025-06-13_FW_Project_Stevbasum.eml
+  - fund/inbox/2026-03-12_FW_Project_Naiseon.txt
+  - fund/pipeline_notes/2024-07-01_pipeline_meeting.md
+  - fund/pipeline_notes/2024-12-30_pipeline_meeting.docx
+  - fund/pipeline_notes/2025-02-24_pipeline_meeting.md
+  - fund/pipeline_notes/2025-06-16_pipeline_meeting.md
+  - fund/pipeline_notes/2026-03-02_pipeline_meeting.docx
+  - fund/sent/2024-09-11_RE_Project_Quirnel.eml
+  - fund/sent/2024-12-26_RE_Project_Bebois.eml
+  - fund/sent/2025-01-30_RE_Project_Graen.txt
+  - fund/sent/2025-03-10_RE_Project_Skeazeavia.txt
+  - fund/sent/2025-06-23_RE_Project_Stevbasum.txt
+  - fund/sent/2026-04-03_RE_Project_Naiseon.eml
+  - fund/teasers/Dandica_Engineering_teaser_2026.docx
+  - fund/teasers/Jusium_Supply_teaser_2026.docx
+  - fund/teasers/Project_Graen_teaser.pdf
+  - fund/teasers/Project_Pebriara_teaser.docx
+  - fund/teasers/Project_Stevbasum_teaser.docx
+  why_hard: move visible via announcements/signatures
+  timeout: 600
+- id: r3_F_s1_reshow
+  set: S1
+  corpora:
+  - fund
+  primary: fund
+  question: Project Drainden was a company we had already seen under another codename. What was the earlier codename, what
+    is the company, and which banker sent each version?
+  answer_type: set
+  gold:
+    items:
+    - aliases:
+      - Project Zolum
+      - Zolum
+    - aliases:
+      - Dandica Clinical
+    - aliases:
+      - Amara Drulith
+      - A. Drulith
+    - aliases:
+      - Katherine Flearnery
+      - Kate Flearnery
+    min_recall: 1.0
+    min_precision: 0.6
+  carriers:
+  - fund/calendar/2024-06-18_Project_Drainden_mgmt.ics
+  - fund/crm/pipeline_export_2026-06-30.xlsx
+  - fund/ic_memos/IC_memo_Project_Drainden_2024-08-05.pdf
+  - fund/inbox/2023-08-09_Project_Zolum.eml
+  - fund/inbox/2024-05-15_Project_Drainden.txt
+  - fund/inbox/2024-05-28_RE_Project_Drainden.txt
+  - fund/pipeline_notes/2024-05-20_pipeline_meeting.md
+  - fund/sent/2023-08-21_RE_Project_Zolum.txt
+  - fund/teasers/Project_Zolum_teaser.pdf
+  why_hard: codename -> company -> codename
+  timeout: 600
+- id: r3_F_s7_company
+  set: S7
+  corpora:
+  - fund
+  primary: fund
+  question: Which company is Project Wastelda?
+  answer_type: set
+  gold:
+    items:
+    - aliases:
+      - Harnent Education
+    min_recall: 1.0
+    min_precision: 0.5
+  carriers:
+  - fund/crm/pipeline_export_2026-06-30.xlsx
+  why_hard: lookup
+  timeout: 600
+- id: r3_F_s7_ev_guidance
+  set: S7
+  corpora:
+  - fund
+  primary: fund
+  question: What enterprise value guidance ($M) did the banker give for Project Flanda?
+  answer_type: numeric
+  gold:
+    value: 162
+    tol_rel: 0.005
+    tol_abs: 0
+    unit: $M
+  carriers:
+  - fund/ic_memos/IC_memo_Project_Flanda_2024-07-08.docx
+  why_hard: lookup
+  timeout: 600
+- id: r3_F_s7_ebitda
+  set: S7
+  corpora:
+  - fund
+  primary: fund
+  question: What EBITDA ($M) was quoted for Project Berweandum?
+  answer_type: numeric
+  gold:
+    value: 29.8
+    tol_rel: 0.005
+    tol_abs: 0
+    unit: $M
+  carriers:
+  - fund/ic_memos/IC_memo_Project_Berweandum_2024-11-04.docx
+  - fund/inbox/2024-08-01_Project_Berweandum.eml
+  - fund/pipeline_notes/2024-08-05_pipeline_meeting.docx
+  - fund/teasers/Project_Berweandum_teaser.docx
+  why_hard: lookup
+  timeout: 600
+- id: r3_F_s7_received
+  set: S7
+  corpora:
+  - fund
+  primary: fund
+  question: On what date did we receive Project Riveon?
+  answer_type: values
+  gold:
+    items: []
+    dates:
+    - - '2024-08-28'
+      - 28 August 2024
+      - August 28, 2024
+      - 28 Aug 2024
+      - Aug 28, 2024
+      - 8/28/2024
+      - August 28 2024
+    values: []
+  carriers:
+  - fund/inbox/2024-08-28_Project_Riveon.eml
+  why_hard: lookup
+  timeout: 600
+- id: r3_A_s5_banker_dealflow
+  set: S5
+  corpora:
+  - deal_a
+  - fund
+  primary: deal_a
+  question: 'The banker who introduced Project Romix to us: how many deals has that banker sent us in our deal-flow records,
+    and on how many of those did we pass?'
+  answer_type: values
+  gold:
+    items:
+    - - Charles Fildane
+      - Charlie Fildane
+      - C. Fildane
+    values:
+    - value: 9
+      tol_rel: 0
+      tol_abs: 0
+      unit: ''
+    - value: 7
+      tol_rel: 0
+      tol_abs: 0
+      unit: ''
+  carriers:
+  - deal_a/2026-07-22 Project Romix - introduction.eml
+  - fund/crm/pipeline_export_2026-06-30.xlsx
+  - fund/inbox/2024-03-26_FW_Project_Volix.eml
+  - fund/inbox/2024-05-02_Project_Reawoldor.eml
+  - fund/inbox/2024-07-15_FW_Project_Kalara.eml
+  - fund/inbox/2025-01-31_Project_Thanara.txt
+  - fund/inbox/2025-06-26_Project_Haldara.txt
+  - fund/inbox/2025-11-10_Project_Leldor.eml
+  - fund/inbox/2025-12-15_Project_Jinlirtia.txt
+  - fund/inbox/2026-05-25_FW_Project_Ponara.txt
+  - fund/inbox/2026-06-22_Project_Guris.eml
+  - fund/pipeline_notes/2024-04-22_pipeline_meeting.docx
+  - fund/pipeline_notes/2024-05-06_pipeline_meeting.docx
+  - fund/pipeline_notes/2024-07-22_pipeline_meeting.docx
+  - fund/pipeline_notes/2025-02-03_pipeline_meeting.md
+  - fund/pipeline_notes/2025-02-24_pipeline_meeting.md
+  - fund/pipeline_notes/2025-06-30_pipeline_meeting.docx
+  - fund/pipeline_notes/2025-07-14_pipeline_meeting.md
+  - fund/pipeline_notes/2025-11-17_pipeline_meeting.docx
+  - fund/pipeline_notes/2025-12-22_pipeline_meeting.docx
+  - fund/pipeline_notes/2025-12-29_pipeline_meeting.docx
+  - fund/pipeline_notes/2026-06-01_pipeline_meeting.docx
+  - fund/pipeline_notes/2026-06-29_pipeline_meeting.md
+  - fund/sent/2024-04-15_RE_Project_Volix.txt
+  - fund/sent/2024-05-20_RE_Project_Reawoldor.txt
+  - fund/sent/2025-02-17_RE_Project_Thanara.eml
+  - fund/sent/2025-07-11_RE_Project_Haldara.eml
+  - fund/sent/2025-11-13_RE_Project_Leldor.txt
+  - fund/teasers/Foand_Cloud_teaser_2026.docx
+  - fund/teasers/Nairent_Technologies_teaser_2024.docx
+  - fund/teasers/Project_Jinlirtia_teaser.pdf
+  - fund/teasers/Project_Kalara_teaser.pdf
+  - fund/teasers/Project_Leldor_teaser.pdf
+  - fund/teasers/Project_Ponara_teaser.docx
+  - fund/teasers/Project_Volix_teaser.pdf
+  - fund/teasers/Quamara_Technologies_teaser_2025.pdf
+  why_hard: deal room -> fund memory
+  timeout: 600
+- id: r3_B_s5_bank_top_banker
+  set: S5
+  corpora:
+  - deal_b
+  - fund
+  primary: deal_b
+  question: Which bank is running the sale of Project Sandum, and which banker at that bank has sent us the most deals in
+    our deal-flow records?
+  answer_type: values
+  gold:
+    items:
+    - - Keane Clernell & Co.
+    - - Jennifer Quulett
+      - Jen Quulett
+      - J. Quulett
+    values: []
+  carriers:
+  - deal_b/09 Process Letter.pdf
+  - fund/calendar/2024-11-11_Project_Taisus_mgmt.ics
+  - fund/calendar/2026-04-09_Project_Theatiara_mgmt.ics
+  - fund/inbox/2023-12-04_Project_Teven.eml
+  - fund/inbox/2024-10-14_Project_Taisus.txt
+  - fund/inbox/2026-02-13_FW_Project_Theatiara.eml
+  - fund/inbox/2026-05-27_Project_Quevkurtus.txt
+  - fund/pipeline_notes/2023-12-11_pipeline_meeting.md
+  - fund/pipeline_notes/2024-10-21_pipeline_meeting.md
+  - fund/sent/2024-12-23_RE_Project_Taisus.txt
+  - fund/sent/2026-06-15_RE_Project_Quevkurtus.eml
+  - fund/teasers/Fovora_Health_Systems_teaser_2023.pdf
+  - fund/teasers/Jirent_Medical_Group_teaser_2026.pdf
+  why_hard: deal room -> fund ranking
+  timeout: 600

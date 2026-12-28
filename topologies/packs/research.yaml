@@ -1,0 +1,60 @@
+# Research pack — activated when documents read like papers, studies or literature notes.
+pack: research
+label: Research
+summary: "Papers, claims, methods and results — and the datasets they are evaluated on."
+detect:
+  extensions: [.bib, .tex]
+  filenames: []
+  cues: ['\bAbstract\b', '\bet al\.', '\[\d{1,3}(?:[,–-]\s?\d{1,3})*\]', '\(\w+,? (?:19|20)\d\d\)', '\bdoi\b', '\barXiv\b',
+         '\bhypothes[ie]s\b', '\bwe propose\b', '\bstate of the art\b', '\bbaseline\b', '\bablation\b',
+         '\bp ?< ?0?\.\d+\b', '\bcohort\b', '\bpeer[- ]review', '\bliterature\b', '\bcitations?\b']
+entities:
+  - key: paper
+    label: Paper
+    description: >-
+      A named scientific or academic paper, preprint or study, e.g. 'Attention Is All You Need',
+      'the 2021 LongMemEval paper'.
+    properties: [name, year, venue, authors]
+    property_descriptions:
+      year: "the publication year"
+      venue: "where it was published, e.g. NeurIPS, Nature, arXiv"
+      authors: "its authors, as written"
+    resolution_keys: [name]
+  - key: claim
+    label: Claim
+    description: >-
+      A specific finding or assertion a paper or study makes, stated as the claim itself, e.g.
+      'reranking improves recall@1 by 14 points'.
+    properties: [name, strength, summary]
+    property_descriptions:
+      strength: "how strongly it is supported, e.g. preliminary, significant, replicated"
+      summary: "the claim, in one sentence"
+    resolution_keys: [name]
+  - key: method
+    label: Method
+    description: >-
+      A named method, algorithm, model architecture or technique, e.g. 'reciprocal rank fusion',
+      'BM25', 'transformer', 'randomized controlled trial'.
+    properties: [name, summary]
+    property_descriptions:
+      summary: "what the method does, in one sentence"
+    resolution_keys: [name]
+  - key: result
+    label: Result
+    description: >-
+      A specific measured outcome of an experiment, with its number, e.g. 'nDCG@10 of 0.71 on
+      SciFact'. Not a claim without a measurement.
+    properties: [name, value, metric_name, condition]
+    property_descriptions:
+      value: "the number exactly as reported"
+      metric_name: "what was measured, e.g. accuracy, nDCG@10, hazard ratio"
+      condition: "the setting it was measured in"
+    resolution_keys: [name]
+relationships:
+  - {key: wrote, from: person, to: paper, rel_type: WROTE, description: "A person wrote or co-authored a paper."}
+  - {key: cites, from: paper, to: paper, rel_type: CITES, description: "A paper cites or builds on another paper."}
+  - {key: claims, from: paper, to: claim, rel_type: CLAIMS, description: "A paper makes or reports a claim."}
+  - {key: uses_method, from: paper, to: method, rel_type: USES_METHOD, description: "A paper uses, proposes or evaluates a method."}
+  - {key: evaluates_on, from: paper, to: dataset, rel_type: EVALUATES_ON, description: "A paper evaluates on or uses a dataset."}
+  - {key: reports, from: paper, to: result, rel_type: REPORTS, description: "A paper reports a measured result."}
+  - {key: supports, from: result, to: claim, rel_type: SUPPORTS, description: "A result is evidence for a claim."}

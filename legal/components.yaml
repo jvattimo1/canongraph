@@ -1,0 +1,412 @@
+# CanonGraph — curated third-party component manifest
+#
+# Everything that ends up in (or is downloaded by) the CanonGraph desktop app that the automatic
+# collectors in scripts/licenses/audit.py CANNOT see: models, prebuilt binaries, the Python runtime
+# and what is statically linked into it, fonts, and runtimes the app downloads on request.
+# (Python distributions, Rust crates and npm packages are enumerated automatically.)
+#
+# Every `license`, `revision` and `sha256` here was checked by hand against the upstream source on
+# the date in `verified` (Hugging Face hub API `license:` tag + the file tree at the pinned commit;
+# GitHub license API + the release asset / SHA256SUMS). Re-verify with:
+#     python scripts/licenses/audit.py --verify-remote
+#
+# Fields
+#   id            stable key
+#   name          display name in THIRD_PARTY_NOTICES
+#   kind          model | binary | runtime | font | first-party
+#   distribution  bundled     — inside CanonGraph.app
+#                 downloaded  — fetched by the app ONLY when the user asks (Models / Tiers panels)
+#   license       SPDX expression (LicenseRef-* for non-SPDX terms)
+#   copyright     attribution line(s) printed in the notices
+#   license_texts files under legal/license-texts/ reproduced in the notices
+#   source        upstream URL; revision / sha256 pin the exact artifact
+#   hf_repo       (models) repo id used by --verify-remote
+#   derived_from  upstream work(s) this one is derived from (their terms travel with it)
+#   modified      true when WE changed the work (Apache-2.0 §4(b): modified files must say so)
+#   notes         free text for counsel
+#
+# Waivers: an entry in `waivers` turns a BLOCKING finding into an accepted one. Only add one with a
+# written decision from counsel; the audit prints every waiver it applied.
+
+verified: "2026-09-27"
+
+# calls2b (live call recording, 2026-10-22). These are Rust CRATES, enumerated automatically by
+# scripts/licenses/audit.py (`cargo metadata`), so they need no curated entry below; recorded here
+# for the reviewer, licences read from each crate's Cargo.toml on 2026-10-22:
+#   cpal 0.18.2                          Apache-2.0           microphone + aggregate-device capture
+#   tauri-plugin-global-shortcut 2.3.1   Apache-2.0 OR MIT    the ⌃⌥⌘R shortcut (Rust api only)
+#   global-hotkey (its dependency)       Apache-2.0 OR MIT
+#   objc2-core-audio 0.3.2               Zlib OR Apache-2.0 OR MIT   CATapDescription / process tap
+#   objc2-av-foundation 0.3.2            Zlib OR Apache-2.0 OR MIT   microphone permission
+#   objc2-event-kit 0.3.2                Zlib OR Apache-2.0 OR MIT   opt-in calendar offer
+#   objc2 / block2 / objc2-foundation / objc2-core-foundation (already in the tree via tauri)
+#   tauri features "tray-icon", "image-png" (tray-icon, muda: Apache-2.0 OR MIT) — the menu-bar item
+# No model, binary or runtime is added: live transcription reuses the cg52 models (A5 below).
+# Nothing was copied from Hyprnote, Meetily, Notion or any other product; the tap set-up follows
+# Apple's public CoreAudio API (the cpal loopback module, Apache-2.0, was read as a reference).
+
+components:
+
+  # ── Python runtime (python-build-standalone, frozen into the engine by PyInstaller) ────────────
+  - id: cpython
+    name: CPython 3.13.13 (python-build-standalone build, libpython3.13.dylib + standard library)
+    kind: runtime
+    distribution: bundled
+    version: "3.13.13"
+    license: PSF-2.0
+    copyright: "Copyright (c) 2001 Python Software Foundation. All rights reserved."
+    license_texts: [CPython-3.13-LICENSE.txt, CPython-3.13-incorporated-software.rst]
+    source: https://github.com/astral-sh/python-build-standalone
+    notes: >-
+      The standard library and libpython are copied from the uv-managed interpreter the build
+      venv was created with. CPython's "incorporated software" terms (expat, libmpdec, HACL*,
+      zlib, asyncio, etc.) are reproduced in full.
+  - id: openssl
+    name: OpenSSL 3.5.6 (statically linked into libpython)
+    kind: runtime
+    distribution: bundled
+    version: "3.5.6"
+    license: Apache-2.0
+    copyright: "Copyright (c) 1998-2026 The OpenSSL Project Authors. Copyright (c) 1995-1998 Eric A. Young, Tim J. Hudson."
+    license_texts: [OpenSSL-3-Apache-2.0.txt]
+    source: https://www.openssl.org/
+  - id: sqlite
+    name: SQLite (statically linked into libpython)
+    kind: runtime
+    distribution: bundled
+    license: blessing
+    copyright: "Public domain (D. Richard Hipp and the SQLite developers)."
+    license_texts: [spdx/blessing.txt]
+    source: https://sqlite.org/copyright.html
+  - id: libffi
+    name: libffi (statically linked into libpython)
+    kind: runtime
+    distribution: bundled
+    license: MIT
+    license_texts: [libffi-MIT.txt]
+    source: https://github.com/libffi/libffi
+  - id: bzip2
+    name: bzip2 / libbzip2 (statically linked into libpython)
+    kind: runtime
+    distribution: bundled
+    license: bzip2-1.0.6
+    license_texts: [bzip2-1.0.6.txt]
+    source: https://sourceware.org/bzip2/
+  - id: xz
+    name: XZ Utils / liblzma (statically linked into libpython)
+    kind: runtime
+    distribution: bundled
+    license: 0BSD
+    license_texts: [xz-COPYING.txt]
+    source: https://github.com/tukaani-project/xz
+
+  # ── Prebuilt binaries ──────────────────────────────────────────────────────────────────────────
+  - id: llama-cpp
+    name: llama.cpp b11146 (llama-server + libllama / libggml / libmtmd dylibs, macOS arm64)
+    kind: binary
+    distribution: bundled
+    version: b11146
+    revision: 7fe450e19305b828c199d602c23a8337aaa1f03b
+    sha256: 1ad3f9eff80edb9dbef4259ad564d1720612ef7eea48fa4afed0e54f5f3d5711  # llama-b11146-bin-macos-arm64.tar.gz
+    license: MIT
+    license_texts: [llama.cpp-MIT.txt]
+    source: https://github.com/ggml-org/llama.cpp/releases/tag/b11146
+    github_repo: ggml-org/llama.cpp
+    notes: Unmodified upstream release binaries; the LICENSE from the tarball is staged next to them.
+  - id: cg-ocr
+    name: cg-ocr (macOS Vision OCR helper)
+    kind: first-party
+    distribution: bundled
+    license: MIT
+    source: desktop/ocr/cg-ocr.swift
+    notes: Ours. Links only Apple system frameworks (Vision, AppKit), which are not redistributed.
+  - id: geist-fonts
+    name: Geist and Geist Mono (variable WOFF2)
+    kind: font
+    distribution: bundled
+    version: "1.7.2"
+    license: OFL-1.1
+    copyright: "Copyright (c) 2023 Vercel, in collaboration with basement.studio"
+    license_texts: [Geist-OFL-1.1.txt]
+    source: https://github.com/vercel/geist-font
+    notes: Copied from the `geist` npm package into desktop/app/src/assets/fonts; embedded in the app UI, not sold separately (OFL §1 permits bundling).
+
+  # ── Data bundled inside the app ───────────────────────────────────────────────────────────────
+  - id: geonames-cities5000
+    name: GeoNames cities5000, with Natural Earth populated places (the Overview's offline place list)
+    kind: data
+    distribution: bundled
+    version: "2026-12-02"
+    license: CC-BY-4.0
+    copyright: "GeoNames (geonames.org). Licensed under Creative Commons Attribution 4.0; attribution is shown in Settings -> About. Also contains Natural Earth populated places (naturalearthdata.com), public domain."
+    license_texts: [geonames-CC-BY-4.0.txt]
+    source: https://download.geonames.org/export/dump/cities5000.zip
+    notes: >-
+      Two sources in canongraph/overview/data/places.tsv (built by scripts/data/build_places.py). (1) GeoNames
+      cities5000, CC BY 4.0: the places over 5,000 people, reduced and changed by CanonGraph (CC BY 4.0
+      section 3(a)(1)(B)) to name, spellings in Latin script (at most 12 for a large place, fewer for a
+      small one), country, latitude and longitude rounded to three decimals, and population. (2) Natural
+      Earth 10m populated places (naturalearthdata.com; all versions of Natural Earth vector map data are in
+      the public domain, no permission is needed; CC0-1.0 is the nearest SPDX identifier), the list the app
+      shipped before (read by the script from git history, not kept as a second file): the rows GeoNames does not already hold (small places,
+      other spellings, countries GeoNames does not list) are added unchanged. Used offline to place a site
+      on the Overview map from its city and country; no geocoding service is called. The world map drawn by
+      the page comes from the npm package world-atlas (ISC), a separate component.
+
+  # ── Models bundled inside the app ──────────────────────────────────────────────────────────────
+  - id: model-potion-base-8m
+    name: minishlab/potion-base-8M (static embedding model)
+    kind: model
+    distribution: bundled
+    hf_repo: minishlab/potion-base-8M
+    revision: bf8b056651a2c21b8d2565580b8569da283cab23
+    license: MIT
+    copyright: "Copyright (c) 2024 Minish Lab (Stephan Tulkens, Thomas van Dongen)"
+    license_texts: [spdx/MIT.txt]
+    derived_from: ["BAAI/bge-base-en-v1.5 (MIT)"]
+    source: https://huggingface.co/minishlab/potion-base-8M
+    notes: 'No LICENSE file in the repo; license is the model card''s `license: mit` tag.'
+  - id: model-bge-small
+    name: BAAI/bge-small-en-v1.5 (embedding model, ONNX)
+    kind: model
+    distribution: bundled
+    hf_repo: BAAI/bge-small-en-v1.5
+    revision: 5c38ec7c405ec4b44b94cc5a9bb96e735b38267a
+    license: MIT
+    copyright: "Copyright (c) 2023 Beijing Academy of Artificial Intelligence (BAAI)"
+    license_texts: [spdx/MIT.txt]
+    source: https://huggingface.co/BAAI/bge-small-en-v1.5
+    notes: 'No LICENSE file in the repo; license is the model card''s `license: mit` tag. The upstream onnx/model.onnx is shipped unmodified.'
+  - id: model-ms-marco-minilm
+    name: cross-encoder/ms-marco-MiniLM-L-6-v2 (reranker, ONNX O2)
+    kind: model
+    distribution: bundled
+    hf_repo: cross-encoder/ms-marco-MiniLM-L-6-v2
+    revision: 233902d25c440f23af6f7d6e94d2946bac0bee0a
+    license: Apache-2.0
+    copyright: "Copyright the sentence-transformers / cross-encoder authors (Nils Reimers et al.)"
+    license_texts: [spdx/Apache-2.0.txt]
+    derived_from: ["microsoft/MiniLM-L12-H384-uncased (MIT)", "MS MARCO passage ranking dataset (Microsoft; non-commercial research terms)"]
+    source: https://huggingface.co/cross-encoder/ms-marco-MiniLM-L-6-v2
+    review: >-
+      The model weights are Apache-2.0, but they were trained on MS MARCO, whose dataset terms
+      say it is provided for non-commercial research purposes. Whether dataset terms reach a model
+      trained on it is unsettled. CanonGraph is distributed free of charge, but ask counsel to
+      confirm the reranker can ship; the fallback is to ship without it (rerank degrades to the
+      fused order) or to swap in a reranker trained on permissively licensed data.
+  - id: model-gliner2-onnx
+    name: GLiNER2 base v1 — ONNX export produced by CanonGraph (entity/relation extraction)
+    kind: model
+    distribution: bundled
+    hf_repo: fastino/gliner2-base-v1
+    revision: 9585099e705ab97bad441b836f49bba0f0e26ce3
+    license: Apache-2.0
+    copyright: "Copyright Fastino AI (GLiNER2). ONNX conversion by the CanonGraph authors."
+    license_texts: [spdx/Apache-2.0.txt]
+    derived_from: ["microsoft/deberta-v3-base (MIT) — encoder backbone and spm tokenizer"]
+    modified: true
+    source: https://huggingface.co/fastino/gliner2-base-v1
+    notes: >-
+      MODIFIED WORK (Apache-2.0 §4(b)): CanonGraph converts the PyTorch checkpoint to four ONNX
+      graphs (encoder with external weights, span_rep, count_pred, count_embed) with
+      scripts/export_gliner2_onnx.py (torch 2.12.1, transformers 5.12.1, gliner2 1.3.2, opset 17),
+      plus count_embed_short, the same count_embed graph cut to its first 4 steps by
+      scripts/truncate_count_embed.py (same weights, bit-identical outputs for those steps).
+      Numerics are unchanged up to float tolerance; the files state the conversion in
+      gliner_onnx.json. No LICENSE file in the upstream repo — license is the `license:
+      apache-2.0` tag.
+
+  # ── Models the app downloads ONLY when the user asks (Settings → Models / Tiers) ──────────────
+  # ── Call transcription (cg52): downloaded by Settings -> Calls -> "Enable call transcription" ─
+  # canongraph/calls/sttmodels.py pins each artifact by sha256 (the ERes2Net pin equals the one in
+  # sherpa-onnx's own speaker-recongition-models checksum.txt). Licences read from the official pages
+  # on 2026-10-22 (HF API `license:` tag, model card, repo LICENSE files).
+  - id: model-parakeet-tdt-0.6b-v3-int8
+    name: NVIDIA Parakeet TDT 0.6B v3, int8 ONNX (speech recognition; sherpa-onnx conversion)
+    kind: model
+    distribution: downloaded
+    hf_repo: nvidia/parakeet-tdt-0.6b-v3
+    sha256: 5793d0fd397c5778d2cf2126994d58e9d56b1be7c04d13c7a15bb1b4eafb16bf
+    license: CC-BY-4.0
+    copyright: "Copyright NVIDIA Corporation. Licensed under CC BY 4.0; attribution is shown in Settings -> About."
+    license_texts: [parakeet-CC-BY-4.0.txt]
+    derived_from: ["nvidia/parakeet-tdt-0.6b-v3 (CC-BY-4.0)"]
+    source: https://github.com/k2-fsa/sherpa-onnx/releases/download/asr-models/sherpa-onnx-nemo-parakeet-tdt-0.6b-v3-int8.tar.bz2
+    notes: >-
+      Converted to ONNX and int8-quantised by the sherpa-onnx project (changes to the original are
+      indicated here, as CC BY 4.0 section 3(a)(1)(B) asks). The HF repo is not gated.
+  - id: model-pyannote-segmentation-3.0-int8
+    name: pyannote segmentation-3.0, int8 ONNX (speaker segmentation; sherpa-onnx conversion)
+    kind: model
+    distribution: downloaded
+    hf_repo: pyannote/segmentation-3.0
+    sha256: 24615ee884c897d9d2ba09bb4d30da6bb1b15e685065962db5b02e76e4996488
+    license: MIT
+    copyright: "Copyright (c) 2022 CNRS"
+    license_texts: [pyannote-segmentation-MIT.txt]
+    derived_from: ["pyannote/segmentation-3.0 (MIT)"]
+    source: https://github.com/k2-fsa/sherpa-onnx/releases/download/speaker-segmentation-models/sherpa-onnx-pyannote-segmentation-3-0.tar.bz2
+    notes: >-
+      The Hugging Face repo is gated "auto" (a contact-details form) but is MIT-licensed, which
+      permits redistribution. We fetch the ONNX conversion that k2-fsa/sherpa-onnx publishes
+      publicly, with the MIT LICENSE file inside the archive (installed beside the model).
+      Counsel: confirm the gate imposes no terms beyond the MIT licence.
+  - id: model-3dspeaker-eres2net-en-voxceleb
+    name: 3D-Speaker ERes2Net, English VoxCeleb (speaker voice embedding), ONNX
+    kind: model
+    distribution: downloaded
+    license: Apache-2.0
+    copyright: "Copyright Alibaba, 3D-Speaker authors"
+    license_texts: [3D-Speaker-Apache-2.0.txt]
+    sha256: c59158379255ad66e161679cca6af8d52d51e389e3224ab7d7a7baae295c2db5
+    source: https://github.com/k2-fsa/sherpa-onnx/releases/download/speaker-recongition-models/3dspeaker_speech_eres2net_sv_en_voxceleb_16k.onnx
+    notes: >-
+      ModelScope iic/speech_eres2net_sv_en_voxceleb_16k declares Apache License 2.0; the 3D-Speaker
+      repository is Apache-2.0. The model was trained on VoxCeleb, whose own terms govern the
+      dataset (not the trained weights); counsel may wish to confirm.
+  - id: model-silero-vad
+    name: Silero VAD v5 (voice activity detection), ONNX
+    kind: model
+    distribution: downloaded
+    license: MIT
+    copyright: "Copyright (c) 2020-present Silero Team"
+    license_texts: [silero-vad-MIT.txt]
+    sha256: 9e2449e1087496d8d4caba907f23e0bd3f78d91fa552479bb9c23ac09cbb1fd6
+    source: https://github.com/snakers4/silero-vad
+  - id: model-qwen3.5-4b-gguf
+    name: Qwen3.5 4B Q4_K_M GGUF (unsloth quantization of Qwen/Qwen3.5-4B)
+    kind: model
+    distribution: downloaded
+    hf_repo: unsloth/Qwen3.5-4B-GGUF
+    revision: e87f176479d0855a907a41277aca2f8ee7a09523
+    sha256: 00fe7986ff5f6b463e62455821146049db6f9313603938a70800d1fb69ef11a4
+    license: Apache-2.0
+    copyright: "Copyright 2026 Alibaba Cloud (Qwen)"
+    license_texts: [qwen-Apache-2.0.txt]
+    derived_from: ["Qwen/Qwen3.5-4B (Apache-2.0)"]
+    source: https://huggingface.co/unsloth/Qwen3.5-4B-GGUF
+  - id: model-qwen3.5-2b-gguf
+    name: Qwen3.5 2B Q4_K_M GGUF (unsloth quantization of Qwen/Qwen3.5-2B)
+    kind: model
+    distribution: downloaded
+    hf_repo: unsloth/Qwen3.5-2B-GGUF
+    revision: f6d5376be1edb4d416d56da11e5397a961aca8ae
+    sha256: aaf42c8b7c3cab2bf3d69c355048d4a0ee9973d48f16c731c0520ee914699223
+    license: Apache-2.0
+    copyright: "Copyright 2026 Alibaba Cloud (Qwen)"
+    license_texts: [qwen-Apache-2.0.txt]
+    derived_from: ["Qwen/Qwen3.5-2B (Apache-2.0)"]
+    source: https://huggingface.co/unsloth/Qwen3.5-2B-GGUF
+  - id: model-qwen3.6-35b-a3b-gguf
+    name: Qwen3.6 35B-A3B MoE UD-Q4_K_M GGUF (unsloth quantization of Qwen/Qwen3.6-35B-A3B)
+    kind: model
+    distribution: downloaded
+    hf_repo: unsloth/Qwen3.6-35B-A3B-GGUF
+    revision: a483e9e6cbd595906af30beda3187c2663a1118c
+    sha256: ac0e2c1189e055faa36eff361580e79c5bd6f8e76bffb4ce547f167d53e31a61
+    license: Apache-2.0
+    copyright: "Copyright 2026 Alibaba Cloud (Qwen)"
+    license_texts: [qwen-Apache-2.0.txt]
+    derived_from: ["Qwen/Qwen3.6-35B-A3B (Apache-2.0)"]
+    source: https://huggingface.co/unsloth/Qwen3.6-35B-A3B-GGUF
+  - id: model-qwen3.5-122b-a10b-gguf
+    name: Qwen3.5 122B-A10B MoE Q4_K_M GGUF, 3 parts (unsloth quantization of Qwen/Qwen3.5-122B-A10B)
+    kind: model
+    distribution: downloaded
+    hf_repo: unsloth/Qwen3.5-122B-A10B-GGUF
+    revision: 51eab4d59d53f573fb9206cb3ce613f1d0aa392b
+    license: Apache-2.0
+    copyright: "Copyright 2026 Alibaba Cloud (Qwen)"
+    license_texts: [qwen-Apache-2.0.txt]
+    derived_from: ["Qwen/Qwen3.5-122B-A10B (Apache-2.0)"]
+    source: https://huggingface.co/unsloth/Qwen3.5-122B-A10B-GGUF
+  - id: model-qwen3.6-35b-a3b-colibri
+    name: Qwen3.6 35B-A3B Colibri int4 (community conversion, experimental "Overnight" tier)
+    kind: model
+    distribution: downloaded
+    hf_repo: Kreuzzelg/qwen36-35b-a3b-colibri-i4-gs64
+    revision: c619aa594ad1e70af82168fb6b4878427896e21c
+    license: Apache-2.0
+    copyright: "Copyright 2026 Alibaba Cloud (Qwen); conversion by the Hugging Face user Kreuzzelg"
+    license_texts: [qwen-Apache-2.0.txt]
+    derived_from: ["Qwen/Qwen3.6-35B-A3B (Apache-2.0)"]
+    source: https://huggingface.co/Kreuzzelg/qwen36-35b-a3b-colibri-i4-gs64
+    notes: 'Individual community uploader; repo carries only the `license: apache-2.0` card tag, no LICENSE file.'
+
+  # ── Runtimes the app downloads ONLY when the user enables the experimental Overnight tier ──────
+  - id: colibri
+    name: Colibri v1.12.1 (SSD-streaming inference runtime, macOS arm64)
+    kind: binary
+    distribution: downloaded
+    version: v1.12.1
+    sha256: 4fdd66ba095452dbf596cccec97285cf5b20258aec9d15789f1c9180bf13de49  # colibri-v1.12.1-macos-arm64.tar.gz (matches upstream SHA256SUMS.txt)
+    license: Apache-2.0
+    license_texts: [colibri-Apache-2.0.txt]
+    source: https://github.com/JustVugg/colibri/releases/tag/v1.12.1
+    github_repo: JustVugg/colibri
+  - id: llvm-openmp
+    name: llvm-openmp 23.1.2 (conda-forge build; OpenMP runtime Colibri needs)
+    kind: binary
+    distribution: downloaded
+    version: "23.1.2"
+    sha256: f9aea67117079c00b9663ee0bbca7e5409dbe94625c34e68881ce2c97c3d47c9
+    license: Apache-2.0 WITH LLVM-exception
+    license_texts: [llvm-openmp-Apache-2.0-WITH-LLVM-exception.txt]
+    source: https://anaconda.org/conda-forge/llvm-openmp
+
+# Automatic collectors: licence metadata that is missing, free-form or wrong upstream, corrected by
+# hand after reading the package's own licence files. Keyed "<ecosystem>:<name>".
+overrides:
+  "python:canongraph": {license: MIT, first_party: true}
+  "rust:canongraph-desktop": {license: MIT, first_party: true}
+  "npm:canongraph-app": {license: MIT, first_party: true}
+  # sherpa-onnx's wheel is named `sherpa_onnx` and its licence field is free text ("Apache
+  # licensed, as found in the LICENSE file"); the LICENSE file in the wheel is Apache-2.0.
+  "python:sherpa_onnx":
+    license: Apache-2.0
+    note: "The wheel's LICENSE file is Apache-2.0; its metadata licence field is free text."
+  # PyInstaller: only the BOOTLOADER (the cg-sidecar executable) and its pyi_rth runtime hooks ship.
+  # The bootloader exception in COPYING.txt explicitly allows distributing it with any program.
+  "python:pyinstaller":
+    license: GPL-2.0-or-later WITH Bootloader-exception
+    note: "Only the bootloader and the Apache-2.0 runtime hooks are in the bundle; COPYING.txt's bootloader exception permits closed-source distribution of the frozen program."
+  "python:pyinstaller-hooks-contrib":
+    license: Apache-2.0
+    note: "Dual GPL-2.0/Apache-2.0: the hooks run at build time only; the runtime hooks copied into the bundle are Apache-2.0 per its LICENSE."
+  "python:onnxruntime": {license: MIT}
+  "python:model2vec": {license: MIT}
+  "python:scipy":
+    license: BSD-3-Clause
+    note: "SciPy's LICENSE.txt also carries the licences of its vendored/bundled libraries (reproduced in full below)."
+  "python:sqlite-vec": {license: MIT OR Apache-2.0}
+  # cg54 Code Mode. The wheel's metadata has no licence field; its LICENSE file is MIT, and the
+  # statically linked QuickJS sources (upstream-quickjs/, Fabrice Bellard & Charlie Gordon) are MIT.
+  "python:quickjs":
+    license: MIT
+    note: "Python binding (PyPI quickjs, MIT) with QuickJS 2021-03-27 (MIT) statically linked into _quickjs; used only by the run_script sandbox worker."
+  "python:pypdfium2":
+    license: (Apache-2.0 OR BSD-3-Clause) AND BSD-3-Clause AND Apache-2.0
+    note: "pypdfium2 itself plus the PDFium binary (BSD-3-Clause / Apache-2.0) and its bundled third-party code; all licence files from the wheel are reproduced."
+  "python:pypdfium2_raw": {license: BSD-3-Clause AND Apache-2.0}
+  "python:Jinja2": {license: BSD-3-Clause}
+  "python:markdown-it-py": {license: MIT}
+  "python:mdurl": {license: MIT}
+  "python:mpmath": {license: BSD-3-Clause}
+  "python:sympy": {license: BSD-3-Clause}
+  "python:flatbuffers": {license: Apache-2.0}
+  "python:safetensors": {license: Apache-2.0}
+  "python:tokenizers": {license: Apache-2.0}
+  "python:httpx": {license: BSD-3-Clause}
+  "python:httpcore": {license: BSD-3-Clause}
+  "python:cloudpickle": {license: BSD-3-Clause}
+  "python:xlsxwriter": {license: BSD-2-Clause}
+  "python:pillow":
+    license: MIT-CMU
+    note: "Pillow's wheel vendors libjpeg-turbo, libpng, libtiff, libwebp, libavif, freetype (FTL option), harfbuzz, lcms2, openjpeg, zlib-ng, brotli, xz, libXau, libxcb; their licences are in the wheel's LICENSE and reproduced below."
+  "python:tqdm": {license: MPL-2.0 AND MIT}
+  "python:certifi": {license: MPL-2.0}
+
+waivers: []
+# Example (do NOT add without counsel's written sign-off):
+#  - match: "curated:<component id>"
+#    decision: "Counsel (name, date): <why this licence is acceptable here> …"

@@ -1,0 +1,262 @@
+# The routes the CanonGraph page may call through the Rust `cg_call` proxy. ONE line per route:
+#
+#     METHOD /api/v1/<path>        {name} = exactly one path segment (an id or a name)
+#     METHOD /api/v1/<path> !      a DESTRUCTIVE route: Rust asks the person in a native system dialog
+#                                  before forwarding it (src/confirm.rs); Cancel forwards nothing
+#     METHOD /api/v1/<path> !if:F  same, but only when the request body has `F: true` (a two-step route
+#                                  whose first call only previews, as POST /api/v1/profiles/delete does)
+#
+# A `!` line needs a dialog sentence in src/confirm.rs (a test fails without one). What earns a `!`:
+# the route erases data or changes it so it cannot be taken back (delete, forget, purge, retract,
+# discard, merge). Ordinary edits the event log can undo do not. Add a `!` here whenever the engine
+# handler you are listing looks destructive; tests/test_proxy_allowlist.py fails on a delete / purge /
+# forget / redact / wipe / retract / discard / remove handler that is neither marked nor in its
+# reviewed-exceptions list.
+#
+# This file is the single source of truth for the proxy's allow-list. THREE things read it:
+#   * desktop/src-tauri/src/proxy.rs   (include_str! - a call that is not listed is refused in Rust,
+#                                       before any network call; the method is POST when the page
+#                                       sends a body and GET when it does not)
+#   * desktop/app/tests/route-allowlist.test.ts   (every route the page source names is listed, and
+#                                       every listed route is named by the page)
+#   * tests/test_proxy_allowlist.py    (every listed route + method is served by the engine's REST
+#                                       router, `canongraph.server.build_rest_app`)
+# Adding a page call to a new engine route means adding its line here; the tests say so if you forget.
+# Nothing here is a wildcard: a route with a fixed shape is listed with that shape.
+
+GET /api/v1/activity
+POST /api/v1/activity/undo
+GET /api/v1/agents
+POST /api/v1/answer
+GET /api/v1/overview
+POST /api/v1/overview/pin
+POST /api/v1/overview/sites/exclude
+POST /api/v1/overview/pnl-source
+POST /api/v1/overview/measures/hide
+POST /api/v1/overview/carried/undo
+POST /api/v1/overview/wrong
+POST /api/v1/overview/wrong/undo
+POST /api/v1/overview/about
+POST /api/v1/overview/dates
+POST /api/v1/overview/correct
+POST /api/v1/overview/correct/undo
+POST /api/v1/overview/layout
+POST /api/v1/overview/questions
+POST /api/v1/overview/analyses
+POST /api/v1/overview/analyses/{id}/keep
+POST /api/v1/overview/analyses/{id}/edit
+POST /api/v1/overview/analyses/{id}/drop
+POST /api/v1/overview/proposals/{id}/approve
+POST /api/v1/overview/proposals/{id}/decline
+GET /api/v1/overview/direct
+POST /api/v1/overview/direct
+POST /api/v1/overview/direct/{id}/undo
+POST /api/v1/overview/change
+GET /api/v1/overview/change
+POST /api/v1/overview/change/cancel
+POST /api/v1/overview/change/agree
+GET /api/v1/recall_check
+POST /api/v1/recall_check
+GET /api/v1/findings
+POST /api/v1/findings/mark
+GET /api/v1/requests
+GET /api/v1/week
+GET /api/v1/rereading
+POST /api/v1/rereading
+POST /api/v1/rereading/run
+POST /api/v1/rereading/undo
+POST /api/v1/rereading/not-right
+GET /api/v1/rereading/links
+GET /api/v1/rereading/meta
+POST /api/v1/rereading/meta
+GET /api/v1/briefing
+POST /api/v1/briefing/caught-up
+POST /api/v1/briefing/caught-up/undo
+POST /api/v1/briefing/client-questions
+POST /api/v1/briefing/later
+GET /api/v1/calls
+GET /api/v1/calls/all
+POST /api/v1/calls/file
+GET /api/v1/calls/brief
+GET /api/v1/calls/brief/people
+GET /api/v1/calls/digest
+GET /api/v1/calls/get
+GET /api/v1/calls/jobs
+POST /api/v1/calls/jobs/{id}/discard !
+POST /api/v1/calls/jobs/{id}/file
+POST /api/v1/calls/jobs/{id}/suggest
+POST /api/v1/calls/jobs/{id}/unfile !
+POST /api/v1/calls/import-anyway
+POST /api/v1/calls/treat-as-call
+POST /api/v1/calls/treat-as-document
+POST /api/v1/calls/not-a-call !
+POST /api/v1/calls/not-a-call/undo
+GET /api/v1/calls/recheck
+POST /api/v1/calls/recheck/dismiss
+POST /api/v1/calls/recheck/undo
+POST /api/v1/calls/recording/discard !
+POST /api/v1/calls/recording/finish
+POST /api/v1/calls/recording/live
+GET /api/v1/calls/recording/settings
+POST /api/v1/calls/recording/settings
+GET /api/v1/calls/speakers
+POST /api/v1/calls/speakers
+GET /api/v1/calls/summary
+POST /api/v1/calls/summary
+POST /api/v1/calls/summary/since
+POST /api/v1/calls/summary/tick
+POST /api/v1/calls/title
+POST /api/v1/calls/transcribe
+POST /api/v1/calls/transcribe/job
+GET /api/v1/calls/transcription
+POST /api/v1/calls/transcription
+POST /api/v1/calls/transcription/remove
+POST /api/v1/calls/unfile !
+GET /api/v1/changes
+GET /api/v1/clients
+GET /api/v1/clients/connect
+POST /api/v1/clients/connect
+GET /api/v1/conflicts
+POST /api/v1/conflicts/check
+GET /api/v1/conflicts/issues
+POST /api/v1/conflicts/resolve
+POST /api/v1/conflicts/resolve_batch
+POST /api/v1/conflicts/resolve_question
+GET /api/v1/conflicts/settings
+POST /api/v1/conflicts/settings
+POST /api/v1/conflicts/undo
+POST /api/v1/conflicts/undo_batch
+POST /api/v1/context_pack
+GET /api/v1/contradictions
+POST /api/v1/diagnostics
+GET /api/v1/doc-templates
+POST /api/v1/doc-templates
+GET /api/v1/doc-templates/{name}
+POST /api/v1/doc-templates/look-up
+POST /api/v1/doc-templates/remove
+POST /api/v1/doc-templates/request
+POST /api/v1/doc-templates/samples
+GET /api/v1/document/{doc_id}
+GET /api/v1/documents
+POST /api/v1/documents/request_extraction
+POST /api/v1/documents/read_again
+GET /api/v1/documents/{doc_id}/consistency
+POST /api/v1/documents/{doc_id}/date
+POST /api/v1/documents/{doc_id}/forget !
+GET /api/v1/documents/{doc_id}/removal_preview
+POST /api/v1/documents/{doc_id}/type
+POST /api/v1/embeddings/migrate
+GET /api/v1/embeddings/migrate/status
+GET /api/v1/entity/{id_or_name}
+POST /api/v1/export/graph
+POST /api/v1/extraction/pause
+GET /api/v1/extraction/status
+GET /api/v1/extraction_prompt
+POST /api/v1/facts/alias
+POST /api/v1/facts/confirm
+POST /api/v1/facts/distrust
+GET /api/v1/facts/impact
+POST /api/v1/facts/merge !
+POST /api/v1/facts/retract !
+GET /api/v1/gaps
+GET /api/v1/graph/edge
+GET /api/v1/graph/rebuild
+POST /api/v1/graph/rebuild
+GET /api/v1/graph2
+POST /api/v1/graph2
+GET /api/v1/health
+POST /api/v1/health/fix
+GET /api/v1/imports
+POST /api/v1/imports
+POST /api/v1/imports/clear
+POST /api/v1/imports/retry
+POST /api/v1/ingest_document
+POST /api/v1/ingest_file
+GET /api/v1/integrations/claude-code
+POST /api/v1/integrations/claude-code
+GET /api/v1/memory_status
+GET /api/v1/models/status
+GET /api/v1/neighbors/{id_or_name}
+GET /api/v1/outputs
+POST /api/v1/outputs/open
+GET /api/v1/possible_same
+GET /api/v1/panels
+GET /api/v1/panels/proposals
+POST /api/v1/panels/proposals/{id}/approve !
+POST /api/v1/panels/proposals/{id}/decline
+POST /api/v1/panels/proposals/{id}/preview
+GET /api/v1/panels/{name}
+POST /api/v1/panels/{name}/remove !
+POST /api/v1/panels/{name}/export
+POST /api/v1/panels/{name}/run
+GET /api/v1/profiles
+POST /api/v1/profiles
+POST /api/v1/profiles/delete !if:confirm
+POST /api/v1/profiles/export
+POST /api/v1/profiles/import
+GET /api/v1/profiles/import/inspect
+POST /api/v1/profiles/rename
+GET /api/v1/proposals
+POST /api/v1/proposals/accept
+POST /api/v1/proposals/duplicates
+POST /api/v1/proposals/reject
+GET /api/v1/reading/card
+POST /api/v1/reading/card
+GET /api/v1/projects/map
+POST /api/v1/projects/map
+POST /api/v1/reading/command !
+POST /api/v1/reading/run
+POST /api/v1/reading/stop
+GET /api/v1/reading/settings
+POST /api/v1/reading/settings
+GET /api/v1/reliability
+GET /api/v1/sample
+POST /api/v1/sample
+GET /api/v1/schema
+POST /api/v1/schema/apply
+GET /api/v1/schema/auto
+GET /api/v1/schema/auto/activity
+POST /api/v1/schema/auto/undo
+GET /api/v1/schema/history
+GET /api/v1/schema/packs
+POST /api/v1/schema/packs
+POST /api/v1/schema/preview
+POST /api/v1/schema/undo
+POST /api/v1/search
+GET /api/v1/settings/fiscal-year
+POST /api/v1/settings/fiscal-year
+GET /api/v1/settings/source-authority
+POST /api/v1/settings/source-authority
+GET /api/v1/sources
+GET /api/v1/sources/formats
+GET /api/v1/subject
+POST /api/v1/subject/links/remove
+POST /api/v1/subject/undo
+GET /api/v1/tables
+POST /api/v1/tables/ask
+POST /api/v1/tables/query
+GET /api/v1/tables/sheets
+GET /api/v1/templates
+GET /api/v1/topology
+POST /api/v1/use_profile
+GET /api/v1/usage
+POST /api/v1/usage_event
+GET /api/v1/usage_log
+POST /api/v1/usage_log
+GET /api/v1/viewdata
+GET /api/v1/what-changed
+GET /api/v1/what-changed/imports
+GET /api/v1/session-log
+GET /api/v1/session-log/answer/{id}
+POST /api/v1/session-log/switch
+POST /api/v1/session-log/clear !
+GET /api/v1/pages
+GET /api/v1/pages/{id}
+GET /api/v1/sessions
+GET /api/v1/sessions/{id}
+
+GET /api/v1/archive
+POST /api/v1/archive !if:confirm
+POST /api/v1/archive/restore !
+POST /api/v1/archive/delete !if:confirm
+POST /api/v1/archive/cancel

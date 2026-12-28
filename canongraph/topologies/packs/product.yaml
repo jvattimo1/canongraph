@@ -1,0 +1,60 @@
+# Product pack — activated when documents are about building and selling a product.
+pack: product
+label: Product
+summary: "Products, features, releases and customer feedback."
+detect:
+  extensions: []
+  filenames: []
+  cues: ['\bfeatures?\b', '\breleases?\b', '\broadmap\b', '\bfeedback\b', '\bNPS\b', '\bcustomers?\b', '\blaunch(ed|es)?\b',
+         '\bbeta\b', '\busers?\b', '\bpricing\b', '\bsubscription\b', '\bchangelog\b', '\bonboarding\b', '\buse case\b']
+entities:
+  - key: product
+    label: Product
+    description: >-
+      A named product, app, device, service offering or plan that is sold or used — the thing
+      itself, not the company that makes it.
+    properties: [name, kind, maker, stage, price]
+    property_descriptions:
+      kind: "what sort of product, e.g. SaaS app, device, API, subscription plan"
+      maker: "the organization that makes or sells it, by name"
+      stage: "its lifecycle stage, e.g. prototype, beta, generally available, deprecated"
+      price: "its price with currency and period, exactly as written"
+    resolution_keys: [name]
+    single_valued: [stage]
+  - key: feature
+    label: Feature
+    description: >-
+      A named capability or feature of a product, e.g. 'route optimisation', 'offline mode',
+      'SSO'.
+    properties: [name, status, summary]
+    property_descriptions:
+      status: "e.g. planned, in beta, shipped, removed"
+      summary: "what it does, in one sentence"
+    resolution_keys: [name]
+    single_valued: [status]
+  - key: release
+    label: Release
+    description: >-
+      A named or numbered product release or version, e.g. 'v2.1', 'the March release'.
+    properties: [name, date, version]
+    property_descriptions:
+      date: "when it shipped or will ship, as written"
+      version: "its version number"
+    resolution_keys: [name]
+  - key: feedback
+    label: Feedback
+    description: >-
+      A specific piece of customer or user feedback, complaint or request, stated as the feedback,
+      e.g. 'false alerts in winter', 'wants CSV export'.
+    properties: [name, sentiment, summary]
+    property_descriptions:
+      sentiment: "e.g. positive, negative, mixed"
+      summary: "the feedback, in one sentence"
+    resolution_keys: [name]
+relationships:
+  - {key: owns, from: organization, to: product, rel_type: OWNS, description: "An organization makes, sells or owns a product."}
+  - {key: buys, from: organization, to: product, rel_type: BUYS, description: "An organization is a customer of, or uses, a product."}
+  - {key: has_feature, from: product, to: feature, rel_type: HAS_FEATURE, description: "A product has a feature."}
+  - {key: ships_in, from: feature, to: release, rel_type: SHIPS_IN, description: "A feature ships in a release."}
+  - {key: feedback_on, from: feedback, to: product, rel_type: FEEDBACK_ON, description: "Feedback is about a product."}
+  - {key: gave, from: person, to: feedback, rel_type: GAVE, description: "A person gave or reported a piece of feedback."}

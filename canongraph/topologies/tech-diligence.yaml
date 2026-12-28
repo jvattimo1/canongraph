@@ -1,0 +1,256 @@
+# Technology due diligence.
+#
+# WHY THIS EXISTS. Every quality complaint in the spotter's first real outing traced to the same
+# cause: a diligence SOW was being read through `personal.yaml`, a topology built for CODE. It
+# offers `capability`, `implementation`, `built_in` and `reused_in`, so the model dutifully typed
+# "Deliverables" as an implementation and "Template" as a thing worth remembering. The model was
+# doing its job against the only vocabulary on offer.
+#
+# The topology is the highest-precision control in the system — type constraints dropped three of
+# six extracted relations on one sentence, including a `knows` at 0.987 that would otherwise have
+# auto-accepted. No confidence threshold came close to that. Pointing that control at the right
+# vocabulary matters more than any further tuning.
+#
+# ⚠️ EVERY TYPE CARRIES A DESCRIPTION, and that is not documentation. GLiNER2's schema takes
+# {type: description} and the description IS the extraction prompt. Measured: declaring types with
+# real descriptions rather than bare labels cut confidence variance across surrounding context from
+# 0.011 to 0.0026, and calling the model with no schema at all gave 0.219 — enough to flip an
+# auto-accept decision. See D15 (amended) and D17.
+#
+# ⚠️ EVERY TYPE RESOLVES ON A SINGLE KEY. A composite key cannot be identified from one extracted
+# span, so the spotter is not asked to find those types at all — `personal.yaml`'s `implementation`
+# resolves on [capability, project] and produced both junk entities and hard failures on accept.
+#
+# DELIBERATELY SMALL. Additive-only is enforced: types, properties and relationships can be added
+# forever, and nothing can ever be renamed, removed or retyped, because the graph is rebuilt from an
+# immutable log. Adding later is cheap and expected; adding something wrong is permanent clutter in
+# every form, prompt and review from here on. Start narrower than feels complete.
+vertical: tech-diligence
+
+entities:
+  - key: organization
+    label: Organization
+    description: >-
+      A company, fund, firm or institution — the target being diligenced, its competitors, its
+      customers, its vendors, or the advisers on the deal.
+    properties: [name, kind, role_in_deal, headquarters]
+    # What each property means — the extraction prompt for its VALUE (GLiNER2's property
+    # pass and the local model's filling prompt both read it). Advisory; no column.
+    property_descriptions:
+      kind: "what sort of organization, e.g. company, private equity fund, bank, law firm, agency"
+      role_in_deal: "its part in this deal, e.g. target, buyer, seller, competitor, customer, vendor, adviser"
+      headquarters: "city and/or country of its head office"
+    resolution_keys: [name]
+    # Deliberately NOT personal_name_keys: organization names legitimately carry commas
+    # ("Acme, Inc.", "Smith, Jones & Co") and reordering them would fabricate identities.
+
+  - key: person
+    label: Person
+    description: >-
+      A named individual — an executive at the target, a member of the deal team, an adviser or an
+      interviewee. Not a job title on its own.
+    properties: [name, role, employer, email]
+    # What each property means — the extraction prompt for its VALUE (GLiNER2's property
+    # pass and the local model's filling prompt both read it). Advisory; no column.
+    property_descriptions:
+      role: "job title or position, e.g. CFO, VP Engineering, Partner, Staff Engineer — not an activity or responsibility ('leads the migration' is not a role)"
+      employer: "the organization they work for, by name"
+      email: "email address, exactly as written"
+    resolution_keys: [name]
+    # People are the one type where "Last, First" is unambiguous, so `name` opts into the
+    # personal-name fold: "Varga, Marisa" resolves to the same entity as "Marisa Varga".
+    personal_name_keys: [name]
+    # A person holds ONE current title at the target, so two documents disagreeing about it (the
+    # board minutes say CFO, a customer call says COO) is a real disagreement to put in front of a
+    # human WITH BOTH QUOTES — not a second value to append. Advisory metadata: it constrains
+    # nothing on the write path, it only lets reconcile/contradictions call the difference a
+    # CONFLICT. Template-only: existing memories keep the topology they were created with.
+    single_valued: [role]
+
+  - key: workstream
+    label: Workstream
+    description: >-
+      A named stream of diligence work with an owner and a deliverable — for example technology
+      competitive diligence, AI disruption assessment, or an architecture review.
+    properties: [name, owner, status, due, summary]
+    # What each property means — the extraction prompt for its VALUE (GLiNER2's property
+    # pass and the local model's filling prompt both read it). Advisory; no column.
+    property_descriptions:
+      owner: "the person or team accountable for it, by name"
+      status: "current state, e.g. not started, in progress, blocked, complete"
+      due: "deadline or due date as written, e.g. 2024-06-30 or end of Q2"
+      summary: "what the workstream covers, in one sentence"
+    resolution_keys: [name]
+    single_valued: [status, owner, due]
+
+  - key: finding
+    label: Finding
+    description: >-
+      A stated conclusion, risk or observation the diligence produced — something asserted about
+      the target, usually with an identifier or a headline sentence.
+    properties: [name, severity, summary, confidence_note]
+    # What each property means — the extraction prompt for its VALUE (GLiNER2's property
+    # pass and the local model's filling prompt both read it). Advisory; no column.
+    property_descriptions:
+      severity: "how serious it is, e.g. low, medium, high, critical"
+      summary: "the finding itself, in one sentence"
+      confidence_note: "how sure the source is and why, as stated"
+    resolution_keys: [name]
+    single_valued: [severity]
+
+  - key: technology
+    label: Technology
+    description: >-
+      A named system, platform, product or technical capability — a billing platform, an ANPR
+      system, a named vendor product, a cloud provider.
+    properties: [name, category, vendor, maturity]
+    # What each property means — the extraction prompt for its VALUE (GLiNER2's property
+    # pass and the local model's filling prompt both read it). Advisory; no column.
+    property_descriptions:
+      category: "what kind of technology, e.g. database, cloud platform, programming language, SaaS tool"
+      vendor: "the company that makes or sells it"
+      maturity: "how established it is at the target, e.g. legacy, current, planned, being retired"
+    resolution_keys: [name]
+
+  - key: theme
+    label: Theme
+    description: >-
+      A recurring subject the work returns to — data monetisation, AI disruption, technical debt,
+      commercial readiness. A lens on the deal rather than a thing in it.
+    properties: [name, summary]
+    # What each property means — the extraction prompt for its VALUE (GLiNER2's property
+    # pass and the local model's filling prompt both read it). Advisory; no column.
+    property_descriptions:
+      summary: "what the theme is about, in one sentence"
+    resolution_keys: [name]
+
+  - key: metric
+    label: Metric
+    description: >-
+      A named quantitative measure with a value — EBITDA margin, ARR, read rate, churn. The measure
+      itself, not the number alone.
+    properties: [name, value, period, source_note]
+    # What each property means — the extraction prompt for its VALUE (GLiNER2's property
+    # pass and the local model's filling prompt both read it). Advisory; no column.
+    property_descriptions:
+      value: "the number with its unit exactly as stated, e.g. $12.4M, 37%, 1,200 users"
+      period: "the time the value applies to, e.g. FY2023, Q2 2024, as of March 2024"
+      source_note: "where the number comes from, as stated, e.g. management accounts"
+    resolution_keys: [name]
+    single_valued: [value, period]
+
+relationships:
+  - key: advises
+    from: organization
+    to: organization
+    rel_type: ADVISES
+    description: >-
+      One firm is engaged by another to perform work on the deal.
+    properties: [engagement]
+
+  - key: competes_with
+    from: organization
+    to: organization
+    rel_type: COMPETES_WITH
+    description: >-
+      Two organizations compete in the same market.
+
+  - key: works_at
+    from: person
+    to: organization
+    rel_type: WORKS_AT
+    exclusive: true
+    description: >-
+      A person is employed by, or holds a position at, an organization.
+    properties: [role]
+
+  - key: owns_workstream
+    from: person
+    to: workstream
+    rel_type: OWNS_WORKSTREAM
+    description: >-
+      A person is accountable for a stream of diligence work.
+
+  - key: covers
+    from: workstream
+    to: theme
+    rel_type: COVERS
+    description: >-
+      A workstream examines a particular theme.
+
+  - key: produced
+    from: workstream
+    to: finding
+    rel_type: PRODUCED
+    description: >-
+      A workstream produced a finding.
+
+  - key: concerns
+    from: finding
+    to: technology
+    rel_type: CONCERNS
+    description: >-
+      A finding is about a particular system or platform.
+
+  - key: uses
+    from: organization
+    to: technology
+    rel_type: USES
+    description: >-
+      An organization runs or depends on a named technology.
+
+  - key: measures
+    from: metric
+    to: organization
+    rel_type: MEASURES
+    description: >-
+      A metric describes an organization's performance.
+
+queries:
+  # Declarative named queries (canongraph/query_dsl.py): a chain of node/rel steps plus a
+  # projection. Compiled to parameterized SQL on the embedded backend, to Cypher on the server one.
+  - id: findings_for_workstream
+    description: "Every finding a workstream produced, with its severity"
+    params: [name]
+    match:
+      - {node: w, type: workstream, where: {name: $name}}
+      - {rel: produced}
+      - {node: f, type: finding}
+    return: {finding: f.name, severity: f.severity, summary: f.summary}
+    order_by: [severity, finding]
+  - id: findings_about_technology
+    description: "Everything the diligence said about one system"
+    params: [name]
+    match:
+      - {node: f, type: finding}
+      - {rel: concerns}
+      - {node: t, type: technology, where: {name: $name}}
+    return: {finding: f.name, severity: f.severity}
+    order_by: [severity]
+  - id: competitor_set
+    description: "Who the target competes with"
+    params: [name]
+    match:
+      - {node: o, type: organization, where: {name: $name}}
+      - {rel: competes_with, dir: both}
+      - {node: c, type: organization}
+    return: {competitor: c.name, kind: c.kind}
+    distinct: true
+    order_by: [competitor]
+  - id: deal_team
+    description: "People and the organizations they work at"
+    params: []
+    match:
+      - {node: p, type: person}
+      - {rel: works_at, as: r}
+      - {node: o, type: organization}
+    return: {person: p.name, role: r.role, organization: o.name}
+    order_by: [organization, person]
+
+pruning:
+  documents:
+    tier: soft
+    ttl_days: 45
+    protect_verified: true
+  default:
+    tier: exempt

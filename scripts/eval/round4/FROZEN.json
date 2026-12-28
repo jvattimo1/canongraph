@@ -1,0 +1,25 @@
+{
+ "note": "Round 4 referee freeze. Changing any of these after a result exists is an amendment.",
+ "prompt_hash": "7d948182a89abf9b",
+ "files": {
+  "scripts/eval/round4/episodes.json": "7046b0d990ccf964438b93793120328d93515a2253b066122ee1422cf480af3d",
+  "scripts/eval/round4/rules4.json": "00a34fbaba039437cf3392f9bc04aa839105546508142b1dd04989bb7fd77d02",
+  "scripts/eval/round4/slice.json": "63bc3eadcc9fd4104ede7790c0e5f99dfb15069a9758b0040e94b592880e017c",
+  "scripts/eval/round4/prompts4.py": "9f2c15845708d8d93072cadabdbeb4fc0623a6a88f2238ebe7ea9b6580b0c044",
+  "scripts/eval/round4/grade4.py": "c104c35e8979c879c22abdb5fff5245722a83d1687c35dd21d80723fa3cbe673",
+  "scripts/eval/round4/episodes.py": "8302e0c04ee0a8146a9a74999aa9ee217cd5bc2bc343c3c100a92450c4117fbc",
+  "scripts/eval/round3/grade.py": "55cc23380a7d05395d06956128600b91c0f1d9ffe3abe2b8a7555641238e731e",
+  "scripts/eval/round3/prompts.py": "94ece1de8b5a64db58efc7b023b3a6872a402da2001d68b8a940339390c7d9fa",
+  "scripts/eval/round3/worlds.json": "1bc6ecc0f239ad6132aaff08ab8c5170404576d8078a871f1600e938f02ac09c",
+  "scripts/eval/round3/dataroom.py": "7741b733af440ee4e8710bfb466c5e6ad983167485bce8e235d5fa57bca21cba",
+  "scripts/eval/round3/mirror.py": "94309c945513fde6ad59a137daf8b78abb8003963c9f32c5d72acf2b5a2e4179",
+  "scripts/eval/round4/b2_spec.json": "ee33546da7c537c1ece8eb8553d6eeae66ae718368d46417b74e229953bc567d",
+  "scripts/eval/round4/b3_spec.json": "65a81ba8ce963b53949baeefc3b0b4d69ec5b4e2feefddbfa988e4f4c90d3fd4",
+  "scripts/eval/round4/b5_spec.json": "0a1c7d39d569b668ee17372751b5e33417a20b792b6a9e8034aeab8f4cb5db53",
+  "scripts/eval/round4/rules_cm2.json": "9acdb0d014740cd0969ee2ec9da971c590e62525aaeda6624e42b12ec3069924",
+  "scripts/eval/round4/b2l_spec.json": "4d50522c1bf12b9f325f76f800bf4340aa79d037362e3772ced71fabeb09cf99",
+  "scripts/eval/round4/prompts_a0.py": "0355716ce858eaa6a7e89af3d6426481e8642fe4327665609e8fdafaed08c2a1",
+  "scripts/eval/round4/rules_a0.json": "6deee5ef4aa84bef42a0ecd2219fe7f387557869ab50f093c6df43de131ce277",
+  "scripts/eval/round4/rawfolder.py": "ad5a42bcb1509de9f615b62148fa041f971321f7d57d08155622651a81299b25"
+ }
+}

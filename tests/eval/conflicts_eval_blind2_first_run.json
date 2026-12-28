@@ -1,0 +1,206 @@
+{
+ "blind2_without_model": {
+  "conflict_precision_recall": {
+   "property": {
+    "gold_conflicts": 3,
+    "found": 3,
+    "precision": 1.0,
+    "recall": 1.0,
+    "false_conflicts": 0
+   },
+   "relation": {
+    "gold_conflicts": 1,
+    "found": 1,
+    "precision": 1.0,
+    "recall": 1.0,
+    "false_conflicts": 0
+   },
+   "table": {
+    "gold_conflicts": 1,
+    "found": 1,
+    "precision": 0.333,
+    "recall": 1.0,
+    "false_conflicts": 2
+   },
+   "text": {
+    "gold_conflicts": 1,
+    "found": 0,
+    "precision": null,
+    "recall": 0.0,
+    "false_conflicts": 0
+   },
+   "all": {
+    "gold_conflicts": 6,
+    "found": 5,
+    "precision": 0.714,
+    "recall": 0.833,
+    "false_conflicts": 2
+   }
+  },
+  "verdict_accuracy": {
+   "correct": 9,
+   "of": 14,
+   "accuracy": 0.643
+  },
+  "missed_or_wrong": [
+   {
+    "entity": "Voltra Cells",
+    "aspect": "order_backlog",
+    "values": [
+     "840",
+     "$840M"
+    ],
+    "verdict": "same_value",
+    "got": "conflict",
+    "detector": "table"
+   },
+   {
+    "entity": "Voltra Cells",
+    "aspect": "order_backlog",
+    "values": [
+     "840",
+     "\u20ac310M"
+    ],
+    "verdict": "different_scope",
+    "got": "conflict",
+    "detector": "table"
+   },
+   {
+    "entity": "Voltra Cells",
+    "aspect": "production_capacity",
+    "values": [
+     "4 GWh",
+     "6 GWh"
+    ],
+    "verdict": "different_scope",
+    "got": null,
+    "detector": "property"
+   },
+   {
+    "entity": "Maple & Rye",
+    "aspect": "restaurant_count",
+    "values": [
+     "64",
+     "71"
+    ],
+    "verdict": "change_over_time",
+    "got": null,
+    "detector": "property"
+   },
+   {
+    "entity": "Voltra Cells",
+    "aspect": "text",
+    "values": [
+     "began production",
+     "not started"
+    ],
+    "verdict": "conflict",
+    "got": null,
+    "detector": "text"
+   }
+  ],
+  "unmatched_findings": []
+ },
+ "blind2_with_model": {
+  "conflict_precision_recall": {
+   "property": {
+    "gold_conflicts": 3,
+    "found": 3,
+    "precision": 1.0,
+    "recall": 1.0,
+    "false_conflicts": 0
+   },
+   "relation": {
+    "gold_conflicts": 1,
+    "found": 1,
+    "precision": 1.0,
+    "recall": 1.0,
+    "false_conflicts": 0
+   },
+   "table": {
+    "gold_conflicts": 1,
+    "found": 1,
+    "precision": 0.333,
+    "recall": 1.0,
+    "false_conflicts": 2
+   },
+   "text": {
+    "gold_conflicts": 1,
+    "found": 0,
+    "precision": null,
+    "recall": 0.0,
+    "false_conflicts": 0
+   },
+   "all": {
+    "gold_conflicts": 6,
+    "found": 5,
+    "precision": 0.714,
+    "recall": 0.833,
+    "false_conflicts": 2
+   }
+  },
+  "verdict_accuracy": {
+   "correct": 9,
+   "of": 14,
+   "accuracy": 0.643
+  },
+  "missed_or_wrong": [
+   {
+    "entity": "Voltra Cells",
+    "aspect": "order_backlog",
+    "values": [
+     "840",
+     "$840M"
+    ],
+    "verdict": "same_value",
+    "got": "conflict",
+    "detector": "table"
+   },
+   {
+    "entity": "Voltra Cells",
+    "aspect": "order_backlog",
+    "values": [
+     "840",
+     "\u20ac310M"
+    ],
+    "verdict": "different_scope",
+    "got": "conflict",
+    "detector": "table"
+   },
+   {
+    "entity": "Voltra Cells",
+    "aspect": "production_capacity",
+    "values": [
+     "4 GWh",
+     "6 GWh"
+    ],
+    "verdict": "different_scope",
+    "got": null,
+    "detector": "property"
+   },
+   {
+    "entity": "Maple & Rye",
+    "aspect": "restaurant_count",
+    "values": [
+     "64",
+     "71"
+    ],
+    "verdict": "change_over_time",
+    "got": null,
+    "detector": "property"
+   },
+   {
+    "entity": "Voltra Cells",
+    "aspect": "text",
+    "values": [
+     "began production",
+     "not started"
+    ],
+    "verdict": "conflict",
+    "got": null,
+    "detector": "text"
+   }
+  ],
+  "unmatched_findings": []
+ }
+}

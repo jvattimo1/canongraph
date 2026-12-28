@@ -1,0 +1,127 @@
+---
+// Docs: a sticky side nav (a select on phones) + the page's Markdown.
+import Base from "./Base.astro";
+import { u } from "../lib/url";
+const { frontmatter } = Astro.props;
+const pages = [
+  { href: "docs/", label: "Getting started" },
+  { href: "docs/use-with-your-ai/", label: "Use with your AI" },
+  { href: "docs/keep-it-current/", label: "Keep it up to date" },
+  { href: "docs/templates-and-calls/", label: "Templates and calls" },
+  { href: "docs/privacy-and-data/", label: "Privacy & your data" },
+  { href: "docs/troubleshooting/", label: "Troubleshooting" },
+];
+const here = Astro.url.pathname;
+const idx = pages.findIndex((p) => u(p.href) === here);
+const next = pages[idx + 1];
+---
+<Base title={frontmatter.title} description={frontmatter.description}>
+  <div class="wrap docs">
+    <aside class="side" aria-label="Documentation">
+      <p class="eyebrow">Help</p>
+      <nav>
+        {pages.map((p) => (
+          <a href={u(p.href)} aria-current={u(p.href) === here ? "page" : undefined}>{p.label}</a>
+        ))}
+      </nav>
+    </aside>
+    <article class="prose doc">
+      <slot />
+      {next && (
+        <a class="next" href={u(next.href)}>
+          <span class="mono">Next</span>
+          <strong>{next.label} →</strong>
+        </a>
+      )}
+    </article>
+  </div>
+</Base>
+<style>
+  .docs {
+    display: grid;
+    grid-template-columns: 220px minmax(0, 1fr);
+    gap: clamp(32px, 6vw, 88px);
+    padding-block: clamp(48px, 7vw, 88px) clamp(72px, 10vw, 128px);
+  }
+  .side {
+    position: sticky;
+    top: 96px;
+    align-self: start;
+    display: grid;
+    gap: 14px;
+  }
+  .side nav {
+    display: grid;
+    gap: 2px;
+    border-left: 1px solid var(--line);
+  }
+  .side a {
+    color: var(--text-1);
+    font-size: 15px;
+    padding: 7px 14px;
+    margin-left: -1px;
+    border-left: 1px solid transparent;
+  }
+  .side a:hover {
+    color: var(--text-0);
+    text-decoration: none;
+  }
+  .side a[aria-current="page"] {
+    color: var(--text-0);
+    border-left-color: var(--accent);
+    font-weight: 500;
+  }
+  .doc :global(h1) {
+    margin-bottom: 0.5em;
+  }
+  .doc :global(h1 + p) {
+    font-size: 19px;
+    color: var(--text-1);
+  }
+  .next {
+    display: grid;
+    gap: 4px;
+    margin-top: 56px !important;
+    padding: 18px 22px;
+    border: 1px solid var(--line-strong);
+    border-radius: 12px;
+    text-decoration: none !important;
+    max-width: 360px;
+  }
+  .next span {
+    font-size: 12px;
+    color: var(--text-2);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+  }
+  .next strong {
+    color: var(--text-0);
+  }
+  .next:hover {
+    border-color: var(--accent-ring);
+  }
+  @media (max-width: 860px) {
+    .docs {
+      grid-template-columns: 1fr;
+    }
+    .side {
+      position: static;
+    }
+    .side nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      border: 0;
+    }
+    .side a {
+      border: 1px solid var(--line-strong);
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-size: 14px;
+      margin: 0;
+    }
+    .side a[aria-current="page"] {
+      border-color: var(--accent-ring);
+    }
+  }
+</style>

@@ -1,0 +1,257 @@
+{
+ "about": "HELD-OUT corpus: written after the detectors were frozen, with phrasing the lexicons were not written against, and run ONCE. Same format as conflicts_corpus/gold.json.",
+ "entities": [
+  [
+   "organization",
+   "Fenwick Foods"
+  ],
+  [
+   "organization",
+   "Galena Mining"
+  ],
+  [
+   "person",
+   "Tomas Berg"
+  ],
+  [
+   "person",
+   "Ines Moreau"
+  ],
+  [
+   "project",
+   "Project Harvest"
+  ],
+  [
+   "project",
+   "Kestrel Ridge mine expansion"
+  ]
+ ],
+ "extraction": [
+  {
+   "doc": "01",
+   "kind": "entity",
+   "entity_type": "person",
+   "name": "Tomas Berg",
+   "properties": {
+    "role": "Chief Executive Officer"
+   },
+   "quote": "Tomas Berg is the Chief Executive Officer of Fenwick Foods."
+  },
+  {
+   "doc": "02",
+   "kind": "entity",
+   "entity_type": "person",
+   "name": "Tomas Berg",
+   "properties": {
+    "role": "Chairman"
+   },
+   "quote": "Tomas Berg, Fenwick Foods' Chairman, opened the call."
+  },
+  {
+   "doc": "03",
+   "kind": "relationship",
+   "rel_key": "works_at",
+   "from": "Ines Moreau",
+   "to": "Fenwick Foods",
+   "quote": "Ines Moreau works at Fenwick Foods as head of procurement."
+  },
+  {
+   "doc": "04",
+   "kind": "relationship",
+   "rel_key": "works_at",
+   "from": "Ines Moreau",
+   "to": "Galena Mining",
+   "quote": "Ines Moreau works at Galena Mining as commercial director."
+  }
+ ],
+ "pairs": [
+  {
+   "entity": "Fenwick Foods",
+   "aspect": "revenue",
+   "values": [
+    "\u00a3212M",
+    "\u00a3198M"
+   ],
+   "verdict": "conflict",
+   "detector": "property",
+   "kind": "planted"
+  },
+  {
+   "entity": "Fenwick Foods",
+   "aspect": "revenue",
+   "values": [
+    "\u00a3212M",
+    "\u00a3109M"
+   ],
+   "verdict": "different_scope",
+   "detector": "property",
+   "kind": "look-alike"
+  },
+  {
+   "entity": "Fenwick Foods",
+   "aspect": "revenue",
+   "values": [
+    "\u00a3198M",
+    "\u00a3109M"
+   ],
+   "verdict": "different_scope",
+   "detector": "property",
+   "kind": "look-alike"
+  },
+  {
+   "entity": "Fenwick Foods",
+   "aspect": "ebitda",
+   "values": [
+    "\u00a324.1M",
+    "\u00a327.5M"
+   ],
+   "verdict": "different_scope",
+   "detector": "property",
+   "kind": "look-alike"
+  },
+  {
+   "entity": "Fenwick Foods",
+   "aspect": "headcount",
+   "values": [
+    "1,850",
+    "roughly 1,900"
+   ],
+   "verdict": "rounding",
+   "detector": "property",
+   "kind": "look-alike"
+  },
+  {
+   "entity": "Fenwick Foods",
+   "aspect": "customers",
+   "values": [
+    "14",
+    "14"
+   ],
+   "verdict": "same_value",
+   "detector": "property",
+   "kind": "look-alike",
+   "optional": true
+  },
+  {
+   "entity": "Tomas Berg",
+   "aspect": "role",
+   "values": [
+    "Chief Executive Officer",
+    "Chairman"
+   ],
+   "verdict": "change_over_time",
+   "detector": "property",
+   "kind": "planted",
+   "relabelled_2_7": {
+    "was": "conflict",
+    "why": "CEO (January 2026) then Chairman (February 2026): CEO to Chairman is a common transition; non-overlapping months."
+   }
+  },
+  {
+   "entity": "Project Harvest",
+   "aspect": "status",
+   "values": [
+    "in_progress",
+    "cancelled"
+   ],
+   "verdict": "change_over_time",
+   "detector": "property",
+   "kind": "planted",
+   "relabelled_2_7": {
+    "was": "conflict",
+    "why": "in progress (January 2026) then cancelled (February 2026, 'shelved after the planning appeal failed'): the newer document states the cause of the change \u2014 forward to a terminal state."
+   }
+  },
+  {
+   "entity": "Ines Moreau",
+   "aspect": "works_at",
+   "values": [
+    "Fenwick Foods",
+    "Galena Mining"
+   ],
+   "verdict": "change_over_time",
+   "detector": "relation",
+   "kind": "planted",
+   "relabelled_2_7": {
+    "was": "conflict",
+    "why": "Fenwick Foods (March 2026) then Galena Mining (April 2026): an employer is changeable and the months do not overlap; a move between employers."
+   }
+  },
+  {
+   "entity": "Galena Mining",
+   "aspect": "founded",
+   "values": [
+    "2009",
+    "2011"
+   ],
+   "verdict": "conflict",
+   "detector": "property",
+   "kind": "planted"
+  },
+  {
+   "entity": "Galena Mining",
+   "aspect": "revenue",
+   "values": [
+    "$310M",
+    "$0.31bn"
+   ],
+   "verdict": "rounding",
+   "detector": "property",
+   "kind": "look-alike",
+   "also": [
+    "same_value"
+   ]
+  },
+  {
+   "entity": "Galena Mining",
+   "aspect": "headcount",
+   "values": [
+    "620",
+    "840"
+   ],
+   "verdict": "different_scope",
+   "detector": "property",
+   "kind": "look-alike",
+   "note": "840 includes contractors"
+  },
+  {
+   "entity": "Galena Mining",
+   "aspect": "headcount",
+   "values": [
+    "620",
+    "655"
+   ],
+   "verdict": "change_over_time",
+   "detector": "property",
+   "kind": "look-alike"
+  },
+  {
+   "entity": "Galena Mining",
+   "aspect": "headcount",
+   "values": [
+    "840",
+    "655"
+   ],
+   "verdict": "different_scope",
+   "detector": "property",
+   "kind": "look-alike",
+   "optional": true,
+   "note": "both values are in document 06 \u2014 a same-document pair, out of scope by design; wrongly written as gold, kept and marked (the first-run numbers count it as missed)"
+  },
+  {
+   "entity": "Kestrel Ridge mine expansion",
+   "aspect": "text",
+   "values": [
+    "completed",
+    "behind schedule"
+   ],
+   "verdict": "conflict",
+   "detector": "text",
+   "kind": "planted",
+   "match": [
+    "completed in March 2026",
+    "behind schedule"
+   ]
+  }
+ ]
+}

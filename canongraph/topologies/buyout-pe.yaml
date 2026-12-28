@@ -1,0 +1,86 @@
+vertical: buyout-pe
+entities:
+  - key: company
+    label: Company
+    properties: [name, hq]
+    resolution_keys: [name]
+    # Task 2: `sector` is a REFERENCE — capture writes the natural flat shape
+    # ({"sector": "Cybersecurity"}) and the engine expands it into a (:Sector) node +
+    # IN_SECTOR edge at append; the deals_in_sector query then just works. Never write the
+    # edge by hand for a referenced property.
+    references:
+      - property: sector
+        to: sector
+        rel: in_sector
+  - key: deal
+    label: Deal
+    properties: [codename, date]
+    resolution_keys: [codename]
+  - key: sector
+    label: Sector
+    properties: [name]
+    resolution_keys: [name]
+  - key: advisor
+    label: Advisor
+    properties: [name]
+    resolution_keys: [name]
+  - key: metric
+    label: Metric
+    properties: [company, name, value, unit, period, currency, source, confidence]
+    resolution_keys: [company, name, period]
+    property_types: {value: DOUBLE, confidence: DOUBLE}
+relationships:
+  - key: targets
+    from: deal
+    to: company
+    rel_type: TARGETS
+  - key: in_sector
+    from: company
+    to: sector
+    rel_type: IN_SECTOR
+  - key: advised_by
+    from: deal
+    to: advisor
+    rel_type: ADVISED_BY
+    properties: [role, fee]
+    property_types: {fee: DOUBLE}
+  - key: has_metric
+    from: deal
+    to: metric
+    rel_type: HAS_METRIC
+metrics:
+  - {name: gross_margin, unit: "%", format: percent}
+  - {name: revenue, unit: USD_M, format: currency}
+  - {name: ebitda_margin, unit: "%", format: percent}
+queries:
+  # Declarative named queries (canongraph/query_dsl.py): a chain of node/rel steps plus a
+  # projection. Compiled to parameterized SQL on the embedded backend, to Cypher on the server one.
+  - id: deals_in_sector
+    description: "Deals targeting companies in a given sector"
+    params: [sector]
+    match:
+      - {node: d, type: deal}
+      - {rel: targets}
+      - {node: c, type: company}
+      - {rel: in_sector}
+      - {node: s, type: sector, where: {name: $sector}}
+    return: {deal: d.codename, company: c.name}
+    order_by: [company]
+  - id: company_metrics
+    description: "All metrics recorded for a company's deals"
+    params: [company]
+    match:
+      - {node: c, type: company, where: {name: $company}}
+      - {rel: targets, dir: in}
+      - {node: d, type: deal}
+      - {rel: has_metric}
+      - {node: m, type: metric}
+    return: {deal: d.codename, metric: m.name, value: m.value, period: m.period, unit: m.unit}
+    order_by: [metric, period]
+pruning:
+  documents:
+    tier: soft
+    ttl_days: 45
+    protect_verified: true
+  default:
+    tier: exempt

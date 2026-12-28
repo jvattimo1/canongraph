@@ -1,0 +1,5 @@
+node_modules/
+dist/
+.astro/
+# copied from the repository by scripts/sync-content.mjs before each build
+content/

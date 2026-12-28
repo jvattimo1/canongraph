@@ -1,0 +1,612 @@
+{
+ "about": "scripts/pairs_eval.py, 2026-09-26, real qwen3.5-4b-q4km; triples = shipped fill (recorded answers), pairs = conductor/pairs.py (scores recorded in tests/eval/pairs_scores.*.json). heldout corpus written blind AFTER the prompt was fixed; its FIRST score (before list-entry segmentation + the form rule, which it then motivated) is heldout_first_score.",
+ "heldout_first_score": {
+  "n": 15,
+  "right": 11,
+  "wrong": 4,
+  "precision": 0.733
+ },
+ "e2e": {
+  "corpus": "e2e",
+  "latency_ms": {
+   "pairs_relation_pass": 2738,
+   "triples_full_fill": 94982,
+   "pairs_full_fill": 68627
+  },
+  "pair_reports": {
+   "Board Minutes - Q2 2026.md": {
+    "relation_mode": "pairs",
+    "pairs_asked": 1,
+    "pairs_none": 1,
+    "pairs_unscored": 0,
+    "pairs_ms": 103,
+    "relations": 1,
+    "relation_fallback": null
+   },
+   "Commercial DD - Market Summary.md": {
+    "relation_mode": "pairs",
+    "pairs_asked": 9,
+    "pairs_none": 9,
+    "pairs_unscored": 0,
+    "pairs_ms": 1000,
+    "relations": 0,
+    "relation_fallback": null
+   },
+   "Customer Call - Meridian Freight.txt": {
+    "relation_mode": "pairs",
+    "pairs_asked": 3,
+    "pairs_none": 2,
+    "pairs_unscored": 0,
+    "pairs_ms": 321,
+    "relations": 2,
+    "relation_fallback": null
+   },
+   "Harbor Analytics - Management Overview.md": {
+    "relation_mode": "pairs",
+    "pairs_asked": 7,
+    "pairs_none": 5,
+    "pairs_unscored": 0,
+    "pairs_ms": 762,
+    "relations": 1,
+    "relation_fallback": null
+   },
+   "Tech DD - Platform Findings.md": {
+    "relation_mode": "pairs",
+    "pairs_asked": 0,
+    "pairs_none": 0,
+    "pairs_unscored": 0,
+    "pairs_ms": 0,
+    "relations": 0,
+    "relation_fallback": null
+   }
+  },
+  "triples": {
+   "n": 17,
+   "right": 6,
+   "wrong": 11,
+   "precision": 0.353,
+   "unlabelled": [],
+   "right_keys": [
+    "Elena Brandt -works_at-> Kestrel Growth Partners",
+    "Harbor Route -competes_with-> Routewise",
+    "Maya Okonkwo -works_at-> Harbor Analytics",
+    "Routewise -competes_with-> Harbor Route",
+    "Samuel Ortega -works_at-> Meridian Freight",
+    "Victor Hale -works_at-> Northbeam Ventures"
+   ]
+  },
+  "pairs": {
+   "n": 4,
+   "right": 4,
+   "wrong": 0,
+   "precision": 1.0,
+   "unlabelled": [],
+   "right_keys": [
+    "Elena Brandt -works_at-> Kestrel Growth Partners",
+    "Maya Okonkwo -works_at-> Harbor Analytics",
+    "Samuel Ortega -works_at-> Meridian Freight",
+    "Victor Hale -works_at-> Northbeam Ventures"
+   ]
+  },
+  "correct_lost_by_pairs": [
+   "Harbor Route -competes_with-> Routewise"
+  ],
+  "correct_gained_by_pairs": [],
+  "pair_min_sensitivity": {
+   "0.0": {
+    "n": 4,
+    "right": 4,
+    "wrong": 0,
+    "precision": 1.0
+   },
+   "0.5": {
+    "n": 4,
+    "right": 4,
+    "wrong": 0,
+    "precision": 1.0
+   },
+   "0.7": {
+    "n": 4,
+    "right": 4,
+    "wrong": 0,
+    "precision": 1.0
+   },
+   "0.9": {
+    "n": 4,
+    "right": 4,
+    "wrong": 0,
+    "precision": 1.0
+   }
+  },
+  "spotter": {
+   "shipped": {
+    "n": 16,
+    "right": 5,
+    "wrong": 11,
+    "precision": 0.312,
+    "unlabelled": [],
+    "right_keys": [
+     "Ashgrove Technology Advisors -advises-> Kestrel Growth Partners",
+     "Harbor Route -uses-> PostgreSQL",
+     "Maya Okonkwo -works_at-> Harbor Analytics",
+     "Priya Venkataraman -owns_workstream-> remediation plan",
+     "Samuel Ortega -works_at-> Meridian Freight"
+    ]
+   },
+   "restricted_to_cooccurring": {
+    "n": 10,
+    "right": 4,
+    "wrong": 6,
+    "precision": 0.4,
+    "unlabelled": [],
+    "right_keys": [
+     "Ashgrove Technology Advisors -advises-> Kestrel Growth Partners",
+     "Maya Okonkwo -works_at-> Harbor Analytics",
+     "Priya Venkataraman -owns_workstream-> remediation plan",
+     "Samuel Ortega -works_at-> Meridian Freight"
+    ]
+   },
+   "per_sentence": {
+    "n": 32,
+    "right": 3,
+    "wrong": 6,
+    "precision": 0.333,
+    "unlabelled": [
+     "214 people -works_at-> The company",
+     "Axlebridge -competes_with-> telematics",
+     "Customer concentration -concerns-> material commercial risk",
+     "Daniel Ferreira -works_at-> Harbor",
+     "Daniel Ferreira -works_at-> Northbeam Ventures",
+     "Elena Brandt -works_at-> Kestrel Growth Partners",
+     "Event ingestion -uses-> Apache Kafka",
+     "Harbor Fleet -uses-> driver safety scoring",
+     "Harbor Fleet -uses-> vehicle telematics",
+     "Harbor Route -competes_with-> Harbor Fleet",
+     "Harbor Route -competes_with-> Routewise",
+     "He -works_at-> Harbor Fleet",
+     "Maya Okonkwo -works_at-> It",
+     "Maya Okonkwo -works_at-> Northbeam Ventures",
+     "Meridian Freight -uses-> Harbor Route",
+     "Samuel Ortega -works_at-> Tom Albrecht",
+     "Tidewater Logistics -competes_with-> Northgate Distribution",
+     "Tom Albrecht -works_at-> sales",
+     "Victor Hale -works_at-> Corbel Advisory",
+     "Victor Hale -works_at-> Northbeam Ventures",
+     "products -uses-> Apache Kafka",
+     "products -uses-> Kubernetes",
+     "products -uses-> PostgreSQL"
+    ],
+    "right_keys": [
+     "Ashgrove Technology Advisors -advises-> Kestrel Growth Partners",
+     "Maya Okonkwo -works_at-> Harbor Analytics",
+     "Samuel Ortega -works_at-> Meridian Freight"
+    ]
+   }
+  },
+  "correct_canonical": {
+   "triples": 5,
+   "pairs": 4
+  }
+ },
+ "anaphora": {
+  "corpus": "anaphora",
+  "latency_ms": {
+   "pairs_relation_pass": 3552,
+   "triples_full_fill": 90875,
+   "pairs_full_fill": 61006
+  },
+  "pair_reports": {
+   "corvid_overview.md": {
+    "relation_mode": "pairs",
+    "pairs_asked": 9,
+    "pairs_none": 1,
+    "pairs_unscored": 0,
+    "pairs_ms": 1055,
+    "relations": 8,
+    "relation_fallback": null
+   },
+   "deal_process.md": {
+    "relation_mode": "pairs",
+    "pairs_asked": 7,
+    "pairs_none": 3,
+    "pairs_unscored": 0,
+    "pairs_ms": 762,
+    "relations": 4,
+    "relation_fallback": null
+   },
+   "expert_call_notes.txt": {
+    "relation_mode": "pairs",
+    "pairs_asked": 6,
+    "pairs_none": 3,
+    "pairs_unscored": 0,
+    "pairs_ms": 656,
+    "relations": 3,
+    "relation_fallback": null
+   },
+   "tech_dd.md": {
+    "relation_mode": "pairs",
+    "pairs_asked": 6,
+    "pairs_none": 0,
+    "pairs_unscored": 0,
+    "pairs_ms": 687,
+    "relations": 6,
+    "relation_fallback": null
+   }
+  },
+  "triples": {
+   "n": 25,
+   "right": 21,
+   "wrong": 4,
+   "precision": 0.84,
+   "unlabelled": [],
+   "right_keys": [
+    "Corvid Health -competes_with-> ClaimRiver",
+    "Corvid Health -competes_with-> Meditrack",
+    "Corvid Health -uses-> AWS",
+    "Corvid Health -uses-> CrowdStrike",
+    "Corvid Health -uses-> Okta",
+    "Corvid Health -uses-> Snowflake",
+    "Corvid Health -uses-> dbt",
+    "David Oyelaran -works_at-> Corvid Health",
+    "Elena Vasquez -works_at-> Corvid Health",
+    "Harlan Voss -works_at-> Wexford Medical Center",
+    "Marcus Lind -works_at-> Corvid Health",
+    "Meditrack -competes_with-> Corvid Health",
+    "Meditrack -uses-> Microsoft Azure",
+    "Northgate Capital -competes_with-> Halcyon Ridge Partners",
+    "Pell Harbor Securities -advises-> Northgate Capital",
+    "Priya Raman -works_at-> Corvid Health",
+    "Rachel Imbert -works_at-> St. Aldric Health System",
+    "Sandra Cho -works_at-> Halcyon Ridge Partners",
+    "St. Aldric Health System -uses-> Epic",
+    "Tallis Advisory -advises-> Halcyon Ridge Partners",
+    "recurring revenue -measures-> Corvid Health"
+   ]
+  },
+  "pairs": {
+   "n": 21,
+   "right": 20,
+   "wrong": 1,
+   "precision": 0.952,
+   "unlabelled": [],
+   "right_keys": [
+    "Aisha Noor -works_at-> Brightwave Consulting",
+    "Baird & Lowell -advises-> Corvid Health",
+    "Corvid Health -competes_with-> ClaimRiver",
+    "Corvid Health -competes_with-> Meditrack",
+    "Corvid Health -uses-> AWS",
+    "Corvid Health -uses-> CrowdStrike",
+    "Corvid Health -uses-> Okta",
+    "Corvid Health -uses-> Snowflake",
+    "Corvid Health -uses-> dbt",
+    "David Oyelaran -works_at-> Corvid Health",
+    "Elena Vasquez -works_at-> Corvid Health",
+    "Harlan Voss -works_at-> Wexford Medical Center",
+    "Meditrack -uses-> Microsoft Azure",
+    "Northgate Capital -competes_with-> Halcyon Ridge Partners",
+    "Priya Raman -works_at-> Corvid Health",
+    "Rachel Imbert -works_at-> St. Aldric Health System",
+    "Sandra Cho -works_at-> Halcyon Ridge Partners",
+    "St. Aldric Health System -uses-> Epic",
+    "Tallis Advisory -advises-> Halcyon Ridge Partners",
+    "recurring revenue -measures-> Corvid Health"
+   ]
+  },
+  "correct_lost_by_pairs": [
+   "Marcus Lind -works_at-> Corvid Health",
+   "Pell Harbor Securities -advises-> Northgate Capital"
+  ],
+  "correct_gained_by_pairs": [
+   "Aisha Noor -works_at-> Brightwave Consulting",
+   "Baird & Lowell -advises-> Corvid Health"
+  ],
+  "pair_min_sensitivity": {
+   "0.0": {
+    "n": 21,
+    "right": 20,
+    "wrong": 1,
+    "precision": 0.952
+   },
+   "0.5": {
+    "n": 21,
+    "right": 20,
+    "wrong": 1,
+    "precision": 0.952
+   },
+   "0.7": {
+    "n": 17,
+    "right": 16,
+    "wrong": 1,
+    "precision": 0.941
+   },
+   "0.9": {
+    "n": 13,
+    "right": 13,
+    "wrong": 0,
+    "precision": 1.0
+   }
+  },
+  "spotter": {
+   "shipped": {
+    "n": 21,
+    "right": 18,
+    "wrong": 3,
+    "precision": 0.857,
+    "unlabelled": [],
+    "right_keys": [
+     "Corvid Health -competes_with-> ClaimRiver",
+     "Corvid Health -competes_with-> Meditrack",
+     "Corvid Health -uses-> AWS",
+     "Corvid Health -uses-> CrowdStrike",
+     "Corvid Health -uses-> Okta",
+     "Corvid Health -uses-> PostgreSQL",
+     "Corvid Health -uses-> Snowflake",
+     "David Oyelaran -works_at-> Corvid Health",
+     "Elena Vasquez -works_at-> Corvid Health",
+     "Harlan Voss -works_at-> Wexford Medical Center",
+     "James Whitfield -works_at-> Tallis Advisory",
+     "Meditrack -uses-> Microsoft Azure",
+     "Northgate Capital -competes_with-> Halcyon Ridge Partners",
+     "Priya Raman -works_at-> Corvid Health",
+     "Rachel Imbert -works_at-> St. Aldric Health System",
+     "Sandra Cho -works_at-> Halcyon Ridge Partners",
+     "Tallis Advisory -advises-> Halcyon Ridge Partners",
+     "Tomas Berg -works_at-> Halcyon Ridge Partners"
+    ]
+   },
+   "restricted_to_cooccurring": {
+    "n": 15,
+    "right": 15,
+    "wrong": 0,
+    "precision": 1.0,
+    "unlabelled": [],
+    "right_keys": [
+     "Corvid Health -competes_with-> ClaimRiver",
+     "Corvid Health -competes_with-> Meditrack",
+     "Corvid Health -uses-> AWS",
+     "Corvid Health -uses-> CrowdStrike",
+     "Corvid Health -uses-> Okta",
+     "Corvid Health -uses-> Snowflake",
+     "David Oyelaran -works_at-> Corvid Health",
+     "Elena Vasquez -works_at-> Corvid Health",
+     "Harlan Voss -works_at-> Wexford Medical Center",
+     "Meditrack -uses-> Microsoft Azure",
+     "Northgate Capital -competes_with-> Halcyon Ridge Partners",
+     "Priya Raman -works_at-> Corvid Health",
+     "Rachel Imbert -works_at-> St. Aldric Health System",
+     "Sandra Cho -works_at-> Halcyon Ridge Partners",
+     "Tallis Advisory -advises-> Halcyon Ridge Partners"
+    ]
+   },
+   "per_sentence": {
+    "n": 30,
+    "right": 13,
+    "wrong": 17,
+    "precision": 0.433,
+    "unlabelled": [],
+    "right_keys": [
+     "Aisha Noor -works_at-> Brightwave Consulting",
+     "Baird & Lowell -advises-> Corvid Health",
+     "ClaimRiver -uses-> Google Cloud",
+     "Corvid Health -competes_with-> ClaimRiver",
+     "Corvid Health -competes_with-> Meditrack",
+     "Corvid Health -uses-> AWS",
+     "Corvid Health -uses-> Okta",
+     "Harlan Voss -works_at-> Wexford Medical Center",
+     "Northgate Capital -competes_with-> Halcyon Ridge Partners",
+     "Rachel Imbert -works_at-> St. Aldric Health System",
+     "Sandra Cho -works_at-> Halcyon Ridge Partners",
+     "St. Aldric Health System -uses-> Epic",
+     "Tallis Advisory -advises-> Halcyon Ridge Partners"
+    ]
+   }
+  },
+  "correct_canonical": {
+   "triples": 20,
+   "pairs": 20
+  },
+  "gold_recall": {
+   "gold": 29,
+   "triples": 19,
+   "pairs": 19
+  }
+ },
+ "heldout": {
+  "corpus": "heldout",
+  "latency_ms": {
+   "pairs_relation_pass": 7851,
+   "triples_full_fill": 103464,
+   "pairs_full_fill": 70046
+  },
+  "pair_reports": {
+   "board_minutes.md": {
+    "relation_mode": "pairs",
+    "pairs_asked": 11,
+    "pairs_none": 8,
+    "pairs_unscored": 0,
+    "pairs_ms": 1445,
+    "relations": 5,
+    "relation_fallback": null
+   },
+   "expert_call.txt": {
+    "relation_mode": "pairs",
+    "pairs_asked": 10,
+    "pairs_none": 8,
+    "pairs_unscored": 0,
+    "pairs_ms": 1451,
+    "relations": 2,
+    "relation_fallback": null
+   },
+   "investment_memo.md": {
+    "relation_mode": "pairs",
+    "pairs_asked": 16,
+    "pairs_none": 14,
+    "pairs_unscored": 0,
+    "pairs_ms": 2588,
+    "relations": 2,
+    "relation_fallback": null
+   },
+   "tech_dd.md": {
+    "relation_mode": "pairs",
+    "pairs_asked": 12,
+    "pairs_none": 4,
+    "pairs_unscored": 0,
+    "pairs_ms": 1818,
+    "relations": 8,
+    "relation_fallback": null
+   }
+  },
+  "triples": {
+   "n": 30,
+   "right": 14,
+   "wrong": 16,
+   "precision": 0.467,
+   "unlabelled": [],
+   "right_keys": [
+    "Bitwise Partners -advises-> Oakmere Capital",
+    "Brennan Cold Chain -competes_with-> Polar Route",
+    "Brennan Cold Chain -uses-> Manhattan WMS",
+    "Brennan Cold Chain -uses-> Okta",
+    "Brennan Cold Chain -uses-> Oracle TMS",
+    "Derek Oman -works_at-> Polar Route",
+    "Frostline Logistics -uses-> Geotab",
+    "Hannah Stroud -works_at-> Oakmere Capital",
+    "Ian Carr -works_at-> Rowan & Pike",
+    "Mei Tan -works_at-> Bitwise Partners",
+    "Oakmere Capital -competes_with-> Ridgeline Partners",
+    "Polar Route -uses-> Samsara",
+    "Raj Pillai -works_at-> Brennan Cold Chain",
+    "Ridgeline Partners -competes_with-> Oakmere Capital"
+   ]
+  },
+  "pairs": {
+   "n": 17,
+   "right": 13,
+   "wrong": 4,
+   "precision": 0.765,
+   "unlabelled": [],
+   "right_keys": [
+    "Brennan Cold Chain -uses-> Manhattan WMS",
+    "Brennan Cold Chain -uses-> Microsoft Azure",
+    "Brennan Cold Chain -uses-> Okta",
+    "Brennan Cold Chain -uses-> Oracle TMS",
+    "Brennan Cold Chain -uses-> Samsara",
+    "Frostline Logistics -competes_with-> Brennan Cold Chain",
+    "Frostline Logistics -uses-> Geotab",
+    "Hannah Stroud -works_at-> Oakmere Capital",
+    "Ian Carr -works_at-> Rowan & Pike",
+    "Mei Tan -works_at-> Bitwise Partners",
+    "Oakmere Capital -competes_with-> Ridgeline Partners",
+    "Polar Route -uses-> Samsara",
+    "Raj Pillai -works_at-> Brennan Cold Chain"
+   ]
+  },
+  "correct_lost_by_pairs": [
+   "Bitwise Partners -advises-> Oakmere Capital",
+   "Brennan Cold Chain -competes_with-> Polar Route",
+   "Derek Oman -works_at-> Polar Route"
+  ],
+  "correct_gained_by_pairs": [
+   "Brennan Cold Chain -competes_with-> Frostline Logistics",
+   "Brennan Cold Chain -uses-> Microsoft Azure",
+   "Brennan Cold Chain -uses-> Samsara"
+  ],
+  "pair_min_sensitivity": {
+   "0.0": {
+    "n": 17,
+    "right": 13,
+    "wrong": 4,
+    "precision": 0.765
+   },
+   "0.5": {
+    "n": 17,
+    "right": 13,
+    "wrong": 4,
+    "precision": 0.765
+   },
+   "0.7": {
+    "n": 14,
+    "right": 12,
+    "wrong": 2,
+    "precision": 0.857
+   },
+   "0.9": {
+    "n": 9,
+    "right": 8,
+    "wrong": 1,
+    "precision": 0.889
+   }
+  },
+  "spotter": {
+   "shipped": {
+    "n": 27,
+    "right": 11,
+    "wrong": 16,
+    "precision": 0.407,
+    "unlabelled": [],
+    "right_keys": [
+     "Brennan Cold Chain -uses-> Okta",
+     "Derek Oman -works_at-> Polar Route",
+     "Frostline Logistics -competes_with-> Brennan Cold Chain",
+     "Frostline Logistics -uses-> Descartes",
+     "Frostline Logistics -uses-> Geotab",
+     "Hannah Stroud -works_at-> Oakmere Capital",
+     "Ian Carr -works_at-> Rowan & Pike",
+     "Mei Tan -works_at-> Bitwise Partners",
+     "Oakmere Capital -competes_with-> Ridgeline Partners",
+     "Polar Route -uses-> Samsara",
+     "Raj Pillai -works_at-> Brennan Cold Chain"
+    ]
+   },
+   "restricted_to_cooccurring": {
+    "n": 24,
+    "right": 10,
+    "wrong": 14,
+    "precision": 0.417,
+    "unlabelled": [],
+    "right_keys": [
+     "Brennan Cold Chain -uses-> Okta",
+     "Derek Oman -works_at-> Polar Route",
+     "Frostline Logistics -competes_with-> Brennan Cold Chain",
+     "Frostline Logistics -uses-> Geotab",
+     "Hannah Stroud -works_at-> Oakmere Capital",
+     "Ian Carr -works_at-> Rowan & Pike",
+     "Mei Tan -works_at-> Bitwise Partners",
+     "Oakmere Capital -competes_with-> Ridgeline Partners",
+     "Polar Route -uses-> Samsara",
+     "Raj Pillai -works_at-> Brennan Cold Chain"
+    ]
+   },
+   "per_sentence": {
+    "n": 33,
+    "right": 12,
+    "wrong": 21,
+    "precision": 0.364,
+    "unlabelled": [],
+    "right_keys": [
+     "Brennan Cold Chain -uses-> Manhattan WMS",
+     "Derek Oman -works_at-> Polar Route",
+     "Frostline Logistics -competes_with-> Brennan Cold Chain",
+     "Frostline Logistics -uses-> Geotab",
+     "Hannah Stroud -works_at-> Oakmere Capital",
+     "Ian Carr -works_at-> Rowan & Pike",
+     "Mei Tan -works_at-> Bitwise Partners",
+     "Oakmere Capital -competes_with-> Ridgeline Partners",
+     "Polar Route -competes_with-> Brennan Cold Chain",
+     "Polar Route -uses-> Samsara",
+     "Raj Pillai -works_at-> Brennan Cold Chain",
+     "Tomas Reyna -works_at-> Oakmere Capital"
+    ]
+   }
+  },
+  "correct_canonical": {
+   "triples": 13,
+   "pairs": 13
+  },
+  "gold_recall": {
+   "gold": 24,
+   "triples": 13,
+   "pairs": 13
+  }
+ }
+}

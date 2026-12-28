@@ -1,0 +1,173 @@
+vertical: personal
+entities:
+  - key: person
+    label: Person
+    properties: [name, role, email]
+    # What each property means — the extraction prompt for its VALUE (GLiNER2's property
+    # pass and the local model's filling prompt both read it). Advisory; no column.
+    property_descriptions:
+      role: "job title or position, e.g. CFO, VP Engineering, Partner, Staff Engineer — not an activity or responsibility ('leads the migration' is not a role)"
+      email: "email address, exactly as written"
+    resolution_keys: [name]
+    # People are the one type where "Last, First" is unambiguous, so opt `name` into the
+    # personal-name fold: "Smith, John" (what every CSV/CRM export emits) resolves to the SAME
+    # entity as "John Smith". Deliberately NOT set on `organization` — org names legitimately
+    # carry commas ("Acme, Inc.", "Smith, Jones & Co") and must never be reordered.
+    personal_name_keys: [name]
+  - key: project
+    label: Project
+    properties: [name, status, description]
+    # What each property means — the extraction prompt for its VALUE (GLiNER2's property
+    # pass and the local model's filling prompt both read it). Advisory; no column.
+    property_descriptions:
+      status: "current state, e.g. active, paused, shipped, abandoned"
+      description: "what the project is, in one sentence"
+    resolution_keys: [name]
+    # A project has exactly ONE status at a time, so two differently-sourced claims about it are a
+    # real disagreement worth surfacing, not two facts. Read by the `contradictions` tool only —
+    # advisory metadata, it constrains nothing on the write path.
+    single_valued: [status]
+    # Task 2: `topic` is a REFERENCE — capture writes the natural flat shape
+    # ({"topic": "observability"}, or a list for several) and the engine expands it into a
+    # (:Topic) node + ABOUT edge at append. Never write the edge by hand for a referenced
+    # property. Template-only change: profiles copy their topology at creation, so existing
+    # memories are untouched.
+    references:
+      - property: topic
+        to: topic
+        rel: about
+  - key: organization
+    label: Organization
+    properties: [name, kind]
+    # What each property means — the extraction prompt for its VALUE (GLiNER2's property
+    # pass and the local model's filling prompt both read it). Advisory; no column.
+    property_descriptions:
+      kind: "what sort of organization, e.g. company, client, vendor, open-source project, community"
+    resolution_keys: [name]
+  - key: topic
+    label: Topic
+    properties: [name, description]
+    # What each property means — the extraction prompt for its VALUE (GLiNER2's property
+    # pass and the local model's filling prompt both read it). Advisory; no column.
+    property_descriptions:
+      description: "what the topic is, in one sentence"
+    resolution_keys: [name]
+  - key: capability
+    label: Capability
+    properties: [name, summary, kind]
+    # What each property means — the extraction prompt for its VALUE (GLiNER2's property
+    # pass and the local model's filling prompt both read it). Advisory; no column.
+    property_descriptions:
+      summary: "what the capability does, in one sentence"
+      kind: "what sort of capability, e.g. feature, industry pattern, integration pattern"
+    resolution_keys: [name]
+  - key: implementation
+    label: Implementation
+    properties: [name, capability, project, language, stack, repo_path, git_commit, captured_at, status]
+    # What each property means — the extraction prompt for its VALUE (GLiNER2's property
+    # pass and the local model's filling prompt both read it). Advisory; no column.
+    property_descriptions:
+      language: "main programming language, e.g. Python, TypeScript"
+      stack: "frameworks and platforms it is built on, e.g. FastAPI + Postgres"
+      repo_path: "path of the code inside its repository"
+      git_commit: "commit hash the capture was taken at"
+      captured_at: "date the capture was taken, e.g. 2024-06-30"
+      status: "current state, e.g. active, deprecated, experimental"
+    resolution_keys: [capability, project]
+    single_valued: [status]
+relationships:
+  - key: works_on
+    from: person
+    to: project
+    rel_type: WORKS_ON
+    properties: [role]
+  - key: member_of
+    from: person
+    to: organization
+    rel_type: MEMBER_OF
+  - key: owned_by
+    from: project
+    to: organization
+    rel_type: OWNED_BY
+  - key: about
+    from: project
+    to: topic
+    rel_type: ABOUT
+  - key: knows
+    from: person
+    to: person
+    rel_type: KNOWS
+  - key: implements
+    from: implementation
+    to: capability
+    rel_type: IMPLEMENTS
+    properties: [confidence, similarity, lumped]
+    property_types: {confidence: DOUBLE, similarity: DOUBLE, lumped: BOOL}
+  - key: built_in
+    from: implementation
+    to: project
+    rel_type: BUILT_IN
+  - key: reused_in
+    from: implementation
+    to: project
+    rel_type: REUSED_IN
+    properties: [reused_at, notes]
+queries:
+  # Declarative named queries (canongraph/query_dsl.py): a chain of node/rel steps plus a
+  # projection. Compiled to parameterized SQL on the embedded backend, to Cypher on the server one.
+  - id: projects_for_person
+    description: "Projects a person works on"
+    params: [name]
+    match:
+      - {node: p, type: person, where: {name: $name}}
+      - {rel: works_on}
+      - {node: pr, type: project}
+    return: {project: pr.name, status: pr.status}
+    order_by: [project]
+  - id: people_in_org
+    description: "People who are members of an organization"
+    params: [name]
+    match:
+      - {node: p, type: person}
+      - {rel: member_of}
+      - {node: o, type: organization, where: {name: $name}}
+    return: {person: p.name, role: p.role}
+    order_by: [person]
+  - id: implementations_of_capability
+    description: "All implementations (per-project versions) of a reusable capability"
+    params: [name]
+    match:
+      - {node: i, type: implementation}
+      - {rel: implements}
+      - {node: c, type: capability, where: {name: $name}}
+    return: {implementation: i.name, project: i.project, language: i.language,
+             stack: i.stack, status: i.status, captured_at: i.captured_at}
+    order_by: [project]
+  - id: capabilities_in_project
+    description: "Reusable capabilities extracted from a project"
+    params: [name]
+    # One chain read from the project out through the implementations built in it.
+    match:
+      - {node: p, type: project, where: {name: $name}}
+      - {rel: built_in, dir: in}
+      - {node: i, type: implementation}
+      - {rel: implements}
+      - {node: c, type: capability}
+    return: {capability: c.name, kind: c.kind, summary: c.summary, implementation: i.name}
+    order_by: [capability]
+  - id: capability_catalog
+    description: "Every capability with its implementation count (the component-library index)"
+    params: []
+    match:
+      - {node: i, type: implementation}
+      - {rel: implements}
+      - {node: c, type: capability}
+    return: {capability: c.name, kind: c.kind, implementations: count(i)}
+    order_by: [capability]
+pruning:
+  documents:
+    tier: soft
+    ttl_days: 45
+    protect_verified: true
+  default:
+    tier: exempt

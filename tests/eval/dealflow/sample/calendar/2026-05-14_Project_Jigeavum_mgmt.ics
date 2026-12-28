@@ -1,0 +1,11 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//fund calendar export//EN
+BEGIN:VEVENT
+UID:d315-mm@tivioncap.com
+DTSTART:20260514T140000Z
+DTEND:20260514T160000Z
+SUMMARY:Project Jigeavum - management presentation (Skaock Jaimorne)
+DESCRIPTION:Management meeting for Project Jigeavum. Attendees: Rajiv Koade-Pornant; Tessa Traade; Bruno Broress.
+END:VEVENT
+END:VCALENDAR

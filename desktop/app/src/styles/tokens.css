@@ -1,0 +1,869 @@
+/* CanonGraph design tokens.
+ *
+ * THE ONLY FILE IN src/ THAT MAY CONTAIN A COLOR LITERAL. tests/security.test.ts enforces it:
+ * a hex, rgb() or hsl() anywhere else fails the suite. Components reference these properties;
+ * the graph canvas reads them at runtime through lib/theme.ts, so a theme switch re-colors WebGL
+ * as well as the DOM.
+ *
+ * Amber (--evidence) is reserved for evidence: quotes, citation markers, the selected span.
+ * Never use it for anything else — its meaning is the brand.
+ */
+
+@font-face {
+  font-family: "Geist";
+  src: url("../assets/fonts/Geist-Variable.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Geist Mono";
+  src: url("../assets/fonts/GeistMono-Variable.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root,
+:root[data-theme="dark"],
+[data-skin-preview="default"] {
+  color-scheme: dark;
+
+  /* surfaces */
+  --bg-0: #07090d;
+  --bg-1: #0c0f15;
+  --bg-2: #121620;
+  --bg-3: #1a1f2b;
+  --bg-4: #232a38;
+  --bg-glass: rgba(12, 15, 21, 0.72);
+  --bg-glass-strong: rgba(12, 15, 21, 0.94);
+  --bg-scrim: rgba(3, 5, 8, 0.66);
+  /* the tour's spotlight: everything but the real control dims a little */
+  --tour-scrim: rgba(3, 5, 8, 0.55);
+
+  /* hairlines */
+  --line: rgba(255, 255, 255, 0.07);
+  --line-strong: rgba(255, 255, 255, 0.12);
+  --line-hover: rgba(255, 255, 255, 0.18);
+
+  /* text */
+  --text-0: #e8ecf3;
+  --text-1: #a7b0c0;
+  --text-2: #8089a0;
+  --text-3: #778092;
+  --text-on-accent: #031318;
+
+  /* brand */
+  --accent: #4de2ff;
+  --accent-strong: #8aeeff;
+  --accent-soft: rgba(77, 226, 255, 0.12);
+  --accent-softer: rgba(77, 226, 255, 0.06);
+  --accent-ring: rgba(77, 226, 255, 0.4);
+  --accent-glow: rgba(77, 226, 255, 0.18);
+
+  /* evidence — reserved */
+  --evidence: #ffb547;
+  --evidence-soft: rgba(255, 181, 71, 0.14);
+  --evidence-softer: rgba(255, 181, 71, 0.07);
+  --evidence-line: rgba(255, 181, 71, 0.45);
+  --evidence-text: #ffd08a;
+
+  /* status (desaturated, never the accent) */
+  --ok: #5fd49a;
+  --ok-soft: rgba(95, 212, 154, 0.12);
+  --warn: #e6b85c;
+  --conflict: #ff8a5c;
+  --warn-soft: rgba(230, 184, 92, 0.12);
+  --danger: #ff6b7a;
+  --danger-soft: rgba(255, 107, 122, 0.12);
+  --info: #8aa4ff;
+  --info-soft: rgba(138, 164, 255, 0.12);
+
+  /* entity-type palette: 10 hues, equal OKLCH lightness (L .79, C .12) */
+  --type-0: #fe9b98;
+  --type-1: #bfc161;
+  --type-2: #90ce83;
+  --type-3: #60d3ac;
+  --type-4: #79c1ff;
+  --type-5: #9db6ff;
+  --type-6: #bcacff;
+  --type-7: #d7a3f1;
+  --type-8: #eb9cd8;
+  --type-9: #f999b7;
+  --type-document: #6b7486;
+
+  /* graph canvas */
+  --graph-bg: #07090d;
+  --graph-grid: rgba(255, 255, 255, 0.04);
+  --graph-vignette: rgba(0, 0, 0, 0.55);
+  --graph-edge: #2a3140;
+  --graph-edge-hover: #56627a;
+  --graph-label: #c9d1de;
+  --graph-label-dim: #5b6476;
+  --graph-hull-alpha: 0.07;
+  --graph-hull-stroke-alpha: 0.18;
+  --graph-fade: 0.08;
+
+  /* shadows / elevation */
+  --shadow-1: 0 1px 0 rgba(255, 255, 255, 0.03) inset, 0 1px 2px rgba(0, 0, 0, 0.4);
+  --shadow-2: 0 1px 0 rgba(255, 255, 255, 0.04) inset, 0 8px 24px rgba(0, 0, 0, 0.45);
+  --shadow-3: 0 1px 0 rgba(255, 255, 255, 0.05) inset, 0 24px 64px rgba(0, 0, 0, 0.6),
+    0 2px 8px rgba(0, 0, 0, 0.4);
+  --glow-focus: 0 0 0 1px var(--accent), 0 0 24px var(--accent-glow);
+  --glow-evidence: 0 0 0 1px var(--evidence-line), 0 0 20px rgba(255, 181, 71, 0.16);
+  --skeleton-a: rgba(255, 255, 255, 0.035);
+  --skeleton-b: rgba(255, 255, 255, 0.075);
+  /* chrome details a skin restyles */
+  --selection-bg: rgba(77, 226, 255, 0.24);
+  --selection-text: var(--text-0);
+  --scrollbar: var(--bg-4);
+  --scrollbar-hover: #333c4e;
+  --caret: var(--accent);
+  --text-glow: none;
+  /* the app's ground (behind every screen) and its lightest point, for the contrast test */
+  --ground: var(--bg-0);
+  --ground-hi: var(--bg-0);
+  /* the rail and top bar (a world lets its atmosphere through, faintly) */
+  --chrome-bg: var(--bg-0);
+  /* the ambient layer's still pattern and its moving band (SkinBackdrop); none in Default */
+  --fx-static: none;
+  --fx-sweep: none;
+  /* the ambient layer's ink (the Default skin draws none) */
+  --fx-ink: var(--accent);
+  --fx-alpha: 0;
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+
+  --bg-0: #f4f6f9;
+  --bg-1: #ffffff;
+  --bg-2: #f8f9fb;
+  --bg-3: #eef1f5;
+  --bg-4: #e3e7ee;
+  --bg-glass: rgba(255, 255, 255, 0.78);
+  --bg-glass-strong: rgba(255, 255, 255, 0.95);
+  --bg-scrim: rgba(20, 26, 36, 0.28);
+  --tour-scrim: rgba(20, 26, 36, 0.22);
+
+  --line: rgba(10, 20, 40, 0.08);
+  --line-strong: rgba(10, 20, 40, 0.14);
+  --line-hover: rgba(10, 20, 40, 0.22);
+
+  --text-0: #10151e;
+  --text-1: #414b5c;
+  --text-2: #5b6578;
+  --text-3: #677081;
+  --text-on-accent: #ffffff;
+
+  --accent: #00758f;
+  --accent-strong: #005f75;
+  --accent-soft: rgba(0, 133, 168, 0.1);
+  --accent-softer: rgba(0, 133, 168, 0.05);
+  --accent-ring: rgba(0, 133, 168, 0.45);
+  --accent-glow: rgba(0, 133, 168, 0.14);
+
+  --evidence: #955a00;
+  --evidence-soft: rgba(230, 150, 20, 0.16);
+  --evidence-softer: rgba(230, 150, 20, 0.08);
+  --evidence-line: rgba(184, 110, 0, 0.5);
+  --evidence-text: #8a5200;
+
+  --ok: #187549;
+  --ok-soft: rgba(31, 138, 87, 0.1);
+  --warn: #875d00;
+  --conflict: #b5471a;
+  --warn-soft: rgba(154, 106, 0, 0.1);
+  --danger: #b2244d;
+  --danger-soft: rgba(178, 36, 77, 0.1);
+  --info: #4059c9;
+  --info-soft: rgba(64, 89, 201, 0.1);
+
+  --type-0: #b84d4e;
+  --type-1: #7a7a00;
+  --type-2: #428731;
+  --type-3: #008d64;
+  --type-4: #1a79c2;
+  --type-5: #556dc6;
+  --type-6: #7862bf;
+  --type-7: #9258ad;
+  --type-8: #a55093;
+  --type-9: #b34b71;
+  --type-document: #8a93a3;
+
+  --graph-bg: #f4f6f9;
+  --graph-grid: rgba(10, 20, 40, 0.05);
+  --graph-vignette: rgba(120, 130, 150, 0.14);
+  --graph-edge: #cfd5df;
+  --graph-edge-hover: #8e98aa;
+  --graph-label: #1d2430;
+  --graph-label-dim: #848d9e;
+  --graph-hull-alpha: 0.08;
+  --graph-hull-stroke-alpha: 0.22;
+  --graph-fade: 0.12;
+
+  --shadow-1: 0 1px 2px rgba(15, 25, 45, 0.06);
+  --shadow-2: 0 6px 20px rgba(15, 25, 45, 0.08), 0 1px 2px rgba(15, 25, 45, 0.06);
+  --shadow-3: 0 24px 60px rgba(15, 25, 45, 0.16), 0 2px 8px rgba(15, 25, 45, 0.08);
+  --glow-focus: 0 0 0 1px var(--accent), 0 0 24px var(--accent-glow);
+  --glow-evidence: 0 0 0 1px var(--evidence-line), 0 0 16px rgba(230, 150, 20, 0.12);
+  --skeleton-a: rgba(10, 20, 40, 0.04);
+  --skeleton-b: rgba(10, 20, 40, 0.08);
+  --selection-bg: rgba(0, 117, 143, 0.18);
+  --selection-text: var(--text-0);
+  --scrollbar: var(--bg-4);
+  --scrollbar-hover: #c9cfd9;
+  --caret: var(--accent);
+  --text-glow: none;
+  --ground: var(--bg-0);
+  --ground-hi: var(--bg-1);
+  --chrome-bg: var(--bg-0);
+  --fx-static: none;
+  --fx-sweep: none;
+  --fx-ink: var(--accent);
+  --fx-alpha: 0;
+}
+
+:root,
+[data-skin-preview="default"] {
+  /* type */
+  --font-sans: "Geist", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "Geist Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  /* headings: a skin may give them their own face */
+  --font-display: var(--font-sans);
+  --fs-11: 11px;
+  --fs-12: 12px;
+  --fs-13: 13px;
+  --fs-15: 15px;
+  --fs-18: 18px;
+  --fs-24: 24px;
+  --fs-32: 32px;
+
+  /* space (4px grid) */
+  --sp-1: 4px;
+  --sp-2: 8px;
+  --sp-3: 12px;
+  --sp-4: 16px;
+  --sp-5: 20px;
+  --sp-6: 24px;
+  --sp-8: 32px;
+  --sp-10: 40px;
+  --sp-12: 48px;
+
+  /* radii — every radius in the app is a multiple of --radius-scale (a skin sharpens or softens
+     all of them at once); pills are --r-chip */
+  --radius-scale: 1;
+  --r-panel: calc(10px * var(--radius-scale));
+  --r-control: calc(8px * var(--radius-scale));
+  --r-small: calc(6px * var(--radius-scale));
+  --r-chip: 999px;
+
+  /* motion — one system: durations, easings, a spring for things that arrive */
+  --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  /* a light overshoot: panels and pills "land" */
+  --ease-spring: cubic-bezier(0.34, 1.36, 0.64, 1);
+  --dur-1: 160ms;
+  --dur-2: 200ms;
+  --dur-3: 240ms;
+  --dur-4: 360ms;
+  --dur-5: 560ms;
+  /* list stagger step (row i waits i × step, capped in the rule) */
+  --stagger: 28ms;
+
+  /* chrome */
+  --rail-w: 84px; /* cg158: wide enough for the longest label in the widest skin font (mono, 10 characters) */
+  --topbar-h: 48px;
+}
+
+
+/* ---------- worlds: source colours ----------
+   The four worlds of the original viewer (canongraph/viewer.py THEMES). These are the ONE source of
+   a world's colour: the skin blocks below map them onto the semantic tokens the chrome uses, and
+   lib/worlds.ts reads them for the graph canvas and the world previews. A world is the same in
+   light and dark — worlds are dark-only places. rgb triples are "r g b" (space-separated) so the
+   canvas can derive alpha variants; h0…h9 are the world's ten type hues. */
+:root {
+  --world-forerunner-accent: 56 220 255;
+  --world-forerunner-accent-soft: 127 236 255;
+  --world-forerunner-sel: 255 178 60;
+  --world-forerunner-aqua: 95 224 176;
+  --world-forerunner-bg0: #0a1526;
+  --world-forerunner-bg1: #04070d;
+  --world-forerunner-label: #eafaff;
+  --world-forerunner-label-dim: #9fc6d6;
+  --world-forerunner-edge: #1f6d8e;
+  --world-forerunner-edge-hover: #6fe7ff;
+  --world-forerunner-node-dot: #eafcff;
+  --world-forerunner-sel-dot: #fff2d6;
+  --world-forerunner-h0: #38dcff;
+  --world-forerunner-h1: #5fe0b0;
+  --world-forerunner-h2: #7fb2ff;
+  --world-forerunner-h3: #ffb23c;
+  --world-forerunner-h4: #b89cff;
+  --world-forerunner-h5: #6fe7ff;
+  --world-forerunner-h6: #a4f0d6;
+  --world-forerunner-h7: #ffd27a;
+  --world-forerunner-h8: #92c9ff;
+  --world-forerunner-h9: #d6c2ff;
+
+  --world-matrix-accent: 0 255 65;
+  --world-matrix-accent-soft: 125 255 160;
+  --world-matrix-sel: 200 255 212;
+  --world-matrix-aqua: 34 255 136;
+  --world-matrix-bg0: #010f05;
+  --world-matrix-bg1: #000000;
+  --world-matrix-label: #c6ffd0;
+  --world-matrix-label-dim: #78dc96;
+  --world-matrix-edge: #14782f;
+  --world-matrix-edge-hover: #4dff7c;
+  --world-matrix-node-dot: #c6ffd0;
+  --world-matrix-sel-dot: #eaffee;
+  --world-matrix-h0: #00ff41;
+  --world-matrix-h1: #22ff88;
+  --world-matrix-h2: #7dffa0;
+  --world-matrix-h3: #3fdc6c;
+  --world-matrix-h4: #b8ff4d;
+  --world-matrix-h5: #5cffc8;
+  --world-matrix-h6: #a0e870;
+  --world-matrix-h7: #2fd9a0;
+  --world-matrix-h8: #d8ff9a;
+  --world-matrix-h9: #6ee07a;
+
+  --world-westeros-accent: 201 162 75;
+  --world-westeros-accent-soft: 230 190 120;
+  --world-westeros-sel: 230 169 77;
+  --world-westeros-aqua: 168 200 220;
+  --world-westeros-bg0: #14100c;
+  --world-westeros-bg1: #0a0806;
+  --world-westeros-label: #e8dcc4;
+  --world-westeros-label-dim: #b3a282;
+  --world-westeros-edge: #8a6d36;
+  --world-westeros-edge-hover: #e2bd66;
+  --world-westeros-node-dot: #e8d3a0;
+  --world-westeros-sel-dot: #f6e2b0;
+  --world-westeros-metal-hi: #e8cf95;
+  --world-westeros-metal-lo: #5f471f;
+  --world-westeros-h0: #d6ae55;
+  --world-westeros-h1: #a8c8dc;
+  --world-westeros-h2: #d9725e;
+  --world-westeros-h3: #c49a62;
+  --world-westeros-h4: #a4adba;
+  --world-westeros-h5: #98b37a;
+  --world-westeros-h6: #e3c68e;
+  --world-westeros-h7: #82a6c2;
+  --world-westeros-h8: #c98f8a;
+  --world-westeros-h9: #c7b47c;
+
+  --world-beach-accent: 240 138 99;
+  --world-beach-accent-soft: 240 192 112;
+  --world-beach-sel: 245 168 106;
+  --world-beach-aqua: 111 199 189;
+  --world-beach-bg0: #0f2b3a;
+  --world-beach-bg1: #b86a52;
+  --world-beach-label: #fbeede;
+  --world-beach-label-dim: #e0cdb4;
+  --world-beach-edge: #8aa3a8;
+  --world-beach-edge-hover: #f0c070;
+  --world-beach-node-dot: #fbeede;
+  --world-beach-sel-dot: #fff2e0;
+  --world-beach-h0: #f0946f;
+  --world-beach-h1: #6fc7bd;
+  --world-beach-h2: #e6cfa0;
+  --world-beach-h3: #88b4d0;
+  --world-beach-h4: #9fd3b4;
+  --world-beach-h5: #e0a0ac;
+  --world-beach-h6: #f5b88a;
+  --world-beach-h7: #7fd0e0;
+  --world-beach-h8: #c9b5e0;
+  --world-beach-h9: #b8d88f;
+
+  --world-default-accent: 77 226 255;
+  --world-default-accent-soft: 138 238 255;
+  --world-default-sel: 77 226 255;
+  --world-default-aqua: 95 212 154;
+  --world-default-bg0: #0b0e14;
+  --world-default-bg1: #07090d;
+  --world-default-node-dot: #ffffff;
+  --world-default-sel-dot: #ffffff;
+  /* the hue the canvas falls back to when a colour cannot be read */
+  --world-fallback: #888888;
+}
+
+/* ---------- worlds: skins ----------
+   Selecting a world skins the WHOLE app: each block below is a complete semantic token set (every
+   token of the dark block, plus type, radius and motion) — tests/skins.test.ts enforces that, and
+   checks WCAG AA contrast and semantic distinctness for every skin. Worlds are dark-only: a world
+   block wins over data-theme (same specificity, later in the file), so Light/Dark applies to the
+   CanonGraph skin only. The graph reads these same tokens (lib/theme.ts), so chrome and canvas match. */
+
+/* The Matrix — a phosphor terminal: green on black, monospace everywhere, hard corners, a glow on
+   what matters and code rain behind the panels. */
+:root[data-world="matrix"],
+[data-skin-preview="matrix"] {
+  color-scheme: dark;
+
+  --bg-0: #010603;
+  --bg-1: #031009;
+  --bg-2: #06180d;
+  --bg-3: #0a2113;
+  --bg-4: #0f2e1a;
+  --bg-glass: rgba(3, 16, 9, 0.8);
+  --bg-glass-strong: rgba(3, 16, 9, 0.96);
+  --bg-scrim: rgba(0, 4, 1, 0.74);
+  --tour-scrim: rgba(0, 4, 1, 0.6);
+
+  --line: rgba(0, 255, 65, 0.1);
+  --line-strong: rgba(0, 255, 65, 0.18);
+  --line-hover: rgba(0, 255, 65, 0.34);
+
+  --text-0: #d4ffdc;
+  --text-1: #92e6a6;
+  --text-2: #62c07a;
+  --text-3: #3f8f55;
+  --text-on-accent: #001a07;
+
+  --accent: rgb(var(--world-matrix-accent));
+  --accent-strong: rgb(var(--world-matrix-accent-soft));
+  --accent-soft: rgb(var(--world-matrix-accent) / 0.12);
+  --accent-softer: rgb(var(--world-matrix-accent) / 0.06);
+  --accent-ring: rgb(var(--world-matrix-accent) / 0.5);
+  --accent-glow: rgb(var(--world-matrix-accent) / 0.26);
+
+  --evidence: #f2d45c;
+  --evidence-soft: rgba(242, 212, 92, 0.14);
+  --evidence-softer: rgba(242, 212, 92, 0.07);
+  --evidence-line: rgba(242, 212, 92, 0.45);
+  --evidence-text: #fbe79a;
+
+  --ok: #b8f25a;
+  --ok-soft: rgba(184, 242, 90, 0.12);
+  --warn: #ffd23f;
+  --conflict: #ff9440;
+  --warn-soft: rgba(255, 210, 63, 0.12);
+  --danger: #ff5c63;
+  --danger-soft: rgba(255, 92, 99, 0.14);
+  --info: #6fd8ff;
+  --info-soft: rgba(111, 216, 255, 0.12);
+
+  --type-0: var(--world-matrix-h0);
+  --type-1: var(--world-matrix-h1);
+  --type-2: var(--world-matrix-h2);
+  --type-3: var(--world-matrix-h3);
+  --type-4: var(--world-matrix-h4);
+  --type-5: var(--world-matrix-h5);
+  --type-6: var(--world-matrix-h6);
+  --type-7: var(--world-matrix-h7);
+  --type-8: var(--world-matrix-h8);
+  --type-9: var(--world-matrix-h9);
+  --type-document: var(--world-matrix-label-dim);
+
+  --graph-bg: var(--world-matrix-bg0);
+  --graph-grid: rgb(var(--world-matrix-accent) / 0.04);
+  --graph-vignette: rgba(0, 0, 0, 0.6);
+  --graph-edge: var(--world-matrix-edge);
+  --graph-edge-hover: var(--world-matrix-edge-hover);
+  --graph-label: var(--world-matrix-label);
+  --graph-label-dim: var(--world-matrix-label-dim);
+  --graph-hull-alpha: 0.06;
+  --graph-hull-stroke-alpha: 0.2;
+  --graph-fade: 0.08;
+
+  --shadow-1: 0 0 0 1px rgba(0, 255, 65, 0.03) inset, 0 1px 2px rgba(0, 0, 0, 0.6);
+  --shadow-2: 0 0 0 1px rgba(0, 255, 65, 0.05) inset, 0 8px 24px rgba(0, 0, 0, 0.6);
+  --shadow-3: 0 0 0 1px rgba(0, 255, 65, 0.1), 0 24px 64px rgba(0, 0, 0, 0.75), 0 0 36px rgba(0, 255, 65, 0.07);
+  --glow-focus: 0 0 0 1px var(--accent), 0 0 16px var(--accent-glow);
+  --glow-evidence: 0 0 0 1px var(--evidence-line), 0 0 18px rgba(242, 212, 92, 0.16);
+  --skeleton-a: rgba(0, 255, 65, 0.035);
+  --skeleton-b: rgba(0, 255, 65, 0.09);
+
+  --selection-bg: rgba(0, 255, 65, 0.3);
+  --selection-text: #eaffee;
+  --scrollbar: #0f3a1c;
+  --scrollbar-hover: #17592b;
+  --caret: var(--accent);
+  --text-glow: 0 0 8px rgba(0, 255, 65, 0.45);
+  --ground: radial-gradient(ellipse 120% 60% at 50% -10%, rgba(0, 255, 65, 0.07), transparent 60%), var(--bg-0);
+  --ground-hi: #041a0b;
+  --chrome-bg: rgba(1, 6, 3, 0.86);
+  /* CRT scanlines over the ground */
+  --fx-static: repeating-linear-gradient(0deg, rgba(0, 0, 0, 0.28) 0 1px, transparent 1px 3px);
+  --fx-sweep: linear-gradient(180deg, transparent, rgba(0, 255, 65, 0.035) 50%, transparent);
+  --fx-ink: var(--accent);
+  --fx-alpha: 0.16;
+
+  --font-sans: "Geist Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  --font-mono: "Geist Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  --font-display: "Geist Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  --radius-scale: 0.2;
+  --r-chip: 2px;
+
+  /* digital: quick, no overshoot */
+  --ease: cubic-bezier(0.3, 0, 0.2, 1);
+  --ease-out: cubic-bezier(0.2, 0.9, 0.3, 1);
+  --ease-spring: cubic-bezier(0.2, 0.9, 0.3, 1);
+  --dur-1: 90ms;
+  --dur-2: 120ms;
+  --dur-3: 150ms;
+  --dur-4: 220ms;
+  --dur-5: 380ms;
+}
+
+/* Forerunner — a HUD construct: deep navy glass, cyan instruments, amber selection, condensed
+   caps for headings, bracketed corners and a slow scan sweep over a hex lattice. */
+:root[data-world="forerunner"],
+[data-skin-preview="forerunner"] {
+  color-scheme: dark;
+
+  --bg-0: #04070d;
+  --bg-1: #07101c;
+  --bg-2: #0b1727;
+  --bg-3: #0f1f33;
+  --bg-4: #162a42;
+  --bg-glass: rgba(7, 16, 28, 0.76);
+  --bg-glass-strong: rgba(7, 16, 28, 0.95);
+  --bg-scrim: rgba(1, 4, 9, 0.7);
+  --tour-scrim: rgba(1, 4, 9, 0.56);
+
+  --line: rgba(56, 220, 255, 0.1);
+  --line-strong: rgba(56, 220, 255, 0.18);
+  --line-hover: rgba(56, 220, 255, 0.32);
+
+  --text-0: #eafaff;
+  --text-1: #afd4e3;
+  --text-2: #82abbd;
+  --text-3: #628698;
+  --text-on-accent: #02131c;
+
+  --accent: rgb(var(--world-forerunner-accent));
+  --accent-strong: rgb(var(--world-forerunner-accent-soft));
+  --accent-soft: rgb(var(--world-forerunner-accent) / 0.12);
+  --accent-softer: rgb(var(--world-forerunner-accent) / 0.06);
+  --accent-ring: rgb(var(--world-forerunner-accent) / 0.45);
+  --accent-glow: rgb(var(--world-forerunner-accent) / 0.22);
+
+  --evidence: rgb(var(--world-forerunner-sel));
+  --evidence-soft: rgb(var(--world-forerunner-sel) / 0.14);
+  --evidence-softer: rgb(var(--world-forerunner-sel) / 0.07);
+  --evidence-line: rgb(var(--world-forerunner-sel) / 0.45);
+  --evidence-text: #ffd28a;
+
+  --ok: #5fe0a0;
+  --ok-soft: rgba(95, 224, 160, 0.12);
+  --warn: #f2d05a;
+  --conflict: #ff8a4c;
+  --warn-soft: rgba(242, 208, 90, 0.12);
+  --danger: #ff5d6e;
+  --danger-soft: rgba(255, 93, 110, 0.13);
+  --info: #b3a4ff;
+  --info-soft: rgba(179, 164, 255, 0.12);
+
+  --type-0: var(--world-forerunner-h0);
+  --type-1: var(--world-forerunner-h1);
+  --type-2: var(--world-forerunner-h2);
+  --type-3: var(--world-forerunner-h3);
+  --type-4: var(--world-forerunner-h4);
+  --type-5: var(--world-forerunner-h5);
+  --type-6: var(--world-forerunner-h6);
+  --type-7: var(--world-forerunner-h7);
+  --type-8: var(--world-forerunner-h8);
+  --type-9: var(--world-forerunner-h9);
+  --type-document: var(--world-forerunner-label-dim);
+
+  --graph-bg: var(--world-forerunner-bg0);
+  --graph-grid: rgb(var(--world-forerunner-accent) / 0.05);
+  --graph-vignette: rgba(0, 0, 0, 0.5);
+  --graph-edge: var(--world-forerunner-edge);
+  --graph-edge-hover: var(--world-forerunner-edge-hover);
+  --graph-label: var(--world-forerunner-label);
+  --graph-label-dim: var(--world-forerunner-label-dim);
+  --graph-hull-alpha: 0.06;
+  --graph-hull-stroke-alpha: 0.2;
+  --graph-fade: 0.08;
+
+  --shadow-1: 0 1px 0 rgba(56, 220, 255, 0.04) inset, 0 1px 2px rgba(0, 0, 0, 0.5);
+  --shadow-2: 0 1px 0 rgba(56, 220, 255, 0.06) inset, 0 8px 24px rgba(0, 0, 0, 0.5);
+  --shadow-3: 0 1px 0 rgba(56, 220, 255, 0.08) inset, 0 24px 64px rgba(0, 0, 0, 0.65), 0 0 40px rgba(56, 220, 255, 0.05);
+  --glow-focus: 0 0 0 1px var(--accent), 0 0 22px var(--accent-glow);
+  --glow-evidence: 0 0 0 1px var(--evidence-line), 0 0 20px rgba(255, 178, 60, 0.16);
+  --skeleton-a: rgba(56, 220, 255, 0.035);
+  --skeleton-b: rgba(56, 220, 255, 0.08);
+
+  --selection-bg: rgba(56, 220, 255, 0.26);
+  --selection-text: #ffffff;
+  --scrollbar: #1a3350;
+  --scrollbar-hover: #25486e;
+  --caret: rgb(var(--world-forerunner-sel));
+  --text-glow: 0 0 12px rgba(56, 220, 255, 0.28);
+  --ground: radial-gradient(ellipse 90% 70% at 50% 25%, #0a1526 0%, #04070d 72%);
+  --ground-hi: #0a1526;
+  --chrome-bg: rgba(4, 7, 13, 0.84);
+  /* a hex-dot lattice and a slow scan band */
+  --fx-static: radial-gradient(circle, rgba(56, 220, 255, 0.11) 1px, transparent 1.6px) 0 0 / 24px 21px, radial-gradient(circle, rgba(56, 220, 255, 0.11) 1px, transparent 1.6px) 12px 10.5px / 24px 21px;
+  --fx-sweep: linear-gradient(180deg, transparent, rgba(56, 220, 255, 0.05) 44%, rgba(127, 236, 255, 0.11) 50%, rgba(56, 220, 255, 0.05) 56%, transparent);
+  --fx-ink: var(--accent);
+  --fx-alpha: 0.1;
+
+  --font-sans: "Avenir Next", "Geist", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-mono: "Geist Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  --font-display: "Avenir Next Condensed", "Avenir Next", "Geist", ui-sans-serif, system-ui, sans-serif;
+  --radius-scale: 0.4;
+  --r-chip: 3px;
+
+  --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-spring: cubic-bezier(0.3, 1.2, 0.6, 1);
+  --dur-1: 140ms;
+  --dur-2: 180ms;
+  --dur-3: 220ms;
+  --dur-4: 320ms;
+  --dur-5: 520ms;
+}
+
+/* Westeros — a maester's chronicle: soot and parchment, a book face for everything, brass
+   hairlines, small-caps labels, slow stately motion and embers rising behind the pages. */
+:root[data-world="westeros"],
+[data-skin-preview="westeros"] {
+  color-scheme: dark;
+
+  --bg-0: #0c0907;
+  --bg-1: #15100c;
+  --bg-2: #1c1611;
+  --bg-3: #241c15;
+  --bg-4: #30261c;
+  --bg-glass: rgba(21, 16, 12, 0.8);
+  --bg-glass-strong: rgba(21, 16, 12, 0.96);
+  --bg-scrim: rgba(6, 4, 2, 0.72);
+  --tour-scrim: rgba(6, 4, 2, 0.58);
+
+  --line: rgba(201, 162, 75, 0.12);
+  --line-strong: rgba(201, 162, 75, 0.2);
+  --line-hover: rgba(201, 162, 75, 0.36);
+
+  --text-0: #f0e4cc;
+  --text-1: #d3c09e;
+  --text-2: #ae9a77;
+  --text-3: #8f7e63;
+  --text-on-accent: #1a1206;
+
+  --accent: rgb(var(--world-westeros-accent));
+  --accent-strong: rgb(var(--world-westeros-accent-soft));
+  --accent-soft: rgb(var(--world-westeros-accent) / 0.13);
+  --accent-softer: rgb(var(--world-westeros-accent) / 0.07);
+  --accent-ring: rgb(var(--world-westeros-accent) / 0.45);
+  --accent-glow: rgb(var(--world-westeros-accent) / 0.2);
+
+  --evidence: #ffcf6e;
+  --evidence-soft: rgba(255, 207, 110, 0.14);
+  --evidence-softer: rgba(255, 207, 110, 0.07);
+  --evidence-line: rgba(255, 207, 110, 0.45);
+  --evidence-text: #ffe0a3;
+
+  --ok: #9fcb7c;
+  --ok-soft: rgba(159, 203, 124, 0.12);
+  --warn: #f0b14a;
+  --conflict: #e98a3c;
+  --warn-soft: rgba(240, 177, 74, 0.12);
+  --danger: #f05a60;
+  --danger-soft: rgba(240, 90, 96, 0.14);
+  --info: #a8c8dc;
+  --info-soft: rgba(168, 200, 220, 0.12);
+
+  --type-0: var(--world-westeros-h0);
+  --type-1: var(--world-westeros-h1);
+  --type-2: var(--world-westeros-h2);
+  --type-3: var(--world-westeros-h3);
+  --type-4: var(--world-westeros-h4);
+  --type-5: var(--world-westeros-h5);
+  --type-6: var(--world-westeros-h6);
+  --type-7: var(--world-westeros-h7);
+  --type-8: var(--world-westeros-h8);
+  --type-9: var(--world-westeros-h9);
+  --type-document: var(--world-westeros-label-dim);
+
+  --graph-bg: var(--world-westeros-bg0);
+  --graph-grid: rgb(var(--world-westeros-accent) / 0.04);
+  --graph-vignette: rgba(0, 0, 0, 0.6);
+  --graph-edge: var(--world-westeros-edge);
+  --graph-edge-hover: var(--world-westeros-edge-hover);
+  --graph-label: var(--world-westeros-label);
+  --graph-label-dim: var(--world-westeros-label-dim);
+  --graph-hull-alpha: 0.06;
+  --graph-hull-stroke-alpha: 0.2;
+  --graph-fade: 0.1;
+
+  --shadow-1: 0 1px 0 rgba(232, 207, 149, 0.04) inset, 0 1px 3px rgba(0, 0, 0, 0.55);
+  --shadow-2: 0 1px 0 rgba(232, 207, 149, 0.05) inset, 0 10px 28px rgba(0, 0, 0, 0.55);
+  --shadow-3: 0 1px 0 rgba(232, 207, 149, 0.07) inset, 0 28px 70px rgba(0, 0, 0, 0.7), 0 2px 8px rgba(0, 0, 0, 0.5);
+  --glow-focus: 0 0 0 1px var(--accent), 0 0 18px var(--accent-glow);
+  --glow-evidence: 0 0 0 1px var(--evidence-line), 0 0 20px rgba(255, 207, 110, 0.14);
+  --skeleton-a: rgba(232, 207, 149, 0.035);
+  --skeleton-b: rgba(232, 207, 149, 0.08);
+
+  --selection-bg: rgba(201, 162, 75, 0.32);
+  --selection-text: #fff6e4;
+  --scrollbar: #3a2e20;
+  --scrollbar-hover: #5a4629;
+  --caret: rgb(var(--world-westeros-accent-soft));
+  --text-glow: 0 1px 0 rgba(0, 0, 0, 0.7);
+  --ground: radial-gradient(ellipse 90% 55% at 50% 118%, rgba(255, 120, 40, 0.1), transparent 70%), radial-gradient(ellipse 100% 80% at 50% 30%, #17110c, #0a0806 80%);
+  --ground-hi: #1d140d;
+  --chrome-bg: rgba(12, 9, 7, 0.88);
+  /* candle-lit vignette; the embers are drawn on the canvas */
+  --fx-static: radial-gradient(ellipse 80% 70% at 50% 45%, transparent 55%, rgba(0, 0, 0, 0.5) 100%);
+  --fx-sweep: none;
+  --fx-ink: #ff9a40;
+  --fx-alpha: 0.5;
+
+  --font-sans: "Iowan Old Style", "Palatino", "Book Antiqua", Georgia, serif;
+  --font-mono: "Geist Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  --font-display: "Iowan Old Style", "Palatino", "Book Antiqua", Georgia, serif;
+  --radius-scale: 0.35;
+  --r-chip: 3px;
+
+  /* stately: slower, no overshoot */
+  --ease: cubic-bezier(0.25, 0.1, 0.25, 1);
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-spring: cubic-bezier(0.22, 1, 0.36, 1);
+  --dur-1: 200ms;
+  --dur-2: 260ms;
+  --dur-3: 320ms;
+  --dur-4: 480ms;
+  --dur-5: 720ms;
+}
+
+/* Beach / Chill — dusk over water: deep sea blues, sea-glass accent, a coral sun low on the
+   horizon, soft round shapes, unhurried motion and a slow shimmer on the water. */
+:root[data-world="beach"],
+[data-skin-preview="beach"] {
+  color-scheme: dark;
+
+  --bg-0: #0a1b26;
+  --bg-1: #0e2331;
+  --bg-2: #132b3b;
+  --bg-3: #183345;
+  --bg-4: #214256;
+  --bg-glass: rgba(14, 35, 49, 0.74);
+  --bg-glass-strong: rgba(14, 35, 49, 0.95);
+  --bg-scrim: rgba(4, 12, 18, 0.62);
+  --tour-scrim: rgba(4, 12, 18, 0.5);
+
+  --line: rgba(251, 238, 222, 0.08);
+  --line-strong: rgba(251, 238, 222, 0.14);
+  --line-hover: rgba(251, 238, 222, 0.24);
+
+  --text-0: #fbeede;
+  --text-1: #e2d1ba;
+  --text-2: #bba993;
+  --text-3: #90908f;
+  --text-on-accent: #042320;
+
+  --accent: rgb(var(--world-beach-aqua));
+  --accent-strong: #9fe3da;
+  --accent-soft: rgb(var(--world-beach-aqua) / 0.13);
+  --accent-softer: rgb(var(--world-beach-aqua) / 0.07);
+  --accent-ring: rgb(var(--world-beach-aqua) / 0.45);
+  --accent-glow: rgb(var(--world-beach-aqua) / 0.2);
+
+  --evidence: #f5c46e;
+  --evidence-soft: rgba(245, 196, 110, 0.14);
+  --evidence-softer: rgba(245, 196, 110, 0.07);
+  --evidence-line: rgba(245, 196, 110, 0.45);
+  --evidence-text: #ffdca0;
+
+  --ok: #a6e08a;
+  --ok-soft: rgba(166, 224, 138, 0.12);
+  --warn: #f2d06a;
+  --conflict: #ff9a5e;
+  --warn-soft: rgba(242, 208, 106, 0.12);
+  --danger: #ff7384;
+  --danger-soft: rgba(255, 115, 132, 0.14);
+  --info: #a3b8ff;
+  --info-soft: rgba(163, 184, 255, 0.12);
+
+  --type-0: var(--world-beach-h0);
+  --type-1: var(--world-beach-h1);
+  --type-2: var(--world-beach-h2);
+  --type-3: var(--world-beach-h3);
+  --type-4: var(--world-beach-h4);
+  --type-5: var(--world-beach-h5);
+  --type-6: var(--world-beach-h6);
+  --type-7: var(--world-beach-h7);
+  --type-8: var(--world-beach-h8);
+  --type-9: var(--world-beach-h9);
+  --type-document: var(--world-beach-label-dim);
+
+  --graph-bg: var(--world-beach-bg0);
+  --graph-grid: rgba(251, 238, 222, 0.04);
+  --graph-vignette: rgba(0, 0, 0, 0.35);
+  --graph-edge: var(--world-beach-edge);
+  --graph-edge-hover: var(--world-beach-edge-hover);
+  --graph-label: var(--world-beach-label);
+  --graph-label-dim: var(--world-beach-label-dim);
+  --graph-hull-alpha: 0.07;
+  --graph-hull-stroke-alpha: 0.18;
+  --graph-fade: 0.1;
+
+  --shadow-1: 0 1px 0 rgba(251, 238, 222, 0.03) inset, 0 1px 3px rgba(2, 10, 16, 0.4);
+  --shadow-2: 0 1px 0 rgba(251, 238, 222, 0.04) inset, 0 10px 30px rgba(2, 10, 16, 0.45);
+  --shadow-3: 0 1px 0 rgba(251, 238, 222, 0.05) inset, 0 28px 72px rgba(2, 10, 16, 0.6), 0 2px 10px rgba(2, 10, 16, 0.35);
+  --glow-focus: 0 0 0 1px var(--accent), 0 0 24px var(--accent-glow);
+  --glow-evidence: 0 0 0 1px var(--evidence-line), 0 0 20px rgba(245, 196, 110, 0.16);
+  --skeleton-a: rgba(251, 238, 222, 0.035);
+  --skeleton-b: rgba(251, 238, 222, 0.075);
+
+  --selection-bg: rgba(240, 138, 99, 0.32);
+  --selection-text: #fff7ee;
+  --scrollbar: #26495e;
+  --scrollbar-hover: #35617a;
+  --caret: rgb(var(--world-beach-accent));
+  --text-glow: none;
+  --ground: radial-gradient(ellipse 70% 40% at 72% 104%, rgb(var(--world-beach-accent) / 0.16), transparent 70%), linear-gradient(180deg, #0a1b26 0%, #0d2230 58%, #221f2e 100%);
+  --ground-hi: #2c2531;
+  --chrome-bg: rgba(10, 27, 38, 0.8);
+  /* faint swell lines low on the water and a slow glitter band */
+  --fx-static: repeating-linear-gradient(180deg, transparent 0 26px, rgba(251, 238, 222, 0.03) 26px 27px);
+  --fx-sweep: radial-gradient(ellipse 34% 55% at 50% 60%, rgba(240, 192, 112, 0.11), transparent 70%);
+  --fx-ink: rgb(var(--world-beach-accent-soft));
+  --fx-alpha: 0.09;
+
+  --font-sans: "Avenir Next", "Avenir", "Geist", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-mono: "Geist Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  --font-display: "Avenir Next", "Avenir", "Geist", ui-sans-serif, system-ui, sans-serif;
+  --radius-scale: 1.35;
+  --r-chip: 999px;
+
+  /* unhurried, a soft landing */
+  --ease: cubic-bezier(0.4, 0, 0.2, 1);
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-spring: cubic-bezier(0.34, 1.2, 0.64, 1);
+  --dur-1: 200ms;
+  --dur-2: 260ms;
+  --dur-3: 320ms;
+  --dur-4: 480ms;
+  --dur-5: 760ms;
+}
+
+/* reduced motion wins over every skin's motion (after the skins, same specificity) */
+:root[data-reduced-motion="true"] {
+  --dur-1: 0ms;
+  --dur-2: 0ms;
+  --dur-3: 0ms;
+  --dur-4: 0ms;
+  --dur-5: 0ms;
+  --stagger: 0ms;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root,
+  :root[data-world] {
+    --dur-1: 0ms;
+    --dur-2: 0ms;
+    --dur-3: 0ms;
+    --dur-4: 0ms;
+    --dur-5: 0ms;
+    --stagger: 0ms;
+  }
+}

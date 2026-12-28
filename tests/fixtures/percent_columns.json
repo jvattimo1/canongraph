@@ -1,0 +1,8 @@
+{"note": "One percent column each, and the text the screen and the exported file must both show. Invented values.",
+ "columns": [
+  {"values": [3.5, 0.8, 1], "shown": ["3.5%", "0.8%", "1%"]},
+  {"values": [0.035, 0.008, 1], "shown": ["3.5%", "0.8%", "100%"]},
+  {"values": [0.5, -0.25, 0], "shown": ["50%", "-25%", "0%"]},
+  {"values": [-12.5, 0.5], "shown": ["-12.5%", "0.5%"]},
+  {"values": [40, null, 0.2], "shown": ["40%", null, "0.2%"]}
+ ]}

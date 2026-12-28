@@ -1,0 +1,180 @@
+{
+ "version": 1,
+ "registered": "2026-10-29",
+ "note": "cg74 (Code Mode 2), drafted BEFORE any B5 / B2L result; to be ratified by an amendment in the Round 4 pre-registration. Run as: score4.py --rules rules_cm2.json --x B5 --base B2L (and --x B5m --base B2Lm for the messy pair). `b: A` means the base arm named by --base. Hypothesis: Code Mode 2 (B5) loses no accuracy against B2 as it ran before cg74 (B2L: same six tools and prompt, old bindings and the full TypeScript description) - point estimate >= 0, CI low >= -5 points - AND costs fewer tokens (relative change < 0 with the CI wholly below 0). The numeric/aggregate group N and the whole NOHARM pool are checked separately; per-group differences are descriptive (score4 group_compare). Pairing is per episode and per run; the statistic is the cluster bootstrap over episodes of the per-episode mean over runs (two runs); each run's point estimate must also clear the sign of the threshold. Nothing here changes rules4.json.",
+ "bootstrap": {
+  "resamples": 10000,
+  "seed": 20261023
+ },
+ "slices": {
+  "L": [
+   "L"
+  ],
+  "V": [
+   "V"
+  ],
+  "T": [
+   "T"
+  ],
+  "C": [
+   "C"
+  ],
+  "N": [
+   "N"
+  ],
+  "X": [
+   "X"
+  ],
+  "S": [
+   "S"
+  ],
+  "A": [
+   "A"
+  ],
+  "MEM": [
+   "T",
+   "C",
+   "X",
+   "S"
+  ],
+  "NOHARM": [
+   "L",
+   "V",
+   "N",
+   "A"
+  ],
+  "ALL": [
+   "L",
+   "V",
+   "T",
+   "C",
+   "N",
+   "X",
+   "S",
+   "A"
+  ],
+  "MAP": {
+   "tag": "map"
+  }
+ },
+ "group_thresholds": {
+  "N": 10,
+  "default": 10
+ },
+ "rules": [
+  {
+   "id": "H_acc",
+   "a": "X",
+   "b": "A",
+   "slice": "ALL",
+   "metric": "correct",
+   "stat": "diff_pts",
+   "tests": {
+    "point_ge": 0,
+    "ci_low_ge": -5
+   }
+  },
+  {
+   "id": "H_tokens",
+   "a": "X",
+   "b": "A",
+   "slice": "ALL",
+   "metric": "tokens",
+   "stat": "rel_change",
+   "tests": {
+    "point_le": 0,
+    "ci_high_lt": 0
+   }
+  },
+  {
+   "id": "H_tokens_ep",
+   "a": "X",
+   "b": "A",
+   "slice": "ALL",
+   "metric": "tokens_ep",
+   "stat": "rel_change",
+   "tests": {
+    "point_le": 0,
+    "ci_high_lt": 0
+   },
+   "descriptive": true
+  },
+  {
+   "id": "H_time",
+   "a": "X",
+   "b": "A",
+   "slice": "ALL",
+   "metric": "seconds",
+   "stat": "rel_change",
+   "tests": {
+    "point_le": 0,
+    "ci_high_lt": 0
+   },
+   "descriptive": true
+  },
+  {
+   "id": "LOSS_acc",
+   "a": "X",
+   "b": "A",
+   "slice": "ALL",
+   "metric": "correct",
+   "stat": "diff_pts",
+   "tests": {
+    "ci_high_lt": 0
+   }
+  },
+  {
+   "id": "NH_pool",
+   "a": "X",
+   "b": "A",
+   "slice": "NOHARM",
+   "metric": "correct",
+   "stat": "diff_pts",
+   "tests": {
+    "ci_low_ge": -10
+   }
+  },
+  {
+   "id": "N_acc",
+   "a": "X",
+   "b": "A",
+   "slice": "N",
+   "metric": "correct",
+   "stat": "diff_pts",
+   "tests": {
+    "point_ge": 0
+   }
+  },
+  {
+   "id": "W_N",
+   "a": "X",
+   "b": "A",
+   "slice": "N",
+   "metric": "correct",
+   "stat": "diff_pts",
+   "tests": {
+    "point_ge": 10,
+    "ci_low_gt": 0
+   },
+   "descriptive": true
+  },
+  {
+   "id": "NH_cit",
+   "a": "X",
+   "b": "A",
+   "slice": "ALL",
+   "metric": "citations_valid",
+   "stat": "diff_pts",
+   "tests": {
+    "ci_low_ge": -10
+   },
+   "descriptive": true
+  }
+ ],
+ "decisions": {
+  "ships": "H_acc and H_tokens",
+  "accuracy_holds_cost_unproven": "H_acc and not H_tokens",
+  "n_group_improves": "W_N",
+  "does_not_ship": "LOSS_acc or not H_acc or not NH_pool"
+ }
+}

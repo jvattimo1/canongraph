@@ -1,0 +1,255 @@
+[
+ {
+  "doc": "board_minutes.md",
+  "rel": "works_at",
+  "from": "Laura Finch",
+  "to": "Brennan Cold Chain",
+  "sentence": "Present: Laura Finch (CEO), Paul Adeyemi (CFO), Hannah Stroud (Oakmere Capital), Ian Carr (Rowan & Pike)",
+  "via_reference": true,
+  "trap_note": "attendee line; org implied by the minutes title (company's own board)"
+ },
+ {
+  "doc": "board_minutes.md",
+  "rel": "works_at",
+  "from": "Paul Adeyemi",
+  "to": "Brennan Cold Chain",
+  "sentence": "Present: Laura Finch (CEO), Paul Adeyemi (CFO), Hannah Stroud (Oakmere Capital), Ian Carr (Rowan & Pike)",
+  "via_reference": true,
+  "trap_note": "attendee line; org implied by the minutes title"
+ },
+ {
+  "doc": "board_minutes.md",
+  "rel": "works_at",
+  "from": "Hannah Stroud",
+  "to": "Oakmere Capital",
+  "sentence": "Present: Laura Finch (CEO), Paul Adeyemi (CFO), Hannah Stroud (Oakmere Capital), Ian Carr (Rowan & Pike)",
+  "via_reference": false,
+  "trap_note": "attendee line with org in parentheses"
+ },
+ {
+  "doc": "board_minutes.md",
+  "rel": "works_at",
+  "from": "Ian Carr",
+  "to": "Rowan & Pike",
+  "sentence": "Present: Laura Finch (CEO), Paul Adeyemi (CFO), Hannah Stroud (Oakmere Capital), Ian Carr (Rowan & Pike)",
+  "via_reference": false,
+  "trap_note": "attendee line with org in parentheses"
+ },
+ {
+  "doc": "board_minutes.md",
+  "rel": "advises",
+  "from": "Rowan & Pike",
+  "to": "Oakmere Capital",
+  "sentence": "Hannah Stroud reported that Oakmere Capital has engaged Rowan & Pike to advise on its proposed acquisition of Brennan Cold Chain.",
+  "via_reference": false,
+  "trap_note": "adviser to the buyer, NOT to Brennan Cold Chain"
+ },
+ {
+  "doc": "board_minutes.md",
+  "rel": "advises",
+  "from": "Dunmore Legal",
+  "to": "Brennan Cold Chain",
+  "sentence": "Ian Carr confirmed that his team will coordinate closely with Dunmore Legal, which represents the company.",
+  "via_reference": true,
+  "trap_note": "'the company' = Brennan; Rowan & Pike does not advise Dunmore"
+ },
+ {
+  "doc": "board_minutes.md",
+  "rel": "advises",
+  "from": "Greyfield Consulting",
+  "to": "Brennan Cold Chain",
+  "sentence": "At the lenders' request, Brennan Cold Chain has engaged Greyfield Consulting to prepare a vendor due diligence report for Oakmere Capital and the other bidders.",
+  "via_reference": false,
+  "trap_note": "engaged by Brennan on behalf of bidders; NOT advises Oakmere Capital"
+ },
+ {
+  "doc": "board_minutes.md",
+  "rel": "competes_with",
+  "from": "Brennan Cold Chain",
+  "to": "Polar Route",
+  "sentence": "Laura Finch noted that the company wins against Polar Route in most regional tenders but loses national accounts to Frostline Logistics.",
+  "via_reference": true,
+  "trap_note": "'wins against' = competes; 'the company' = Brennan"
+ },
+ {
+  "doc": "board_minutes.md",
+  "rel": "competes_with",
+  "from": "Brennan Cold Chain",
+  "to": "Frostline Logistics",
+  "sentence": "Laura Finch noted that the company wins against Polar Route in most regional tenders but loses national accounts to Frostline Logistics.",
+  "via_reference": true,
+  "trap_note": "'loses accounts to' = competes"
+ },
+ {
+  "doc": "expert_call.txt",
+  "rel": "works_at",
+  "from": "Tomas Reyna",
+  "to": "Oakmere Capital",
+  "sentence": "Interviewer: Tomas Reyna, Oakmere Capital",
+  "via_reference": false,
+  "trap_note": "call header"
+ },
+ {
+  "doc": "expert_call.txt",
+  "rel": "competes_with",
+  "from": "Frostline Logistics",
+  "to": "Brennan Cold Chain",
+  "sentence": "She said Frostline Logistics loses deals to Brennan Cold Chain on service quality in the Midwest, but usually wins on price for national grocery chains.",
+  "via_reference": false,
+  "trap_note": "'loses deals to' = competes; note Gail Morrow is FORMER Frostline (no works_at), and her Polar Route stint is past"
+ },
+ {
+  "doc": "expert_call.txt",
+  "rel": "uses",
+  "from": "Frostline Logistics",
+  "to": "Geotab",
+  "sentence": "Frostline Logistics runs its fleet telematics on Geotab.",
+  "via_reference": false
+ },
+ {
+  "doc": "expert_call.txt",
+  "rel": "uses",
+  "from": "Frostline Logistics",
+  "to": "Descartes",
+  "sentence": "It also uses Descartes for route planning.",
+  "via_reference": true
+ },
+ {
+  "doc": "expert_call.txt",
+  "rel": "works_at",
+  "from": "Derek Oman",
+  "to": "Polar Route",
+  "sentence": "Asked about talent, she mentioned that Derek Oman, previously at Frostline Logistics, now runs operations at Polar Route.",
+  "via_reference": false,
+  "trap_note": "current employer only; NOT works_at Frostline Logistics"
+ },
+ {
+  "doc": "investment_memo.md",
+  "rel": "works_at",
+  "from": "Laura Finch",
+  "to": "Brennan Cold Chain",
+  "sentence": "Laura Finch has been the company's CEO since 2019.",
+  "via_reference": true,
+  "trap_note": "next sentence 'joined from Frostline Logistics' is past, NOT works_at"
+ },
+ {
+  "doc": "investment_memo.md",
+  "rel": "works_at",
+  "from": "Paul Adeyemi",
+  "to": "Brennan Cold Chain",
+  "sentence": "Paul Adeyemi, the company's CFO, was previously an audit manager at Kellner & Voss.",
+  "via_reference": true,
+  "trap_note": "NOT works_at Kellner & Voss (past)"
+ },
+ {
+  "doc": "investment_memo.md",
+  "rel": "competes_with",
+  "from": "Brennan Cold Chain",
+  "to": "Frostline Logistics",
+  "sentence": "The company's main competitors are Frostline Logistics and Polar Route, while Harvest Table Foods and Northfield Grocers are its two largest customers.",
+  "via_reference": true,
+  "trap_note": "customers in same sentence are not competitors"
+ },
+ {
+  "doc": "investment_memo.md",
+  "rel": "competes_with",
+  "from": "Brennan Cold Chain",
+  "to": "Polar Route",
+  "sentence": "The company's main competitors are Frostline Logistics and Polar Route, while Harvest Table Foods and Northfield Grocers are its two largest customers.",
+  "via_reference": true,
+  "trap_note": "customers in same sentence are not competitors"
+ },
+ {
+  "doc": "investment_memo.md",
+  "rel": "competes_with",
+  "from": "Oakmere Capital",
+  "to": "Ridgeline Partners",
+  "sentence": "Oakmere Capital competes with Ridgeline Partners for the asset; the latter has hired Stanton Brooks as its financial adviser.",
+  "via_reference": false
+ },
+ {
+  "doc": "investment_memo.md",
+  "rel": "advises",
+  "from": "Stanton Brooks",
+  "to": "Ridgeline Partners",
+  "sentence": "Oakmere Capital competes with Ridgeline Partners for the asset; the latter has hired Stanton Brooks as its financial adviser.",
+  "via_reference": true,
+  "trap_note": "'the latter' = Ridgeline; Stanton Brooks does NOT advise Oakmere Capital"
+ },
+ {
+  "doc": "tech_dd.md",
+  "rel": "advises",
+  "from": "Bitwise Partners",
+  "to": "Oakmere Capital",
+  "sentence": "Oakmere Capital engaged Bitwise Partners to run this technology review.",
+  "via_reference": false,
+  "trap_note": "engaged by the buyer, not by Brennan"
+ },
+ {
+  "doc": "tech_dd.md",
+  "rel": "works_at",
+  "from": "Mei Tan",
+  "to": "Bitwise Partners",
+  "sentence": "Mei Tan, a principal at Bitwise Partners, led the fieldwork over three weeks in August.",
+  "via_reference": false
+ },
+ {
+  "doc": "tech_dd.md",
+  "rel": "uses",
+  "from": "Brennan Cold Chain",
+  "to": "Manhattan WMS",
+  "sentence": "Brennan Cold Chain runs its warehouse management on Manhattan WMS.",
+  "via_reference": false
+ },
+ {
+  "doc": "tech_dd.md",
+  "rel": "uses",
+  "from": "Brennan Cold Chain",
+  "to": "Oracle TMS",
+  "sentence": "Its transport management system is Oracle TMS, which the company hosts on Microsoft Azure.",
+  "via_reference": true
+ },
+ {
+  "doc": "tech_dd.md",
+  "rel": "uses",
+  "from": "Brennan Cold Chain",
+  "to": "Microsoft Azure",
+  "sentence": "Its transport management system is Oracle TMS, which the company hosts on Microsoft Azure.",
+  "via_reference": true
+ },
+ {
+  "doc": "tech_dd.md",
+  "rel": "uses",
+  "from": "Brennan Cold Chain",
+  "to": "Samsara",
+  "sentence": "The company's fleet telematics run on Samsara, and Polar Route uses the same vendor.",
+  "via_reference": true,
+  "trap_note": "next sentence's 'it' = the WMS instance (system), no relation"
+ },
+ {
+  "doc": "tech_dd.md",
+  "rel": "uses",
+  "from": "Polar Route",
+  "to": "Samsara",
+  "sentence": "The company's fleet telematics run on Samsara, and Polar Route uses the same vendor.",
+  "via_reference": true,
+  "trap_note": "'the same vendor' = Samsara"
+ },
+ {
+  "doc": "tech_dd.md",
+  "rel": "works_at",
+  "from": "Raj Pillai",
+  "to": "Brennan Cold Chain",
+  "sentence": "Raj Pillai leads IT at Brennan Cold Chain; he joined from Coldmark Systems in 2022.",
+  "via_reference": false,
+  "trap_note": "NOT works_at Coldmark Systems (past)"
+ },
+ {
+  "doc": "tech_dd.md",
+  "rel": "uses",
+  "from": "Brennan Cold Chain",
+  "to": "Okta",
+  "sentence": "The company relies on Okta for identity management, although MFA is not enforced for warehouse terminals.",
+  "via_reference": true
+ }
+]

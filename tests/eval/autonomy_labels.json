@@ -1,0 +1,525 @@
+{
+ "about": "Every finding the bundled GLiNER2 spotter makes on desktop/app/e2e/corpus (tech-diligence template), labelled by hand: right = the finding (type, every property value, or the edge) is what the document states and fits the topology's definition of the type; wrong otherwise. legacy_auto = auto-accepted by the pre-2.1 engine (spotter bar 0.95 + D9 0.90), measured on main ec86559. Labelled 2026-09-26 by the Track A engineer (Claude); see scripts/autonomy_eval.py. 2026-09-27: +9 labels (same standard, by the release-gate engineer, Claude) for the findings on the two documents added to the corpus after the first labelling (Customer Revenue - FY2026.csv, Leadership Update - July 2026.md) and on the spotter's changed output; legacy_auto=false for them (they were not in the corpus the pre-2.1 engine was measured on). 2026-09-30: +13 labels (same standard, by the CG 2.4 gate-fix engineer, Claude) for the findings the 2.4 table mapper and prose patterns add on this corpus (cell-cited customer rows, quoted metric values, roles and attendee-line employers); all 13 checked against the quoted text; legacy_auto=false.",
+ "labels": {
+  "entity|finding|Platform Findings|{}|Tech DD - Platform Findings.md": {
+   "label": "wrong",
+   "legacy_auto": false,
+   "score": 0.90163,
+   "why": "a document title, not a finding"
+  },
+  "entity|finding|false alerts|{\"summary\": \"support response times slipped\"}|Customer Call - Meridian Freight.txt": {
+   "label": "wrong",
+   "legacy_auto": false,
+   "score": 0.990524,
+   "why": "summary belongs to a different observation"
+  },
+  "entity|finding|material commercial risk|{}|Commercial DD - Market Summary.md": {
+   "label": "wrong",
+   "legacy_auto": false,
+   "score": 0.916584,
+   "why": "a fragment ('material commercial risk'), not a finding name"
+  },
+  "entity|metric|11% a year|{}|Commercial DD - Market Summary.md": {
+   "label": "wrong",
+   "legacy_auto": false,
+   "score": 0.908692,
+   "why": "a growth rate, not a named measure"
+  },
+  "entity|metric|19% of recurring revenue|{}|Harbor Analytics - Management Overview.md": {
+   "label": "wrong",
+   "legacy_auto": false,
+   "score": 0.905863,
+   "why": "a number as a metric name"
+  },
+  "entity|metric|19%|{\"value\": \"52%\"}|Commercial DD - Market Summary.md": {
+   "label": "wrong",
+   "legacy_auto": false,
+   "score": 0.87624,
+   "why": "a number as a metric name, and the wrong value"
+  },
+  "entity|metric|52%|{}|Commercial DD - Market Summary.md": {
+   "label": "wrong",
+   "legacy_auto": false,
+   "score": 0.961868,
+   "why": "a number as a metric name"
+  },
+  "entity|metric|ARR|{\"value\": \"$38.4M\"}|Board Minutes - Q2 2026.md": {
+   "label": "right",
+   "legacy_auto": true,
+   "score": 0.990313
+  },
+  "entity|metric|Annual recurring revenue|{\"value\": \"$38.4M\"}|Harbor Analytics - Management Overview.md": {
+   "label": "right",
+   "legacy_auto": true,
+   "score": 0.981871
+  },
+  "entity|metric|Engineering attrition|{\"period\": \"last twelve months\", \"value\": \"14%\"}|Tech DD - Platform Findings.md": {
+   "label": "right",
+   "legacy_auto": true,
+   "score": 0.997341
+  },
+  "entity|metric|Gross margin|{}|Harbor Analytics - Management Overview.md": {
+   "label": "right",
+   "legacy_auto": true,
+   "score": 0.997527
+  },
+  "entity|metric|Net revenue retention|{}|Harbor Analytics - Management Overview.md": {
+   "label": "right",
+   "legacy_auto": true,
+   "score": 0.997133
+  },
+  "entity|metric|net loss|{}|Board Minutes - Q2 2026.md": {
+   "label": "right",
+   "legacy_auto": false,
+   "score": 0.958586
+  },
+  "entity|metric|optimisation quality|{}|Commercial DD - Market Summary.md": {
+   "label": "wrong",
+   "legacy_auto": false,
+   "score": 0.91598,
+   "why": "a quality dimension, not a quantitative measure"
+  },
+  "entity|metric|support response times|{}|Customer Call - Meridian Freight.txt": {
+   "label": "right",
+   "legacy_auto": false,
+   "score": 0.871366
+  },
+  "entity|organization|Axlebridge|{}|Commercial DD - Market Summary.md": {
+   "label": "right",
+   "legacy_auto": true,
+   "score": 0.990074
+  },
+  "entity|organization|Corbel Advisory|{}|Board Minutes - Q2 2026.md": {
+   "label": "right",
+   "legacy_auto": true,
+   "score": 0.994856
+  },
+  "entity|organization|Cortland Freight|{}|Harbor Analytics - Management Overview.md": {
+   "label": "right",
+   "legacy_auto": true,
+   "score": 0.987676
+  },
+  "entity|organization|Harbor Analytics|{\"headquarters\": \"Boston\", \"kind\": \"company\"}|Harbor Analytics - Management Overview.md": {
+   "label": "right",
+   "legacy_auto": true,
+   "score": 0.988129
+  },
+  "entity|organization|Harbor Analytics|{}|Board Minutes - Q2 2026.md": {
+   "label": "right",
+   "legacy_auto": false,
+   "score": 0.901969
+  },
+  "entity|organization|Harbor Fleet|{}|Customer Call - Meridian Freight.txt": {
+   "label": "wrong",
+   "legacy_auto": true,
+   "score": 0.974901,
+   "why": "Harbor Fleet is a product, not an organization"
+  },
+  "entity|organization|Harbor Route|{}|Commercial DD - Market Summary.md": {
+   "label": "wrong",
+   "legacy_auto": true,
+   "score": 0.986242,
+   "why": "Harbor Route is a product, not an organization"
+  },
+  "entity|organization|Harbor|{\"role_in_deal\": \"Customer\"}|Commercial DD - Market Summary.md": {
+   "label": "wrong",
+   "legacy_auto": true,
+   "score": 0.982521,
+   "why": "Harbor is the target, not a customer"
+  },
+  "entity|organization|Kestrel Growth Partners|{\"role_in_deal\": \"confirmatory diligence\"}|Board Minutes - Q2 2026.md": {
+   "label": "wrong",
+   "legacy_auto": true,
+   "score": 0.998435,
+   "why": "'confirmatory diligence' is a deal stage, not a role in the deal"
+  },
+  "entity|organization|Kestrel Growth Partners|{}|Customer Call - Meridian Freight.txt": {
+   "label": "right",
+   "legacy_auto": true,
+   "score": 0.953914
+  },
+  "entity|organization|Lantern Street Partners|{}|Commercial DD - Market Summary.md": {
+   "label": "right",
+   "legacy_auto": true,
+   "score": 0.985127
+  },
+  "entity|organization|Meridian Freight|{}|Commercial DD - Market Summary.md": {
+   "label": "right",
+   "legacy_auto": false,
+   "score": 0.903781
+  },
+  "entity|organization|Northbeam Ventures|{}|Board Minutes - Q2 2026.md": {
+   "label": "right",
+   "legacy_auto": true,
+   "score": 0.962049
+  },
+  "entity|organization|Northgate Distribution|{}|Harbor Analytics - Management Overview.md": {
+   "label": "right",
+   "legacy_auto": true,
+   "score": 0.996373
+  },
+  "entity|organization|Routewise|{}|Commercial DD - Market Summary.md": {
+   "label": "right",
+   "legacy_auto": true,
+   "score": 0.998311
+  },
+  "entity|organization|Tidewater Logistics|{}|Harbor Analytics - Management Overview.md": {
+   "label": "right",
+   "legacy_auto": true,
+   "score": 0.997544
+  },
+  "entity|person|Daniel Ferreira|{\"employer\": \"Cortland Freight\", \"role\": \"Chief Financial Officer\"}|Harbor Analytics - Management Overview.md": {
+   "label": "wrong",
+   "legacy_auto": true,
+   "score": 0.999977,
+   "why": "employer is Harbor Analytics; he joined FROM Cortland Freight"
+  },
+  "entity|person|Daniel Ferreira|{\"employer\": \"Harbor\", \"role\": \"Chief Operating Officer\"}|Customer Call - Meridian Freight.txt": {
+   "label": "right",
+   "legacy_auto": false,
+   "score": 0.99968
+  },
+  "entity|person|Daniel Ferreira|{\"role\": \"CFO\"}|Board Minutes - Q2 2026.md": {
+   "label": "right",
+   "legacy_auto": true,
+   "score": 0.999951
+  },
+  "entity|person|Daniel Ferreira|{\"role\": \"Chief Financial Officer\"}|Board Minutes - Q2 2026.md": {
+   "label": "right",
+   "legacy_auto": true,
+   "score": 0.999567
+  },
+  "entity|person|Elena Brandt|{\"employer\": \"Kestrel Growth Partners\"}|Customer Call - Meridian Freight.txt": {
+   "label": "right",
+   "legacy_auto": false,
+   "score": 0.905475
+  },
+  "entity|person|Maya Okonkwo|{\"employer\": \"Harbor Analytics\", \"role\": \"Chief Executive Officer\"}|Harbor Analytics - Management Overview.md": {
+   "label": "right",
+   "legacy_auto": true,
+   "score": 0.999997
+  },
+  "entity|person|Maya Okonkwo|{\"role\": \"CEO\"}|Board Minutes - Q2 2026.md": {
+   "label": "right",
+   "legacy_auto": true,
+   "score": 0.999995
+  },
+  "entity|person|Maya Okonkwo|{\"role\": \"Chief Executive Officer\"}|Harbor Analytics - Management Overview.md": {
+   "label": "right",
+   "legacy_auto": true,
+   "score": 0.999745
+  },
+  "entity|person|Maya Okonkwo|{}|Commercial DD - Market Summary.md": {
+   "label": "right",
+   "legacy_auto": true,
+   "score": 0.999872
+  },
+  "entity|person|Priya Venkataraman|{\"role\": \"CTO\"}|Board Minutes - Q2 2026.md": {
+   "label": "right",
+   "legacy_auto": true,
+   "score": 0.999889
+  },
+  "entity|person|Priya Venkataraman|{\"role\": \"Chief Technology Officer\"}|Harbor Analytics - Management Overview.md": {
+   "label": "right",
+   "legacy_auto": true,
+   "score": 0.999984
+  },
+  "entity|person|Priya Venkataraman|{}|Board Minutes - Q2 2026.md": {
+   "label": "right",
+   "legacy_auto": true,
+   "score": 0.999595
+  },
+  "entity|person|Rachel Kim|{\"role\": \"independent director\"}|Board Minutes - Q2 2026.md": {
+   "label": "right",
+   "legacy_auto": true,
+   "score": 0.999419
+  },
+  "entity|person|Samuel Ortega|{\"employer\": \"Tom Albrecht\"}|Customer Call - Meridian Freight.txt": {
+   "label": "wrong",
+   "legacy_auto": true,
+   "score": 0.999999,
+   "why": "employer is a person (Tom Albrecht manages the relationship)"
+  },
+  "entity|person|Tom Albrecht|{}|Commercial DD - Market Summary.md": {
+   "label": "right",
+   "legacy_auto": true,
+   "score": 0.999945
+  },
+  "entity|person|Victor Hale|{\"employer\": \"Northbeam Ventures\"}|Board Minutes - Q2 2026.md": {
+   "label": "right",
+   "legacy_auto": true,
+   "score": 0.999854
+  },
+  "entity|person|Victor Hale|{}|Board Minutes - Q2 2026.md": {
+   "label": "right",
+   "legacy_auto": true,
+   "score": 0.999868
+  },
+  "entity|technology|AWS us-east-1|{}|Harbor Analytics - Management Overview.md": {
+   "label": "right",
+   "legacy_auto": false,
+   "score": 0.932727
+  },
+  "entity|technology|AWS|{}|Board Minutes - Q2 2026.md": {
+   "label": "right",
+   "legacy_auto": true,
+   "score": 0.981542
+  },
+  "entity|technology|Apache Kafka|{}|Harbor Analytics - Management Overview.md": {
+   "label": "right",
+   "legacy_auto": true,
+   "score": 0.995548
+  },
+  "entity|technology|Kubernetes|{}|Harbor Analytics - Management Overview.md": {
+   "label": "right",
+   "legacy_auto": false,
+   "score": 0.916886
+  },
+  "entity|technology|PostgreSQL|{\"vendor\": \"Apache Kafka\"}|Harbor Analytics - Management Overview.md": {
+   "label": "wrong",
+   "legacy_auto": true,
+   "score": 0.997215,
+   "why": "Kafka is not PostgreSQL's vendor"
+  },
+  "entity|technology|Ruby on Rails|{}|Tech DD - Platform Findings.md": {
+   "label": "right",
+   "legacy_auto": true,
+   "score": 0.960378
+  },
+  "entity|technology|fleet telematics|{}|Harbor Analytics - Management Overview.md": {
+   "label": "wrong",
+   "legacy_auto": false,
+   "score": 0.968931,
+   "why": "a category, not a named technology"
+  },
+  "entity|technology|route optimisation|{}|Commercial DD - Market Summary.md": {
+   "label": "wrong",
+   "legacy_auto": false,
+   "score": 0.897911,
+   "why": "a capability, not a named technology"
+  },
+  "entity|workstream|confirmatory diligence|{}|Board Minutes - Q2 2026.md": {
+   "label": "wrong",
+   "legacy_auto": false,
+   "score": 0.944418,
+   "why": "a deal stage, not a workstream"
+  },
+  "relationship|advises|Ashgrove Technology Advisors->Kestrel Growth Partners||Tech DD - Platform Findings.md": {
+   "label": "right",
+   "legacy_auto": false,
+   "score": 0.956573
+  },
+  "relationship|competes_with|Axlebridge->Routewise||Commercial DD - Market Summary.md": {
+   "label": "wrong",
+   "legacy_auto": false,
+   "score": 0.883513,
+   "why": "not stated that Axlebridge competes with Routewise"
+  },
+  "relationship|competes_with|Meridian Freight->Tidewater Logistics||Harbor Analytics - Management Overview.md": {
+   "label": "wrong",
+   "legacy_auto": false,
+   "score": 0.668271,
+   "why": "customers, not competitors"
+  },
+  "relationship|owns_workstream|Priya Venkataraman->remediation plan||Tech DD - Platform Findings.md": {
+   "label": "right",
+   "legacy_auto": false,
+   "score": 0.97135
+  },
+  "relationship|produced|Diligence->Platform Findings||Tech DD - Platform Findings.md": {
+   "label": "wrong",
+   "legacy_auto": false,
+   "score": 0.833268,
+   "why": "not a workstream -> finding edge"
+  },
+  "relationship|produced|driver safety scoring->false alerts||Customer Call - Meridian Freight.txt": {
+   "label": "wrong",
+   "legacy_auto": false,
+   "score": 0.923877,
+   "why": "driver safety scoring is not a workstream"
+  },
+  "relationship|uses|Axlebridge->route optimisation||Commercial DD - Market Summary.md": {
+   "label": "wrong",
+   "legacy_auto": false,
+   "score": 0.948215,
+   "why": "bundles route optimisation; not 'uses' a named technology"
+  },
+  "relationship|uses|Harbor Analytics->fleet telematics||Harbor Analytics - Management Overview.md": {
+   "label": "wrong",
+   "legacy_auto": false,
+   "score": 0.843009,
+   "why": "sells, not uses; fleet telematics is a category"
+  },
+  "relationship|uses|Harbor Route->PostgreSQL||Harbor Analytics - Management Overview.md": {
+   "label": "right",
+   "legacy_auto": false,
+   "score": 0.845205
+  },
+  "relationship|works_at|Ashgrove Technology Advisors->Kestrel Growth Partners||Tech DD - Platform Findings.md": {
+   "label": "wrong",
+   "legacy_auto": false,
+   "score": 0.625195,
+   "why": "works_at is person->organization; this is an adviser relationship"
+  },
+  "relationship|works_at|Daniel Ferreira->Cortland Freight||Harbor Analytics - Management Overview.md": {
+   "label": "wrong",
+   "legacy_auto": false,
+   "score": 0.813296,
+   "why": "joined FROM Cortland Freight — former employer"
+  },
+  "relationship|works_at|Daniel Ferreira->Meridian Freight||Customer Call - Meridian Freight.txt": {
+   "label": "wrong",
+   "legacy_auto": false,
+   "score": 0.759362,
+   "why": "Daniel Ferreira works at Harbor, not Meridian Freight"
+  },
+  "relationship|works_at|Maya Okonkwo->Harbor Analytics||Harbor Analytics - Management Overview.md": {
+   "label": "right",
+   "legacy_auto": true,
+   "score": 0.992382
+  },
+  "relationship|works_at|Priya Venkataraman->Northbeam Ventures||Board Minutes - Q2 2026.md": {
+   "label": "wrong",
+   "legacy_auto": false,
+   "score": 0.625122,
+   "why": "Priya is Harbor's CTO; Northbeam is Victor Hale's firm"
+  },
+  "relationship|works_at|Samuel Ortega->Meridian Freight||Customer Call - Meridian Freight.txt": {
+   "label": "right",
+   "legacy_auto": false,
+   "score": 0.994824
+  },
+  "entity|organization|Redfern Transport|{}|Customer Revenue - FY2026.csv": {
+   "label": "right",
+   "legacy_auto": false,
+   "score": 0.977821,
+   "why": "a customer company named in the revenue table"
+  },
+  "entity|organization|Bayline Carriers|{}|Customer Revenue - FY2026.csv": {
+   "label": "right",
+   "legacy_auto": false,
+   "score": 0.976551,
+   "why": "a customer company named in the revenue table"
+  },
+  "entity|organization|Northgate Haulage|{}|Customer Revenue - FY2026.csv": {
+   "label": "right",
+   "legacy_auto": false,
+   "score": 0.975903,
+   "why": "a customer company named in the revenue table"
+  },
+  "entity|metric|arr_usd|{}|Customer Revenue - FY2026.csv": {
+   "label": "wrong",
+   "legacy_auto": false,
+   "score": 0.999433,
+   "why": "a raw column header of per-customer values, not one named measure (the table, not the graph, holds it)"
+  },
+  "entity|technology|PostgreSQL|{}|Harbor Analytics - Management Overview.md": {
+   "label": "right",
+   "legacy_auto": false,
+   "score": 0.997215,
+   "why": ""
+  },
+  "entity|person|Daniel Ferreira|{\"employer\": \"Harbor Analytics\", \"role\": \"Chief Operating Officer\"}|Leadership Update - July 2026.md": {
+   "label": "right",
+   "legacy_auto": false,
+   "score": 0.999976,
+   "why": ""
+  },
+  "relationship|competes_with|Harbor Analytics->Meridian Freight||Leadership Update - July 2026.md": {
+   "label": "wrong",
+   "legacy_auto": false,
+   "score": 0.929087,
+   "why": "Meridian Freight is a customer, not a competitor"
+  },
+  "relationship|works_at|Daniel Ferreira->Harbor Analytics||Leadership Update - July 2026.md": {
+   "label": "right",
+   "legacy_auto": false,
+   "score": 0.961693,
+   "why": ""
+  },
+  "relationship|works_at|Priya Venkataraman->Harbor Analytics||Leadership Update - July 2026.md": {
+   "label": "right",
+   "legacy_auto": false,
+   "score": 0.934132,
+   "why": "she remains Harbor Analytics' CTO"
+  },
+  "entity|metric|net loss|{\"value\": \"$1.2M\"}|Board Minutes - Q2 2026.md": {
+   "label": "right",
+   "legacy_auto": false,
+   "score": null,
+   "why": "the minutes state a net loss of $1.2M for the quarter"
+  },
+  "relationship|works_at|Victor Hale->Northbeam Ventures||Board Minutes - Q2 2026.md": {
+   "label": "right",
+   "legacy_auto": false,
+   "score": null,
+   "why": "attendee line with the org in parentheses (the same reading the held-out gold uses)"
+  },
+  "entity|person|Samuel Ortega|{\"role\": \"VP Operations\"}|Customer Call - Meridian Freight.txt": {
+   "label": "right",
+   "legacy_auto": false,
+   "score": null,
+   "why": "the call names him 'VP Operations at Meridian Freight'"
+  },
+  "relationship|works_at|Elena Brandt->Kestrel Growth Partners||Customer Call - Meridian Freight.txt": {
+   "label": "right",
+   "legacy_auto": false,
+   "score": null,
+   "why": "'Interviewer: Elena Brandt, Kestrel Growth Partners' — name, employer"
+  },
+  "entity|metric|Gross margin|{\"value\": \"74%\"}|Harbor Analytics - Management Overview.md": {
+   "label": "right",
+   "legacy_auto": false,
+   "score": null,
+   "why": "'Gross margin is 74%.'"
+  },
+  "entity|metric|Net revenue retention|{\"value\": \"112%\"}|Harbor Analytics - Management Overview.md": {
+   "label": "right",
+   "legacy_auto": false,
+   "score": null,
+   "why": "'Net revenue retention is 112%.'"
+  },
+  "entity|metric|Engineering attrition|{\"value\": \"14%\"}|Tech DD - Platform Findings.md": {
+   "label": "right",
+   "legacy_auto": false,
+   "score": null,
+   "why": "'Engineering attrition was 14% over the last twelve months.'"
+  },
+  "entity|organization|Meridian Freight|{\"arr_usd\": \"1240000\", \"contract_end\": \"2027-03-31\", \"renewal_risk\": \"high\", \"segment\": \"Enterprise\"}|Customer Revenue - FY2026.csv": {
+   "label": "right",
+   "legacy_auto": false,
+   "score": null,
+   "why": "a customer row of the revenue table; every value is its cell"
+  },
+  "entity|organization|Tidewater Logistics|{\"arr_usd\": \"860000\", \"contract_end\": \"2026-12-31\", \"renewal_risk\": \"medium\", \"segment\": \"Enterprise\"}|Customer Revenue - FY2026.csv": {
+   "label": "right",
+   "legacy_auto": false,
+   "score": null,
+   "why": "a customer row of the revenue table; every value is its cell"
+  },
+  "entity|organization|Cortland Freight|{\"arr_usd\": \"410000\", \"contract_end\": \"2027-06-30\", \"renewal_risk\": \"low\", \"segment\": \"Mid-market\"}|Customer Revenue - FY2026.csv": {
+   "label": "right",
+   "legacy_auto": false,
+   "score": null,
+   "why": "a customer row of the revenue table; every value is its cell"
+  },
+  "entity|organization|Bayline Carriers|{\"arr_usd\": \"355000\", \"contract_end\": \"2026-11-30\", \"renewal_risk\": \"medium\", \"segment\": \"Mid-market\"}|Customer Revenue - FY2026.csv": {
+   "label": "right",
+   "legacy_auto": false,
+   "score": null,
+   "why": "a customer row of the revenue table; every value is its cell"
+  },
+  "entity|organization|Northgate Haulage|{\"arr_usd\": \"120000\", \"contract_end\": \"2027-01-31\", \"renewal_risk\": \"low\", \"segment\": \"SMB\"}|Customer Revenue - FY2026.csv": {
+   "label": "right",
+   "legacy_auto": false,
+   "score": null,
+   "why": "a customer row of the revenue table; every value is its cell"
+  },
+  "entity|organization|Redfern Transport|{\"arr_usd\": \"98000\", \"contract_end\": \"2026-10-31\", \"renewal_risk\": \"high\", \"segment\": \"SMB\"}|Customer Revenue - FY2026.csv": {
+   "label": "right",
+   "legacy_auto": false,
+   "score": null,
+   "why": "a customer row of the revenue table; every value is its cell"
+  }
+ }
+}

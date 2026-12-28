@@ -1,0 +1,476 @@
+# Universal CORE — the ONE fixed base every memory uses (cg80; first written for CanonGraph 2.1 B1).
+#
+# A person never designs a schema. Every memory starts from this core and only GROWS, quietly:
+#
+#   person · organization · document · figure (metric: measure + value + period + basis + source)
+#   · date / event · contract / agreement · risk / issue · decision · call · project
+#
+#   * `call` is a SOURCE, like a document (canongraph/calls/: a transcript or recording is stored
+#     as a document whose `extraction_meta.call` marks it); it is not a type a span is tagged as.
+#   * `document` is the engine's own concept (every file IS one); the type is kept for agents and
+#     links but is QUIET (`extract: false`): titles named in prose are not tagged.
+#   * QUIET types (`extract: false`) are kept, writable and shown, but never tagged from prose:
+#     topic, task, place, document, dataset. Tagging less is what keeps the graph a MAP: measured
+#     on a 1,067-file deal-flow memory, places, topics and generic document kinds were most of the
+#     nodes with no edge, and their relations most of what a person was asked to review.
+#
+# QUIET EXTENSIONS (no proposal, no question): domain packs (topologies/packs/*.yaml, canongraph/
+# packs.py), the product type (canongraph/products.py) and the long tail (canongraph/auto_schema.py)
+# are ADDED automatically from evidence, as undoable schema events. An older memory is moved onto
+# this core by canongraph/core.py: core types it lacks are added, the generic kinds become quiet,
+# everything else it has stays as an extension (nothing is retired, no data moves).
+#
+# ⚠️ THE DESCRIPTIONS ARE THE EXTRACTION PROMPTS. GLiNER2's schema takes {type: description} and
+# the description IS what it matches against (D15/D17). Each one says what counts AND what does not.
+# `property_descriptions` are the prompts for property VALUES.
+#
+# ⚠️ EVERY TYPE RESOLVES ON ONE KEY (`name`) so the spotter can identify each from a single span.
+# `single_valued` marks CURRENT-STATE properties so a disagreement is surfaced as a conflict.
+vertical: universal
+
+# Graph 2.0 D2 (canongraph/spine.py): the SPINE — the types that may be graph nodes (the types a
+# pack adds that are listed here join it when the pack is installed). Every other name stays a
+# searchable mention.
+spine:
+  types: [organization, business_unit, product, project, person, deal, contract, fund, risk]
+  relation_only: [place]
+
+entities:
+  - key: person
+    label: Person
+    description: >-
+      A named human being, written as a first and/or last name. Never software, a model, a tool or
+      an app; not a job title alone.
+    properties: [name, role, affiliation, email, location]
+    property_descriptions:
+      role: "job title or position, e.g. CFO, Staff Engineer, Professor, Partner — not an activity ('leads the migration' is not a role)"
+      affiliation: "the organization they belong to or work for, by name"
+      email: "email address, exactly as written"
+      location: "the city or country where they are based"
+    resolution_keys: [name]
+    personal_name_keys: [name]
+    single_valued: [role]
+
+  - key: organization
+    label: Organization
+    description: >-
+      A named company, institution, agency, university, club or team — an employer, customer,
+      vendor, competitor or investor. Not a product or a place.
+    properties: [name, kind, industry, headquarters, website]
+    property_descriptions:
+      kind: "what sort of organization, e.g. company, startup, bank, university, agency, non-profit, team"
+      industry: "the sector it operates in, e.g. logistics, fintech, healthcare"
+      headquarters: "city and/or country of its head office"
+      website: "its web address, exactly as written"
+    resolution_keys: [name]
+
+  - key: place
+    label: Place
+    extract: false
+    description: >-
+      A named geographic location or site — a city, country, region, address, office, hotel or
+      venue. Not a folder or file path.
+    properties: [name, kind, country]
+    property_descriptions:
+      kind: "what sort of place, e.g. city, country, region, office, site, venue"
+      country: "the country it is in"
+    resolution_keys: [name]
+
+  - key: project
+    label: Project
+    description: >-
+      A named initiative, program, engagement or effort with an objective — a migration, a study,
+      a launch plan, a renovation.
+    properties: [name, status, owner, goal, due]
+    property_descriptions:
+      status: "current state, e.g. planned, active, blocked, paused, shipped, cancelled"
+      owner: "the person or team accountable for it, by name"
+      goal: "what it is meant to achieve, in one sentence"
+      due: "its deadline or target date, as written"
+    resolution_keys: [name]
+    single_valued: [status, owner, due]
+
+  - key: event
+    label: Event
+    description: >-
+      A specific DATED occurrence the text names with its date — a board meeting on 4 May, the
+      signing, a launch, an incident, a closing. Not a generic word like 'meeting' or
+      'transaction', not a stage label, and not a date or period on its own.
+    properties: [name, date, kind, location, summary]
+    property_descriptions:
+      date: "when it happened or will happen, as written, e.g. 2026-03-14 or Q2 2026"
+      kind: "what sort of event, e.g. meeting, board meeting, launch, incident, conference"
+      location: "where it took place"
+      summary: "what happened, in one sentence"
+    resolution_keys: [name]
+    single_valued: [date]
+
+  - key: document
+    label: Document
+    extract: false
+    description: >-
+      A specific titled piece of writing — a report, memo, proposal, specification, book or policy.
+      Not a code or config file.
+    properties: [name, kind, author, date]
+    property_descriptions:
+      kind: "what sort of document, e.g. report, contract, memo, spec, paper, policy"
+      author: "who wrote it, by name"
+      date: "when it was written or dated, as written"
+    resolution_keys: [name]
+
+  - key: decision
+    label: Decision
+    description: >-
+      A choice that was made, agreed or approved, stated as the decision itself in a full phrase,
+      e.g. 'migrate billing to Postgres', 'decline the second round'. Not a one-word verdict like
+      'pass' or 'approved'.
+    properties: [name, date, decided_by, rationale, status]
+    property_descriptions:
+      date: "when it was decided, as written"
+      decided_by: "the person or body that made it, by name"
+      rationale: "why it was made, in one sentence"
+      status: "e.g. proposed, agreed, reversed, implemented"
+    resolution_keys: [name]
+    single_valued: [status]
+
+  - key: task
+    label: Task
+    extract: false
+    description: >-
+      A concrete action item or to-do assigned to someone, usually with an owner or a due date,
+      e.g. 'send the revised term sheet'. Not a heading, a label or a command name.
+    properties: [name, owner, status, due, priority]
+    property_descriptions:
+      owner: "the person responsible for it, by name"
+      status: "e.g. open, in progress, blocked, done"
+      due: "its due date, as written"
+      priority: "e.g. low, medium, high, P0"
+    resolution_keys: [name]
+    single_valued: [owner, status, due]
+
+  - key: metric
+    label: Figure
+    description: >-
+      A named quantitative measure the text gives a number for — revenue, EBIT margin, churn,
+      headcount, budget, price. The measure itself, stated with its value; not a bare number, a
+      quality, or a measure mentioned without a figure.
+    properties: [name, value, unit, period, basis, source]
+    property_descriptions:
+      value: "the number exactly as stated, with its unit, e.g. $12.4M, 37%, 1,200"
+      unit: "the unit or currency, e.g. USD, %, ms, users"
+      period: "the time the value applies to, e.g. FY2025, Q2 2026, as of March"
+      basis: "what kind of figure it is, e.g. actual, budget, forecast, pro forma, adjusted, reported"
+      source: "who or what states it, e.g. management accounts, the auditor, the CIM"
+    resolution_keys: [name]
+    single_valued: [value]
+
+  - key: contract
+    label: Contract
+    description: >-
+      A named agreement, contract, license, lease or policy between parties, e.g. 'the Master
+      Services Agreement', 'NDA with Acme', 'the 2024 supply agreement'. Not 'the agreement' on its
+      own.
+    properties: [name, effective_date, term, value, counterparty]
+    property_descriptions:
+      effective_date: "when it takes effect, as written"
+      term: "how long it runs, e.g. 3 years, until terminated"
+      value: "its value with currency, exactly as stated"
+      counterparty: "the other party, by name"
+    resolution_keys: [name]
+
+  - key: risk
+    label: Risk
+    description: >-
+      A named business risk, issue or concern raised about a company, project or transaction, stated in
+      a phrase, e.g. 'customer concentration', 'key-person dependency', 'the pending tax audit'.
+      Not the word 'risk' or 'issue' on its own.
+    properties: [name, severity, summary, mitigation]
+    property_descriptions:
+      severity: "how serious it is, e.g. low, medium, high"
+      summary: "the risk, in one sentence"
+      mitigation: "what reduces it, as stated"
+    resolution_keys: [name]
+    single_valued: [severity]
+
+  - key: topic
+    label: Topic
+    extract: false
+    description: >-
+      A subject, theme or field the material is about — machine learning, pricing strategy, data
+      privacy. A subject, not a named thing.
+    properties: [name, summary]
+    property_descriptions:
+      summary: "what the topic is about, in one sentence"
+    resolution_keys: [name]
+
+  - key: dataset
+    label: Dataset
+    extract: false
+    description: >-
+      A named table, spreadsheet, sheet or dataset, e.g. the Q3 pipeline sheet, the customer list.
+    properties: [name, source_document, sheet, columns, row_count, sql_table]
+    property_descriptions:
+      source_document: "the file it came from"
+      sheet: "the worksheet name"
+      columns: "the column headings"
+      row_count: "how many rows it has"
+      sql_table: "the name of the SQL table that holds its rows"
+    resolution_keys: [name]
+
+relationships:
+  - key: works_at
+    from: person
+    to: organization
+    rel_type: WORKS_AT
+    max_per_from: 3        # G3: a person works at no more than three organizations at once
+    exclusive: true
+    description: >-
+      A person is employed by, works for, or holds a position at an organization.
+    properties: [role]
+
+  - key: member_of
+    from: person
+    to: organization
+    rel_type: MEMBER_OF
+    description: >-
+      A person is a member of an organization — a team, club, board or association — without
+      necessarily being employed by it.
+
+  - key: works_on
+    from: person
+    to: project
+    rel_type: WORKS_ON
+    description: >-
+      A person works on, contributes to, or is on the team of a project.
+
+  - key: leads
+    from: person
+    to: project
+    rel_type: LEADS
+    description: >-
+      A person leads, manages or is accountable for a project.
+
+  - key: part_of
+    from: organization
+    to: organization
+    rel_type: PART_OF
+    exclusive: true
+    description: >-
+      An organization is a subsidiary, division, team or member of a larger organization.
+
+  - key: decided
+    from: person
+    to: decision
+    rel_type: DECIDED
+    description: >-
+      A person made, approved or signed off a decision.
+
+  - key: assigned_to
+    from: task
+    to: person
+    rel_type: ASSIGNED_TO
+    exclusive: true
+    description: >-
+      A task or action item is assigned to, or owned by, a person.
+
+  - key: task_of
+    from: task
+    to: project
+    rel_type: TASK_OF
+    exclusive: true
+    description: >-
+      A task or action item belongs to a project.
+
+  - key: attended
+    from: person
+    to: event
+    rel_type: ATTENDED
+    description: >-
+      A person attended, spoke at, hosted or organized an event or meeting.
+
+  - key: located_in
+    from: organization
+    to: place
+    rel_type: LOCATED_IN
+    description: >-
+      An organization is headquartered, based or has an office in a place.
+
+  - key: authored
+    from: person
+    to: document
+    rel_type: AUTHORED
+    description: >-
+      A person wrote, authored or signed a document.
+
+  - key: about
+    from: document
+    to: topic
+    rel_type: ABOUT
+    description: >-
+      A document is about, or covers, a topic.
+
+  - key: measures
+    from: metric
+    to: organization
+    rel_type: MEASURES
+    description: >-
+      A metric describes an organization's performance, e.g. its revenue or churn.
+
+  # ── CG 2.4: the common business relations get a home ──────────────────────────────────────
+  # Before these, "Acme is a customer of Birch", "Acme acquired Birch" or "Maya reports to Tom" had
+  # no relationship to land on, so the extractors (GLiNER2, the prose patterns in
+  # canongraph/relpatterns.py, the table mapper) could only leave both names as lone nodes. Keys
+  # deliberately avoid the packs' own (`invested_in` is the deals pack's fund -> organization, so
+  # the core's organization -> organization investment is `investor_in`; `owns` / `uses` are the
+  # product / software packs').
+  - key: customer_of
+    from: organization
+    to: organization
+    rel_type: CUSTOMER_OF
+    description: >-
+      An organization is a customer or client of another organization — it buys from it or
+      licenses its product.
+
+  - key: supplier_of
+    from: organization
+    to: organization
+    rel_type: SUPPLIER_OF
+    description: >-
+      An organization is a supplier, vendor or service provider to another organization.
+
+  - key: partner_of
+    from: organization
+    to: organization
+    rel_type: PARTNER_OF
+    description: >-
+      Two organizations have a partnership, alliance or reseller agreement.
+
+  - key: competitor_of
+    from: organization
+    to: organization
+    rel_type: COMPETITOR_OF
+    description: >-
+      An organization competes with another organization for the same customers.
+
+  - key: acquired
+    from: organization
+    to: organization
+    rel_type: ACQUIRED
+    description: >-
+      An organization acquired, bought or merged into itself another organization.
+
+  - key: investor_in
+    from: organization
+    to: organization
+    rel_type: INVESTOR_IN
+    description: >-
+      An organization (an investor, fund manager or corporate) invested in or holds a stake in
+      another organization.
+
+  - key: regulates
+    from: organization
+    to: organization
+    rel_type: REGULATES
+    description: >-
+      A regulator, authority or agency supervises or regulates an organization.
+
+  - key: reports_to
+    from: person
+    to: person
+    rel_type: REPORTS_TO
+    exclusive: true
+    description: >-
+      A person reports to, or is managed by, another person.
+
+  - key: metric_of
+    from: metric
+    to: project
+    rel_type: METRIC_OF
+    description: >-
+      A metric measures a project's or initiative's progress or outcome.
+
+  - key: held_in
+    from: event
+    to: place
+    rel_type: HELD_IN
+    description: >-
+      An event or meeting took place in a place.
+
+  - key: party_to
+    from: organization
+    to: contract
+    rel_type: PARTY_TO
+    description: >-
+      An organization is a party to, or signed, a contract or agreement.
+
+  - key: signed
+    from: person
+    to: contract
+    rel_type: SIGNED
+    description: >-
+      A person signed a contract or agreement.
+
+  - key: threatens
+    from: risk
+    to: organization
+    rel_type: THREATENS
+    description: >-
+      A risk or issue threatens, or is a concern about, an organization.
+
+  - key: risk_to
+    from: risk
+    to: project
+    rel_type: RISK_TO
+    description: >-
+      A risk or issue threatens a project or initiative.
+
+  - key: decision_on
+    from: decision
+    to: project
+    rel_type: DECISION_ON
+    description: >-
+      A decision is about, or changes, a project or initiative.
+
+  - key: mentions
+    from: dataset
+    to: organization
+    rel_type: MENTIONS
+    description: >-
+      A table or dataset lists, or contains rows about, an organization.
+
+  - key: mentions_person
+    from: dataset
+    to: person
+    rel_type: MENTIONS_PERSON
+    description: >-
+      A table or dataset lists, or contains rows about, a person.
+
+queries:
+  - id: people_at
+    description: "People and the organizations they work at"
+    params: []
+    match:
+      - {node: p, type: person}
+      - {rel: works_at, as: r}
+      - {node: o, type: organization}
+    return: {person: p.name, role: r.role, organization: o.name}
+    order_by: [organization, person]
+  - id: project_team
+    description: "Who works on a project"
+    params: [name]
+    match:
+      - {node: p, type: person}
+      - {rel: works_on}
+      - {node: j, type: project, where: {name: $name}}
+    return: {person: p.name, role: p.role}
+    distinct: true
+    order_by: [person]
+  - id: open_tasks
+    description: "Tasks and who they are assigned to"
+    params: []
+    match:
+      - {node: t, type: task}
+      - {rel: assigned_to}
+      - {node: p, type: person}
+    return: {task: t.name, owner: p.name, status: t.status, due: t.due}
+    order_by: [owner, task]

@@ -1,0 +1,518 @@
+{
+ "dev_without_model": {
+  "conflict_precision_recall": {
+   "property": {
+    "gold_conflicts": 9,
+    "found": 9,
+    "precision": 1.0,
+    "recall": 1.0,
+    "false_conflicts": 0
+   },
+   "relation": {
+    "gold_conflicts": 1,
+    "found": 1,
+    "precision": 1.0,
+    "recall": 1.0,
+    "false_conflicts": 0
+   },
+   "table": {
+    "gold_conflicts": 2,
+    "found": 2,
+    "precision": 1.0,
+    "recall": 1.0,
+    "false_conflicts": 0
+   },
+   "text": {
+    "gold_conflicts": 1,
+    "found": 0,
+    "precision": null,
+    "recall": 0.0,
+    "false_conflicts": 0
+   },
+   "all": {
+    "gold_conflicts": 13,
+    "found": 12,
+    "precision": 1.0,
+    "recall": 0.923,
+    "false_conflicts": 0
+   }
+  },
+  "verdict_accuracy": {
+   "correct": 38,
+   "of": 39,
+   "accuracy": 0.974
+  },
+  "missed_or_wrong": [
+   {
+    "entity": "Brightwave Health",
+    "aspect": "text",
+    "values": [
+     "FDA approved",
+     "FDA pending"
+    ],
+    "verdict": "conflict",
+    "got": null,
+    "detector": "text"
+   }
+  ],
+  "unmatched_findings": [
+   {
+    "entity": "Harbor Analytics",
+    "aspect": "share",
+    "verdict": "different_scope",
+    "values": [
+     "27%",
+     "52%"
+    ],
+    "detector": "property",
+    "reason": "a share of a different whole: shipment_volume vs recurring_revenue"
+   },
+   {
+    "entity": "Harbor Analytics",
+    "aspect": "share",
+    "verdict": "different_scope",
+    "values": [
+     "45%",
+     "52%"
+    ],
+    "detector": "property",
+    "reason": "a share of a different whole: revenue vs recurring_revenue"
+   },
+   {
+    "entity": "Harbor Analytics",
+    "aspect": "share",
+    "verdict": "different_scope",
+    "values": [
+     "27%",
+     "62%"
+    ],
+    "detector": "property",
+    "reason": "a share of a different whole: shipment_volume vs revenue"
+   },
+   {
+    "entity": "Harbor Analytics",
+    "aspect": "share",
+    "verdict": "different_scope",
+    "values": [
+     "roughly 70%",
+     "62%"
+    ],
+    "detector": "property",
+    "reason": "a share of a different whole: recurring_revenue vs revenue"
+   },
+   {
+    "entity": "Harbor Analytics",
+    "aspect": "share",
+    "verdict": "different_scope",
+    "values": [
+     "45%",
+     "19%"
+    ],
+    "detector": "property",
+    "reason": "a share of a different whole: revenue vs recurring_revenue"
+   },
+   {
+    "entity": "Harbor Analytics",
+    "aspect": "share",
+    "verdict": "different_scope",
+    "values": [
+     "roughly 70%",
+     "19%"
+    ],
+    "detector": "property",
+    "reason": "a different part's share: harbor route vs meridian freight"
+   }
+  ]
+ },
+ "dev_with_model": {
+  "conflict_precision_recall": {
+   "property": {
+    "gold_conflicts": 9,
+    "found": 9,
+    "precision": 1.0,
+    "recall": 1.0,
+    "false_conflicts": 0
+   },
+   "relation": {
+    "gold_conflicts": 1,
+    "found": 1,
+    "precision": 1.0,
+    "recall": 1.0,
+    "false_conflicts": 0
+   },
+   "table": {
+    "gold_conflicts": 2,
+    "found": 2,
+    "precision": 1.0,
+    "recall": 1.0,
+    "false_conflicts": 0
+   },
+   "text": {
+    "gold_conflicts": 1,
+    "found": 1,
+    "precision": 1.0,
+    "recall": 1.0,
+    "false_conflicts": 0
+   },
+   "all": {
+    "gold_conflicts": 13,
+    "found": 13,
+    "precision": 1.0,
+    "recall": 1.0,
+    "false_conflicts": 0
+   }
+  },
+  "verdict_accuracy": {
+   "correct": 39,
+   "of": 39,
+   "accuracy": 1.0
+  },
+  "missed_or_wrong": [],
+  "unmatched_findings": [
+   {
+    "entity": "Harbor Analytics",
+    "aspect": "share",
+    "verdict": "different_scope",
+    "values": [
+     "27%",
+     "52%"
+    ],
+    "detector": "property",
+    "reason": "a share of a different whole: shipment_volume vs recurring_revenue"
+   },
+   {
+    "entity": "Harbor Analytics",
+    "aspect": "share",
+    "verdict": "different_scope",
+    "values": [
+     "45%",
+     "52%"
+    ],
+    "detector": "property",
+    "reason": "a share of a different whole: revenue vs recurring_revenue"
+   },
+   {
+    "entity": "Harbor Analytics",
+    "aspect": "share",
+    "verdict": "different_scope",
+    "values": [
+     "27%",
+     "62%"
+    ],
+    "detector": "property",
+    "reason": "a share of a different whole: shipment_volume vs revenue"
+   },
+   {
+    "entity": "Harbor Analytics",
+    "aspect": "share",
+    "verdict": "different_scope",
+    "values": [
+     "roughly 70%",
+     "62%"
+    ],
+    "detector": "property",
+    "reason": "a share of a different whole: recurring_revenue vs revenue"
+   },
+   {
+    "entity": "Harbor Analytics",
+    "aspect": "share",
+    "verdict": "different_scope",
+    "values": [
+     "45%",
+     "19%"
+    ],
+    "detector": "property",
+    "reason": "a share of a different whole: revenue vs recurring_revenue"
+   },
+   {
+    "entity": "Harbor Analytics",
+    "aspect": "share",
+    "verdict": "different_scope",
+    "values": [
+     "roughly 70%",
+     "19%"
+    ],
+    "detector": "property",
+    "reason": "a different part's share: harbor route vs meridian freight"
+   }
+  ]
+ },
+ "heldout_without_model": {
+  "conflict_precision_recall": {
+   "property": {
+    "gold_conflicts": 4,
+    "found": 4,
+    "precision": 1.0,
+    "recall": 1.0,
+    "false_conflicts": 0
+   },
+   "relation": {
+    "gold_conflicts": 1,
+    "found": 1,
+    "precision": 1.0,
+    "recall": 1.0,
+    "false_conflicts": 0
+   },
+   "table": {
+    "gold_conflicts": 0,
+    "found": 0,
+    "precision": null,
+    "recall": null,
+    "false_conflicts": 0
+   },
+   "text": {
+    "gold_conflicts": 1,
+    "found": 0,
+    "precision": null,
+    "recall": 0.0,
+    "false_conflicts": 0
+   },
+   "all": {
+    "gold_conflicts": 6,
+    "found": 5,
+    "precision": 1.0,
+    "recall": 0.833,
+    "false_conflicts": 0
+   }
+  },
+  "verdict_accuracy": {
+   "correct": 14,
+   "of": 15,
+   "accuracy": 0.933
+  },
+  "missed_or_wrong": [
+   {
+    "entity": "Kestrel Ridge mine expansion",
+    "aspect": "text",
+    "values": [
+     "completed",
+     "behind schedule"
+    ],
+    "verdict": "conflict",
+    "got": null,
+    "detector": "text"
+   }
+  ],
+  "unmatched_findings": []
+ },
+ "heldout_with_model": {
+  "conflict_precision_recall": {
+   "property": {
+    "gold_conflicts": 4,
+    "found": 4,
+    "precision": 1.0,
+    "recall": 1.0,
+    "false_conflicts": 0
+   },
+   "relation": {
+    "gold_conflicts": 1,
+    "found": 1,
+    "precision": 1.0,
+    "recall": 1.0,
+    "false_conflicts": 0
+   },
+   "table": {
+    "gold_conflicts": 0,
+    "found": 0,
+    "precision": null,
+    "recall": null,
+    "false_conflicts": 0
+   },
+   "text": {
+    "gold_conflicts": 1,
+    "found": 0,
+    "precision": null,
+    "recall": 0.0,
+    "false_conflicts": 0
+   },
+   "all": {
+    "gold_conflicts": 6,
+    "found": 5,
+    "precision": 1.0,
+    "recall": 0.833,
+    "false_conflicts": 0
+   }
+  },
+  "verdict_accuracy": {
+   "correct": 14,
+   "of": 15,
+   "accuracy": 0.933
+  },
+  "missed_or_wrong": [
+   {
+    "entity": "Kestrel Ridge mine expansion",
+    "aspect": "text",
+    "values": [
+     "completed",
+     "behind schedule"
+    ],
+    "verdict": "conflict",
+    "got": null,
+    "detector": "text"
+   }
+  ],
+  "unmatched_findings": []
+ },
+ "blind2_without_model": {
+  "conflict_precision_recall": {
+   "property": {
+    "gold_conflicts": 3,
+    "found": 3,
+    "precision": 1.0,
+    "recall": 1.0,
+    "false_conflicts": 0
+   },
+   "relation": {
+    "gold_conflicts": 1,
+    "found": 1,
+    "precision": 1.0,
+    "recall": 1.0,
+    "false_conflicts": 0
+   },
+   "table": {
+    "gold_conflicts": 1,
+    "found": 1,
+    "precision": 1.0,
+    "recall": 1.0,
+    "false_conflicts": 0
+   },
+   "text": {
+    "gold_conflicts": 1,
+    "found": 0,
+    "precision": null,
+    "recall": 0.0,
+    "false_conflicts": 0
+   },
+   "all": {
+    "gold_conflicts": 6,
+    "found": 5,
+    "precision": 1.0,
+    "recall": 0.833,
+    "false_conflicts": 0
+   }
+  },
+  "verdict_accuracy": {
+   "correct": 12,
+   "of": 14,
+   "accuracy": 0.857
+  },
+  "missed_or_wrong": [
+   {
+    "entity": "Voltra Cells",
+    "aspect": "production_capacity",
+    "values": [
+     "4 GWh",
+     "6 GWh"
+    ],
+    "verdict": "different_scope",
+    "got": null,
+    "detector": "property"
+   },
+   {
+    "entity": "Voltra Cells",
+    "aspect": "text",
+    "values": [
+     "began production",
+     "not started"
+    ],
+    "verdict": "conflict",
+    "got": null,
+    "detector": "text"
+   }
+  ],
+  "unmatched_findings": [
+   {
+    "entity": "Voltra Cells",
+    "aspect": "production_capacity",
+    "verdict": "different_scope",
+    "values": [
+     "4",
+     "6"
+    ],
+    "detector": "property",
+    "reason": "defined differently: unspecified vs ['forecast']"
+   }
+  ]
+ },
+ "blind2_with_model": {
+  "conflict_precision_recall": {
+   "property": {
+    "gold_conflicts": 3,
+    "found": 3,
+    "precision": 1.0,
+    "recall": 1.0,
+    "false_conflicts": 0
+   },
+   "relation": {
+    "gold_conflicts": 1,
+    "found": 1,
+    "precision": 1.0,
+    "recall": 1.0,
+    "false_conflicts": 0
+   },
+   "table": {
+    "gold_conflicts": 1,
+    "found": 1,
+    "precision": 1.0,
+    "recall": 1.0,
+    "false_conflicts": 0
+   },
+   "text": {
+    "gold_conflicts": 1,
+    "found": 0,
+    "precision": null,
+    "recall": 0.0,
+    "false_conflicts": 0
+   },
+   "all": {
+    "gold_conflicts": 6,
+    "found": 5,
+    "precision": 1.0,
+    "recall": 0.833,
+    "false_conflicts": 0
+   }
+  },
+  "verdict_accuracy": {
+   "correct": 12,
+   "of": 14,
+   "accuracy": 0.857
+  },
+  "missed_or_wrong": [
+   {
+    "entity": "Voltra Cells",
+    "aspect": "production_capacity",
+    "values": [
+     "4 GWh",
+     "6 GWh"
+    ],
+    "verdict": "different_scope",
+    "got": null,
+    "detector": "property"
+   },
+   {
+    "entity": "Voltra Cells",
+    "aspect": "text",
+    "values": [
+     "began production",
+     "not started"
+    ],
+    "verdict": "conflict",
+    "got": null,
+    "detector": "text"
+   }
+  ],
+  "unmatched_findings": [
+   {
+    "entity": "Voltra Cells",
+    "aspect": "production_capacity",
+    "verdict": "different_scope",
+    "values": [
+     "4",
+     "6"
+    ],
+    "detector": "property",
+    "reason": "defined differently: unspecified vs ['forecast']"
+   }
+  ]
+ }
+}

@@ -1,0 +1,102 @@
+vertical: demo
+# A curated sample world (the "Demo" template) — an investment/diligence knowledge graph
+# (companies, the people around them, live deals, sectors, and the decisions taken). It ships
+# alongside a rich sample memory so a brand-new user sees their knowledge come alive in one
+# command. Real ingested DOCUMENTS (memos, diligence notes) provide the prose layer that `search`
+# retrieves and that backs each fact's provenance — so this exercises the whole engine.
+entities:
+  - key: company
+    label: Company
+    properties: [name, hq, stage, description]
+    resolution_keys: [name]
+    # Task 2: `sector` is a REFERENCE — capture writes the natural flat shape
+    # ({"sector": "Fintech"}) and the engine expands it into a (:Sector) node + IN_SECTOR edge
+    # at append. Never write the edge by hand for a referenced property. Template-only change:
+    # profiles copy their topology at creation, so existing memories are untouched.
+    references:
+      - property: sector
+        to: sector
+        rel: in_sector
+  - key: person
+    label: Person
+    properties: [name, role, firm]
+    resolution_keys: [name]
+    # "Sequoia, Jane" and "Jane Sequoia" are one person (see personal.yaml for why this is
+    # opt-in per type and never set on comma-bearing organization names).
+    personal_name_keys: [name]
+  - key: deal
+    label: Deal
+    properties: [codename, status, date, thesis]
+    resolution_keys: [codename]
+  - key: sector
+    label: Sector
+    properties: [name, description]
+    resolution_keys: [name]
+  - key: decision
+    label: Decision
+    properties: [name, outcome, date]
+    resolution_keys: [name]
+relationships:
+  - key: leads
+    from: person
+    to: company
+    rel_type: LEADS
+  - key: advises
+    from: person
+    to: company
+    rel_type: ADVISES
+  - key: in_sector
+    from: company
+    to: sector
+    rel_type: IN_SECTOR
+  - key: targets
+    from: deal
+    to: company
+    rel_type: TARGETS
+  - key: about
+    from: decision
+    to: deal
+    rel_type: ABOUT
+  - key: knows
+    from: person
+    to: person
+    rel_type: KNOWS
+queries:
+  # Declarative named queries (canongraph/query_dsl.py): a chain of node/rel steps plus a
+  # projection. Compiled to parameterized SQL on the embedded backend, to Cypher on the server one.
+  - id: deals_in_sector
+    description: "Deals targeting companies in a given sector"
+    params: [sector]
+    match:
+      - {node: d, type: deal}
+      - {rel: targets}
+      - {node: c, type: company}
+      - {rel: in_sector}
+      - {node: s, type: sector, where: {name: $sector}}
+    return: {deal: d.codename, company: c.name}
+    order_by: [company]
+  - id: people_at_company
+    description: "People who lead or advise a given company"
+    params: [company]
+    match:
+      - {node: p, type: person}
+      - {rel: [leads, advises], as: r}
+      - {node: c, type: company, where: {name: $company}}
+    return: {person: p.name, role: p.role, relationship: type(r)}
+    order_by: [person]
+  - id: decisions_for_deal
+    description: "Decisions recorded about a given deal"
+    params: [deal]
+    match:
+      - {node: dec, type: decision}
+      - {rel: about}
+      - {node: d, type: deal, where: {codename: $deal}}
+    return: {decision: dec.name, outcome: dec.outcome, date: dec.date}
+    order_by: [date]
+pruning:
+  documents:
+    tier: soft
+    ttl_days: 45
+    protect_verified: true
+  default:
+    tier: exempt

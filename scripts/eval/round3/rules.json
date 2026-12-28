@@ -1,0 +1,191 @@
+{
+  "version": 1,
+  "registered": "2026-10-22",
+  "note": "Machine form of ~/CanonGraph/Round 3 — pre-registration.md. Differences are in points (accuracy, 0-100), F1 units (0-1) or relative change of the mean (-0.25 = 25% lower). CIs: cluster bootstrap over questions, a question's value = its mean over runs; 10000 resamples, seed 20261022. A rule passes when every listed test holds on the pooled statistic AND (consistency) each run's point estimate has the sign the threshold requires.",
+  "slices": {
+    "JOBS": ["S1", "S2", "S3", "S4", "S5", "S6"],
+    "GRAPH_TARGET": ["S1", "S2"],
+    "NO_HARM": ["S3", "S4", "S6", "S7"],
+    "ALL": ["S1", "S2", "S3", "S4", "S5", "S6", "S7"],
+    "S3": ["S3"],
+    "S7": ["S7"],
+    "S1only": ["S1"]
+  },
+  "bootstrap": {"resamples": 10000, "seed": 20261022},
+  "rules": [
+    {"id": "H1a", "q": "Q1", "a": "B", "b": "A", "slice": "JOBS", "metric": "correct", "stat": "diff_pts",
+     "tests": {"ci_low_ge": -10}},
+    {"id": "H1b", "q": "Q1", "a": "B", "b": "A", "slice": "JOBS", "metric": "correct", "stat": "diff_pts",
+     "tests": {"point_ge": 10, "ci_low_gt": 0}},
+    {"id": "H2_usd", "q": "Q1", "a": "B", "b": "A", "slice": "JOBS", "metric": "usd", "stat": "rel_change",
+     "tests": {"point_le": -0.25, "ci_high_lt": 0}},
+    {"id": "H2_time", "q": "Q1", "a": "B", "b": "A", "slice": "JOBS", "metric": "seconds", "stat": "rel_change",
+     "tests": {"point_le": -0.25, "ci_high_lt": 0}},
+    {"id": "H2_time_usd_guard", "q": "Q1", "a": "B", "b": "A", "slice": "JOBS", "metric": "usd", "stat": "rel_change",
+     "tests": {"ci_low_le": 0}},
+    {"id": "H3", "q": "Q1", "a": "B", "b": "A", "slice": "ALL", "metric": "citations_valid", "stat": "diff_pts",
+     "tests": {"ci_low_ge": -5}},
+    {"id": "H4", "q": "Q1", "a": "B", "b": "A", "slice": "S7", "metric": "correct", "stat": "diff_pts",
+     "tests": {"ci_low_ge": -10}},
+    {"id": "H5", "q": "Q1", "a": "B", "b": "A", "slice": "S3", "metric": "f1", "stat": "diff",
+     "tests": {"point_ge": 0.15, "ci_low_gt": 0}, "descriptive": true},
+
+    {"id": "G1", "q": "Q2", "a": "B", "b": "C", "slice": "GRAPH_TARGET", "metric": "correct", "stat": "diff_pts",
+     "tests": {"point_ge": 10, "ci_low_gt": 0}},
+    {"id": "G2_tokens", "q": "Q2", "a": "B", "b": "C", "slice": "GRAPH_TARGET", "metric": "tokens", "stat": "rel_change",
+     "tests": {"point_le": -0.25, "ci_high_lt": 0}},
+    {"id": "G2_calls", "q": "Q2", "a": "B", "b": "C", "slice": "GRAPH_TARGET", "metric": "tool_calls", "stat": "rel_change",
+     "tests": {"point_le": -0.25, "ci_high_lt": 0}},
+    {"id": "G2_acc_guard", "q": "Q2", "a": "B", "b": "C", "slice": "GRAPH_TARGET", "metric": "correct", "stat": "diff_pts",
+     "tests": {"ci_low_ge": -10}},
+    {"id": "G3", "q": "Q2", "a": "B", "b": "C", "slice": "NO_HARM", "metric": "correct", "stat": "diff_pts",
+     "tests": {"ci_low_ge": -10}},
+    {"id": "G4", "q": "Q2", "a": "B", "b": null, "slice": "GRAPH_TARGET", "metric": "graph_used", "stat": "share",
+     "tests": {"point_ge": 0.25}, "descriptive": true},
+    {"id": "S1_exception", "q": "Q2", "a": "B", "b": "C", "slice": "S1only", "metric": "correct", "stat": "diff_pts",
+     "tests": {"point_ge": 20, "ci_low_gt": 0}},
+
+    {"id": "D1", "q": "Q3", "a": "D", "b": "B", "slice": "GRAPH_TARGET", "metric": "correct", "stat": "diff_pts",
+     "tests": {"point_ge": 10, "ci_low_gt": 0}},
+    {"id": "D2", "q": "Q3", "a": "D", "b": "C", "slice": "GRAPH_TARGET", "metric": "correct", "stat": "diff_pts",
+     "tests": {"point_ge": 10, "ci_low_gt": 0}},
+    {"id": "D3", "q": "Q3", "a": "D", "b": "B", "slice": "NO_HARM", "metric": "correct", "stat": "diff_pts",
+     "tests": {"ci_low_ge": -10}}
+  ],
+  "decisions": {
+    "Q1_beats_files": "H1a and H3 and H4 and (H1b or H2_usd or (H2_time and H2_time_usd_guard))",
+    "Q1_ties_at_higher_cost": "H1a and not (H1b or H2_usd or (H2_time and H2_time_usd_guard))",
+    "Q1_stop_loss": "not H1a",
+    "Q2_c_switch_to_D": "D1 and D2 and D3",
+    "Q2_a_keep_graph": "not (D1 and D2 and D3) and (G1 or (G2_tokens and G2_acc_guard) or (G2_calls and G2_acc_guard)) and G3",
+    "Q2_b_shrink_to_plumbing": "otherwise",
+    "Q2_b_keep_S1_mechanism": "S1_exception"
+  },
+  "lean": {
+    "note": "Amendment 1 (pre-run): ONE run, arms A, B, D (C dropped), questions S1+S2 (32) + S7 (12). Arm C is absent, so the graph's own contribution (B vs C) is not isolated; the lean rules compare against the strongest file baseline A. A CLEAR result decides; anything inside the CI means the remaining pre-registered design (arm C, run 2, all sets) is run. Only differences >= 10 points count, as in the full design.",
+    "arms": [
+      "A",
+      "B",
+      "D"
+    ],
+    "sets": [
+      "S1",
+      "S2",
+      "S7"
+    ],
+    "runs": 1,
+    "max_total_usd": 120.0,
+    "slices": {
+      "GRAPH_TARGET": [
+        "S1",
+        "S2"
+      ],
+      "S7": [
+        "S7"
+      ]
+    },
+    "rules": [
+      {
+        "id": "L_B_win",
+        "a": "B",
+        "b": "A",
+        "slice": "GRAPH_TARGET",
+        "metric": "correct",
+        "stat": "diff_pts",
+        "tests": {
+          "point_ge": 10,
+          "ci_low_gt": 0
+        }
+      },
+      {
+        "id": "L_B_loss",
+        "a": "B",
+        "b": "A",
+        "slice": "GRAPH_TARGET",
+        "metric": "correct",
+        "stat": "diff_pts",
+        "tests": {
+          "point_le": -10,
+          "ci_high_lt": 0
+        }
+      },
+      {
+        "id": "L_B_s7_guard",
+        "a": "B",
+        "b": "A",
+        "slice": "S7",
+        "metric": "correct",
+        "stat": "diff_pts",
+        "tests": {
+          "ci_low_ge": -10
+        }
+      },
+      {
+        "id": "L_D_win",
+        "a": "D",
+        "b": "B",
+        "slice": "GRAPH_TARGET",
+        "metric": "correct",
+        "stat": "diff_pts",
+        "tests": {
+          "point_ge": 10,
+          "ci_low_gt": 0
+        }
+      },
+      {
+        "id": "L_D_loss",
+        "a": "D",
+        "b": "B",
+        "slice": "GRAPH_TARGET",
+        "metric": "correct",
+        "stat": "diff_pts",
+        "tests": {
+          "point_le": -10,
+          "ci_high_lt": 0
+        }
+      },
+      {
+        "id": "L_D_s7_guard",
+        "a": "D",
+        "b": "B",
+        "slice": "S7",
+        "metric": "correct",
+        "stat": "diff_pts",
+        "tests": {
+          "ci_low_ge": -10
+        }
+      },
+      {
+        "id": "L_B_usd",
+        "a": "B",
+        "b": "A",
+        "slice": "GRAPH_TARGET",
+        "metric": "usd",
+        "stat": "rel_change",
+        "tests": {
+          "point_le": -0.25,
+          "ci_high_lt": 0
+        },
+        "descriptive": true
+      },
+      {
+        "id": "L_G4_graph_used",
+        "a": "B",
+        "b": null,
+        "slice": "GRAPH_TARGET",
+        "metric": "graph_used",
+        "stat": "share",
+        "tests": {
+          "point_ge": 0.25
+        },
+        "descriptive": true
+      }
+    ],
+    "decisions": {
+      "lean_switch_to_D": "L_D_win and L_D_s7_guard",
+      "lean_keep_graph": "not (L_D_win and L_D_s7_guard) and L_B_win and L_B_s7_guard",
+      "lean_shrink_to_plumbing": "not (L_D_win and L_D_s7_guard) and L_B_loss",
+      "lean_inconclusive_run_remaining_design": "not (L_D_win and L_D_s7_guard) and not (L_B_win and L_B_s7_guard) and not L_B_loss"
+    }
+  }
+}

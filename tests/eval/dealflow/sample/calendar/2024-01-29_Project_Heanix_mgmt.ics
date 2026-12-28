@@ -1,0 +1,11 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//fund calendar export//EN
+BEGIN:VEVENT
+UID:d057-mm@tivioncap.com
+DTSTART:20240129T140000Z
+DTEND:20240129T160000Z
+SUMMARY:Project Heanix - management presentation (Tuvcombe Flomard)
+DESCRIPTION:Management meeting for Project Heanix. Attendees: Sofia Nivant; Tessa Traade; Charles Baswick.
+END:VEVENT
+END:VCALENDAR

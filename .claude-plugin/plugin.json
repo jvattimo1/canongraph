@@ -1,0 +1,19 @@
+{
+  "name": "canongraph",
+  "version": "2.1.0",
+  "description": "Give Claude a personalized, self-building memory graph. Installs the CanonGraph MCP server, nine skills (/setup guides first-run setup end to end — detection-first install, client wiring including Codex, and a provenance-backed smoke test; /context-init interviews you and installs a topology; capture proactively remembers salient facts with provenance as you work; /recall answers questions from your memory with grounded, provenance-checked, source-cited results; /manage-memory lists, creates, switches, extends, and deletes your memories from chat; /componentize breaks a codebase you add into reusable capability components; /reuse pulls a captured capability's card + code snapshots into your current project; /component-audit reviews and trims the component library; /review reviews what is waiting in Needs you and Conflicts with you as the reviewer — conservative, reasoned, recorded as the agent's decisions, undoable and audited), and a SessionEnd hook that automatically records each session as searchable memory (extractive, not AI-summarized).",
+  "author": {
+    "name": "jvattimo1",
+    "url": "https://github.com/jvattimo1"
+  },
+  "homepage": "https://github.com/jvattimo1/canongraph",
+  "repository": "https://github.com/jvattimo1/canongraph",
+  "license": "MIT",
+  "keywords": ["memory", "knowledge-graph", "mcp", "context", "provenance"],
+  "mcpServers": {
+    "canongraph": {
+      "command": "canongraph",
+      "args": ["serve"]
+    }
+  }
+}

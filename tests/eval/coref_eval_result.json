@@ -1,0 +1,1383 @@
+{
+ "about": "scripts/coref_eval.py on 2026-09-26, real qwen3.5-4b-q4km (llama-server, answers recorded in tests/eval/coref_fill_answers.*.json so before/after replay identical model output). 'anaphora' = tests/eval/coref_corpus (4 docs written blind by a separate agent, gold in coref_corpus_gold.json).",
+ "adjudicator_llm_score": {
+  "ambiguous_cases": 21,
+  "resolved_at_default_min_p_0.8": 4,
+  "right": 3,
+  "wrong": 1,
+  "note": "optional tie-break; 75% \u2014 below the bar, so it stays off by default"
+ },
+ "resolution": {
+  "bar": 0.8,
+  "per_rule": {
+   "def.type": {
+    "tp": 4,
+    "fp": 0,
+    "fn": 0,
+    "tn": 3,
+    "cases": 7,
+    "precision": 1.0,
+    "recall": 1.0
+   },
+   "org.nominal": {
+    "tp": 4,
+    "fp": 0,
+    "fn": 3,
+    "tn": 3,
+    "cases": 10,
+    "precision": 1.0,
+    "recall": 0.571
+   },
+   "pron.it": {
+    "tp": 5,
+    "fp": 0,
+    "fn": 2,
+    "tn": 5,
+    "cases": 12,
+    "precision": 1.0,
+    "recall": 0.714
+   },
+   "pron.person": {
+    "tp": 10,
+    "fp": 0,
+    "fn": 5,
+    "tn": 3,
+    "cases": 18,
+    "precision": 1.0,
+    "recall": 0.667
+   },
+   "pron.plural": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 2,
+    "tn": 2,
+    "cases": 4,
+    "precision": null,
+    "recall": 0.0
+   },
+   "role": {
+    "tp": 4,
+    "fp": 0,
+    "fn": 2,
+    "tn": 7,
+    "cases": 13,
+    "precision": 1.0,
+    "recall": 0.667
+   }
+  },
+  "total": {
+   "tp": 27,
+   "fp": 0,
+   "fn": 14,
+   "tn": 23,
+   "cases": 64,
+   "precision": 1.0,
+   "recall": 0.659
+  },
+  "misses": [
+   {
+    "id": "s09",
+    "kind": "missed",
+    "gold": "Samuel Ortega",
+    "why": "no antecedent in the paragraph"
+   },
+   {
+    "id": "s10",
+    "kind": "missed",
+    "gold": "Maya Chen",
+    "why": "cataphora: the name comes later in the sentence"
+   },
+   {
+    "id": "s15",
+    "kind": "missed",
+    "gold": "Samuel Ortega",
+    "why": "ambiguous: more than one candidate"
+   },
+   {
+    "id": "s17",
+    "kind": "missed",
+    "gold": "Meridian Freight",
+    "why": "a plural noun phrase is also in scope"
+   },
+   {
+    "id": "s20",
+    "kind": "missed",
+    "gold": "Rachel Kim",
+    "why": "below the bar (0.7 -> Rachel Kim)"
+   },
+   {
+    "id": "s26",
+    "kind": "missed",
+    "gold": "Routewise",
+    "why": "ambiguous: more than one organization"
+   },
+   {
+    "id": "s29",
+    "kind": "missed",
+    "gold": "Harbor Route",
+    "why": "the previous sentence's subject is not an organization"
+   },
+   {
+    "id": "s34",
+    "kind": "missed",
+    "gold": "Harbor Analytics",
+    "why": "no organization earlier in the paragraph"
+   },
+   {
+    "id": "s36",
+    "kind": "missed",
+    "gold": "Harbor Analytics",
+    "why": "not treated as a reference"
+   },
+   {
+    "id": "s37",
+    "kind": "missed",
+    "gold": "Harbor Analytics",
+    "why": "ambiguous: more than one organization"
+   },
+   {
+    "id": "s53",
+    "kind": "missed",
+    "gold": "Priya Venkataraman",
+    "why": "the role holder is not named in this text"
+   },
+   {
+    "id": "c04",
+    "kind": "missed",
+    "gold": "Samuel Ortega",
+    "why": "no antecedent in the paragraph"
+   },
+   {
+    "id": "c05",
+    "kind": "missed",
+    "gold": "Samuel Ortega",
+    "why": "ambiguous: more than one candidate"
+   },
+   {
+    "id": "c07",
+    "kind": "missed",
+    "gold": "Priya Venkataraman",
+    "why": "no one in the document is stated to hold this role"
+   }
+  ]
+ },
+ "resolution_heldout": {
+  "bar": 0.8,
+  "per_rule": {
+   "def.type": {
+    "tp": 3,
+    "fp": 0,
+    "fn": 2,
+    "tn": 3,
+    "cases": 8,
+    "precision": 1.0,
+    "recall": 0.6
+   },
+   "org.nominal": {
+    "tp": 3,
+    "fp": 0,
+    "fn": 2,
+    "tn": 3,
+    "cases": 8,
+    "precision": 1.0,
+    "recall": 0.6
+   },
+   "pron.it": {
+    "tp": 3,
+    "fp": 0,
+    "fn": 2,
+    "tn": 3,
+    "cases": 8,
+    "precision": 1.0,
+    "recall": 0.6
+   },
+   "pron.person": {
+    "tp": 3,
+    "fp": 0,
+    "fn": 2,
+    "tn": 3,
+    "cases": 8,
+    "precision": 1.0,
+    "recall": 0.6
+   },
+   "pron.plural": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 4,
+    "tn": 4,
+    "cases": 8,
+    "precision": null,
+    "recall": 0.0
+   },
+   "role": {
+    "tp": 3,
+    "fp": 0,
+    "fn": 1,
+    "tn": 4,
+    "cases": 8,
+    "precision": 1.0,
+    "recall": 0.75
+   }
+  },
+  "total": {
+   "tp": 15,
+   "fp": 0,
+   "fn": 13,
+   "tn": 20,
+   "cases": 48,
+   "precision": 1.0,
+   "recall": 0.536
+  },
+  "misses": [
+   {
+    "id": "h04",
+    "kind": "missed",
+    "gold": "Maria Santos",
+    "why": "cataphora: the name comes later in the sentence"
+   },
+   {
+    "id": "h06",
+    "kind": "missed",
+    "gold": "Nina Brandt",
+    "why": "inside quoted speech"
+   },
+   {
+    "id": "h10",
+    "kind": "missed",
+    "gold": "Kestrel Systems",
+    "why": "below the bar (0.7 -> Kestrel Systems)"
+   },
+   {
+    "id": "h11",
+    "kind": "missed",
+    "gold": "Alex Morgan",
+    "why": "ambiguous: more than one candidate"
+   },
+   {
+    "id": "h13",
+    "kind": "missed",
+    "gold": "Orion Labs",
+    "why": "ambiguous: more than one candidate"
+   },
+   {
+    "id": "h16",
+    "kind": "missed",
+    "gold": "Pinecrest Health",
+    "why": "a plural noun phrase is also in scope"
+   },
+   {
+    "id": "h19",
+    "kind": "missed",
+    "gold": "HullGuard",
+    "why": "the previous sentence's subject is a possessive, not the organization"
+   },
+   {
+    "id": "h23",
+    "kind": "missed",
+    "gold": "Fenwick Dental Group",
+    "why": "no previous sentence in the paragraph"
+   },
+   {
+    "id": "h26",
+    "kind": "missed",
+    "gold": "Everett Partners",
+    "why": "ambiguous: more than one organization"
+   },
+   {
+    "id": "h28",
+    "kind": "missed",
+    "gold": "Thornton Industrial Coatings",
+    "why": "ambiguous: more than one organization"
+   },
+   {
+    "id": "h33",
+    "kind": "missed",
+    "gold": "Beacon",
+    "why": "a new noun phrase was introduced between the name and the description"
+   },
+   {
+    "id": "h35",
+    "kind": "missed",
+    "gold": "Riverside Animal Hospitals",
+    "why": "not treated as a reference"
+   },
+   {
+    "id": "h47",
+    "kind": "missed",
+    "gold": "Rahul Mehta",
+    "why": "no one in the document is stated to hold this role"
+   }
+  ]
+ },
+ "e2e": {
+  "spotter": {
+   "relations": 17,
+   "one_sentence_before": 10,
+   "one_sentence_after": 11,
+   "via_coref": [
+    {
+     "doc": "Harbor Analytics - Management Overview.md",
+     "rel": "Maya Okonkwo -works_at-> Harbor Analytics",
+     "basis": "coref",
+     "stated_one_sentence": true,
+     "coref": [
+      "It = Harbor Analytics"
+     ],
+     "quote": "It was founded in 2017 by Maya Okonkwo, who remains Chief Executive Officer.",
+     "label": "right"
+    }
+   ],
+   "via_coref_right": 1,
+   "via_coref_wrong": 0
+  },
+  "fill": {
+   "before": {
+    "model_id": "qwen3.5-4b-q4km",
+    "relations": 14,
+    "right": 3,
+    "wrong": 11,
+    "precision": 0.214,
+    "unlabelled": [],
+    "via_coref": 0,
+    "dropped": {
+     "value_not_in_quote": 21,
+     "quote_missing_endpoint": 13,
+     "duplicate": 1,
+     "quote_missing_entity": 1
+    },
+    "unanswered": 0,
+    "rows": [
+     {
+      "doc": "Commercial DD - Market Summary.md",
+      "key": "11% a year -measures-> Harbor Analytics",
+      "basis": "named",
+      "quote": "The fleet routing software market for regional carriers is estimated at $2.1B and growing 11% a year. Harbor Analytics holds an estimated 4% share.",
+      "cited": null,
+      "label": "wrong"
+     },
+     {
+      "doc": "Commercial DD - Market Summary.md",
+      "key": "Routewise -competes_with-> Harbor Route",
+      "basis": "named",
+      "quote": "Harbor Route wins most head-to-head evaluations against Routewise on optimisation quality.",
+      "cited": null,
+      "label": "right"
+     },
+     {
+      "doc": "Commercial DD - Market Summary.md",
+      "key": "Axlebridge -uses-> route optimisation",
+      "basis": "named",
+      "quote": "Axlebridge competes in telematics and has recently bundled route optimisation for free with its hardware.",
+      "cited": null,
+      "label": "wrong"
+     },
+     {
+      "doc": "Commercial DD - Market Summary.md",
+      "key": "optimisation quality -measures-> Harbor Route",
+      "basis": "named",
+      "quote": "Harbor Route wins most head-to-head evaluations against Routewise on optimisation quality.",
+      "cited": null,
+      "label": "wrong"
+     },
+     {
+      "doc": "Commercial DD - Market Summary.md",
+      "key": "Harbor -competes_with-> Meridian Freight",
+      "basis": "named",
+      "quote": "Meridian Freight represents 19% of Harbor's recurring revenue, and the top ten customers represent 52%.",
+      "cited": null,
+      "label": "wrong"
+     },
+     {
+      "doc": "Commercial DD - Market Summary.md",
+      "key": "Meridian Freight -competes_with-> Harbor",
+      "basis": "named",
+      "quote": "Meridian Freight represents 19% of Harbor's recurring revenue, and the top ten customers represent 52%.",
+      "cited": null,
+      "label": "wrong"
+     },
+     {
+      "doc": "Commercial DD - Market Summary.md",
+      "key": "19% -measures-> Harbor",
+      "basis": "named",
+      "quote": "Meridian Freight represents 19% of Harbor's recurring revenue, and the top ten customers represent 52%.",
+      "cited": null,
+      "label": "wrong"
+     },
+     {
+      "doc": "Customer Call - Meridian Freight.txt",
+      "key": "Samuel Ortega -works_at-> Meridian Freight",
+      "basis": "named",
+      "quote": "Samuel Ortega, VP Operations at Meridian Freight, said route planning time fell by about a third after rollout.",
+      "cited": null,
+      "label": "right"
+     },
+     {
+      "doc": "Customer Call - Meridian Freight.txt",
+      "key": "Elena Brandt -works_at-> Kestrel Growth Partners",
+      "basis": "named",
+      "quote": "Interviewer: Elena Brandt, Kestrel Growth Partners",
+      "cited": null,
+      "label": "right"
+     },
+     {
+      "doc": "Harbor Analytics - Management Overview.md",
+      "key": "Harbor Analytics -uses-> fleet telematics",
+      "basis": "named",
+      "quote": "Harbor Analytics is a Boston-based software company that sells fleet telematics and route optimisation to regional logistics carriers.",
+      "cited": null,
+      "label": "wrong"
+     },
+     {
+      "doc": "Harbor Analytics - Management Overview.md",
+      "key": "Harbor Analytics -uses-> route optimisation",
+      "basis": "named",
+      "quote": "Harbor Analytics is a Boston-based software company that sells fleet telematics and route optimisation to regional logistics carriers.",
+      "cited": null,
+      "label": "wrong"
+     },
+     {
+      "doc": "Harbor Analytics - Management Overview.md",
+      "key": "Daniel Ferreira -works_at-> Cortland Freight",
+      "basis": "named",
+      "quote": "Daniel Ferreira is the Chief Financial Officer and joined from Cortland Freight in 2022.",
+      "cited": null,
+      "label": "wrong"
+     },
+     {
+      "doc": "Harbor Analytics - Management Overview.md",
+      "key": "Tidewater Logistics -competes_with-> Northgate Distribution",
+      "basis": "named",
+      "quote": "Other significant customers include Tidewater Logistics and Northgate Distribution.",
+      "cited": null,
+      "label": "wrong"
+     },
+     {
+      "doc": "Harbor Analytics - Management Overview.md",
+      "key": "19% of recurring revenue -measures-> Meridian Freight",
+      "basis": "named",
+      "quote": "The largest customer is Meridian Freight, which represents 19% of recurring revenue.",
+      "cited": null,
+      "label": "wrong"
+     }
+    ]
+   },
+   "rule_only": {
+    "model_id": "qwen3.5-4b-q4km",
+    "relations": 14,
+    "right": 3,
+    "wrong": 11,
+    "precision": 0.214,
+    "unlabelled": [],
+    "via_coref": 0,
+    "dropped": {
+     "value_not_in_quote": 21,
+     "quote_missing_endpoint": 13,
+     "duplicate": 1,
+     "quote_missing_entity": 1
+    },
+    "unanswered": 0,
+    "rows": [
+     {
+      "doc": "Commercial DD - Market Summary.md",
+      "key": "11% a year -measures-> Harbor Analytics",
+      "basis": "named",
+      "quote": "The fleet routing software market for regional carriers is estimated at $2.1B and growing 11% a year. Harbor Analytics holds an estimated 4% share.",
+      "cited": null,
+      "label": "wrong"
+     },
+     {
+      "doc": "Commercial DD - Market Summary.md",
+      "key": "Routewise -competes_with-> Harbor Route",
+      "basis": "named",
+      "quote": "Harbor Route wins most head-to-head evaluations against Routewise on optimisation quality.",
+      "cited": null,
+      "label": "right"
+     },
+     {
+      "doc": "Commercial DD - Market Summary.md",
+      "key": "Axlebridge -uses-> route optimisation",
+      "basis": "named",
+      "quote": "Axlebridge competes in telematics and has recently bundled route optimisation for free with its hardware.",
+      "cited": null,
+      "label": "wrong"
+     },
+     {
+      "doc": "Commercial DD - Market Summary.md",
+      "key": "optimisation quality -measures-> Harbor Route",
+      "basis": "named",
+      "quote": "Harbor Route wins most head-to-head evaluations against Routewise on optimisation quality.",
+      "cited": null,
+      "label": "wrong"
+     },
+     {
+      "doc": "Commercial DD - Market Summary.md",
+      "key": "Harbor -competes_with-> Meridian Freight",
+      "basis": "named",
+      "quote": "Meridian Freight represents 19% of Harbor's recurring revenue, and the top ten customers represent 52%.",
+      "cited": null,
+      "label": "wrong"
+     },
+     {
+      "doc": "Commercial DD - Market Summary.md",
+      "key": "Meridian Freight -competes_with-> Harbor",
+      "basis": "named",
+      "quote": "Meridian Freight represents 19% of Harbor's recurring revenue, and the top ten customers represent 52%.",
+      "cited": null,
+      "label": "wrong"
+     },
+     {
+      "doc": "Commercial DD - Market Summary.md",
+      "key": "19% -measures-> Harbor",
+      "basis": "named",
+      "quote": "Meridian Freight represents 19% of Harbor's recurring revenue, and the top ten customers represent 52%.",
+      "cited": null,
+      "label": "wrong"
+     },
+     {
+      "doc": "Customer Call - Meridian Freight.txt",
+      "key": "Samuel Ortega -works_at-> Meridian Freight",
+      "basis": "named",
+      "quote": "Samuel Ortega, VP Operations at Meridian Freight, said route planning time fell by about a third after rollout.",
+      "cited": null,
+      "label": "right"
+     },
+     {
+      "doc": "Customer Call - Meridian Freight.txt",
+      "key": "Elena Brandt -works_at-> Kestrel Growth Partners",
+      "basis": "named",
+      "quote": "Interviewer: Elena Brandt, Kestrel Growth Partners",
+      "cited": null,
+      "label": "right"
+     },
+     {
+      "doc": "Harbor Analytics - Management Overview.md",
+      "key": "Harbor Analytics -uses-> fleet telematics",
+      "basis": "named",
+      "quote": "Harbor Analytics is a Boston-based software company that sells fleet telematics and route optimisation to regional logistics carriers.",
+      "cited": null,
+      "label": "wrong"
+     },
+     {
+      "doc": "Harbor Analytics - Management Overview.md",
+      "key": "Harbor Analytics -uses-> route optimisation",
+      "basis": "named",
+      "quote": "Harbor Analytics is a Boston-based software company that sells fleet telematics and route optimisation to regional logistics carriers.",
+      "cited": null,
+      "label": "wrong"
+     },
+     {
+      "doc": "Harbor Analytics - Management Overview.md",
+      "key": "Daniel Ferreira -works_at-> Cortland Freight",
+      "basis": "named",
+      "quote": "Daniel Ferreira is the Chief Financial Officer and joined from Cortland Freight in 2022.",
+      "cited": null,
+      "label": "wrong"
+     },
+     {
+      "doc": "Harbor Analytics - Management Overview.md",
+      "key": "Tidewater Logistics -competes_with-> Northgate Distribution",
+      "basis": "named",
+      "quote": "Other significant customers include Tidewater Logistics and Northgate Distribution.",
+      "cited": null,
+      "label": "wrong"
+     },
+     {
+      "doc": "Harbor Analytics - Management Overview.md",
+      "key": "19% of recurring revenue -measures-> Meridian Freight",
+      "basis": "named",
+      "quote": "The largest customer is Meridian Freight, which represents 19% of recurring revenue.",
+      "cited": null,
+      "label": "wrong"
+     }
+    ],
+    "new": {
+     "n": 0,
+     "right": 0,
+     "wrong": 0,
+     "precision": null
+    }
+   },
+   "after": {
+    "model_id": "qwen3.5-4b-q4km",
+    "relations": 17,
+    "right": 6,
+    "wrong": 11,
+    "precision": 0.353,
+    "unlabelled": [],
+    "via_coref": 0,
+    "dropped": {
+     "quote_missing_endpoint": 15,
+     "value_not_in_quote": 23,
+     "duplicate": 6
+    },
+    "unanswered": 0,
+    "rows": [
+     {
+      "doc": "Board Minutes - Q2 2026.md",
+      "key": "Victor Hale -works_at-> Northbeam Ventures",
+      "basis": "named",
+      "quote": "Victor Hale (Northbeam Ventures).",
+      "cited": null,
+      "label": "right"
+     },
+     {
+      "doc": "Commercial DD - Market Summary.md",
+      "key": "11% a year -measures-> Harbor Analytics",
+      "basis": "named",
+      "quote": "The fleet routing software market for regional carriers is estimated at $2.1B and growing 11% a year. Harbor Analytics holds an estimated 4% share.",
+      "cited": null,
+      "label": "wrong"
+     },
+     {
+      "doc": "Commercial DD - Market Summary.md",
+      "key": "Routewise -competes_with-> Harbor Route",
+      "basis": "named",
+      "quote": "Harbor Route wins most head-to-head evaluations against Routewise on optimisation quality.",
+      "cited": null,
+      "label": "right"
+     },
+     {
+      "doc": "Commercial DD - Market Summary.md",
+      "key": "Harbor Route -competes_with-> Routewise",
+      "basis": "named",
+      "quote": "Harbor Route wins most head-to-head evaluations against Routewise on optimisation quality.",
+      "cited": null,
+      "label": "right"
+     },
+     {
+      "doc": "Commercial DD - Market Summary.md",
+      "key": "Axlebridge -uses-> route optimisation",
+      "basis": "named",
+      "quote": "Axlebridge competes in telematics and has recently bundled route optimisation for free with its hardware.",
+      "cited": null,
+      "label": "wrong"
+     },
+     {
+      "doc": "Commercial DD - Market Summary.md",
+      "key": "optimisation quality -measures-> Harbor Route",
+      "basis": "named",
+      "quote": "Harbor Route wins most head-to-head evaluations against Routewise on optimisation quality.",
+      "cited": null,
+      "label": "wrong"
+     },
+     {
+      "doc": "Commercial DD - Market Summary.md",
+      "key": "Harbor -competes_with-> Meridian Freight",
+      "basis": "named",
+      "quote": "Meridian Freight represents 19% of Harbor's recurring revenue",
+      "cited": null,
+      "label": "wrong"
+     },
+     {
+      "doc": "Commercial DD - Market Summary.md",
+      "key": "Meridian Freight -competes_with-> Harbor",
+      "basis": "named",
+      "quote": "Meridian Freight represents 19% of Harbor's recurring revenue, and the top ten customers represent 52%.",
+      "cited": null,
+      "label": "wrong"
+     },
+     {
+      "doc": "Commercial DD - Market Summary.md",
+      "key": "19% -measures-> Harbor",
+      "basis": "named",
+      "quote": "Meridian Freight represents 19% of Harbor's recurring revenue, and the top ten customers represent 52%.",
+      "cited": null,
+      "label": "wrong"
+     },
+     {
+      "doc": "Commercial DD - Market Summary.md",
+      "key": "52% -measures-> Harbor",
+      "basis": "named",
+      "quote": "Meridian Freight represents 19% of Harbor's recurring revenue, and the top ten customers represent 52%.",
+      "cited": null,
+      "label": "wrong"
+     },
+     {
+      "doc": "Customer Call - Meridian Freight.txt",
+      "key": "Samuel Ortega -works_at-> Meridian Freight",
+      "basis": "named",
+      "quote": "Samuel Ortega, VP Operations at Meridian Freight, said route planning time fell by about a third after rollout.",
+      "cited": null,
+      "label": "right"
+     },
+     {
+      "doc": "Customer Call - Meridian Freight.txt",
+      "key": "Elena Brandt -works_at-> Kestrel Growth Partners",
+      "basis": "named",
+      "quote": "Interviewer: Elena Brandt, Kestrel Growth Partners",
+      "cited": null,
+      "label": "right"
+     },
+     {
+      "doc": "Harbor Analytics - Management Overview.md",
+      "key": "Harbor Analytics -uses-> fleet telematics",
+      "basis": "named",
+      "quote": "Harbor Analytics is a Boston-based software company that sells fleet telematics and route optimisation to regional logistics carriers.",
+      "cited": null,
+      "label": "wrong"
+     },
+     {
+      "doc": "Harbor Analytics - Management Overview.md",
+      "key": "Harbor Analytics -uses-> route optimisation",
+      "basis": "named",
+      "quote": "Harbor Analytics is a Boston-based software company that sells fleet telematics and route optimisation to regional logistics carriers.",
+      "cited": null,
+      "label": "wrong"
+     },
+     {
+      "doc": "Harbor Analytics - Management Overview.md",
+      "key": "Maya Okonkwo -works_at-> Harbor Analytics",
+      "basis": "named",
+      "quote": "Maya Okonkwo is the Chief Executive Officer of Harbor Analytics.",
+      "cited": null,
+      "label": "right"
+     },
+     {
+      "doc": "Harbor Analytics - Management Overview.md",
+      "key": "Daniel Ferreira -works_at-> Cortland Freight",
+      "basis": "named",
+      "quote": "Daniel Ferreira is the Chief Financial Officer and joined from Cortland Freight in 2022.",
+      "cited": null,
+      "label": "wrong"
+     },
+     {
+      "doc": "Harbor Analytics - Management Overview.md",
+      "key": "19% of recurring revenue -measures-> Meridian Freight",
+      "basis": "named",
+      "quote": "The largest customer is Meridian Freight, which represents 19% of recurring revenue.",
+      "cited": null,
+      "label": "wrong"
+     }
+    ],
+    "new": {
+     "n": 4,
+     "right": 3,
+     "wrong": 1,
+     "precision": 0.75
+    }
+   }
+  }
+ },
+ "anaphora": {
+  "spotter": {
+   "relations": 23,
+   "one_sentence_before": 9,
+   "one_sentence_after": 14,
+   "via_coref": [
+    {
+     "doc": "corvid_overview.md",
+     "rel": "Corvid Health -uses-> Snowflake",
+     "basis": "coref",
+     "stated_one_sentence": true,
+     "coref": [
+      "The company = Corvid Health"
+     ],
+     "quote": "The company runs its data warehouse on Snowflake.",
+     "label": "right"
+    },
+    {
+     "doc": "corvid_overview.md",
+     "rel": "David Oyelaran -works_at-> Corvid Health",
+     "basis": "coref",
+     "stated_one_sentence": true,
+     "coref": [
+      "the company = Corvid Health"
+     ],
+     "quote": "Mr. David Oyelaran joined the company as CFO in 2021.",
+     "label": "right"
+    },
+    {
+     "doc": "corvid_overview.md",
+     "rel": "Meditrack -uses-> Microsoft Azure",
+     "basis": "coref",
+     "stated_one_sentence": true,
+     "coref": [
+      "It = Meditrack"
+     ],
+     "quote": "It runs entirely on Microsoft Azure.",
+     "label": "right"
+    },
+    {
+     "doc": "tech_dd.md",
+     "rel": "Priya Raman -works_at-> Corvid Health",
+     "basis": "coref",
+     "stated_one_sentence": true,
+     "coref": [
+      "She = Priya Raman"
+     ],
+     "quote": "She has run engineering at Corvid Health since 2019.",
+     "label": "right"
+    },
+    {
+     "doc": "tech_dd.md",
+     "rel": "Corvid Health -uses-> CrowdStrike",
+     "basis": "coref",
+     "stated_one_sentence": true,
+     "coref": [
+      "It = Corvid Health"
+     ],
+     "quote": "It also depends on CrowdStrike for endpoint protection.",
+     "label": "right"
+    }
+   ],
+   "via_coref_right": 5,
+   "via_coref_wrong": 0
+  },
+  "fill": {
+   "before": {
+    "model_id": "qwen3.5-4b-q4km",
+    "relations": 15,
+    "right": 12,
+    "wrong": 3,
+    "precision": 0.8,
+    "unlabelled": [],
+    "via_coref": 0,
+    "dropped": {
+     "quote_missing_endpoint": 29,
+     "value_not_in_quote": 30,
+     "quote_missing_entity": 3,
+     "duplicate": 2
+    },
+    "unanswered": 2,
+    "rows": [
+     {
+      "doc": "corvid_overview.md",
+      "key": "Elena Vasquez -works_at-> Corvid Health",
+      "basis": "named",
+      "quote": "Ms. Elena Vasquez founded Corvid Health in 2014 and serves as its chief executive.",
+      "cited": null,
+      "label": "right"
+     },
+     {
+      "doc": "corvid_overview.md",
+      "key": "Corvid Health -competes_with-> ClaimRiver",
+      "basis": "named",
+      "quote": "Corvid Health competes most directly with ClaimRiver and Meditrack.",
+      "cited": null,
+      "label": "right"
+     },
+     {
+      "doc": "corvid_overview.md",
+      "key": "Corvid Health -competes_with-> Meditrack",
+      "basis": "named",
+      "quote": "Corvid Health competes most directly with ClaimRiver and Meditrack.",
+      "cited": null,
+      "label": "right"
+     },
+     {
+      "doc": "corvid_overview.md",
+      "key": "Meditrack -competes_with-> ClaimRiver",
+      "basis": "named",
+      "quote": "Corvid Health competes most directly with ClaimRiver and Meditrack.",
+      "cited": null,
+      "label": "wrong"
+     },
+     {
+      "doc": "corvid_overview.md",
+      "key": "Meditrack -uses-> Microsoft Azure",
+      "basis": "named",
+      "quote": "Meditrack is venture-backed and growing quickly. It runs entirely on Microsoft Azure.",
+      "cited": null,
+      "label": "right"
+     },
+     {
+      "doc": "deal_process.md",
+      "key": "Sandra Cho -works_at-> Halcyon Ridge Partners",
+      "basis": "named",
+      "quote": "Sandra Cho, a partner at Halcyon Ridge Partners, leads the deal team.",
+      "cited": null,
+      "label": "right"
+     },
+     {
+      "doc": "deal_process.md",
+      "key": "Halcyon Ridge Partners -advises-> Tallis Advisory",
+      "basis": "named",
+      "quote": "Tallis Advisory advises Halcyon Ridge Partners on the transaction.",
+      "cited": null,
+      "label": "wrong"
+     },
+     {
+      "doc": "deal_process.md",
+      "key": "Tallis Advisory -advises-> Halcyon Ridge Partners",
+      "basis": "named",
+      "quote": "Tallis Advisory advises Halcyon Ridge Partners on the transaction.",
+      "cited": null,
+      "label": "right"
+     },
+     {
+      "doc": "deal_process.md",
+      "key": "Pell Harbor Securities -advises-> Northgate Capital",
+      "basis": "named",
+      "quote": "Northgate Capital, another bidder, has retained Pell Harbor Securities.",
+      "cited": null,
+      "label": "right"
+     },
+     {
+      "doc": "deal_process.md",
+      "key": "Northgate Capital -advises-> Pell Harbor Securities",
+      "basis": "named",
+      "quote": "Northgate Capital, another bidder, has retained Pell Harbor Securities.",
+      "cited": null,
+      "label": "wrong"
+     },
+     {
+      "doc": "deal_process.md",
+      "key": "Northgate Capital -competes_with-> Halcyon Ridge Partners",
+      "basis": "named",
+      "quote": "Northgate Capital has competed with Halcyon Ridge Partners in two prior healthcare software auctions.",
+      "cited": null,
+      "label": "right"
+     },
+     {
+      "doc": "expert_call_notes.txt",
+      "key": "Harlan Voss -works_at-> Wexford Medical Center",
+      "basis": "named",
+      "quote": "Mr. Harlan Voss, director of patient financial services at Wexford Medical Center, joined the second call.",
+      "cited": null,
+      "label": "right"
+     },
+     {
+      "doc": "expert_call_notes.txt",
+      "key": "St. Aldric Health System -uses-> Epic",
+      "basis": "named",
+      "quote": "St. Aldric Health System runs Epic as its EHR.",
+      "cited": null,
+      "label": "right"
+     },
+     {
+      "doc": "tech_dd.md",
+      "key": "Corvid Health -uses-> AWS",
+      "basis": "named",
+      "quote": "Corvid Health hosts its claims platform on AWS.",
+      "cited": null,
+      "label": "right"
+     },
+     {
+      "doc": "tech_dd.md",
+      "key": "Corvid Health -uses-> Okta",
+      "basis": "named",
+      "quote": "Corvid Health relies on Okta for single sign-on.",
+      "cited": null,
+      "label": "right"
+     }
+    ]
+   },
+   "rule_only": {
+    "model_id": "qwen3.5-4b-q4km",
+    "relations": 21,
+    "right": 18,
+    "wrong": 3,
+    "precision": 0.857,
+    "unlabelled": [],
+    "via_coref": 6,
+    "dropped": {
+     "quote_missing_endpoint": 21,
+     "value_not_in_quote": 30,
+     "quote_missing_entity": 2,
+     "duplicate": 4
+    },
+    "unanswered": 2,
+    "rows": [
+     {
+      "doc": "corvid_overview.md",
+      "key": "Corvid Health -uses-> Snowflake",
+      "basis": "coref",
+      "quote": "The company runs its data warehouse on Snowflake.",
+      "cited": "The company [= Corvid Health] runs its data warehouse on Snowflake.",
+      "label": "right"
+     },
+     {
+      "doc": "corvid_overview.md",
+      "key": "recurring revenue -measures-> Corvid Health",
+      "basis": "coref",
+      "quote": "It serves roughly 140 hospital systems and grew recurring revenue 31% in FY25.",
+      "cited": "It [= Corvid Health] serves roughly 140 hospital systems and grew recurring revenue 31% in FY25.",
+      "label": "right"
+     },
+     {
+      "doc": "corvid_overview.md",
+      "key": "Elena Vasquez -works_at-> Corvid Health",
+      "basis": "named",
+      "quote": "Ms. Elena Vasquez founded Corvid Health in 2014 and serves as its chief executive.",
+      "cited": null,
+      "label": "right"
+     },
+     {
+      "doc": "corvid_overview.md",
+      "key": "David Oyelaran -works_at-> Corvid Health",
+      "basis": "coref",
+      "quote": "Mr. David Oyelaran joined the company as CFO in 2021.",
+      "cited": "Mr. David Oyelaran joined the company [= Corvid Health] as CFO in 2021.",
+      "label": "right"
+     },
+     {
+      "doc": "corvid_overview.md",
+      "key": "Marcus Lind -works_at-> Corvid Health",
+      "basis": "coref",
+      "quote": "Mr. Marcus Lind leads the data team at the company.",
+      "cited": "Mr. Marcus Lind leads the data team at the company [= Corvid Health].",
+      "label": "right"
+     },
+     {
+      "doc": "corvid_overview.md",
+      "key": "Corvid Health -competes_with-> ClaimRiver",
+      "basis": "named",
+      "quote": "Corvid Health competes most directly with ClaimRiver and Meditrack.",
+      "cited": null,
+      "label": "right"
+     },
+     {
+      "doc": "corvid_overview.md",
+      "key": "Corvid Health -competes_with-> Meditrack",
+      "basis": "named",
+      "quote": "Corvid Health competes most directly with ClaimRiver and Meditrack.",
+      "cited": null,
+      "label": "right"
+     },
+     {
+      "doc": "corvid_overview.md",
+      "key": "Meditrack -competes_with-> ClaimRiver",
+      "basis": "named",
+      "quote": "Corvid Health competes most directly with ClaimRiver and Meditrack.",
+      "cited": null,
+      "label": "wrong"
+     },
+     {
+      "doc": "corvid_overview.md",
+      "key": "Meditrack -uses-> Microsoft Azure",
+      "basis": "named",
+      "quote": "Meditrack is venture-backed and growing quickly. It runs entirely on Microsoft Azure.",
+      "cited": null,
+      "label": "right"
+     },
+     {
+      "doc": "deal_process.md",
+      "key": "Sandra Cho -works_at-> Halcyon Ridge Partners",
+      "basis": "named",
+      "quote": "Sandra Cho, a partner at Halcyon Ridge Partners, leads the deal team.",
+      "cited": null,
+      "label": "right"
+     },
+     {
+      "doc": "deal_process.md",
+      "key": "Halcyon Ridge Partners -advises-> Tallis Advisory",
+      "basis": "named",
+      "quote": "Tallis Advisory advises Halcyon Ridge Partners on the transaction.",
+      "cited": null,
+      "label": "wrong"
+     },
+     {
+      "doc": "deal_process.md",
+      "key": "Tallis Advisory -advises-> Halcyon Ridge Partners",
+      "basis": "named",
+      "quote": "Tallis Advisory advises Halcyon Ridge Partners on the transaction.",
+      "cited": null,
+      "label": "right"
+     },
+     {
+      "doc": "deal_process.md",
+      "key": "Pell Harbor Securities -advises-> Northgate Capital",
+      "basis": "named",
+      "quote": "Northgate Capital, another bidder, has retained Pell Harbor Securities.",
+      "cited": null,
+      "label": "right"
+     },
+     {
+      "doc": "deal_process.md",
+      "key": "Northgate Capital -advises-> Pell Harbor Securities",
+      "basis": "named",
+      "quote": "Northgate Capital, another bidder, has retained Pell Harbor Securities.",
+      "cited": null,
+      "label": "wrong"
+     },
+     {
+      "doc": "deal_process.md",
+      "key": "Northgate Capital -competes_with-> Halcyon Ridge Partners",
+      "basis": "named",
+      "quote": "Northgate Capital has competed with Halcyon Ridge Partners in two prior healthcare software auctions.",
+      "cited": null,
+      "label": "right"
+     },
+     {
+      "doc": "expert_call_notes.txt",
+      "key": "Harlan Voss -works_at-> Wexford Medical Center",
+      "basis": "named",
+      "quote": "Mr. Harlan Voss, director of patient financial services at Wexford Medical Center, joined the second call.",
+      "cited": null,
+      "label": "right"
+     },
+     {
+      "doc": "expert_call_notes.txt",
+      "key": "St. Aldric Health System -uses-> Epic",
+      "basis": "named",
+      "quote": "St. Aldric Health System runs Epic as its EHR.",
+      "cited": null,
+      "label": "right"
+     },
+     {
+      "doc": "tech_dd.md",
+      "key": "Corvid Health -uses-> AWS",
+      "basis": "named",
+      "quote": "Corvid Health hosts its claims platform on AWS.",
+      "cited": null,
+      "label": "right"
+     },
+     {
+      "doc": "tech_dd.md",
+      "key": "Corvid Health -uses-> dbt",
+      "basis": "coref",
+      "quote": "The company also uses dbt for data transformations.",
+      "cited": "The company [= Corvid Health] also uses dbt for data transformations.",
+      "label": "right"
+     },
+     {
+      "doc": "tech_dd.md",
+      "key": "Corvid Health -uses-> Okta",
+      "basis": "named",
+      "quote": "Corvid Health relies on Okta for single sign-on.",
+      "cited": null,
+      "label": "right"
+     },
+     {
+      "doc": "tech_dd.md",
+      "key": "Corvid Health -uses-> CrowdStrike",
+      "basis": "coref",
+      "quote": "It also depends on CrowdStrike for endpoint protection.",
+      "cited": "It [= Corvid Health] also depends on CrowdStrike for endpoint protection.",
+      "label": "right"
+     }
+    ],
+    "new": {
+     "n": 6,
+     "right": 6,
+     "wrong": 0,
+     "precision": 1.0
+    }
+   },
+   "after": {
+    "model_id": "qwen3.5-4b-q4km",
+    "relations": 25,
+    "right": 21,
+    "wrong": 4,
+    "precision": 0.84,
+    "unlabelled": [],
+    "via_coref": 8,
+    "dropped": {
+     "quote_missing_endpoint": 18,
+     "value_not_in_quote": 27,
+     "quote_missing_entity": 2,
+     "duplicate": 4
+    },
+    "unanswered": 0,
+    "rows": [
+     {
+      "doc": "corvid_overview.md",
+      "key": "Corvid Health -uses-> Snowflake",
+      "basis": "coref",
+      "quote": "The company runs its data warehouse on Snowflake.",
+      "cited": "The company [= Corvid Health] runs its data warehouse on Snowflake.",
+      "label": "right"
+     },
+     {
+      "doc": "corvid_overview.md",
+      "key": "recurring revenue -measures-> Corvid Health",
+      "basis": "coref",
+      "quote": "It serves roughly 140 hospital systems and grew recurring revenue 31% in FY25.",
+      "cited": "It [= Corvid Health] serves roughly 140 hospital systems and grew recurring revenue 31% in FY25.",
+      "label": "right"
+     },
+     {
+      "doc": "corvid_overview.md",
+      "key": "Elena Vasquez -works_at-> Corvid Health",
+      "basis": "named",
+      "quote": "Ms. Elena Vasquez founded Corvid Health in 2014 and serves as its chief executive.",
+      "cited": null,
+      "label": "right"
+     },
+     {
+      "doc": "corvid_overview.md",
+      "key": "David Oyelaran -works_at-> Corvid Health",
+      "basis": "coref",
+      "quote": "Mr. David Oyelaran joined the company as CFO in 2021.",
+      "cited": "Mr. David Oyelaran joined the company [= Corvid Health] as CFO in 2021.",
+      "label": "right"
+     },
+     {
+      "doc": "corvid_overview.md",
+      "key": "Marcus Lind -works_at-> Corvid Health",
+      "basis": "coref",
+      "quote": "Mr. Marcus Lind leads the data team at the company.",
+      "cited": "Mr. Marcus Lind leads the data team at the company [= Corvid Health].",
+      "label": "right"
+     },
+     {
+      "doc": "corvid_overview.md",
+      "key": "Corvid Health -competes_with-> ClaimRiver",
+      "basis": "named",
+      "quote": "Corvid Health competes most directly with ClaimRiver and Meditrack.",
+      "cited": null,
+      "label": "right"
+     },
+     {
+      "doc": "corvid_overview.md",
+      "key": "Corvid Health -competes_with-> Meditrack",
+      "basis": "named",
+      "quote": "Corvid Health competes most directly with ClaimRiver and Meditrack.",
+      "cited": null,
+      "label": "right"
+     },
+     {
+      "doc": "corvid_overview.md",
+      "key": "Meditrack -competes_with-> Corvid Health",
+      "basis": "named",
+      "quote": "Corvid Health competes most directly with ClaimRiver and Meditrack.",
+      "cited": null,
+      "label": "right"
+     },
+     {
+      "doc": "corvid_overview.md",
+      "key": "Meditrack -competes_with-> ClaimRiver",
+      "basis": "named",
+      "quote": "Corvid Health competes most directly with ClaimRiver and Meditrack.",
+      "cited": null,
+      "label": "wrong"
+     },
+     {
+      "doc": "corvid_overview.md",
+      "key": "Meditrack -uses-> Microsoft Azure",
+      "basis": "coref",
+      "quote": "It runs entirely on Microsoft Azure.",
+      "cited": "It [= Meditrack] runs entirely on Microsoft Azure.",
+      "label": "right"
+     },
+     {
+      "doc": "deal_process.md",
+      "key": "Sandra Cho -works_at-> Halcyon Ridge Partners",
+      "basis": "named",
+      "quote": "Sandra Cho, a partner at Halcyon Ridge Partners, leads the deal team.",
+      "cited": null,
+      "label": "right"
+     },
+     {
+      "doc": "deal_process.md",
+      "key": "Halcyon Ridge Partners -advises-> Tallis Advisory",
+      "basis": "named",
+      "quote": "Tallis Advisory advises Halcyon Ridge Partners on the transaction.",
+      "cited": null,
+      "label": "wrong"
+     },
+     {
+      "doc": "deal_process.md",
+      "key": "Tallis Advisory -advises-> Halcyon Ridge Partners",
+      "basis": "named",
+      "quote": "Tallis Advisory advises Halcyon Ridge Partners on the transaction.",
+      "cited": null,
+      "label": "right"
+     },
+     {
+      "doc": "deal_process.md",
+      "key": "Pell Harbor Securities -advises-> Northgate Capital",
+      "basis": "named",
+      "quote": "Northgate Capital, another bidder, has retained Pell Harbor Securities.",
+      "cited": null,
+      "label": "right"
+     },
+     {
+      "doc": "deal_process.md",
+      "key": "Northgate Capital -advises-> Pell Harbor Securities",
+      "basis": "named",
+      "quote": "Northgate Capital, another bidder, has retained Pell Harbor Securities.",
+      "cited": null,
+      "label": "wrong"
+     },
+     {
+      "doc": "deal_process.md",
+      "key": "Northgate Capital -competes_with-> Halcyon Ridge Partners",
+      "basis": "named",
+      "quote": "Northgate Capital has competed with Halcyon Ridge Partners in two prior healthcare software auctions.",
+      "cited": null,
+      "label": "right"
+     },
+     {
+      "doc": "expert_call_notes.txt",
+      "key": "Corvid Health -uses-> ClaimRiver",
+      "basis": "named",
+      "quote": "She said Corvid Health competes with ClaimRiver on every renewal.",
+      "cited": null,
+      "label": "wrong"
+     },
+     {
+      "doc": "expert_call_notes.txt",
+      "key": "Rachel Imbert -works_at-> St. Aldric Health System",
+      "basis": "named",
+      "quote": "Ms. Rachel Imbert is VP of Revenue Cycle at St. Aldric Health System.",
+      "cited": null,
+      "label": "right"
+     },
+     {
+      "doc": "expert_call_notes.txt",
+      "key": "Harlan Voss -works_at-> Wexford Medical Center",
+      "basis": "named",
+      "quote": "Mr. Harlan Voss, director of patient financial services at Wexford Medical Center, joined the second call.",
+      "cited": null,
+      "label": "right"
+     },
+     {
+      "doc": "expert_call_notes.txt",
+      "key": "St. Aldric Health System -uses-> Epic",
+      "basis": "named",
+      "quote": "St. Aldric Health System runs Epic as its EHR.",
+      "cited": null,
+      "label": "right"
+     },
+     {
+      "doc": "tech_dd.md",
+      "key": "Corvid Health -uses-> AWS",
+      "basis": "named",
+      "quote": "Corvid Health hosts its claims platform on AWS.",
+      "cited": null,
+      "label": "right"
+     },
+     {
+      "doc": "tech_dd.md",
+      "key": "Corvid Health -uses-> dbt",
+      "basis": "coref",
+      "quote": "The company also uses dbt for data transformations.",
+      "cited": "The company [= Corvid Health] also uses dbt for data transformations.",
+      "label": "right"
+     },
+     {
+      "doc": "tech_dd.md",
+      "key": "Priya Raman -works_at-> Corvid Health",
+      "basis": "coref",
+      "quote": "She has run engineering at Corvid Health since 2019.",
+      "cited": "She [= Priya Raman] has run engineering at Corvid Health since 2019.",
+      "label": "right"
+     },
+     {
+      "doc": "tech_dd.md",
+      "key": "Corvid Health -uses-> Okta",
+      "basis": "named",
+      "quote": "Corvid Health relies on Okta for single sign-on.",
+      "cited": null,
+      "label": "right"
+     },
+     {
+      "doc": "tech_dd.md",
+      "key": "Corvid Health -uses-> CrowdStrike",
+      "basis": "coref",
+      "quote": "It also depends on CrowdStrike for endpoint protection.",
+      "cited": "It [= Corvid Health] also depends on CrowdStrike for endpoint protection.",
+      "label": "right"
+     }
+    ],
+    "new": {
+     "n": 10,
+     "right": 9,
+     "wrong": 1,
+     "precision": 0.9
+    }
+   }
+  }
+ }
+}

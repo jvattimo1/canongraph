@@ -1,0 +1,64 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "CanonGraph",
+  "version": "2.1.0",
+  "identifier": "com.canongraph.desktop",
+  "build": {
+    "frontendDist": "../app/dist",
+    "devUrl": "http://localhost:5199",
+    "beforeDevCommand": {
+      "script": "npm run dev",
+      "cwd": "../app",
+      "wait": false
+    },
+    "beforeBuildCommand": {
+      "script": "npm run build",
+      "cwd": "../app",
+      "wait": true
+    }
+  },
+  "app": {
+    "withGlobalTauri": true,
+    "windows": [
+      {
+        "title": "CanonGraph",
+        "width": 1180,
+        "height": 760,
+        "minWidth": 900,
+        "minHeight": 560,
+        "dragDropEnabled": true
+      }
+    ],
+    "security": {
+      "csp": "default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self'; connect-src 'self'"
+    }
+  },
+  "bundle": {
+    "active": true,
+    "targets": "all",
+    "icon": [
+      "icons/32x32.png",
+      "icons/128x128.png",
+      "icons/128x128@2x.png",
+      "icons/icon.icns",
+      "icons/icon.png"
+    ],
+    "resources": {
+      "engine": "engine",
+      "llama": "llama",
+      "../app/src/lib/tutorial/sample": "sample"
+    },
+    "macOS": {
+      "minimumSystemVersion": "13.3"
+    }
+  },
+  "plugins": {
+    "updater": {
+      "pubkey": "dW50cnVzdGVkIGNvbW1lbnQ6IG1pbmlzaWduIHB1YmxpYyBrZXk6IDk1ODhCOERFNTA5QTE5QkMKUldTOEdacFEzcmlJbGZjRjdqY0hMNUFBSDdxZFRMdCtUWUVDTitLZ2Ruem5CcE9CUFBhR2hBTmUK",
+      "endpoints": [
+        "https://github.com/jvattimo1/canongraph/releases/latest/download/latest.json"
+      ],
+      "dangerousInsecureTransportProtocol": false
+    }
+  }
+}

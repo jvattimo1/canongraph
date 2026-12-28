@@ -1,0 +1,31 @@
+{
+ "note": "Arm B2L (B2 as it ran before cg74), the paired control for B5: CG_CODEMODE_LEGACY=1 hides the six Code Mode 2 verbs and CG_CODEMODE_TYPES=full restores the old run_script description (the full generated TypeScript). Everything else is B2's. Frozen: changing any value is an amendment.",
+ "arm": "B2L",
+ "label": "slim_tools_legacy_codemode",
+ "env": {
+  "CG_MCP_TOOLS": "slim",
+  "CG_CODEMODE_LEGACY": "1",
+  "CG_CODEMODE_TYPES": "full"
+ },
+ "tools": [
+  "map",
+  "read",
+  "remember",
+  "run_script",
+  "search",
+  "what_changed"
+ ],
+ "writes": [
+  "remember"
+ ],
+ "caps_chars": {
+  "search": 6000,
+  "read": 6000,
+  "read_max": 12000,
+  "expand": 6000,
+  "map": 3500,
+  "what_changed": 4000,
+  "run_script_result": 6000
+ },
+ "extra_prompt": "Tools on this server: search (one line per hit with an id; pass expand=[id] for the full passage), read (a document, page, slide, sheet range or call minute from the text mirror), map (how things tie together and which documents to read; it never states a fact), what_changed, run_script (exact counts and sums over tables) and remember. Wherever the notes paragraph above says to save a note with `ingest_document`, save it with `remember(text, title)` instead; search finds saved notes in later sessions."
+}

@@ -1,0 +1,60 @@
+## CanonGraph desktop — the app's ONLY capability.
+##
+## Tauri v2's ACL is deny-by-default, and it is enforced at the IPC boundary in
+## `Webview::on_message` (tauri-2.11.5/src/webview/mod.rs): every command whose name starts with
+## `plugin:` is rejected unless some capability grants it. Until this file existed there were no
+## capabilities at all — `gen/schemas/capabilities.json` was literally `{}` — so every core-plugin
+## command the webview tried to call was refused.
+##
+## That is what broke drag-and-drop, the primary way a document enters this app. The webview
+## (desktop/app/src/lib/transport.ts) calls `getCurrentWebview().onDragDropEvent(...)`, which is not one call but four `listen()`
+## calls (DRAG_ENTER / DRAG_OVER / DRAG_DROP / DRAG_LEAVE), each of which invokes the core-plugin
+## command `plugin:event|listen`. With no capability those four invokes were rejected, the
+## promise `onDragDropEvent` returns rejected unobserved, and the OS drag went nowhere. Nothing
+## was logged and nothing was drawn — which is exactly why nobody ever noticed it was never wired.
+##
+## Two things NOT granted here, deliberately:
+##
+##   * shell. `main.rs` spawns the sidecar from RUST (`app.shell().sidecar(...)`), and the shell
+##     plugin's Rust API (tauri-plugin-shell-2.3.5/src/lib.rs) performs no ACL or scope check —
+##     that check lives only in the JS-facing `plugin:shell|execute` command, which this app never
+##     calls. Granting `shell:allow-execute` would hand the webview the ability to run programs it
+##     currently cannot, to fix a spawn that was never broken.
+##
+##   * dialog. `tauri-plugin-dialog` was added for the "Choose files…" button (gate 4, I12), and
+##     it grants NOTHING here. The picker runs from `cg_pick_files` in main.rs via `app.dialog()`
+##     — the plugin's RUST api, which performs no ACL check, exactly as the shell sidecar spawn
+##     does. So `plugin:dialog|open`, `|save` and `|message` all stay denied, and the page cannot
+##     put native UI on screen or ask for a directory handle of its own. Registering the plugin
+##     DOES inject its IIFE, so `window.__TAURI__.dialog` exists in the page; the ACL is what
+##     makes it inert, and `acl::the_webview_may_not_open_its_own_dialogs` asserts that it is.
+##     Folder expansion is the same shape: `cg_expand_paths` walks the tree in Rust and hands
+##     back path STRINGS, so no filesystem permission was needed for that either — which is the
+##     whole reason it is not done in JS.
+##
+##   * `cg_call`. App commands registered with `generate_handler!` bypass the ACL unless the app
+##     ships its own `permissions/` directory (see `has_app_manifest` in tauri-build's acl.rs).
+##     This crate has none, so `cg_call` is reachable without being named here — and naming it
+##     would create that app manifest and force every future command to be enumerated too.
+##
+## The narrowness is the point. `cg_call` is this app's entire privilege boundary (its token
+## carries role `admin` over the user's whole memory graph); a `core:default` or wildcard grant
+## here would quietly widen the webview's reach far past the one event stream it actually needs.
+
+identifier = "main"
+description = "Lets the main window's webview subscribe to OS drag-and-drop events. Nothing else."
+
+# The window created in tauri.conf.json declares no `label`, so it takes Tauri's default: "main".
+windows = ["main"]
+
+# `local = true` is the default and is what we want: this grants the bundled UI (`desktop/app`, built to `desktop/app/dist`),
+# and nothing remote. No `remote` block exists, so no external origin inherits any of it.
+
+permissions = [
+  # The four DRAG_* subscriptions behind `onDragDropEvent`, and only those. `allow-emit` is
+  # omitted because the UI never emits events, and `allow-unlisten` because the unsubscribe
+  # closure `onDragDropEvent` returns is deliberately discarded — the listener is wired once at
+  # module load and lives for the life of the window, so there is nothing to tear down. Add
+  # `core:event:allow-unlisten` here the day some code actually calls that closure.
+  "core:event:allow-listen",
+]

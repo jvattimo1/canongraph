@@ -1,0 +1,12 @@
+## The floating recorder bar (cg212): its own small window, label "recorder-bar".
+## It may LISTEN for the shell's `rec://status` / `rec://stopped` events and nothing else. Moving,
+## closing and its menu are our own app commands (recorder/bar.rs), which the ACL does not check;
+## which app commands this window may call is decided in Rust by `window_gate.rs` (cg220: only its
+## eight recorder commands, never `cg_call`, the file commands or `cg_open_external`). No window,
+## menu or shell permission is given here. `acl::the_recorder_bar_may_listen_for_status_and_nothing_else`
+## pins this.
+
+identifier = "recorder-bar"
+description = "Lets the floating recorder bar hear the recorder's status events. Nothing else."
+windows = ["recorder-bar"]
+permissions = ["core:event:allow-listen"]

@@ -1,0 +1,56 @@
+# Personal pack — activated when documents are someone's own notes about their life.
+pack: personal
+label: Personal
+summary: "Goals, habits, health and trips — for a personal memory."
+detect:
+  extensions: []
+  filenames: []
+  cues: ['\bI\b', "\\bI'm\\b", '\bmy\b', '\bwe\b', '\bour\b', '\btrip\b', '\bflights?\b', '\bdoctor\b', '\bDr\.', '\bworkout\b',
+         '\brun(s|ning)?\b', '\bhabit\b', '\bgoal\b', '\bbudget\b', '\bfamily\b', '\bweekend\b', '\bbirthday\b', '\bhotel\b']
+entities:
+  - key: goal
+    label: Goal
+    description: >-
+      A personal goal or intention someone is working toward, stated as the goal, e.g. 'finish the
+      Chicago Marathon under 3:45', 'save for a house'.
+    properties: [name, target_date, status]
+    property_descriptions:
+      target_date: "when it should be achieved, as written"
+      status: "e.g. active, achieved, abandoned"
+    resolution_keys: [name]
+    single_valued: [status]
+  - key: habit
+    label: Habit
+    description: >-
+      A recurring personal routine or practice, e.g. 'long run on Sundays', 'reading before bed'.
+    properties: [name, frequency]
+    property_descriptions:
+      frequency: "how often, e.g. daily, weekly, every other Tuesday"
+    resolution_keys: [name]
+  - key: health_condition
+    label: HealthCondition
+    description: >-
+      A named health condition, injury, diagnosis or treatment, e.g. 'patellar tendinitis', 'knee
+      pain'.
+    properties: [name, status, treatment]
+    property_descriptions:
+      status: "e.g. active, recovering, resolved"
+      treatment: "what is being done about it, as stated"
+    resolution_keys: [name]
+    single_valued: [status]
+  - key: trip
+    label: Trip
+    description: >-
+      A specific trip, journey or vacation, e.g. 'the Lisbon trip in October', 'day trip to
+      Cascais'.
+    properties: [name, dates, budget]
+    property_descriptions:
+      dates: "when it happens, as written"
+      budget: "its budget with currency"
+    resolution_keys: [name]
+relationships:
+  - {key: pursues, from: person, to: goal, rel_type: PURSUES, description: "A person pursues or works toward a goal."}
+  - {key: practices, from: person, to: habit, rel_type: PRACTICES, description: "A person keeps a habit or routine."}
+  - {key: has_condition, from: person, to: health_condition, rel_type: HAS_CONDITION, description: "A person has a health condition or injury."}
+  - {key: went_on, from: person, to: trip, rel_type: WENT_ON, description: "A person goes or went on a trip."}
+  - {key: trip_to, from: trip, to: place, rel_type: TRIP_TO, description: "A trip goes to a place."}

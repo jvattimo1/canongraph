@@ -1,0 +1,50 @@
+---
+// The download buttons, Mac and Windows side by side. Each links its installer directly, resolved at build
+// time (lib/release.mjs); a system with no installer published yet says "coming soon" and links the Download
+// page. After a direct download starts, the visitor is taken to the first-open instructions.
+// `direct={false}` is the single small button in the top bar: it links the Download page.
+import Icon from "./Icon.astro";
+import { getRelease } from "../lib/release.mjs";
+import { u } from "../lib/url";
+
+interface Props {
+  size?: "sm" | "md" | "lg";
+  label?: string;
+  direct?: boolean;
+}
+const { size = "md", label = "Download", direct = true } = Astro.props;
+const r = await getRelease();
+const cls = ["btn", size === "lg" && "btn--lg", size === "sm" && "btn--sm"].filter(Boolean).join(" ");
+const systems = [
+  { icon: "apple", name: "Download for Mac", url: r.found ? r.dmgUrl : null, page: "download/#mac", then: "download/#first-open", needs: "Apple chip, macOS 13.3 or later" },
+  { icon: "windows", name: "Download for Windows", url: r.winUrl, page: "download/#windows", then: "download/#windows", needs: "" },
+];
+---
+{direct ? (
+  <span class="dl">
+    {systems.map((s, i) => (
+      <span class="one">
+        <a class:list={[cls, i === 0 && "btn--primary"]} href={s.url || u(s.page)} data-then={s.url ? u(s.then) : undefined}>
+          <Icon name={s.icon} size={18} />
+          {s.name}
+        </a>
+        <span class="meta">{s.url ? s.needs : "Coming soon"}</span>
+      </span>
+    ))}
+  </span>
+) : <a class={`${cls} btn--primary`} href={u("download/")}>{label}</a>}
+<script>
+  document.querySelectorAll<HTMLAnchorElement>("a[data-then]").forEach((a) => {
+    a.addEventListener("click", (e) => {
+      if (e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return;
+      const next = a.dataset.then!;
+      window.setTimeout(() => (window.location.href = next), 450);
+    });
+  });
+</script>
+<style>
+  .dl { display: inline-flex; flex-wrap: wrap; justify-content: center; gap: 14px; }
+  .one { display: grid; gap: 10px; justify-items: center; }
+  .meta { font-size: 14px; color: var(--text-1); min-height: 1.4em; }
+  @media (max-width: 520px) { .dl, .one { width: 100%; } .one .btn { width: 100%; } }
+</style>

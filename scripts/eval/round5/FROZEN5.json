@@ -1,0 +1,24 @@
+{
+ "note": "Round 5 referee freeze. Changing any of these after a result exists is an amendment.",
+ "prompt_hash": "f7985cd729c119ff",
+ "files": {
+  "scripts/eval/round5/names_round5.json": "b7d566ee6b2542ae381664677427926be9536a51646fa6aafea15b463eb6ab77",
+  "scripts/eval/round5/worlds5.json": "71270ca32724a10d9a660ca8c327aa03491acdc5b6b1e2adbb21887b29dea9f3",
+  "scripts/eval/round5/world5.py": "938abf244ecf316c94ca2cf70aca6b78485a88b05cb42eececf79b1b3d0e5923",
+  "scripts/eval/round5/render5.py": "3748dbe6f840a67d79104fde751d4e51d953ac79c0e0f0cc419673a29e283444",
+  "scripts/eval/round5/items5.py": "d2b47c3449362d2e11c76f555315452a3649ac2eaf65742dbda051009220e02a",
+  "scripts/eval/round5/tracks5.json": "362974fd1ff4030ec6485b25606ab1e0a6b4a5e16c8ed851c2b7567cf426073b",
+  "scripts/eval/round5/rules5.json": "ced0d7aa60add07bc701d492cd3575c529d3fd1397b913169c17deae2cf63418",
+  "scripts/eval/round5/prompts5.py": "994a3a78c6ec3bdcc60b64ca80ac0a66f09b9eda830d7a050a1b51ab25c0a804",
+  "scripts/eval/round5/grade5.py": "aee0aef6baa4f36e6a23c9875dcb2d6a16c0aa99d47ecfc0d82ec79830168457",
+  "scripts/eval/round5/judge5.py": "a6e10e5bc5cda68534e0330d63ed45d592edd0e6269712e87444786a870d2e20",
+  "scripts/eval/round5/rubric5.md": "30f0db92dcbc01b6dceb6e3fef70225b04250dd354c0bc087d084e7af2390cd4",
+  "scripts/eval/round3/grade.py": "55cc23380a7d05395d06956128600b91c0f1d9ffe3abe2b8a7555641238e731e",
+  "scripts/eval/round3/prompts.py": "94ece1de8b5a64db58efc7b023b3a6872a402da2001d68b8a940339390c7d9fa",
+  "scripts/eval/round3/mirror.py": "94309c945513fde6ad59a137daf8b78abb8003963c9f32c5d72acf2b5a2e4179",
+  "scripts/eval/round3/dataroom.py": "7741b733af440ee4e8710bfb466c5e6ad983167485bce8e235d5fa57bca21cba",
+  "scripts/eval/round4/prompts4.py": "9f2c15845708d8d93072cadabdbeb4fc0623a6a88f2238ebe7ea9b6580b0c044",
+  "scripts/eval/round4/b2_spec.json": "ee33546da7c537c1ece8eb8553d6eeae66ae718368d46417b74e229953bc567d",
+  "scripts/eval/round4/b3_spec.json": "65a81ba8ce963b53949baeefc3b0b4d69ec5b4e2feefddbfa988e4f4c90d3fd4"
+ }
+}

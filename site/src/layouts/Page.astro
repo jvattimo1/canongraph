@@ -1,0 +1,41 @@
+---
+// A prose page: title block + readable column. Used by legal pages and the changelog.
+import Base from "./Base.astro";
+interface Props { title: string; description?: string; eyebrow?: string; lede?: string; wide?: boolean }
+const { title, description, eyebrow, lede, wide = false } = Astro.props;
+---
+<Base title={title} description={description}>
+  <div class="page-head">
+    <div class="wrap">
+      {eyebrow && <p class="eyebrow">{eyebrow}</p>}
+      <h1>{title}</h1>
+      {lede && <p class="lede">{lede}</p>}
+    </div>
+  </div>
+  <div class="wrap page-body" class:list={[{ wide }]}>
+    <slot />
+  </div>
+</Base>
+<style>
+  .page-head {
+    padding-block: clamp(56px, 8vw, 96px) clamp(28px, 4vw, 44px);
+    background: var(--hero-glow);
+  }
+  .page-head .wrap {
+    display: grid;
+    gap: 14px;
+  }
+  h1 {
+    font-size: clamp(38px, 5.4vw, 60px);
+    letter-spacing: -0.038em;
+    line-height: 1.04;
+  }
+  .lede {
+    max-width: 660px;
+    font-size: clamp(17px, 1.7vw, 19px);
+    color: var(--text-1);
+  }
+  .page-body {
+    padding-bottom: clamp(72px, 10vw, 128px);
+  }
+</style>

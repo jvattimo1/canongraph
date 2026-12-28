@@ -1,0 +1,36 @@
+{
+ "rule": "per group k episodes in sha256(id) order, distinct templates, alternating deals; L includes a map episode; k = L3 V2 T2 C2 N2 X2 S5 A2",
+ "ids": [
+  "r4_A_salary_A",
+  "r4_A_trap_B",
+  "r4_C_headcount_change_B",
+  "r4_C_plan_changes_A",
+  "r4_L_advisors_A",
+  "r4_L_contract_end_B",
+  "r4_L_map_cover_B",
+  "r4_N_customers_over_B",
+  "r4_N_tier1_A",
+  "r4_S_conclusion_B",
+  "r4_S_correction_B",
+  "r4_S_open_questions_A",
+  "r4_S_owners_A",
+  "r4_S_watchlist_A",
+  "r4_T_adj_ebitda25_A",
+  "r4_T_rev26_B",
+  "r4_V_brand_arr_B",
+  "r4_V_inv_notice_A",
+  "r4_X_adj_ebitda_unprompted_A",
+  "r4_X_new_conflicts_B"
+ ],
+ "sessions": 31,
+ "groups": {
+  "L": 3,
+  "V": 2,
+  "T": 2,
+  "C": 2,
+  "N": 2,
+  "X": 2,
+  "S": 5,
+  "A": 2
+ }
+}

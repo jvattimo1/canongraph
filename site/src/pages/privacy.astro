@@ -1,0 +1,114 @@
+---
+import Page from "../layouts/Page.astro";
+import LegalDoc from "../components/LegalDoc.astro";
+import { u } from "../lib/url";
+---
+<Page
+  title="Privacy"
+  eyebrow="Privacy"
+  lede="No account is needed. Text from your documents leaves your Mac only through an AI app you connect or a feature you agree to. One anonymous app-opened count can be switched off in Settings."
+  description="CanonGraph keeps your documents on your Mac. What stays local, what we collect (an anonymous app-opened count you can switch off), and what we never collect."
+>
+  <div class="grid">
+    <section class="card">
+      <h2>Stays on your Mac</h2>
+      <ul>
+        <li>Your documents, and the copies CanonGraph stores</li>
+        <li>Their text, search index and embeddings</li>
+        <li>Call recordings and transcripts</li>
+        <li>Your questions, answers and decisions</li>
+        <li>The optional AI model and everything it reads</li>
+      </ul>
+    </section>
+    <section class="card">
+      <h2>What we collect</h2>
+      <ul>
+        <li>No account exists, so there is nothing to collect about you</li>
+        <li>One anonymous count that the app was opened (at most once a day: app version, operating system and its major version, CPU type, and a random number made on first run). You can switch it off in Settings.</li>
+      </ul>
+    </section>
+    <section class="card never">
+      <h2>What we never collect</h2>
+      <ul>
+        <li>Document text or file names</li>
+        <li>Names of people, companies or anything else in your project</li>
+        <li>Your questions or the answers</li>
+      </ul>
+    </section>
+  </div>
+
+  <div class="prose notes">
+    <h2>How your data is kept</h2>
+    <p>
+      Each project is a folder on your Mac, created so only your macOS user account can read it. CanonGraph doesn't encrypt
+      those files itself, so keep FileVault turned on. The optional local model runs on your Mac. Models you choose to download are checked against a pinned SHA-256 fingerprint.
+    </p>
+    <p>
+      When you remove a document or retract a fact, it is deleted from the project's files and the database is scrubbed, not
+      just hidden. No app can guarantee that every old copy on an SSD, in a backup or in a snapshot is gone, which is another
+      reason to use full-disk encryption. More in <a href={u("docs/privacy-and-data/")}>Privacy &amp; your data</a>.
+    </p>
+    <p>
+      AI assistants you connect (Claude Code, Claude Desktop, Codex, Cursor) are separate apps with their own privacy terms.
+      They receive what they ask your project for, and may send it to their own provider.
+    </p>
+  </div>
+
+  <div class="policy">
+    <h2 class="policy-h">Privacy policy</h2>
+    <LegalDoc name="PRIVACY.md">
+      <p class="callout">The privacy statement is in the repository, in legal/PRIVACY.md.</p>
+    </LegalDoc>
+  </div>
+</Page>
+<style>
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+  }
+  .card {
+    border: 1px solid var(--line);
+    background: var(--bg-1);
+    border-radius: 14px;
+    padding: 24px;
+  }
+  .card h2 {
+    font-size: 18px;
+    margin-bottom: 14px;
+  }
+  .card ul {
+    margin: 0;
+    padding-left: 1.1em;
+    display: grid;
+    gap: 8px;
+    color: var(--text-1);
+    font-size: 15.5px;
+  }
+  .card li::marker {
+    color: var(--accent);
+  }
+  .never li::marker {
+    color: var(--text-2);
+  }
+  .notes {
+    margin-top: 56px;
+  }
+  .notes h2 {
+    margin-top: 0;
+  }
+  .policy {
+    margin-top: 64px;
+    padding-top: 40px;
+    border-top: 1px solid var(--line);
+  }
+  .policy-h {
+    font-size: 26px;
+    margin-bottom: 20px;
+  }
+  @media (max-width: 860px) {
+    .grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

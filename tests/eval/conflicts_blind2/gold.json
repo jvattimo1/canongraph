@@ -1,0 +1,31 @@
+{
+ "about": "BLIND held-out set #2 for the widened measures: written before the widened detectors were run on it, run ONCE. Measures mostly OUTSIDE the static lexicon (order backlog, net debt, production capacity, restaurant count, average ticket, same-store sales growth); an alias ('Voltra'); coreference ('The company'); a metric entity; a table header measure.",
+ "entities": [
+  ["organization", "Voltra Cells"], ["organization", "Maple & Rye"], ["organization", "Ostrander Partners"],
+  ["person", "Lena Kovacs"], ["person", "Samir Haddad"], ["metric", "Restaurant count"]
+ ],
+ "aliases": [["organization", "Voltra Cells", "Voltra"]],
+ "extraction": [
+  {"doc": "01", "kind": "entity", "entity_type": "person", "name": "Lena Kovacs", "properties": {"role": "Chief Financial Officer"}, "quote": "Lena Kovacs is the Chief Financial Officer of Voltra Cells."},
+  {"doc": "01", "kind": "relationship", "rel_key": "works_at", "from": "Lena Kovacs", "to": "Voltra Cells", "quote": "Lena Kovacs is the Chief Financial Officer of Voltra Cells."},
+  {"doc": "07", "kind": "relationship", "rel_key": "works_at", "from": "Lena Kovacs", "to": "Ostrander Partners", "quote": "Lena Kovacs, a partner at Ostrander Partners, joined the Voltra Cells board this quarter."},
+  {"doc": "04", "kind": "entity", "entity_type": "person", "name": "Samir Haddad", "properties": {"role": "Chief Executive Officer"}, "quote": "Samir Haddad is the Chief Executive Officer of Maple & Rye."},
+  {"doc": "06", "kind": "entity", "entity_type": "person", "name": "Samir Haddad", "properties": {"role": "Executive Chairman"}, "quote": "Samir Haddad, founder and Executive Chairman of Maple & Rye, answered questions."}
+ ],
+ "pairs": [
+  {"entity": "Voltra Cells", "aspect": "order_backlog", "values": ["$840M", "$910M"], "verdict": "change_over_time", "detector": "property", "kind": "planted", "relabelled_2_7": {"was": "conflict", "why": "$840M (February 2026) then $910M (March 2026, 'driven by two utility contracts'): a backlog is a point-in-time stock and the newer document states why it grew."}},
+  {"entity": "Voltra Cells", "aspect": "order_backlog", "values": ["840", "$910M"], "verdict": "conflict", "detector": "table", "kind": "planted"},
+  {"entity": "Voltra Cells", "aspect": "order_backlog", "values": ["840", "$840M"], "verdict": "same_value", "detector": "table", "kind": "look-alike", "also": ["rounding"]},
+  {"entity": "Voltra Cells", "aspect": "order_backlog", "values": ["$840M", "€310M"], "verdict": "different_scope", "detector": "property", "kind": "look-alike"},
+  {"entity": "Voltra Cells", "aspect": "order_backlog", "values": ["$910M", "€310M"], "verdict": "different_scope", "detector": "property", "kind": "look-alike"},
+  {"entity": "Voltra Cells", "aspect": "order_backlog", "values": ["840", "€310M"], "verdict": "different_scope", "detector": "table", "kind": "look-alike"},
+  {"entity": "Voltra Cells", "aspect": "net_debt", "values": ["$120M", "$120 million"], "verdict": "same_value", "detector": "property", "kind": "look-alike", "also": ["rounding"]},
+  {"entity": "Voltra Cells", "aspect": "production_capacity", "values": ["4 GWh", "6 GWh"], "verdict": "different_scope", "detector": "property", "kind": "look-alike", "note": "6 GWh is planned/targeted"},
+  {"entity": "Lena Kovacs", "aspect": "works_at", "values": ["Voltra Cells", "Ostrander Partners"], "verdict": "change_over_time", "detector": "relation", "kind": "planted", "relabelled_2_7": {"was": "conflict", "why": "Voltra Cells CFO (February 2026) then a partner at Ostrander Partners (May 2026) who joined the Voltra board: a move between employers across non-overlapping months."}},
+  {"entity": "Maple & Rye", "aspect": "restaurant_count", "values": ["64", "71"], "verdict": "change_over_time", "detector": "property", "kind": "look-alike"},
+  {"entity": "Maple & Rye", "aspect": "average_ticket", "values": ["$18.40", "$21.10"], "verdict": "conflict", "detector": "property", "kind": "planted"},
+  {"entity": "Maple & Rye", "aspect": "same_store_sales_growth", "values": ["4%", "3.8%"], "verdict": "rounding", "detector": "property", "kind": "look-alike"},
+  {"entity": "Samir Haddad", "aspect": "role", "values": ["Chief Executive Officer", "Executive Chairman"], "verdict": "change_over_time", "detector": "property", "kind": "planted", "relabelled_2_7": {"was": "conflict", "why": "CEO (January 2026) then founder and Executive Chairman (April 2026): a role change, non-overlapping months."}},
+  {"entity": "Voltra Cells", "aspect": "text", "values": ["began production", "not started"], "verdict": "conflict", "detector": "text", "kind": "planted", "match": ["began production in January 2026", "has not started production"]}
+ ]
+}

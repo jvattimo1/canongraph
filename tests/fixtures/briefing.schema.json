@@ -1,0 +1,103 @@
+{
+  "$comment": "cg161: the Briefing contract (desktop/app/src/lib/briefing.ts). ONE schema, checked against the engine's output (tests/test_cg161_briefing.py) and every mock scenario (desktop/app/tests/cg161-briefing-schema.test.ts). Only the keywords both checkers understand: type, required, properties, additionalProperties, items, enum, $defs/$ref.",
+  "type": "object",
+  "required": ["header", "arrived", "disagrees", "still_open", "more_open", "possible", "earlier", "working"],
+  "additionalProperties": false,
+  "properties": {
+    "header": {
+      "type": "object",
+      "required": ["project", "since", "as_of", "coverage", "state"],
+      "additionalProperties": false,
+      "properties": {
+        "project": {"type": "string"},
+        "since": {"type": ["string", "null"]},
+        "as_of": {"type": "string"},
+        "coverage": {"$ref": "#/$defs/progress"},
+        "state": {"enum": ["ready", "preparing", "empty"]},
+        "rules_only": {"type": "boolean"},
+        "reader": {"type": "string"},
+        "judge": {"$ref": "#/$defs/judge"}
+      }
+    },
+    "arrived": {"type": "array", "items": {"$ref": "#/$defs/arrived"}},
+    "disagrees": {"type": "array", "items": {"$ref": "#/$defs/line"}},
+    "still_open": {"type": "array", "items": {"$ref": "#/$defs/line"}},
+    "more_open": {"type": "integer"},
+    "possible": {"type": "integer"},
+    "earlier": {
+      "type": ["object", "null"],
+      "required": ["at", "arrived", "disagrees"],
+      "additionalProperties": false,
+      "properties": {
+        "at": {"type": "string"},
+        "arrived": {"type": "array", "items": {"$ref": "#/$defs/arrived"}},
+        "disagrees": {"type": "array", "items": {"$ref": "#/$defs/line"}}
+      }
+    },
+    "working": {"type": ["object", "null"], "required": ["read", "total"], "additionalProperties": false,
+                "properties": {"read": {"type": "integer"}, "total": {"type": "integer"}}},
+    "updating": {"type": "boolean"}
+  },
+  "$defs": {
+    "judge": {
+      "type": "object",
+      "required": ["checked", "of", "running"],
+      "additionalProperties": false,
+      "properties": {
+        "checked": {"type": "integer"},
+        "of": {"type": "integer"},
+        "running": {"type": "boolean"},
+        "run": {"type": "object", "required": ["done", "of"], "additionalProperties": false,
+                "properties": {"done": {"type": "integer"}, "of": {"type": "integer"}}}
+      }
+    },
+    "progress": {
+      "type": "object",
+      "required": ["read", "total"],
+      "additionalProperties": false,
+      "properties": {"read": {"type": "integer"}, "total": {"type": "integer"},
+                     "partial": {"type": "integer"}}
+    },
+    "arrived": {
+      "type": "object",
+      "required": ["id", "count", "at", "from"],
+      "additionalProperties": false,
+      "properties": {
+        "id": {"type": "string"},
+        "count": {"type": "integer"},
+        "at": {"type": "string"},
+        "from": {"type": "string"}
+      }
+    },
+    "side": {
+      "type": "object",
+      "required": ["value", "document", "doc_id", "date", "where", "quote"],
+      "additionalProperties": false,
+      "properties": {
+        "value": {"type": "string"},
+        "document": {"type": "string"},
+        "doc_id": {"type": "string"},
+        "date": {"type": ["string", "null"]},
+        "where": {"type": ["string", "null"]},
+        "quote": {"type": "string"},
+        "char_start": {"type": ["integer", "null"]},
+        "char_end": {"type": ["integer", "null"]}
+      }
+    },
+    "line": {
+      "type": "object",
+      "required": ["id", "question", "sides", "new", "since", "entity_id", "aspect"],
+      "additionalProperties": false,
+      "properties": {
+        "id": {"type": "string"},
+        "question": {"type": "string"},
+        "sides": {"type": "array", "items": {"$ref": "#/$defs/side"}},
+        "new": {"type": "boolean"},
+        "since": {"type": "string"},
+        "returned": {"enum": ["back", "later", null]},
+        "entity_id": {"type": "string"},
+        "aspect": {"type": "string"}
+      }
+    }
+  }
+}

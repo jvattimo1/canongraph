@@ -1,0 +1,117 @@
+# Carve-out — a reusable topology for diligence on a business being separated from its parent
+# (a carve-out / divestiture). Generic: it names no client, deal, party or system. A deal's own
+# topology EXTENDS it (`extends: carve_out`) and adds whatever is specific.
+#
+# What it adds to `diligence` (which supplies organizations, units, people, contracts and the
+# closed relation vocabulary):
+#   * `system`       an application / platform / infrastructure the business runs on
+#   * `tsa_service`  one line of a transitional services agreement (TSA) schedule
+#   * relations      depends_on, covers_system, tsa_provided_by, uses_system, consent_from
+#   * measures       carve-out figures (observations/measures.py): it_run_rate_cost,
+#                    tsa_monthly_fee, tsa_duration_months, licence_cost, one_time_separation_cost,
+#                    stranded_cost, loaded_cost, standalone_headcount, ... (listed under `metrics`)
+#   * prose events   `prose_events: carve_out` — TSA requirements, dependencies, consents, Day 1
+#                    requirements and separation decisions read from text (prose_events.py)
+#   * spine cap      a TSA schedule lists far more than 60 services, so `tsa_service` raises its own
+#                    table-admission cap to 200 (spine.admit_cap); every other type keeps 60
+#
+# ⚠️ THE DESCRIPTIONS ARE THE EXTRACTION PROMPTS (see diligence.yaml): each says what counts and what
+# does NOT.
+extends: diligence
+vertical: carve_out
+prose_events: carve_out
+
+spine:
+  types: [system, tsa_service]
+  admit_cap:
+    tsa_service: 200
+
+entities:
+  - key: system
+    label: System
+    description: >-
+      A named application, platform, database or piece of infrastructure the business runs on,
+      e.g. 'the ERP', 'Harbour CRM', 'the data warehouse'. Not a company, a product the business
+      sells, a vendor, a licence or contract, a team or a generic word like 'IT' or 'systems'.
+    properties: [name, kind, vendor, owner, description]
+    property_descriptions:
+      kind: "what sort of system, e.g. ERP, CRM, payroll, data warehouse, network, identity, infrastructure"
+      vendor: "the organization that supplies it, by name"
+      owner: "the organization that owns or hosts it today (the business or its parent), by name"
+      description: "what it is used for, in one sentence"
+    resolution_keys: [name]
+
+  - key: tsa_service
+    label: TsaService
+    description: >-
+      One named service on a transitional services agreement (TSA) schedule: something the parent
+      provides to the business for a limited time after separation, e.g. 'payroll processing',
+      'shared ledger service', 'service desk'. Not the TSA agreement itself (a contract), not a
+      permanent supply arrangement and not a system.
+    properties: [name, provider, duration_months, monthly_fee, description]
+    property_descriptions:
+      provider: "the organization that provides it, by name"
+      duration_months: "how many months it is provided for, as a number"
+      monthly_fee: "the fee per month, exactly as written"
+      description: "what the service covers, in one sentence"
+    resolution_keys: [name]
+
+relationships:
+  - key: depends_on
+    from: system
+    to: system
+    rel_type: DEPENDS_ON
+    properties: [note]
+    description: >-
+      A system needs another system to work (it reads from it, authenticates against it or runs
+      on it): 'the order platform depends on the identity directory'. Not two systems merely used
+      together, and not a business unit using a system (uses_system).
+
+  - key: uses_system
+    from: business_unit
+    to: system
+    rel_type: USES_SYSTEM
+    description: >-
+      A business unit relies on a system for its operations: 'the Data segment runs on the data
+      warehouse'. Not a system depending on another system (depends_on).
+
+  - key: covers_system
+    from: tsa_service
+    to: system
+    rel_type: COVERS_SYSTEM
+    description: >-
+      A TSA service keeps a system running (or provides access to it) during the transition:
+      'payroll processing covers the payroll system'. Not a service that merely mentions a system.
+
+  - key: tsa_provided_by
+    from: tsa_service
+    to: organization
+    rel_type: TSA_PROVIDED_BY
+    max_per_from: 1
+    exclusive: true
+    properties: [duration_months, monthly_fee]
+    description: >-
+      The organization that provides a TSA service to the business, usually the parent. Not the
+      business receiving it.
+
+  - key: consent_from
+    from: contract
+    to: organization
+    rel_type: CONSENT_FROM
+    properties: [kind]
+    description: >-
+      A contract or licence that needs this counterparty's consent (assignment, novation, change
+      of control) for the business to keep it. Not a party that merely signed the contract
+      (party_to).
+
+metrics:
+  - {name: it_run_rate_cost, unit: USD, format: currency}
+  - {name: tsa_monthly_fee, unit: USD, format: currency}
+  - {name: tsa_duration_months, unit: months, format: number}
+  - {name: licence_cost, unit: USD, format: currency}
+  - {name: one_time_separation_cost, unit: USD, format: currency}
+  - {name: stranded_cost, unit: USD, format: currency}
+  - {name: loaded_cost, unit: USD, format: currency}
+  - {name: standalone_headcount, unit: FTE, format: number}
+  - {name: standalone_cost, unit: USD, format: currency}
+  - {name: dis_synergies, unit: USD, format: currency}

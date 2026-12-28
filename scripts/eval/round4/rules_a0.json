@@ -1,0 +1,181 @@
+{
+ "version": 1,
+ "registered": "2026-10-28",
+ "note": "Round 4 Amendment 4 (raw-folder baseline), registered BEFORE any A0 / A0m / B2m result. Run as: score4.py --rules rules_a0.json --x B2 --base A0 (and --x B2m --base A0m for the messy pair). `b: A` means the base arm named by --base. Hypothesis: B2 is at least as accurate as Claude on the raw originals (non-inferior within 10 points, point estimate >= 0) AND cheaper in tokens and time (relative change < 0 with the CI wholly below 0). Pairing is per episode and per run; the statistic is the cluster bootstrap over episodes of the per-episode mean over runs (two runs); each run's point estimate must also clear the sign of the threshold. Per-group differences are descriptive (score4 group_compare). Tokens / seconds are the FINAL session's; the _ep variants cover the whole episode. Nothing here changes rules4.json.",
+ "bootstrap": {
+  "resamples": 10000,
+  "seed": 20261023
+ },
+ "slices": {
+  "L": [
+   "L"
+  ],
+  "V": [
+   "V"
+  ],
+  "T": [
+   "T"
+  ],
+  "C": [
+   "C"
+  ],
+  "N": [
+   "N"
+  ],
+  "X": [
+   "X"
+  ],
+  "S": [
+   "S"
+  ],
+  "A": [
+   "A"
+  ],
+  "MEM": [
+   "T",
+   "C",
+   "X",
+   "S"
+  ],
+  "NOHARM": [
+   "L",
+   "V",
+   "N",
+   "A"
+  ],
+  "ALL": [
+   "L",
+   "V",
+   "T",
+   "C",
+   "N",
+   "X",
+   "S",
+   "A"
+  ],
+  "MAP": {
+   "tag": "map"
+  }
+ },
+ "group_thresholds": {
+  "S": 15,
+  "default": 10
+ },
+ "rules": [
+  {
+   "id": "H_acc",
+   "a": "X",
+   "b": "A",
+   "slice": "ALL",
+   "metric": "correct",
+   "stat": "diff_pts",
+   "tests": {
+    "point_ge": 0,
+    "ci_low_ge": -10
+   }
+  },
+  {
+   "id": "H_tokens",
+   "a": "X",
+   "b": "A",
+   "slice": "ALL",
+   "metric": "tokens",
+   "stat": "rel_change",
+   "tests": {
+    "point_le": 0,
+    "ci_high_lt": 0
+   }
+  },
+  {
+   "id": "H_time",
+   "a": "X",
+   "b": "A",
+   "slice": "ALL",
+   "metric": "seconds",
+   "stat": "rel_change",
+   "tests": {
+    "point_le": 0,
+    "ci_high_lt": 0
+   }
+  },
+  {
+   "id": "H_tokens_ep",
+   "a": "X",
+   "b": "A",
+   "slice": "ALL",
+   "metric": "tokens_ep",
+   "stat": "rel_change",
+   "tests": {
+    "point_le": 0,
+    "ci_high_lt": 0
+   },
+   "descriptive": true
+  },
+  {
+   "id": "W_acc",
+   "a": "X",
+   "b": "A",
+   "slice": "ALL",
+   "metric": "correct",
+   "stat": "diff_pts",
+   "tests": {
+    "point_ge": 5,
+    "ci_low_gt": 0
+   },
+   "descriptive": true
+  },
+  {
+   "id": "LOSS_acc",
+   "a": "X",
+   "b": "A",
+   "slice": "ALL",
+   "metric": "correct",
+   "stat": "diff_pts",
+   "tests": {
+    "ci_high_lt": 0
+   }
+  },
+  {
+   "id": "NH_pool",
+   "a": "X",
+   "b": "A",
+   "slice": "NOHARM",
+   "metric": "correct",
+   "stat": "diff_pts",
+   "tests": {
+    "ci_low_ge": -15
+   }
+  },
+  {
+   "id": "W_MEM",
+   "a": "X",
+   "b": "A",
+   "slice": "MEM",
+   "metric": "correct",
+   "stat": "diff_pts",
+   "tests": {
+    "point_ge": 10,
+    "ci_low_gt": 0
+   },
+   "descriptive": true
+  },
+  {
+   "id": "NH_cit",
+   "a": "X",
+   "b": "A",
+   "slice": "ALL",
+   "metric": "citations_valid",
+   "stat": "diff_pts",
+   "tests": {
+    "ci_low_ge": -10
+   },
+   "descriptive": true
+  }
+ ],
+ "decisions": {
+  "hypothesis_holds": "H_acc and H_tokens and H_time",
+  "accuracy_holds_cost_unproven": "H_acc and not (H_tokens and H_time)",
+  "b2_more_accurate": "W_acc",
+  "raw_folder_wins": "LOSS_acc or not H_acc"
+ }
+}

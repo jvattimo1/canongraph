@@ -1,0 +1,289 @@
+{
+ "about": "CG 2.6 document dates — a FICTIONAL labelled corpus (every company, person and number is invented). `documents` are built at eval time by scripts/eval/doc_dates_eval.py: .md/.csv written as text, .docx/.xlsx generated with the given core-property `meta` (so metadata that agrees with, or contradicts, the stated date is exercised without binaries in git). `want` is the expected as-of date: label, precision and where it comes from (null = undated). `conflicts` are the expected verdicts between documents; `older` the documents that must be badged; `retrieval` the ranking checks.",
+ "documents": [
+  {
+   "file": "Northwind Freight - Route Plan - 250914.md",
+   "text": "Route plan\n\nThe plan covers 42 lanes across three regions.",
+   "want": {
+    "label": "2025-09-14",
+    "precision": "day",
+    "basis": "filename"
+   }
+  },
+  {
+   "file": "Northwind Freight - Earnings Review - Nov 2020.md",
+   "text": "Earnings review\n\nOperating profit was adjusted for one-off items.",
+   "want": {
+    "label": "2020-11",
+    "precision": "month",
+    "basis": "filename"
+   }
+  },
+  {
+   "file": "2023-11-Northwind-Depot-Plan.md",
+   "text": "Depot PlanNovember, 2023\nFrom regional depots to hub-and-spoke\n\nThe hub team owns cross-docking.",
+   "want": {
+    "label": "2023-11",
+    "precision": "month",
+    "basis": "title"
+   }
+  },
+  {
+   "file": "Quarterly board - Q3 2025-26.md",
+   "text": "NORTHWIND FREIGHT\nQ3 2025-26\nQuarterly board\n\nAgenda: finance, network, safety.",
+   "want": {
+    "label": "FY2025-26 Q3",
+    "precision": "quarter",
+    "basis": "title"
+   }
+  },
+  {
+   "file": "Northwind Freight - Contracts Review - Feb 2021.docx",
+   "text": "This review summarises the haulage contracts in force.",
+   "meta": {
+    "created": "2026-05-11T09:30:15Z"
+   },
+   "want": {
+    "label": "2021-02",
+    "precision": "month",
+    "basis": "filename"
+   }
+  },
+  {
+   "file": "Rail Freight Outlook 2025.docx",
+   "text": "Outlook for intermodal rail volumes in northern Europe.",
+   "meta": {
+    "created": "2025-03-10T09:00:00Z"
+   },
+   "want": {
+    "label": "2025-03-10",
+    "precision": "day",
+    "basis": "metadata_created"
+   }
+  },
+  {
+   "file": "Depot Equipment.docx",
+   "text": "Depot equipment register: forklifts, scanners, racking.",
+   "meta": {
+    "created": "2025-10-02T08:11:05Z",
+    "modified": "2025-11-20T16:40:12Z"
+   },
+   "want": {
+    "label": "2025-10-02",
+    "precision": "day",
+    "basis": "metadata_created"
+   }
+  },
+  {
+   "file": "Operating notes.md",
+   "text": "Operating notes\n\nThe notes below describe the dispatch process in detail.\n\nDispatch runs in two shifts, with a night desk for exceptions and a weekend rota. Each depot publishes its own schedule, and the central desk reconciles the depot schedules every morning before the first departures leave. Delays are logged against a reason code and reviewed weekly with the depot managers, who agree the corrective actions for the following week.\n\nLast updated: May 14, 2025",
+   "want": {
+    "label": "2025-05-14",
+    "precision": "day",
+    "basis": "text"
+   }
+  },
+  {
+   "file": "Northwind vision deck.md",
+   "text": "August 2025\n2030 Fleet Vision\n\nBy 2030 the fleet will be fully telematics-enabled.",
+   "want": {
+    "label": "2025-08",
+    "precision": "month",
+    "basis": "title"
+   }
+  },
+  {
+   "file": "Carrier comparison - Copy.md",
+   "text": "Carrier comparison\n\nOther carriers run owned fleets; Northwind subcontracts peak volume.",
+   "want": null
+  },
+  {
+   "file": "Security overview.md",
+   "text": "ISO 27001:2022 certified\n\nCall +44 2071 234 567 for the security team.",
+   "want": null
+  },
+  {
+   "file": "Customer ARR FY2026.csv",
+   "text": "customer,arr_usd\nHalden Ports,1240000\nKorsvik Lines,860000\n",
+   "want": {
+    "label": "2026",
+    "precision": "year",
+    "basis": "filename"
+   }
+  },
+  {
+   "file": "Depot Relocations - JUN 2026.xlsx",
+   "rows": [
+    [
+     "Relocation status",
+     "2025-10-31",
+     "2025-11-30",
+     "2025-12-31",
+     "2026-01-31"
+    ],
+    [
+     "Relocated",
+     "12",
+     "18",
+     "25",
+     "31"
+    ]
+   ],
+   "meta": {
+    "created": "2026-06-17T11:05:00Z"
+   },
+   "want": {
+    "label": "2026-06-17",
+    "precision": "day",
+    "basis": "metadata_created"
+   }
+  },
+  {
+   "file": "Board update.md",
+   "text": "Board Update — 3rd March 2026\n\nTrading is ahead of plan.",
+   "want": {
+    "label": "2026-03-03",
+    "precision": "day",
+    "basis": "title"
+   }
+  },
+  {
+   "file": "H1 2024 Operating Review.md",
+   "text": "Operating review\n\nOn-time delivery improved across all depots.",
+   "want": {
+    "label": "2024-H1",
+    "precision": "half",
+    "basis": "filename"
+   }
+  },
+  {
+   "file": "Northwind Freight - Commercial DD - Feb 2021.md",
+   "text": "Commercial due diligence\n\nNorthwind Freight operates 850 trucks. Northwind Freight ARR was $12.0M. Revenue in FY2020 was £40M. The Rotterdam depot lease expires in 2027. Northwind Freight has 600 employees.",
+   "want": {
+    "label": "2021-02",
+    "precision": "month",
+    "basis": "filename"
+   }
+  },
+  {
+   "file": "Northwind Freight - Board Pack.md",
+   "text": "Northwind Freight — Board Pack\nMarch 2026\n\nNorthwind Freight operates 1,400 trucks. Northwind Freight ARR is $38.0M. Revenue in FY2025 was £90M. Headcount at the company reached 1,150 staff this quarter.",
+   "want": {
+    "label": "2026-03",
+    "precision": "month",
+    "basis": "title"
+   }
+  },
+  {
+   "file": "Northwind Freight - Q1 2026 Fleet Note.md",
+   "text": "Northwind Freight — Fleet note\nQ1 2026\n\nNorthwind Freight operates 1,320 trucks.",
+   "want": {
+    "label": "2026-Q1",
+    "precision": "quarter",
+    "basis": "title"
+   }
+  },
+  {
+   "file": "Northwind Freight - Lender Deck.md",
+   "text": "Northwind Freight — Lender presentation\nApril 2026\n\nNorthwind Freight operates 1,250 trucks.",
+   "want": {
+    "label": "2026-04",
+    "precision": "month",
+    "basis": "title"
+   }
+  }
+ ],
+ "entities": [
+  [
+   "organization",
+   "Northwind Freight"
+  ]
+ ],
+ "conflicts": [
+  {
+   "aspect": "fleet",
+   "docs": [
+    "Northwind Freight - Commercial DD - Feb 2021.md",
+    "Northwind Freight - Board Pack.md"
+   ],
+   "verdict": "change_over_time",
+   "basis": "newer_source",
+   "current": "Northwind Freight - Board Pack.md"
+  },
+  {
+   "aspect": "arr",
+   "docs": [
+    "Northwind Freight - Commercial DD - Feb 2021.md",
+    "Northwind Freight - Board Pack.md"
+   ],
+   "verdict": "change_over_time",
+   "basis": "newer_source",
+   "current": "Northwind Freight - Board Pack.md"
+  },
+  {
+   "aspect": "revenue",
+   "docs": [
+    "Northwind Freight - Commercial DD - Feb 2021.md",
+    "Northwind Freight - Board Pack.md"
+   ],
+   "verdict": "different_scope"
+  },
+  {
+   "aspect": "fleet",
+   "docs": [
+    "Northwind Freight - Board Pack.md",
+    "Northwind Freight - Lender Deck.md"
+   ],
+   "verdict": "change_over_time",
+   "basis": "newer_source",
+   "current": "Northwind Freight - Lender Deck.md",
+   "relabelled_2_7": {
+    "was": "conflict",
+    "why": "1,400 trucks (March 2026 board pack) then 1,250 (April 2026 lender deck): both say 'operates', the months do not overlap and a fleet count is changeable; nothing in the corpus says 1,250 is wrong. The same-period check moved to the Q1 2026 fleet note below."
+   }
+  },
+  {
+   "aspect": "fleet",
+   "docs": [
+    "Northwind Freight - Board Pack.md",
+    "Northwind Freight - Q1 2026 Fleet Note.md"
+   ],
+   "verdict": "conflict",
+   "note": "added in 2.7: Q1 2026 overlaps March 2026 — the same period, two fleet sizes"
+  }
+ ],
+ "older": [
+  "Northwind Freight - Commercial DD - Feb 2021.md",
+  "Northwind Freight - Earnings Review - Nov 2020.md"
+ ],
+ "not_older": [
+  "Northwind Freight - Board Pack.md",
+  "Northwind Freight - Lender Deck.md",
+  "Northwind Freight - Q1 2026 Fleet Note.md"
+ ],
+ "retrieval": [
+  {
+   "query": "How many trucks does Northwind Freight operate?",
+   "prefer": "Northwind Freight - Board Pack.md",
+   "over": "Northwind Freight - Commercial DD - Feb 2021.md"
+  },
+  {
+   "query": "What is the ARR of Northwind Freight?",
+   "prefer": "Northwind Freight - Board Pack.md",
+   "over": "Northwind Freight - Commercial DD - Feb 2021.md"
+  },
+  {
+   "query": "How many employees does Northwind Freight have?",
+   "prefer": "Northwind Freight - Board Pack.md",
+   "over": "Northwind Freight - Commercial DD - Feb 2021.md"
+  },
+  {
+   "query": "When does the Rotterdam depot lease expire?",
+   "top": "Northwind Freight - Commercial DD - Feb 2021.md"
+  },
+  {
+   "query": "What was Northwind Freight revenue in FY2020?",
+   "top": "Northwind Freight - Commercial DD - Feb 2021.md"
+  }
+ ]
+}

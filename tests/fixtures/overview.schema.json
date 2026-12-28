@@ -1,0 +1,1876 @@
+{
+ "$comment": "cg174: the Overview contract (desktop/app/src/lib/overview.ts). ONE schema, checked against the engine's output (tests/test_cg174_overview_routes.py) and every mock scenario (desktop/app/tests/cg174-overview-schema.test.ts). The page-facing keys are required and their shapes strict; the top level allows the engine's extras (counts, facts, tables, summary, ... which the gate and the plain text read). Keywords both checkers understand: type, required, properties, additionalProperties, items, enum, $defs/$ref.",
+ "type": "object",
+ "required": [
+  "header",
+  "one_line",
+  "tiles",
+  "key_documents",
+  "key_dates",
+  "date_suggestions",
+  "financials",
+  "technology",
+  "locations",
+  "customers",
+  "products",
+  "people",
+  "headcount",
+  "vendors",
+  "answers",
+  "analyses",
+  "proposals",
+  "layout",
+  "decisions"
+ ],
+ "additionalProperties": true,
+ "properties": {
+  "header": {
+   "type": "object",
+   "required": [
+    "project",
+    "kind",
+    "state",
+    "as_of",
+    "reading"
+   ],
+   "additionalProperties": false,
+   "properties": {
+    "project": {
+     "type": "string"
+    },
+    "kind": {
+     "enum": [
+      "deal",
+      "account",
+      "general"
+     ]
+    },
+    "state": {
+     "enum": [
+      "ready",
+      "building",
+      "empty"
+     ]
+    },
+    "as_of": {
+     "type": "string"
+    },
+    "reading": {
+     "enum": [
+      "on",
+      "off"
+     ]
+    },
+    "progress": {
+     "type": [
+      "object",
+      "null"
+     ]
+    },
+    "documents": {
+     "type": "integer",
+     "minimum": 0
+    },
+    "importing": {
+     "type": "boolean"
+    },
+    "subject": {
+     "type": [
+      "object",
+      "null"
+     ]
+    },
+    "sample": {
+     "type": "boolean"
+    },
+    "sample_note": {
+     "type": "string"
+    },
+    "account_why": {"enum": ["person", "description", "name", "reading", null]},
+    "change_on": {"type": "boolean"},
+    "change_to": {
+     "type": "object",
+     "required": ["id", "label"],
+     "additionalProperties": false,
+     "properties": {"id": {"type": "string"}, "label": {"type": "string"}}
+    },
+    "change_agreement": {
+     "type": "object",
+     "required": ["text", "version", "needs_agreement"],
+     "additionalProperties": false,
+     "properties": {"text": {"type": "string"}, "version": {"type": "string"}, "needs_agreement": {"type": "boolean"}}
+    }
+   }
+  },
+  "one_line": {
+   "type": [
+    "object",
+    "null"
+   ]
+  },
+  "tiles": {
+   "type": "array",
+   "items": {
+    "$ref": "#/$defs/Tile"
+   }
+  },
+  "key_documents": {
+   "type": "array",
+   "items": {
+    "$ref": "#/$defs/KeyDocument"
+   }
+  },
+  "key_dates": {
+   "type": "array",
+   "items": {
+    "$ref": "#/$defs/KeyDate"
+   }
+  },
+  "financials": {
+   "type": [
+    "object",
+    "null"
+   ],
+   "required": [
+    "periods",
+    "metrics"
+   ],
+   "properties": {
+    "periods": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    },
+    "metrics": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "required": [
+       "id",
+       "label",
+       "unit",
+       "cells"
+      ],
+      "additionalProperties": false,
+      "properties": {
+       "id": {
+        "type": "string"
+       },
+       "label": {
+        "type": "string"
+       },
+       "unit": {
+        "type": [
+         "string",
+         "null"
+        ]
+       },
+       "cells": {
+        "type": "object"
+       },
+       "group": {
+        "type": [
+         "string",
+         "null"
+        ]
+       },
+       "line": {
+        "type": [
+         "string",
+         "null"
+        ]
+       },
+       "from": {
+        "type": "string",
+        "enum": [
+         "table",
+         "passage"
+        ]
+       },
+       "yoy": {
+        "type": "object"
+       },
+       "yoy_computed": {
+        "type": "boolean"
+       },
+       "yoy_basis": {
+        "type": "object"
+       },
+       "source": {
+        "type": "object"
+       }
+      }
+     }
+    },
+    "columns": {
+     "type": "array",
+     "items": {
+      "type": "object"
+     }
+    },
+    "pnl": {
+     "type": [
+      "object",
+      "null"
+     ]
+    },
+    "other_costs": {
+     "type": [
+      "object",
+      "null"
+     ]
+    },
+    "passages": {
+     "type": [
+      "object",
+      "null"
+     ]
+    }
+   }
+  },
+  "technology": {
+   "type": "array",
+   "items": {
+    "$ref": "#/$defs/System"
+   }
+  },
+  "locations": {
+   "type": "array",
+   "items": {
+    "$ref": "#/$defs/Site"
+   }
+  },
+  "customers": {
+   "type": "array",
+   "items": {
+    "$ref": "#/$defs/Customer"
+   }
+  },
+  "products": {
+   "type": "array",
+   "items": {
+    "$ref": "#/$defs/ProductLine"
+   }
+  },
+  "people": {
+   "type": "array",
+   "items": {
+    "$ref": "#/$defs/Person"
+   }
+  },
+  "headcount": {
+   "type": "array",
+   "items": {
+    "$ref": "#/$defs/HeadcountRow"
+   }
+  },
+  "vendors": {
+   "type": "array",
+   "items": {
+    "$ref": "#/$defs/Vendor"
+   }
+  },
+  "answers": {
+   "type": "object"
+  },
+  "analyses": {
+   "type": "array",
+   "items": {
+    "$ref": "#/$defs/Analysis"
+   }
+  },
+  "proposals": {
+   "type": "array",
+   "items": {
+    "$ref": "#/$defs/Proposal"
+   }
+  },
+  "carried": {
+   "type": [
+    "object",
+    "null"
+   ],
+   "required": [
+    "at",
+    "items",
+    "undo"
+   ],
+   "additionalProperties": false,
+   "properties": {
+    "undo": {
+     "type": "boolean"
+    },
+    "at": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "items": {
+     "type": "object"
+    }
+   }
+  },
+  "layout": {
+   "type": [
+    "object",
+    "null"
+   ]
+  },
+  "decisions": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "id",
+     "question",
+     "answer",
+     "reason",
+     "at"
+    ],
+    "additionalProperties": false,
+    "properties": {
+     "id": {
+      "type": "string"
+     },
+     "question": {
+      "type": "string"
+     },
+     "answer": {
+      "type": "string"
+     },
+     "reason": {
+      "type": "string"
+     },
+     "at": {
+      "type": "string"
+     }
+    }
+   }
+  },
+  "location_more": {
+   "$ref": "#/$defs/LocationMore"
+  },
+  "left_out": {
+   "type": "object",
+   "required": [
+    "older_version_only"
+   ],
+   "properties": {
+    "older_version_only": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "required": [
+       "document",
+       "latest",
+       "facts",
+       "doc_id",
+       "latest_id"
+      ],
+      "additionalProperties": false,
+      "properties": {
+       "document": {
+        "type": "string"
+       },
+       "latest": {
+        "type": "string"
+       },
+       "facts": {
+        "type": "integer",
+        "minimum": 1
+       },
+       "doc_id": {
+        "type": "string"
+       },
+       "latest_id": {
+        "type": "string"
+       }
+      }
+     }
+    }
+   }
+  },
+  "other_companies": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "name",
+     "documents"
+    ],
+    "properties": {
+     "name": {
+      "type": "string"
+     },
+     "documents": {
+      "type": "array",
+      "items": {
+       "type": "object",
+       "required": [
+        "doc_id",
+        "name"
+       ],
+       "properties": {
+        "doc_id": {
+         "type": "string"
+        },
+        "name": {
+         "type": "string"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "date_suggestions": {
+   "type": "array",
+   "items": {
+    "$ref": "#/$defs/DateSuggestion"
+   }
+  },
+  "people_other": {
+   "type": "array",
+   "items": {
+    "$ref": "#/$defs/Person"
+   }
+  },
+  "technology_closed": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "id",
+     "category",
+     "name",
+     "state",
+     "state_class",
+     "source"
+    ],
+    "additionalProperties": false,
+    "properties": {
+     "id": {
+      "type": "string"
+     },
+     "category": {
+      "type": "string"
+     },
+     "name": {
+      "type": "string"
+     },
+     "vendor": {
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "state": {
+      "type": "string"
+     },
+     "state_class": {
+      "enum": [
+       "retired",
+       "planned",
+       "offered"
+      ]
+     },
+     "source": {
+      "$ref": "#/$defs/Source"
+     }
+    }
+   }
+  },
+  "key_measures": {
+   "type": [
+    "object",
+    "null"
+   ],
+   "required": [
+    "periods",
+    "rows",
+    "tables",
+    "left_out"
+   ],
+   "additionalProperties": false,
+   "properties": {
+    "periods": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "required": [
+       "id",
+       "label",
+       "year",
+       "part",
+       "basis"
+      ],
+      "additionalProperties": false,
+      "properties": {
+       "id": {
+        "type": "string"
+       },
+       "label": {
+        "type": "string"
+       },
+       "year": {
+        "type": "integer"
+       },
+       "part": {
+        "type": "string"
+       },
+       "basis": {
+        "type": [
+         "string",
+         "null"
+        ]
+       }
+      }
+     }
+    },
+    "rows": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "required": [
+       "id",
+       "label",
+       "unit",
+       "cells",
+       "also"
+      ],
+      "additionalProperties": false,
+      "properties": {
+       "id": {
+        "type": "string"
+       },
+       "label": {
+        "type": "string"
+       },
+       "unit": {
+        "type": [
+         "string",
+         "null"
+        ]
+       },
+       "cells": {
+        "type": "object",
+        "additionalProperties": {
+         "$ref": "#/$defs/FactOrNull"
+        }
+       },
+       "also": {
+        "type": "array",
+        "items": {
+         "type": "string"
+        }
+       }
+      }
+     }
+    },
+    "tables": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "required": [
+       "document",
+       "doc_id",
+       "rows",
+       "role"
+      ],
+      "properties": {
+       "document": {
+        "type": "string"
+       },
+       "doc_id": {
+        "type": "string"
+       },
+       "sheet": {
+        "type": [
+         "string",
+         "null"
+        ]
+       },
+       "rows": {
+        "type": "integer"
+       },
+       "role": {
+        "type": "string"
+       }
+      }
+     }
+    },
+    "left_out": {
+     "type": "object",
+     "additionalProperties": {
+      "type": "integer"
+     }
+    },
+    "hidden": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "required": [
+       "id",
+       "label"
+      ],
+      "properties": {
+       "id": {
+        "type": "string"
+       },
+       "label": {
+        "type": "string"
+       }
+      }
+     }
+    }
+   }
+  },
+  "read_for_page": {
+   "type": [
+    "object",
+    "null"
+   ]
+  }
+ },
+ "$defs": {
+  "Source": {
+   "type": "object",
+   "required": [
+    "document",
+    "doc_id",
+    "where",
+    "quote"
+   ],
+   "additionalProperties": false,
+   "properties": {
+    "document": {
+     "type": "string"
+    },
+    "doc_id": {
+     "type": "string"
+    },
+    "where": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "quote": {
+     "type": "string"
+    },
+    "char_start": {
+     "type": [
+      "integer",
+      "null"
+     ]
+    },
+    "char_end": {
+     "type": [
+      "integer",
+      "null"
+     ]
+    }
+   }
+  },
+  "Alt": {
+   "type": "object",
+   "required": [
+    "value",
+    "source"
+   ],
+   "additionalProperties": false,
+   "properties": {
+    "value": {
+     "type": "string"
+    },
+    "source": {
+     "$ref": "#/$defs/Source"
+    },
+    "unit": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "basis": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "scope": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "note": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "words": {
+     "type": "boolean"
+    }
+   }
+  },
+  "Fact": {
+   "type": "object",
+   "required": [
+    "id",
+    "value",
+    "source"
+   ],
+   "additionalProperties": false,
+   "properties": {
+    "id": {
+     "type": "string"
+    },
+    "slot": {
+     "type": "string"
+    },
+    "value": {
+     "type": "string"
+    },
+    "unit": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "period": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "basis": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "source": {
+     "$ref": "#/$defs/Source"
+    },
+    "also": {
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/Alt"
+     }
+    },
+    "corrected_by": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "required": [
+       "value",
+       "by",
+       "source"
+      ],
+      "additionalProperties": false,
+      "properties": {
+       "value": {
+        "type": "string"
+       },
+       "unit": {
+        "type": "string"
+       },
+       "by": {
+        "type": "string"
+       },
+       "source": {
+        "$ref": "#/$defs/Source"
+       }
+      }
+     }
+    },
+    "corrected": {
+     "type": [
+      "object",
+      "null"
+     ],
+     "required": [
+      "original",
+      "at"
+     ],
+     "additionalProperties": false,
+     "properties": {
+      "original": {
+       "$ref": "#/$defs/Alt"
+      },
+      "at": {
+       "type": [
+        "string",
+        "null"
+       ]
+      },
+      "note": {
+       "type": [
+        "string",
+        "null"
+       ]
+      },
+      "newer": {
+       "type": [
+        "object",
+        "null"
+       ]
+      }
+     }
+    },
+    "scope": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "filled_from_other_table": {
+     "type": "boolean"
+    },
+    "computed": {
+     "type": "boolean"
+    },
+    "computed_from": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    },
+    "fill": {
+     "type": "string"
+    },
+    "note": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "words": {
+     "type": "boolean"
+    }
+   }
+  },
+  "FactOrNull": {
+   "type": [
+    "object",
+    "null"
+   ]
+  },
+  "Tile": {
+   "type": "object",
+   "required": [
+    "key",
+    "label",
+    "fact"
+   ],
+   "additionalProperties": false,
+   "properties": {
+    "key": {
+     "type": "string"
+    },
+    "label": {
+     "type": "string"
+    },
+    "fact": {
+     "type": [
+      "object",
+      "null"
+     ]
+    },
+    "pending": {
+     "type": "boolean"
+    },
+    "detail": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "value": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "goto": {
+     "type": [
+      "string",
+      "null"
+     ]
+    }
+   }
+  },
+  "KeyDocument": {
+   "type": "object",
+   "required": [
+    "doc_id",
+    "name",
+    "covers",
+    "pinned"
+   ],
+   "additionalProperties": false,
+   "properties": {
+    "doc_id": {
+     "type": "string"
+    },
+    "name": {
+     "type": "string"
+    },
+    "covers": {
+     "type": "string"
+    },
+    "pinned": {
+     "type": "boolean"
+    },
+    "role": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "why": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "priority": {
+     "type": [
+      "integer",
+      "null"
+     ]
+    },
+    "company": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "coverage": {
+     "type": [
+      "string",
+      "null"
+     ]
+    }
+   }
+  },
+  "KeyDate": {
+   "type": "object",
+   "required": [
+    "id",
+    "label",
+    "date",
+    "note",
+    "by",
+    "precision",
+    "state"
+   ],
+   "additionalProperties": false,
+   "properties": {
+    "id": {
+     "type": "string"
+    },
+    "label": {
+     "type": "string"
+    },
+    "date": {
+     "type": "string"
+    },
+    "note": {
+     "type": "string"
+    },
+    "by": {
+     "enum": [
+      "you",
+      "accepted"
+     ]
+    },
+    "precision": {
+     "enum": [
+      "day",
+      "month",
+      "year"
+     ]
+    },
+    "state": {
+     "enum": [
+      "past",
+      "today",
+      "upcoming"
+     ]
+    },
+    "in_days": {
+     "type": "integer"
+    },
+    "source": {
+     "$ref": "#/$defs/Source"
+    }
+   }
+  },
+  "System": {
+   "type": "object",
+   "required": [
+    "id",
+    "category",
+    "name",
+    "hosting",
+    "notes",
+    "source"
+   ],
+   "additionalProperties": false,
+   "properties": {
+    "id": {
+     "type": "string"
+    },
+    "category": {
+     "enum": [
+      "erp",
+      "crm",
+      "hr",
+      "finance",
+      "data",
+      "infrastructure",
+      "security",
+      "industry",
+      "other"
+     ]
+    },
+    "name": {
+     "type": "string"
+    },
+    "hosting": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "notes": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "vendor": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "source": {
+     "$ref": "#/$defs/Source"
+    },
+    "also_written": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    },
+    "sources": {
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/Source"
+     }
+    }
+   }
+  },
+  "Site": {
+   "type": "object",
+   "required": [
+    "id",
+    "name",
+    "country",
+    "lat",
+    "lon",
+    "what",
+    "headcount",
+    "source"
+   ],
+   "additionalProperties": false,
+   "properties": {
+    "id": {
+     "type": "string"
+    },
+    "name": {
+     "type": "string"
+    },
+    "country": {
+     "type": "string"
+    },
+    "lat": {
+     "type": [
+      "number",
+      "null"
+     ]
+    },
+    "lon": {
+     "type": [
+      "number",
+      "null"
+     ]
+    },
+    "kind": {
+     "enum": [
+      "plant",
+      "office",
+      "other"
+     ]
+    },
+    "site_kind": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "what": {
+     "type": "string"
+    },
+    "headcount": {
+     "type": [
+      "object",
+      "null"
+     ]
+    },
+    "source": {
+     "$ref": "#/$defs/Source"
+    },
+    "rows": {
+     "type": "integer"
+    },
+    "tables": {
+     "type": "integer"
+    },
+    "sources": {
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/Source"
+     }
+    },
+    "named": {
+     "type": "boolean"
+    },
+    "support": {
+     "enum": [
+      "several",
+      "one"
+     ]
+    },
+    "placed_by": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "exclude": {
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/Exclude"
+     }
+    }
+   }
+  },
+  "Customer": {
+   "type": "object",
+   "required": [
+    "id",
+    "name",
+    "share",
+    "source"
+   ],
+   "additionalProperties": false,
+   "properties": {
+    "id": {
+     "type": "string"
+    },
+    "name": {
+     "type": "string"
+    },
+    "what": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "basis": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "contract": {
+     "type": "string"
+    },
+    "contract_source": {
+     "$ref": "#/$defs/Source"
+    },
+    "share": {
+     "type": [
+      "object",
+      "null"
+     ]
+    },
+    "source": {
+     "$ref": "#/$defs/Source"
+    }
+   }
+  },
+  "ProductLine": {
+   "type": "object",
+   "required": [
+    "id",
+    "label",
+    "items"
+   ],
+   "additionalProperties": false,
+   "properties": {
+    "id": {
+     "type": "string"
+    },
+    "label": {
+     "type": "string"
+    },
+    "items": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "required": [
+       "id",
+       "name",
+       "source"
+      ],
+      "additionalProperties": false,
+      "properties": {
+       "id": {
+        "type": "string"
+       },
+       "name": {
+        "type": "string"
+       },
+       "detail": {
+        "type": [
+         "string",
+         "null"
+        ]
+       },
+       "share": {
+        "type": [
+         "object",
+         "null"
+        ]
+       },
+       "source": {
+        "$ref": "#/$defs/Source"
+       }
+      }
+     }
+    }
+   }
+  },
+  "Person": {
+   "type": "object",
+   "required": [
+    "id",
+    "name",
+    "role",
+    "organisation",
+    "appears"
+   ],
+   "additionalProperties": false,
+   "properties": {
+    "id": {
+     "type": "string"
+    },
+    "name": {
+     "type": "string"
+    },
+    "role": {
+     "type": "string"
+    },
+    "organisation": {
+     "type": "string"
+    },
+    "also_written": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    },
+    "appears": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "required": [
+       "label",
+       "kind"
+      ],
+      "additionalProperties": false,
+      "properties": {
+       "label": {
+        "type": "string"
+       },
+       "kind": {
+        "enum": [
+         "document",
+         "call"
+        ]
+       },
+       "source": {
+        "type": [
+         "object",
+         "null"
+        ]
+       }
+      }
+     }
+    },
+    "also_roles": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    }
+   }
+  },
+  "HeadcountRow": {
+   "type": "object",
+   "required": [
+    "id",
+    "label",
+    "count"
+   ],
+   "additionalProperties": false,
+   "properties": {
+    "id": {
+     "type": "string"
+    },
+    "label": {
+     "type": "string"
+    },
+    "kind": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "count": {
+     "type": [
+      "object",
+      "null"
+     ]
+    }
+   }
+  },
+  "Vendor": {
+   "type": "object",
+   "required": [
+    "id",
+    "name",
+    "purpose",
+    "annual_cost",
+    "renewal",
+    "source"
+   ],
+   "additionalProperties": false,
+   "properties": {
+    "id": {
+     "type": "string"
+    },
+    "name": {
+     "type": "string"
+    },
+    "purpose": {
+     "type": "string"
+    },
+    "annual_cost": {
+     "type": [
+      "object",
+      "null"
+     ]
+    },
+    "renewal": {
+     "type": [
+      "object",
+      "null"
+     ]
+    },
+    "source": {
+     "$ref": "#/$defs/Source"
+    }
+   }
+  },
+  "Answer": {
+   "type": "object",
+   "required": [
+    "block_id",
+    "question",
+    "shape",
+    "state"
+   ],
+   "additionalProperties": false,
+   "properties": {
+    "block_id": {
+     "type": "string"
+    },
+    "question": {
+     "type": "string"
+    },
+    "shape": {
+     "enum": [
+      "value",
+      "list",
+      "table"
+     ]
+    },
+    "state": {
+     "enum": [
+      "asked",
+      "working",
+      "answered",
+      "not_stated",
+      "needs_reading"
+     ]
+    },
+    "value": {
+     "type": [
+      "object",
+      "null"
+     ]
+    },
+    "items": {
+     "type": "array"
+    },
+    "table": {
+     "type": [
+      "object",
+      "null"
+     ]
+    }
+   }
+  },
+  "Analysis": {
+   "type": "object",
+   "required": [
+    "id",
+    "kind",
+    "title",
+    "state",
+    "points"
+   ],
+   "additionalProperties": false,
+   "properties": {
+    "id": {
+     "type": "string"
+    },
+    "kind": {
+     "enum": [
+      "ai-opportunities"
+     ]
+    },
+    "title": {
+     "type": "string"
+    },
+    "state": {
+     "enum": [
+      "working",
+      "draft",
+      "kept"
+     ]
+    },
+    "written_at": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "mark": {
+     "type": "string"
+    },
+    "points": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "required": [
+       "id",
+       "kind",
+       "title",
+       "text",
+       "rests_on"
+      ],
+      "additionalProperties": false,
+      "properties": {
+       "id": {
+        "type": "string"
+       },
+       "kind": {
+        "enum": [
+         "opportunity",
+         "risk"
+        ]
+       },
+       "title": {
+        "type": "string"
+       },
+       "text": {
+        "type": "string"
+       },
+       "rests_on": {
+        "type": "array",
+        "items": {
+         "type": "string"
+        }
+       },
+       "mark": {
+        "type": "string"
+       }
+      }
+     }
+    }
+   }
+  },
+  "Proposal": {
+   "type": "object",
+   "required": [
+    "id",
+    "summary",
+    "op"
+   ],
+   "additionalProperties": false,
+   "properties": {
+    "id": {
+     "type": [
+      "string",
+      "integer"
+     ]
+    },
+    "by": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "at": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "summary": {
+     "type": "string"
+    },
+    "op": {
+     "type": "object"
+    },
+    "applies": {
+     "type": "boolean"
+    },
+    "held": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    },
+    "tab_title": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "note_title": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "current_text": {
+     "type": "string"
+    },
+    "ops": {
+     "type": "array",
+     "items": {
+      "type": "object"
+     }
+    },
+    "steps": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "required": [
+       "text"
+      ],
+      "additionalProperties": false,
+      "properties": {
+       "text": {
+        "type": "string"
+       },
+       "before": {
+        "type": "string"
+       },
+       "after": {
+        "type": "string"
+       },
+       "lines": {
+        "type": "array",
+        "items": {
+         "type": "object",
+         "required": [
+          "k",
+          "t"
+         ],
+         "additionalProperties": false,
+         "properties": {
+          "k": {
+           "type": "string"
+          },
+          "t": {
+           "type": "string"
+          },
+          "kind": {
+           "type": "string",
+           "enum": [
+            "text",
+            "diagram"
+           ]
+          },
+          "content": {}
+         }
+        }
+       }
+      }
+     }
+    },
+    "drafted": {
+     "type": "boolean"
+    }
+   }
+  },
+  "LocationMore": {
+   "type": "object",
+   "required": [
+    "countries",
+    "unplaced",
+    "unplaced_more",
+    "columns"
+   ],
+   "additionalProperties": false,
+   "properties": {
+    "countries": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "required": [
+       "country",
+       "iso",
+       "rows",
+       "tables",
+       "sources"
+      ],
+      "additionalProperties": false,
+      "properties": {
+       "country": {
+        "type": "string"
+       },
+       "iso": {
+        "type": "string"
+       },
+       "rows": {
+        "type": "integer"
+       },
+       "tables": {
+        "type": "integer"
+       },
+       "sources": {
+        "type": "array",
+        "items": {
+         "$ref": "#/$defs/Source"
+        }
+       },
+       "exclude": {
+        "type": "array",
+        "items": {
+         "$ref": "#/$defs/Exclude"
+        }
+       }
+      }
+     }
+    },
+    "unplaced": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "required": [
+       "value",
+       "rows",
+       "source"
+      ],
+      "additionalProperties": false,
+      "properties": {
+       "value": {
+        "type": "string"
+       },
+       "rows": {
+        "type": "integer"
+       },
+       "source": {
+        "anyOf": [
+         {
+          "$ref": "#/$defs/Source"
+         },
+         {
+          "type": "null"
+         }
+        ]
+       },
+       "exclude": {
+        "anyOf": [
+         {
+          "$ref": "#/$defs/Exclude"
+         },
+         {
+          "type": "null"
+         }
+        ]
+       }
+      }
+     }
+    },
+    "unplaced_more": {
+     "type": "integer"
+    },
+    "columns": {
+     "type": "integer"
+    },
+    "left_out": {
+     "type": "object",
+     "required": [
+      "other_parties",
+      "excluded"
+     ],
+     "additionalProperties": false,
+     "properties": {
+      "other_company_tables": {
+       "type": "integer"
+      },
+      "other_parties": {
+       "type": "integer"
+      },
+      "excluded": {
+       "type": "array",
+       "items": {
+        "type": "object",
+        "required": [
+         "doc_id",
+         "document",
+         "sheet",
+         "column"
+        ],
+        "additionalProperties": false,
+        "properties": {
+         "doc_id": {
+          "type": "string"
+         },
+         "document": {
+          "type": "string"
+         },
+         "sheet": {
+          "type": "string"
+         },
+         "column": {
+          "type": "string"
+         }
+        }
+       }
+      }
+     }
+    },
+    "closed": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "required": [
+       "id",
+       "name",
+       "country",
+       "state",
+       "state_class",
+       "sources"
+      ],
+      "additionalProperties": false,
+      "properties": {
+       "id": {
+        "type": "string"
+       },
+       "name": {
+        "type": "string"
+       },
+       "country": {
+        "type": "string"
+       },
+       "state": {
+        "type": "string"
+       },
+       "state_class": {
+        "enum": [
+         "closed",
+         "planned"
+        ]
+       },
+       "sources": {
+        "type": "array",
+        "items": {
+         "$ref": "#/$defs/Source"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "Exclude": {
+   "type": "object",
+   "required": [
+    "doc_id",
+    "sheet",
+    "column"
+   ],
+   "additionalProperties": false,
+   "properties": {
+    "doc_id": {
+     "type": "string"
+    },
+    "sheet": {
+     "type": "string"
+    },
+    "column": {
+     "type": "string"
+    }
+   }
+  },
+  "DateSuggestion": {
+   "type": "object",
+   "required": [
+    "sid",
+    "date",
+    "label",
+    "source"
+   ],
+   "additionalProperties": false,
+   "properties": {
+    "sid": {
+     "type": "string"
+    },
+    "date": {
+     "type": "string"
+    },
+    "label": {
+     "type": "string"
+    },
+    "source": {
+     "$ref": "#/$defs/Source"
+    }
+   }
+  }
+ }
+}

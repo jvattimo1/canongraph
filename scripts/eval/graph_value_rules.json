@@ -1,0 +1,599 @@
+{
+ "registered": "2026-10-10",
+ "doc": "~/CanonGraph/Graph value \u2014 pre-registration.md",
+ "base": "search_only",
+ "note": "tool_calls/tokens/seconds deltas are relative (ratio of means - 1, negative = fewer); accuracy/set_recall deltas are absolute (fraction). STOP fires when NO rule with stop_signal passes (see the pre-registration).",
+ "rules": [
+  {
+   "id": "H1_calls_latest_version",
+   "arm": "graph_optional",
+   "kind": "latest_version",
+   "metric": "tool_calls",
+   "op": "<=",
+   "threshold": -0.25,
+   "on": "delta"
+  },
+  {
+   "id": "H1_calls_latest_version_ci",
+   "arm": "graph_optional",
+   "kind": "latest_version",
+   "metric": "tool_calls",
+   "op": "<=",
+   "threshold": -0.0001,
+   "on": "ci_high"
+  },
+  {
+   "id": "H1_calls_conflict",
+   "arm": "graph_optional",
+   "kind": "conflict",
+   "metric": "tool_calls",
+   "op": "<=",
+   "threshold": -0.25,
+   "on": "delta"
+  },
+  {
+   "id": "H1_calls_conflict_ci",
+   "arm": "graph_optional",
+   "kind": "conflict",
+   "metric": "tool_calls",
+   "op": "<=",
+   "threshold": -0.0001,
+   "on": "ci_high"
+  },
+  {
+   "id": "H1_calls_list_all",
+   "arm": "graph_optional",
+   "kind": "list_all",
+   "metric": "tool_calls",
+   "op": "<=",
+   "threshold": -0.25,
+   "on": "delta"
+  },
+  {
+   "id": "H1_calls_list_all_ci",
+   "arm": "graph_optional",
+   "kind": "list_all",
+   "metric": "tool_calls",
+   "op": "<=",
+   "threshold": -0.0001,
+   "on": "ci_high"
+  },
+  {
+   "id": "H1_calls_population",
+   "arm": "graph_optional",
+   "kind": "population",
+   "metric": "tool_calls",
+   "op": "<=",
+   "threshold": -0.25,
+   "on": "delta"
+  },
+  {
+   "id": "H1_calls_population_ci",
+   "arm": "graph_optional",
+   "kind": "population",
+   "metric": "tool_calls",
+   "op": "<=",
+   "threshold": -0.0001,
+   "on": "ci_high"
+  },
+  {
+   "id": "H1_noninferior_acc",
+   "arm": "graph_optional",
+   "kind": "graph_target",
+   "metric": "accuracy",
+   "op": ">=",
+   "threshold": -0.1,
+   "on": "ci_low"
+  },
+  {
+   "id": "H2_acc_gain",
+   "arm": "graph_optional",
+   "kind": "graph_target",
+   "metric": "accuracy",
+   "op": ">=",
+   "threshold": 0.1,
+   "on": "delta"
+  },
+  {
+   "id": "H2_acc_gain_ci",
+   "arm": "graph_optional",
+   "kind": "graph_target",
+   "metric": "accuracy",
+   "op": ">=",
+   "threshold": 0.0001,
+   "on": "ci_low"
+  },
+  {
+   "id": "H3_pop_recall_graph_optional",
+   "arm": "graph_optional",
+   "kind": "population",
+   "metric": "set_recall",
+   "op": ">=",
+   "threshold": 0.1,
+   "on": "delta"
+  },
+  {
+   "id": "H3_pop_recall_graph_optional_ci",
+   "arm": "graph_optional",
+   "kind": "population",
+   "metric": "set_recall",
+   "op": ">=",
+   "threshold": 0.0001,
+   "on": "ci_low"
+  },
+  {
+   "id": "H3_pop_recall_graph_first",
+   "arm": "graph_first",
+   "kind": "population",
+   "metric": "set_recall",
+   "op": ">=",
+   "threshold": 0.1,
+   "on": "delta"
+  },
+  {
+   "id": "H3_pop_recall_graph_first_ci",
+   "arm": "graph_first",
+   "kind": "population",
+   "metric": "set_recall",
+   "op": ">=",
+   "threshold": 0.0001,
+   "on": "ci_low"
+  },
+  {
+   "id": "H4_tokens_latest_version",
+   "arm": "graph_first",
+   "kind": "latest_version",
+   "metric": "tokens",
+   "op": "<=",
+   "threshold": -0.2,
+   "on": "delta"
+  },
+  {
+   "id": "H4_tokens_conflict",
+   "arm": "graph_first",
+   "kind": "conflict",
+   "metric": "tokens",
+   "op": "<=",
+   "threshold": -0.2,
+   "on": "delta"
+  },
+  {
+   "id": "H5_control_noninferior",
+   "arm": "graph_optional",
+   "kind": "control",
+   "metric": "accuracy",
+   "op": ">=",
+   "threshold": -0.1,
+   "on": "ci_low"
+  },
+  {
+   "id": "SL_no_clear_harm",
+   "arm": "graph_optional",
+   "kind": "all",
+   "metric": "accuracy",
+   "op": ">=",
+   "threshold": 0.0,
+   "on": "ci_high"
+  },
+  {
+   "id": "S_acc_graph_optional_latest_version",
+   "arm": "graph_optional",
+   "kind": "latest_version",
+   "metric": "accuracy",
+   "op": ">=",
+   "threshold": 0.05,
+   "on": "delta",
+   "stop_signal": true
+  },
+  {
+   "id": "S_calls_graph_optional_latest_version",
+   "arm": "graph_optional",
+   "kind": "latest_version",
+   "metric": "tool_calls",
+   "op": "<=",
+   "threshold": -0.15,
+   "on": "delta",
+   "stop_signal": true
+  },
+  {
+   "id": "S_tokens_graph_optional_latest_version",
+   "arm": "graph_optional",
+   "kind": "latest_version",
+   "metric": "tokens",
+   "op": "<=",
+   "threshold": -0.15,
+   "on": "delta",
+   "stop_signal": true
+  },
+  {
+   "id": "S_acc_graph_optional_conflict",
+   "arm": "graph_optional",
+   "kind": "conflict",
+   "metric": "accuracy",
+   "op": ">=",
+   "threshold": 0.05,
+   "on": "delta",
+   "stop_signal": true
+  },
+  {
+   "id": "S_calls_graph_optional_conflict",
+   "arm": "graph_optional",
+   "kind": "conflict",
+   "metric": "tool_calls",
+   "op": "<=",
+   "threshold": -0.15,
+   "on": "delta",
+   "stop_signal": true
+  },
+  {
+   "id": "S_tokens_graph_optional_conflict",
+   "arm": "graph_optional",
+   "kind": "conflict",
+   "metric": "tokens",
+   "op": "<=",
+   "threshold": -0.15,
+   "on": "delta",
+   "stop_signal": true
+  },
+  {
+   "id": "S_acc_graph_optional_list_all",
+   "arm": "graph_optional",
+   "kind": "list_all",
+   "metric": "accuracy",
+   "op": ">=",
+   "threshold": 0.05,
+   "on": "delta",
+   "stop_signal": true
+  },
+  {
+   "id": "S_calls_graph_optional_list_all",
+   "arm": "graph_optional",
+   "kind": "list_all",
+   "metric": "tool_calls",
+   "op": "<=",
+   "threshold": -0.15,
+   "on": "delta",
+   "stop_signal": true
+  },
+  {
+   "id": "S_tokens_graph_optional_list_all",
+   "arm": "graph_optional",
+   "kind": "list_all",
+   "metric": "tokens",
+   "op": "<=",
+   "threshold": -0.15,
+   "on": "delta",
+   "stop_signal": true
+  },
+  {
+   "id": "S_acc_graph_optional_population",
+   "arm": "graph_optional",
+   "kind": "population",
+   "metric": "accuracy",
+   "op": ">=",
+   "threshold": 0.05,
+   "on": "delta",
+   "stop_signal": true
+  },
+  {
+   "id": "S_calls_graph_optional_population",
+   "arm": "graph_optional",
+   "kind": "population",
+   "metric": "tool_calls",
+   "op": "<=",
+   "threshold": -0.15,
+   "on": "delta",
+   "stop_signal": true
+  },
+  {
+   "id": "S_tokens_graph_optional_population",
+   "arm": "graph_optional",
+   "kind": "population",
+   "metric": "tokens",
+   "op": "<=",
+   "threshold": -0.15,
+   "on": "delta",
+   "stop_signal": true
+  },
+  {
+   "id": "S_acc_graph_optional_cross_doc",
+   "arm": "graph_optional",
+   "kind": "cross_doc",
+   "metric": "accuracy",
+   "op": ">=",
+   "threshold": 0.05,
+   "on": "delta",
+   "stop_signal": true
+  },
+  {
+   "id": "S_calls_graph_optional_cross_doc",
+   "arm": "graph_optional",
+   "kind": "cross_doc",
+   "metric": "tool_calls",
+   "op": "<=",
+   "threshold": -0.15,
+   "on": "delta",
+   "stop_signal": true
+  },
+  {
+   "id": "S_tokens_graph_optional_cross_doc",
+   "arm": "graph_optional",
+   "kind": "cross_doc",
+   "metric": "tokens",
+   "op": "<=",
+   "threshold": -0.15,
+   "on": "delta",
+   "stop_signal": true
+  },
+  {
+   "id": "S_acc_graph_optional_similar_named",
+   "arm": "graph_optional",
+   "kind": "similar_named",
+   "metric": "accuracy",
+   "op": ">=",
+   "threshold": 0.05,
+   "on": "delta",
+   "stop_signal": true
+  },
+  {
+   "id": "S_calls_graph_optional_similar_named",
+   "arm": "graph_optional",
+   "kind": "similar_named",
+   "metric": "tool_calls",
+   "op": "<=",
+   "threshold": -0.15,
+   "on": "delta",
+   "stop_signal": true
+  },
+  {
+   "id": "S_tokens_graph_optional_similar_named",
+   "arm": "graph_optional",
+   "kind": "similar_named",
+   "metric": "tokens",
+   "op": "<=",
+   "threshold": -0.15,
+   "on": "delta",
+   "stop_signal": true
+  },
+  {
+   "id": "S_acc_graph_optional_global",
+   "arm": "graph_optional",
+   "kind": "global",
+   "metric": "accuracy",
+   "op": ">=",
+   "threshold": 0.05,
+   "on": "delta",
+   "stop_signal": true
+  },
+  {
+   "id": "S_calls_graph_optional_global",
+   "arm": "graph_optional",
+   "kind": "global",
+   "metric": "tool_calls",
+   "op": "<=",
+   "threshold": -0.15,
+   "on": "delta",
+   "stop_signal": true
+  },
+  {
+   "id": "S_tokens_graph_optional_global",
+   "arm": "graph_optional",
+   "kind": "global",
+   "metric": "tokens",
+   "op": "<=",
+   "threshold": -0.15,
+   "on": "delta",
+   "stop_signal": true
+  },
+  {
+   "id": "S_acc_graph_first_latest_version",
+   "arm": "graph_first",
+   "kind": "latest_version",
+   "metric": "accuracy",
+   "op": ">=",
+   "threshold": 0.05,
+   "on": "delta",
+   "stop_signal": true
+  },
+  {
+   "id": "S_calls_graph_first_latest_version",
+   "arm": "graph_first",
+   "kind": "latest_version",
+   "metric": "tool_calls",
+   "op": "<=",
+   "threshold": -0.15,
+   "on": "delta",
+   "stop_signal": true
+  },
+  {
+   "id": "S_tokens_graph_first_latest_version",
+   "arm": "graph_first",
+   "kind": "latest_version",
+   "metric": "tokens",
+   "op": "<=",
+   "threshold": -0.15,
+   "on": "delta",
+   "stop_signal": true
+  },
+  {
+   "id": "S_acc_graph_first_conflict",
+   "arm": "graph_first",
+   "kind": "conflict",
+   "metric": "accuracy",
+   "op": ">=",
+   "threshold": 0.05,
+   "on": "delta",
+   "stop_signal": true
+  },
+  {
+   "id": "S_calls_graph_first_conflict",
+   "arm": "graph_first",
+   "kind": "conflict",
+   "metric": "tool_calls",
+   "op": "<=",
+   "threshold": -0.15,
+   "on": "delta",
+   "stop_signal": true
+  },
+  {
+   "id": "S_tokens_graph_first_conflict",
+   "arm": "graph_first",
+   "kind": "conflict",
+   "metric": "tokens",
+   "op": "<=",
+   "threshold": -0.15,
+   "on": "delta",
+   "stop_signal": true
+  },
+  {
+   "id": "S_acc_graph_first_list_all",
+   "arm": "graph_first",
+   "kind": "list_all",
+   "metric": "accuracy",
+   "op": ">=",
+   "threshold": 0.05,
+   "on": "delta",
+   "stop_signal": true
+  },
+  {
+   "id": "S_calls_graph_first_list_all",
+   "arm": "graph_first",
+   "kind": "list_all",
+   "metric": "tool_calls",
+   "op": "<=",
+   "threshold": -0.15,
+   "on": "delta",
+   "stop_signal": true
+  },
+  {
+   "id": "S_tokens_graph_first_list_all",
+   "arm": "graph_first",
+   "kind": "list_all",
+   "metric": "tokens",
+   "op": "<=",
+   "threshold": -0.15,
+   "on": "delta",
+   "stop_signal": true
+  },
+  {
+   "id": "S_acc_graph_first_population",
+   "arm": "graph_first",
+   "kind": "population",
+   "metric": "accuracy",
+   "op": ">=",
+   "threshold": 0.05,
+   "on": "delta",
+   "stop_signal": true
+  },
+  {
+   "id": "S_calls_graph_first_population",
+   "arm": "graph_first",
+   "kind": "population",
+   "metric": "tool_calls",
+   "op": "<=",
+   "threshold": -0.15,
+   "on": "delta",
+   "stop_signal": true
+  },
+  {
+   "id": "S_tokens_graph_first_population",
+   "arm": "graph_first",
+   "kind": "population",
+   "metric": "tokens",
+   "op": "<=",
+   "threshold": -0.15,
+   "on": "delta",
+   "stop_signal": true
+  },
+  {
+   "id": "S_acc_graph_first_cross_doc",
+   "arm": "graph_first",
+   "kind": "cross_doc",
+   "metric": "accuracy",
+   "op": ">=",
+   "threshold": 0.05,
+   "on": "delta",
+   "stop_signal": true
+  },
+  {
+   "id": "S_calls_graph_first_cross_doc",
+   "arm": "graph_first",
+   "kind": "cross_doc",
+   "metric": "tool_calls",
+   "op": "<=",
+   "threshold": -0.15,
+   "on": "delta",
+   "stop_signal": true
+  },
+  {
+   "id": "S_tokens_graph_first_cross_doc",
+   "arm": "graph_first",
+   "kind": "cross_doc",
+   "metric": "tokens",
+   "op": "<=",
+   "threshold": -0.15,
+   "on": "delta",
+   "stop_signal": true
+  },
+  {
+   "id": "S_acc_graph_first_similar_named",
+   "arm": "graph_first",
+   "kind": "similar_named",
+   "metric": "accuracy",
+   "op": ">=",
+   "threshold": 0.05,
+   "on": "delta",
+   "stop_signal": true
+  },
+  {
+   "id": "S_calls_graph_first_similar_named",
+   "arm": "graph_first",
+   "kind": "similar_named",
+   "metric": "tool_calls",
+   "op": "<=",
+   "threshold": -0.15,
+   "on": "delta",
+   "stop_signal": true
+  },
+  {
+   "id": "S_tokens_graph_first_similar_named",
+   "arm": "graph_first",
+   "kind": "similar_named",
+   "metric": "tokens",
+   "op": "<=",
+   "threshold": -0.15,
+   "on": "delta",
+   "stop_signal": true
+  },
+  {
+   "id": "S_acc_graph_first_global",
+   "arm": "graph_first",
+   "kind": "global",
+   "metric": "accuracy",
+   "op": ">=",
+   "threshold": 0.05,
+   "on": "delta",
+   "stop_signal": true
+  },
+  {
+   "id": "S_calls_graph_first_global",
+   "arm": "graph_first",
+   "kind": "global",
+   "metric": "tool_calls",
+   "op": "<=",
+   "threshold": -0.15,
+   "on": "delta",
+   "stop_signal": true
+  },
+  {
+   "id": "S_tokens_graph_first_global",
+   "arm": "graph_first",
+   "kind": "global",
+   "metric": "tokens",
+   "op": "<=",
+   "threshold": -0.15,
+   "on": "delta",
+   "stop_signal": true
+  }
+ ]
+}

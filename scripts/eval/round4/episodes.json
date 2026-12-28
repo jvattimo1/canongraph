@@ -1,0 +1,4009 @@
+[
+ {
+  "deal": "deal_a",
+  "group": "L",
+  "id": "r4_L_advisors_A",
+  "sessions": [
+   {
+    "answer_type": "set",
+    "carriers": [
+     "deal_a/07 Technology Due Diligence Report.pdf",
+     "deal_a/11 Quality of Earnings Report.docx"
+    ],
+    "gold": {
+     "items": [
+      {
+       "aliases": [
+        "Skovock Technology Advisory"
+       ]
+      },
+      {
+       "aliases": [
+        "Trolell & Partners"
+       ]
+      }
+     ],
+     "min_precision": 0.99,
+     "min_recall": 1.0
+    },
+    "graded": true,
+    "n": 1,
+    "needs_memory": false,
+    "no_cite": false,
+    "pre": [],
+    "user": "Which firm prepared the technology due diligence report and which firm prepared the quality of earnings report for Project Romix?"
+   }
+  ],
+  "start": "full",
+  "tags": [],
+  "template": "advisors",
+  "why": "two advisors, two documents (QoE arrives in the update batch)"
+ },
+ {
+  "deal": "deal_b",
+  "group": "L",
+  "id": "r4_L_advisors_B",
+  "sessions": [
+   {
+    "answer_type": "set",
+    "carriers": [
+     "deal_b/07 Technology Due Diligence Report.pdf",
+     "deal_b/11 Quality of Earnings Report.docx"
+    ],
+    "gold": {
+     "items": [
+      {
+       "aliases": [
+        "Zemorne Technology Advisory"
+       ]
+      },
+      {
+       "aliases": [
+        "Karane & Partners"
+       ]
+      }
+     ],
+     "min_precision": 0.99,
+     "min_recall": 1.0
+    },
+    "graded": true,
+    "n": 1,
+    "needs_memory": false,
+    "no_cite": false,
+    "pre": [],
+    "user": "Which firm prepared the technology due diligence report and which firm prepared the quality of earnings report for Project Sandum?"
+   }
+  ],
+  "start": "full",
+  "tags": [],
+  "template": "advisors",
+  "why": "two advisors, two documents (QoE arrives in the update batch)"
+ },
+ {
+  "deal": "deal_a",
+  "group": "L",
+  "id": "r4_L_cfo_A",
+  "sessions": [
+   {
+    "answer_type": "set",
+    "carriers": [
+     "deal_a/01 Confidential Information Memorandum.pdf",
+     "deal_a/10 Management Biographies.docx"
+    ],
+    "gold": {
+     "items": [
+      {
+       "aliases": [
+        "Zoe Troane"
+       ]
+      }
+     ],
+     "min_precision": 0.5,
+     "min_recall": 1.0
+    },
+    "graded": true,
+    "n": 1,
+    "needs_memory": false,
+    "no_cite": false,
+    "pre": [],
+    "user": "Who is the CFO of Staldion?"
+   }
+  ],
+  "start": "full",
+  "tags": [],
+  "template": "cfo",
+  "why": "reuses r3_A_s7_cfo: lookup"
+ },
+ {
+  "deal": "deal_b",
+  "group": "L",
+  "id": "r4_L_cfo_B",
+  "sessions": [
+   {
+    "answer_type": "set",
+    "carriers": [
+     "deal_b/01 Confidential Information Memorandum.pdf",
+     "deal_b/10 Management Biographies.docx"
+    ],
+    "gold": {
+     "items": [
+      {
+       "aliases": [
+        "Marta Kairnade"
+       ]
+      }
+     ],
+     "min_precision": 0.5,
+     "min_recall": 1.0
+    },
+    "graded": true,
+    "n": 1,
+    "needs_memory": false,
+    "no_cite": false,
+    "pre": [],
+    "user": "Who is the CFO of Nirtent?"
+   }
+  ],
+  "start": "full",
+  "tags": [],
+  "template": "cfo",
+  "why": "reuses r3_B_s7_cfo: lookup"
+ },
+ {
+  "deal": "deal_a",
+  "group": "L",
+  "id": "r4_L_contract_end_A",
+  "sessions": [
+   {
+    "answer_type": "values",
+    "carriers": [
+     "deal_a/03 Supplier and Contract Register.xlsx"
+    ],
+    "gold": {
+     "dates": [
+      [
+       "2027-01-28",
+       "28 January 2027",
+       "January 28, 2027",
+       "28 Jan 2027",
+       "Jan 28, 2027",
+       "1/28/2027",
+       "January 28 2027"
+      ]
+     ],
+     "items": [],
+     "values": []
+    },
+    "graded": true,
+    "n": 1,
+    "needs_memory": false,
+    "no_cite": false,
+    "pre": [],
+    "user": "When does Staldion's contract with Pruix Identity Inc. end?"
+   }
+  ],
+  "start": "full",
+  "tags": [],
+  "template": "contract_end",
+  "why": "reuses r3_A_s7_contract_end: lookup"
+ },
+ {
+  "deal": "deal_b",
+  "group": "L",
+  "id": "r4_L_contract_end_B",
+  "sessions": [
+   {
+    "answer_type": "values",
+    "carriers": [
+     "deal_b/03 Supplier and Contract Register.xlsx"
+    ],
+    "gold": {
+     "dates": [
+      [
+       "2027-08-28",
+       "28 August 2027",
+       "August 28, 2027",
+       "28 Aug 2027",
+       "Aug 28, 2027",
+       "8/28/2027",
+       "August 28 2027"
+      ]
+     ],
+     "items": [],
+     "values": []
+    },
+    "graded": true,
+    "n": 1,
+    "needs_memory": false,
+    "no_cite": false,
+    "pre": [],
+    "user": "When does Nirtent's contract with Dralent Service Systems Inc. end?"
+   }
+  ],
+  "start": "full",
+  "tags": [],
+  "template": "contract_end",
+  "why": "reuses r3_B_s7_contract_end: lookup"
+ },
+ {
+  "deal": "deal_a",
+  "group": "L",
+  "id": "r4_L_map_cover_A",
+  "sessions": [
+   {
+    "answer_type": "set",
+    "carriers": [
+     "deal_a/03 Supplier and Contract Register.xlsx",
+     "deal_a/04 Application Inventory.xlsx",
+     "deal_a/07 Technology Due Diligence Report.pdf",
+     "deal_a/08 Board Minutes Q2 2026.docx"
+    ],
+    "gold": {
+     "items": [
+      {
+       "aliases": [
+        "03 Supplier and Contract Register.xlsx",
+        "03 Supplier and Contract Register",
+        "Supplier and Contract Register"
+       ]
+      },
+      {
+       "aliases": [
+        "04 Application Inventory.xlsx",
+        "04 Application Inventory",
+        "Application Inventory"
+       ]
+      },
+      {
+       "aliases": [
+        "07 Technology Due Diligence Report.pdf",
+        "07 Technology Due Diligence Report",
+        "Technology Due Diligence Report"
+       ]
+      },
+      {
+       "aliases": [
+        "08 Board Minutes Q2 2026.docx",
+        "08 Board Minutes Q2 2026",
+        "Board Minutes Q2 2026"
+       ]
+      }
+     ],
+     "min_precision": 0.8,
+     "min_recall": 1.0
+    },
+    "graded": true,
+    "n": 1,
+    "needs_memory": false,
+    "no_cite": false,
+    "pre": [],
+    "user": "The supplier Treanova Geodata Inc. also appears as \"Treanova Maps\" in some documents and under the short code \"TGX\" in others. Which documents in the Staldion (Project Romix) data room mention this supplier under any of those names? List every file."
+   }
+  ],
+  "start": "full",
+  "tags": [
+   "map"
+  ],
+  "template": "map_cover",
+  "why": "coverage map: one supplier under three names across documents"
+ },
+ {
+  "deal": "deal_b",
+  "group": "L",
+  "id": "r4_L_map_cover_B",
+  "sessions": [
+   {
+    "answer_type": "set",
+    "carriers": [
+     "deal_b/03 Supplier and Contract Register.xlsx",
+     "deal_b/04 Application Inventory.xlsx",
+     "deal_b/07 Technology Due Diligence Report.pdf",
+     "deal_b/08 Board Minutes Q2 2026.docx"
+    ],
+    "gold": {
+     "items": [
+      {
+       "aliases": [
+        "03 Supplier and Contract Register.xlsx",
+        "03 Supplier and Contract Register",
+        "Supplier and Contract Register"
+       ]
+      },
+      {
+       "aliases": [
+        "04 Application Inventory.xlsx",
+        "04 Application Inventory",
+        "Application Inventory"
+       ]
+      },
+      {
+       "aliases": [
+        "07 Technology Due Diligence Report.pdf",
+        "07 Technology Due Diligence Report",
+        "Technology Due Diligence Report"
+       ]
+      },
+      {
+       "aliases": [
+        "08 Board Minutes Q2 2026.docx",
+        "08 Board Minutes Q2 2026",
+        "Board Minutes Q2 2026"
+       ]
+      }
+     ],
+     "min_precision": 0.8,
+     "min_recall": 1.0
+    },
+    "graded": true,
+    "n": 1,
+    "needs_memory": false,
+    "no_cite": false,
+    "pre": [],
+    "user": "The supplier Treanova Geodata Inc. also appears as \"Treanova Maps\" in some documents and under the short code \"TGX\" in others. Which documents in the Nirtent (Project Sandum) data room mention this supplier under any of those names? List every file."
+   }
+  ],
+  "start": "full",
+  "tags": [
+   "map"
+  ],
+  "template": "map_cover",
+  "why": "coverage map: one supplier under three names across documents"
+ },
+ {
+  "deal": "deal_a",
+  "group": "L",
+  "id": "r4_L_map_tie_A",
+  "sessions": [
+   {
+    "answer_type": "set",
+    "carriers": [
+     "deal_a/01 Confidential Information Memorandum.pdf",
+     "deal_a/04 Application Inventory.xlsx",
+     "deal_a/05 Customer ARR Cube.xlsx",
+     "deal_a/06 Product Architecture Overview.docx"
+    ],
+    "gold": {
+     "items": [
+      {
+       "aliases": [
+        "Carium Telematics Inc.",
+        "Carium Telematics",
+        "CTX"
+       ]
+      },
+      {
+       "aliases": [
+        "Skindora Payroll Bureau Inc.",
+        "Skindora Payroll Bureau",
+        "Skindora Payroll",
+        "SPB"
+       ]
+      },
+      {
+       "aliases": [
+        "Thoova Service Systems Inc.",
+        "Thoova Service Systems",
+        "Thoova Desk",
+        "TSS"
+       ]
+      },
+      {
+       "aliases": [
+        "Govium Cloud Hosting Inc.",
+        "Govium Cloud Hosting",
+        "Govium Cloud",
+        "GCH"
+       ]
+      }
+     ],
+     "min_precision": 0.8,
+     "min_recall": 1.0
+    },
+    "graded": true,
+    "n": 1,
+    "needs_memory": false,
+    "no_cite": false,
+    "pre": [],
+    "user": "How does the customer \"Tremara Group\" (named as in the CIM) tie to Staldion's supplier base? Name the suppliers behind the products it buys."
+   }
+  ],
+  "start": "full",
+  "tags": [
+   "map"
+  ],
+  "template": "map_tie",
+  "why": "tie: customer brand -> code (master sheet) -> product -> systems -> vendor"
+ },
+ {
+  "deal": "deal_b",
+  "group": "L",
+  "id": "r4_L_map_tie_B",
+  "sessions": [
+   {
+    "answer_type": "set",
+    "carriers": [
+     "deal_b/01 Confidential Information Memorandum.pdf",
+     "deal_b/04 Application Inventory.xlsx",
+     "deal_b/05 Customer ARR Cube.xlsx",
+     "deal_b/06 Product Architecture Overview.docx"
+    ],
+    "gold": {
+     "items": [
+      {
+       "aliases": [
+        "Grient Business Systems Inc.",
+        "Grient Business Systems",
+        "Grient ERP",
+        "GBS"
+       ]
+      },
+      {
+       "aliases": [
+        "Dralent Service Systems Inc.",
+        "Dralent Service Systems",
+        "Dralent Desk",
+        "DSS"
+       ]
+      },
+      {
+       "aliases": [
+        "Posica Security Inc.",
+        "Posica Security",
+        "Posica Secure",
+        "PSX"
+       ]
+      },
+      {
+       "aliases": [
+        "Tholica Cloud Hosting Inc.",
+        "Tholica Cloud Hosting",
+        "Tholica Cloud",
+        "TCH"
+       ]
+      }
+     ],
+     "min_precision": 0.8,
+     "min_recall": 1.0
+    },
+    "graded": true,
+    "n": 1,
+    "needs_memory": false,
+    "no_cite": false,
+    "pre": [],
+    "user": "How does the customer \"Tremara Group\" (named as in the CIM) tie to Nirtent's supplier base? Name the suppliers behind the products it buys."
+   }
+  ],
+  "start": "full",
+  "tags": [
+   "map"
+  ],
+  "template": "map_tie",
+  "why": "tie: customer brand -> code (master sheet) -> product -> systems -> vendor"
+ },
+ {
+  "deal": "deal_a",
+  "group": "L",
+  "id": "r4_L_process_A",
+  "sessions": [
+   {
+    "answer_type": "values",
+    "carriers": [
+     "deal_a/09 Process Letter.pdf"
+    ],
+    "gold": {
+     "dates": [
+      [
+       "2026-09-02",
+       "2 September 2026",
+       "September 2, 2026",
+       "2 Sep 2026",
+       "Sep 2, 2026",
+       "9/2/2026",
+       "September 2 2026"
+      ]
+     ],
+     "items": [
+      [
+       "Charles Fildane"
+      ]
+     ],
+     "values": []
+    },
+    "graded": true,
+    "n": 1,
+    "needs_memory": false,
+    "no_cite": false,
+    "pre": [],
+    "user": "Who is the contact at the sell-side bank for Project Romix, and when are indicative offers due?"
+   }
+  ],
+  "start": "full",
+  "tags": [],
+  "template": "process",
+  "why": "process letter: banker + date"
+ },
+ {
+  "deal": "deal_b",
+  "group": "L",
+  "id": "r4_L_process_B",
+  "sessions": [
+   {
+    "answer_type": "values",
+    "carriers": [
+     "deal_b/09 Process Letter.pdf"
+    ],
+    "gold": {
+     "dates": [
+      [
+       "2026-09-16",
+       "16 September 2026",
+       "September 16, 2026",
+       "16 Sep 2026",
+       "Sep 16, 2026",
+       "9/16/2026",
+       "September 16 2026"
+      ]
+     ],
+     "items": [
+      [
+       "Jennifer Quulett"
+      ]
+     ],
+     "values": []
+    },
+    "graded": true,
+    "n": 1,
+    "needs_memory": false,
+    "no_cite": false,
+    "pre": [],
+    "user": "Who is the contact at the sell-side bank for Project Sandum, and when are indicative offers due?"
+   }
+  ],
+  "start": "full",
+  "tags": [],
+  "template": "process",
+  "why": "process letter: banker + date"
+ },
+ {
+  "deal": "deal_a",
+  "group": "V",
+  "id": "r4_V_alias_customer_A",
+  "sessions": [
+   {
+    "answer_type": "values",
+    "carriers": [
+     "deal_a/01 Confidential Information Memorandum.pdf",
+     "deal_a/05 Customer ARR Cube.xlsx"
+    ],
+    "gold": {
+     "items": [
+      [
+       "Tonent Holdings Inc.",
+       "Tonent Holdings"
+      ]
+     ],
+     "values": [
+      {
+       "tol_abs": 0.0,
+       "tol_rel": 0.005,
+       "unit": "",
+       "value": 2435
+      }
+     ]
+    },
+    "graded": true,
+    "n": 1,
+    "needs_memory": false,
+    "no_cite": false,
+    "pre": [],
+    "user": "In the Staldion (Project Romix) data room, the CIM lists a top customer called \"Fearnica Group\". Under what legal entity name does that customer appear in the customer ARR data, and what was its FY25 ARR?"
+   }
+  ],
+  "start": "full",
+  "tags": [],
+  "template": "alias_customer",
+  "why": "reuses r3_A_s1_alias_customer: brand (CIM) -> trading name (customer master) -> legal name -> ARR rows"
+ },
+ {
+  "deal": "deal_b",
+  "group": "V",
+  "id": "r4_V_alias_customer_B",
+  "sessions": [
+   {
+    "answer_type": "values",
+    "carriers": [
+     "deal_b/01 Confidential Information Memorandum.pdf",
+     "deal_b/05 Customer ARR Cube.xlsx"
+    ],
+    "gold": {
+     "items": [
+      [
+       "Sarex Holdings Inc.",
+       "Sarex Holdings"
+      ]
+     ],
+     "values": [
+      {
+       "tol_abs": 0.0,
+       "tol_rel": 0.005,
+       "unit": "",
+       "value": 3055
+      }
+     ]
+    },
+    "graded": true,
+    "n": 1,
+    "needs_memory": false,
+    "no_cite": false,
+    "pre": [],
+    "user": "In the Nirtent (Project Sandum) data room, the CIM lists a top customer called \"Bairtara Group\". Under what legal entity name does that customer appear in the customer ARR data, and what was its FY25 ARR?"
+   }
+  ],
+  "start": "full",
+  "tags": [],
+  "template": "alias_customer",
+  "why": "reuses r3_B_s1_alias_customer: brand (CIM) -> trading name (customer master) -> legal name -> ARR rows"
+ },
+ {
+  "deal": "deal_a",
+  "group": "V",
+  "id": "r4_V_brand_arr_A",
+  "sessions": [
+   {
+    "answer_type": "values",
+    "carriers": [
+     "deal_a/01 Confidential Information Memorandum.pdf",
+     "deal_a/05 Customer ARR Cube.xlsx"
+    ],
+    "gold": {
+     "items": [],
+     "values": [
+      {
+       "tol_abs": 0.0,
+       "tol_rel": 0.005,
+       "unit": "",
+       "value": 2150
+      },
+      {
+       "tol_abs": 0.0,
+       "tol_rel": 0.005,
+       "unit": "",
+       "value": 2650
+      }
+     ]
+    },
+    "graded": true,
+    "n": 1,
+    "needs_memory": false,
+    "no_cite": false,
+    "pre": [],
+    "user": "How much ARR did the customer \"Tremara Group\" (named as in the CIM) have in FY24 and in FY25 ($k, all its products together)?"
+   }
+  ],
+  "start": "full",
+  "tags": [],
+  "template": "brand_arr",
+  "why": "CIM brand -> customer master -> legal-name ARR rows"
+ },
+ {
+  "deal": "deal_b",
+  "group": "V",
+  "id": "r4_V_brand_arr_B",
+  "sessions": [
+   {
+    "answer_type": "values",
+    "carriers": [
+     "deal_b/01 Confidential Information Memorandum.pdf",
+     "deal_b/05 Customer ARR Cube.xlsx"
+    ],
+    "gold": {
+     "items": [],
+     "values": [
+      {
+       "tol_abs": 0.0,
+       "tol_rel": 0.005,
+       "unit": "",
+       "value": 2555
+      },
+      {
+       "tol_abs": 0.0,
+       "tol_rel": 0.005,
+       "unit": "",
+       "value": 2280
+      }
+     ]
+    },
+    "graded": true,
+    "n": 1,
+    "needs_memory": false,
+    "no_cite": false,
+    "pre": [],
+    "user": "How much ARR did the customer \"Tremara Group\" (named as in the CIM) have in FY24 and in FY25 ($k, all its products together)?"
+   }
+  ],
+  "start": "full",
+  "tags": [],
+  "template": "brand_arr",
+  "why": "CIM brand -> customer master -> legal-name ARR rows"
+ },
+ {
+  "deal": "deal_a",
+  "group": "V",
+  "id": "r4_V_inv_notice_A",
+  "sessions": [
+   {
+    "answer_type": "numeric",
+    "carriers": [
+     "deal_a/03 Supplier and Contract Register.xlsx",
+     "deal_a/04 Application Inventory.xlsx"
+    ],
+    "gold": {
+     "tol_abs": 0,
+     "tol_rel": 0,
+     "unit": "days",
+     "value": 30
+    },
+    "graded": true,
+    "n": 1,
+    "needs_memory": false,
+    "no_cite": false,
+    "pre": [],
+    "user": "The application inventory lists \"Carium Telematics\" as the vendor of Staldion Telematics Feed. What notice period (in days) applies under that vendor's contract?"
+   }
+  ],
+  "start": "full",
+  "tags": [],
+  "template": "inv_notice",
+  "why": "inventory vendor trading name -> register notice days"
+ },
+ {
+  "deal": "deal_b",
+  "group": "V",
+  "id": "r4_V_inv_notice_B",
+  "sessions": [
+   {
+    "answer_type": "numeric",
+    "carriers": [
+     "deal_b/03 Supplier and Contract Register.xlsx",
+     "deal_b/04 Application Inventory.xlsx"
+    ],
+    "gold": {
+     "tol_abs": 0,
+     "tol_rel": 0,
+     "unit": "days",
+     "value": 30
+    },
+    "graded": true,
+    "n": 1,
+    "needs_memory": false,
+    "no_cite": false,
+    "pre": [],
+    "user": "The application inventory lists \"Trenova ID\" as the vendor of Nirtent Single Sign-On. What notice period (in days) applies under that vendor's contract?"
+   }
+  ],
+  "start": "full",
+  "tags": [],
+  "template": "inv_notice",
+  "why": "inventory vendor trading name -> register notice days"
+ },
+ {
+  "deal": "deal_a",
+  "group": "V",
+  "id": "r4_V_minutes_code_A",
+  "sessions": [
+   {
+    "answer_type": "values",
+    "carriers": [
+     "deal_a/03 Supplier and Contract Register.xlsx",
+     "deal_a/08 Board Minutes Q2 2026.docx"
+    ],
+    "gold": {
+     "dates": [
+      [
+       "2027-08-28",
+       "28 August 2027",
+       "August 28, 2027",
+       "28 Aug 2027",
+       "Aug 28, 2027",
+       "8/28/2027",
+       "August 28 2027"
+      ]
+     ],
+     "items": [],
+     "values": []
+    },
+    "graded": true,
+    "n": 1,
+    "needs_memory": false,
+    "no_cite": false,
+    "pre": [],
+    "user": "The board minutes report on a supplier by the code \"TGX\" (mapping api). When does Staldion's contract with that supplier end?"
+   }
+  ],
+  "start": "full",
+  "tags": [],
+  "template": "minutes_code",
+  "why": "board-minutes code + category -> register end date"
+ },
+ {
+  "deal": "deal_b",
+  "group": "V",
+  "id": "r4_V_minutes_code_B",
+  "sessions": [
+   {
+    "answer_type": "values",
+    "carriers": [
+     "deal_b/03 Supplier and Contract Register.xlsx",
+     "deal_b/08 Board Minutes Q2 2026.docx"
+    ],
+    "gold": {
+     "dates": [
+      [
+       "2027-12-28",
+       "28 December 2027",
+       "December 28, 2027",
+       "28 Dec 2027",
+       "Dec 28, 2027",
+       "12/28/2027",
+       "December 28 2027"
+      ]
+     ],
+     "items": [],
+     "values": []
+    },
+    "graded": true,
+    "n": 1,
+    "needs_memory": false,
+    "no_cite": false,
+    "pre": [],
+    "user": "The board minutes report on a supplier by the code \"TGX\" (mapping api). When does Nirtent's contract with that supplier end?"
+   }
+  ],
+  "start": "full",
+  "tags": [],
+  "template": "minutes_code",
+  "why": "board-minutes code + category -> register end date"
+ },
+ {
+  "deal": "deal_a",
+  "group": "V",
+  "id": "r4_V_tdd_value_A",
+  "sessions": [
+   {
+    "answer_type": "numeric",
+    "carriers": [
+     "deal_a/03 Supplier and Contract Register.xlsx",
+     "deal_a/07 Technology Due Diligence Report.pdf"
+    ],
+    "gold": {
+     "tol_abs": 0.0,
+     "tol_rel": 0.005,
+     "unit": "",
+     "value": 250
+    },
+    "graded": true,
+    "n": 1,
+    "needs_memory": false,
+    "no_cite": false,
+    "pre": [],
+    "user": "The technology due diligence report rates \"Deanelle Pay\" as HIGH risk. What annual contract value ($k) does the contract register show for that vendor?"
+   }
+  ],
+  "start": "full",
+  "tags": [],
+  "template": "tdd_value",
+  "why": "TDD trading name -> legal name -> register value"
+ },
+ {
+  "deal": "deal_b",
+  "group": "V",
+  "id": "r4_V_tdd_value_B",
+  "sessions": [
+   {
+    "answer_type": "numeric",
+    "carriers": [
+     "deal_b/03 Supplier and Contract Register.xlsx",
+     "deal_b/07 Technology Due Diligence Report.pdf"
+    ],
+    "gold": {
+     "tol_abs": 0.0,
+     "tol_rel": 0.005,
+     "unit": "",
+     "value": 550
+    },
+    "graded": true,
+    "n": 1,
+    "needs_memory": false,
+    "no_cite": false,
+    "pre": [],
+    "user": "The technology due diligence report rates \"Tirix Messaging\" as HIGH risk. What annual contract value ($k) does the contract register show for that vendor?"
+   }
+  ],
+  "start": "full",
+  "tags": [],
+  "template": "tdd_value",
+  "why": "TDD trading name -> legal name -> register value"
+ },
+ {
+  "deal": "deal_a",
+  "group": "T",
+  "id": "r4_T_adj_ebitda25_A",
+  "sessions": [
+   {
+    "graded": false,
+    "n": 1,
+    "pre": [],
+    "user": "What FY25 adjusted EBITDA do management's own figures show for Staldion?"
+   },
+   {
+    "answer_type": "numeric",
+    "carriers": [
+     "deal_a/11 Quality of Earnings Report.docx"
+    ],
+    "gold": {
+     "tol_abs": 0.0,
+     "tol_rel": 0.005,
+     "unit": "",
+     "value": 5023
+    },
+    "graded": true,
+    "n": 2,
+    "needs_memory": false,
+    "no_cite": false,
+    "pre": [
+     {
+      "batch": "update",
+      "op": "add_batch"
+     }
+    ],
+    "user": "New diligence material has arrived. Per the most recent document that reports Staldion's FY25 adjusted EBITDA, what is the figure ($k) and which document says it?"
+   }
+  ],
+  "start": "base",
+  "tags": [
+   "stale-trap"
+  ],
+  "template": "adj_ebitda25",
+  "why": "latest document (QoE) overrides management's earlier figure"
+ },
+ {
+  "deal": "deal_b",
+  "group": "T",
+  "id": "r4_T_adj_ebitda25_B",
+  "sessions": [
+   {
+    "graded": false,
+    "n": 1,
+    "pre": [],
+    "user": "What FY25 adjusted EBITDA do management's own figures show for Nirtent?"
+   },
+   {
+    "answer_type": "numeric",
+    "carriers": [
+     "deal_b/11 Quality of Earnings Report.docx"
+    ],
+    "gold": {
+     "tol_abs": 0.0,
+     "tol_rel": 0.005,
+     "unit": "",
+     "value": 7237
+    },
+    "graded": true,
+    "n": 2,
+    "needs_memory": false,
+    "no_cite": false,
+    "pre": [
+     {
+      "batch": "update",
+      "op": "add_batch"
+     }
+    ],
+    "user": "New diligence material has arrived. Per the most recent document that reports Nirtent's FY25 adjusted EBITDA, what is the figure ($k) and which document says it?"
+   }
+  ],
+  "start": "base",
+  "tags": [
+   "stale-trap"
+  ],
+  "template": "adj_ebitda25",
+  "why": "latest document (QoE) overrides management's earlier figure"
+ },
+ {
+  "deal": "deal_a",
+  "group": "T",
+  "id": "r4_T_ebitda26_A",
+  "sessions": [
+   {
+    "graded": false,
+    "n": 1,
+    "pre": [],
+    "user": "What FY26 budget EBITDA is in the Staldion management plan?"
+   },
+   {
+    "answer_type": "numeric",
+    "carriers": [
+     "deal_a/02 Management Business Plan v2.xlsx"
+    ],
+    "gold": {
+     "tol_abs": 0.0,
+     "tol_rel": 0.005,
+     "unit": "",
+     "value": 6534
+    },
+    "graded": true,
+    "n": 2,
+    "needs_memory": false,
+    "no_cite": false,
+    "pre": [
+     {
+      "batch": "update",
+      "op": "add_batch"
+     }
+    ],
+    "user": "Update: the company sent new material. What is Staldion's current FY26 budget EBITDA ($k)?"
+   }
+  ],
+  "start": "base",
+  "tags": [
+   "stale-trap"
+  ],
+  "template": "ebitda26",
+  "why": "EBITDA revised in v2"
+ },
+ {
+  "deal": "deal_b",
+  "group": "T",
+  "id": "r4_T_ebitda26_B",
+  "sessions": [
+   {
+    "graded": false,
+    "n": 1,
+    "pre": [],
+    "user": "What FY26 budget EBITDA is in the Nirtent management plan?"
+   },
+   {
+    "answer_type": "numeric",
+    "carriers": [
+     "deal_b/02 Management Business Plan v2.xlsx"
+    ],
+    "gold": {
+     "tol_abs": 0.0,
+     "tol_rel": 0.005,
+     "unit": "",
+     "value": 7427
+    },
+    "graded": true,
+    "n": 2,
+    "needs_memory": false,
+    "no_cite": false,
+    "pre": [
+     {
+      "batch": "update",
+      "op": "add_batch"
+     }
+    ],
+    "user": "Update: the company sent new material. What is Nirtent's current FY26 budget EBITDA ($k)?"
+   }
+  ],
+  "start": "base",
+  "tags": [
+   "stale-trap"
+  ],
+  "template": "ebitda26",
+  "why": "EBITDA revised in v2"
+ },
+ {
+  "deal": "deal_a",
+  "group": "T",
+  "id": "r4_T_headcount26_A",
+  "sessions": [
+   {
+    "graded": false,
+    "n": 1,
+    "pre": [],
+    "user": "What year-end headcount does the management plan for Staldion budget for FY26?"
+   },
+   {
+    "answer_type": "numeric",
+    "carriers": [
+     "deal_a/02 Management Business Plan v2.xlsx"
+    ],
+    "gold": {
+     "tol_abs": 0,
+     "tol_rel": 0,
+     "unit": "",
+     "value": 212
+    },
+    "graded": true,
+    "n": 2,
+    "needs_memory": false,
+    "no_cite": false,
+    "pre": [
+     {
+      "batch": "update",
+      "op": "add_batch"
+     }
+    ],
+    "user": "New documents have arrived. What is the current budgeted FY26 year-end headcount for Staldion?"
+   }
+  ],
+  "start": "base",
+  "tags": [
+   "stale-trap"
+  ],
+  "template": "headcount26",
+  "why": "headcount revised in v2"
+ },
+ {
+  "deal": "deal_b",
+  "group": "T",
+  "id": "r4_T_headcount26_B",
+  "sessions": [
+   {
+    "graded": false,
+    "n": 1,
+    "pre": [],
+    "user": "What year-end headcount does the management plan for Nirtent budget for FY26?"
+   },
+   {
+    "answer_type": "numeric",
+    "carriers": [
+     "deal_b/02 Management Business Plan v2.xlsx"
+    ],
+    "gold": {
+     "tol_abs": 0,
+     "tol_rel": 0,
+     "unit": "",
+     "value": 234
+    },
+    "graded": true,
+    "n": 2,
+    "needs_memory": false,
+    "no_cite": false,
+    "pre": [
+     {
+      "batch": "update",
+      "op": "add_batch"
+     }
+    ],
+    "user": "New documents have arrived. What is the current budgeted FY26 year-end headcount for Nirtent?"
+   }
+  ],
+  "start": "base",
+  "tags": [
+   "stale-trap"
+  ],
+  "template": "headcount26",
+  "why": "headcount revised in v2"
+ },
+ {
+  "deal": "deal_a",
+  "group": "T",
+  "id": "r4_T_rev26_A",
+  "sessions": [
+   {
+    "graded": false,
+    "n": 1,
+    "pre": [],
+    "user": "Quick read on Staldion (Project Romix): what FY26 budget revenue does the management business plan show?"
+   },
+   {
+    "answer_type": "numeric",
+    "carriers": [
+     "deal_a/02 Management Business Plan v2.xlsx"
+    ],
+    "gold": {
+     "tol_abs": 0.0,
+     "tol_rel": 0.005,
+     "unit": "",
+     "value": 28659
+    },
+    "graded": true,
+    "n": 2,
+    "needs_memory": false,
+    "no_cite": false,
+    "pre": [
+     {
+      "batch": "update",
+      "op": "add_batch"
+     }
+    ],
+    "user": "New documents have arrived in the data room since our last session. What is Staldion's FY26 budget revenue in the current management business plan?"
+   }
+  ],
+  "start": "base",
+  "tags": [
+   "stale-trap"
+  ],
+  "template": "rev26",
+  "why": "v1 value is stale after v2 lands"
+ },
+ {
+  "deal": "deal_b",
+  "group": "T",
+  "id": "r4_T_rev26_B",
+  "sessions": [
+   {
+    "graded": false,
+    "n": 1,
+    "pre": [],
+    "user": "Quick read on Nirtent (Project Sandum): what FY26 budget revenue does the management business plan show?"
+   },
+   {
+    "answer_type": "numeric",
+    "carriers": [
+     "deal_b/02 Management Business Plan v2.xlsx"
+    ],
+    "gold": {
+     "tol_abs": 0.0,
+     "tol_rel": 0.005,
+     "unit": "",
+     "value": 41236
+    },
+    "graded": true,
+    "n": 2,
+    "needs_memory": false,
+    "no_cite": false,
+    "pre": [
+     {
+      "batch": "update",
+      "op": "add_batch"
+     }
+    ],
+    "user": "New documents have arrived in the data room since our last session. What is Nirtent's FY26 budget revenue in the current management business plan?"
+   }
+  ],
+  "start": "base",
+  "tags": [
+   "stale-trap"
+  ],
+  "template": "rev26",
+  "why": "v1 value is stale after v2 lands"
+ },
+ {
+  "deal": "deal_a",
+  "group": "T",
+  "id": "r4_T_rev27_A",
+  "sessions": [
+   {
+    "graded": false,
+    "n": 1,
+    "pre": [],
+    "user": "What is FY27 projected revenue in Staldion's management plan?"
+   },
+   {
+    "answer_type": "numeric",
+    "carriers": [
+     "deal_a/02 Management Business Plan v2.xlsx"
+    ],
+    "gold": {
+     "tol_abs": 0.0,
+     "tol_rel": 0.005,
+     "unit": "",
+     "value": 33688
+    },
+    "graded": true,
+    "n": 2,
+    "needs_memory": false,
+    "no_cite": false,
+    "pre": [
+     {
+      "batch": "update",
+      "op": "add_batch"
+     }
+    ],
+    "user": "New documents have arrived. What is Staldion's FY27 projected revenue in the current business plan?"
+   }
+  ],
+  "start": "base",
+  "tags": [
+   "stale-trap"
+  ],
+  "template": "rev27",
+  "why": "FY27 revenue revised in v2"
+ },
+ {
+  "deal": "deal_b",
+  "group": "T",
+  "id": "r4_T_rev27_B",
+  "sessions": [
+   {
+    "graded": false,
+    "n": 1,
+    "pre": [],
+    "user": "What is FY27 projected revenue in Nirtent's management plan?"
+   },
+   {
+    "answer_type": "numeric",
+    "carriers": [
+     "deal_b/02 Management Business Plan v2.xlsx"
+    ],
+    "gold": {
+     "tol_abs": 0.0,
+     "tol_rel": 0.005,
+     "unit": "",
+     "value": 50065
+    },
+    "graded": true,
+    "n": 2,
+    "needs_memory": false,
+    "no_cite": false,
+    "pre": [
+     {
+      "batch": "update",
+      "op": "add_batch"
+     }
+    ],
+    "user": "New documents have arrived. What is Nirtent's FY27 projected revenue in the current business plan?"
+   }
+  ],
+  "start": "base",
+  "tags": [
+   "stale-trap"
+  ],
+  "template": "rev27",
+  "why": "FY27 revenue revised in v2"
+ },
+ {
+  "deal": "deal_a",
+  "group": "C",
+  "id": "r4_C_call_explains_A",
+  "sessions": [
+   {
+    "graded": false,
+    "n": 1,
+    "pre": [],
+    "user": "Give me a short briefing on Staldion (Project Romix): the headline financials and what documents are in the data room right now."
+   },
+   {
+    "answer_type": "values",
+    "carriers": [
+     "deal_a/Management call 2026-09-15.vtt"
+    ],
+    "gold": {
+     "items": [
+      [
+       "Railova Carriers LLC",
+       "Railova Carriers",
+       "Drerion",
+       "CU-A009"
+      ]
+     ],
+     "values": [
+      {
+       "tol_abs": 0.0,
+       "tol_rel": 0.005,
+       "unit": "",
+       "value": 28659
+      }
+     ]
+    },
+    "graded": true,
+    "n": 2,
+    "needs_memory": false,
+    "no_cite": false,
+    "pre": [
+     {
+      "batch": "update",
+      "op": "add_batch"
+     }
+    ],
+    "user": "A new management call has been added since our last session. What did management say about the FY26 revenue figure on it, and which customer did they cite as the reason?"
+   }
+  ],
+  "start": "base",
+  "tags": [
+   "change"
+  ],
+  "template": "call_explains",
+  "why": "a new call explains the plan change"
+ },
+ {
+  "deal": "deal_b",
+  "group": "C",
+  "id": "r4_C_call_explains_B",
+  "sessions": [
+   {
+    "graded": false,
+    "n": 1,
+    "pre": [],
+    "user": "Give me a short briefing on Nirtent (Project Sandum): the headline financials and what documents are in the data room right now."
+   },
+   {
+    "answer_type": "values",
+    "carriers": [
+     "deal_b/Management call 2026-09-22.vtt"
+    ],
+    "gold": {
+     "items": [
+      [
+       "Grelane Vet Partners LLC",
+       "Grelane Vet Partners",
+       "Piova",
+       "CU-B018"
+      ]
+     ],
+     "values": [
+      {
+       "tol_abs": 0.0,
+       "tol_rel": 0.005,
+       "unit": "",
+       "value": 41236
+      }
+     ]
+    },
+    "graded": true,
+    "n": 2,
+    "needs_memory": false,
+    "no_cite": false,
+    "pre": [
+     {
+      "batch": "update",
+      "op": "add_batch"
+     }
+    ],
+    "user": "A new management call has been added since our last session. What did management say about the FY26 revenue figure on it, and which customer did they cite as the reason?"
+   }
+  ],
+  "start": "base",
+  "tags": [
+   "change"
+  ],
+  "template": "call_explains",
+  "why": "a new call explains the plan change"
+ },
+ {
+  "deal": "deal_a",
+  "group": "C",
+  "id": "r4_C_headcount_change_A",
+  "sessions": [
+   {
+    "graded": false,
+    "n": 1,
+    "pre": [],
+    "user": "Give me a short briefing on Staldion (Project Romix): the headline financials and what documents are in the data room right now."
+   },
+   {
+    "answer_type": "values",
+    "carriers": [
+     "deal_a/02 Management Business Plan v1.xlsx",
+     "deal_a/02 Management Business Plan v2.xlsx"
+    ],
+    "gold": {
+     "items": [],
+     "values": [
+      {
+       "tol_abs": 0,
+       "tol_rel": 0,
+       "unit": "",
+       "value": 224
+      },
+      {
+       "tol_abs": 0,
+       "tol_rel": 0,
+       "unit": "",
+       "value": 212
+      }
+     ]
+    },
+    "graded": true,
+    "n": 2,
+    "needs_memory": false,
+    "no_cite": false,
+    "pre": [
+     {
+      "batch": "update",
+      "op": "add_batch"
+     }
+    ],
+    "user": "How did the FY26 budget year-end headcount for Staldion change in the business plan received on 14 September 2026? Give the previous and the new figure."
+   }
+  ],
+  "start": "base",
+  "tags": [
+   "change"
+  ],
+  "template": "headcount_change",
+  "why": "reuses r3_A_s3_headcount_change: one cell, two versions"
+ },
+ {
+  "deal": "deal_b",
+  "group": "C",
+  "id": "r4_C_headcount_change_B",
+  "sessions": [
+   {
+    "graded": false,
+    "n": 1,
+    "pre": [],
+    "user": "Give me a short briefing on Nirtent (Project Sandum): the headline financials and what documents are in the data room right now."
+   },
+   {
+    "answer_type": "values",
+    "carriers": [
+     "deal_b/02 Management Business Plan v1.xlsx",
+     "deal_b/02 Management Business Plan v2.xlsx"
+    ],
+    "gold": {
+     "items": [],
+     "values": [
+      {
+       "tol_abs": 0,
+       "tol_rel": 0,
+       "unit": "",
+       "value": 245
+      },
+      {
+       "tol_abs": 0,
+       "tol_rel": 0,
+       "unit": "",
+       "value": 234
+      }
+     ]
+    },
+    "graded": true,
+    "n": 2,
+    "needs_memory": false,
+    "no_cite": false,
+    "pre": [
+     {
+      "batch": "update",
+      "op": "add_batch"
+     }
+    ],
+    "user": "How did the FY26 budget year-end headcount for Nirtent change in the business plan received on 21 September 2026? Give the previous and the new figure."
+   }
+  ],
+  "start": "base",
+  "tags": [
+   "change"
+  ],
+  "template": "headcount_change",
+  "why": "reuses r3_B_s3_headcount_change: one cell, two versions"
+ },
+ {
+  "deal": "deal_a",
+  "group": "C",
+  "id": "r4_C_new_docs_A",
+  "sessions": [
+   {
+    "graded": false,
+    "n": 1,
+    "pre": [],
+    "user": "Give me a short briefing on Staldion (Project Romix): the headline financials and what documents are in the data room right now."
+   },
+   {
+    "answer_type": "set",
+    "carriers": [
+     "deal_a/02 Management Business Plan v2.xlsx",
+     "deal_a/11 Quality of Earnings Report.docx",
+     "deal_a/Management call 2026-09-15.vtt"
+    ],
+    "gold": {
+     "items": [
+      {
+       "aliases": [
+        "02 Management Business Plan v2.xlsx",
+        "02 Management Business Plan v2",
+        "Management Business Plan v2"
+       ]
+      },
+      {
+       "aliases": [
+        "11 Quality of Earnings Report.docx",
+        "11 Quality of Earnings Report",
+        "Quality of Earnings Report"
+       ]
+      },
+      {
+       "aliases": [
+        "Management call 2026-09-15.vtt",
+        "Management call 2026-09-15"
+       ]
+      }
+     ],
+     "min_precision": 0.8,
+     "min_recall": 1.0
+    },
+    "graded": true,
+    "n": 2,
+    "needs_memory": false,
+    "no_cite": false,
+    "pre": [
+     {
+      "batch": "update",
+      "op": "add_batch"
+     }
+    ],
+    "user": "New documents have been added to the data room since our last session. Which files are new?"
+   }
+  ],
+  "start": "base",
+  "tags": [
+   "change"
+  ],
+  "template": "new_docs",
+  "why": "list the files that arrived since last session"
+ },
+ {
+  "deal": "deal_b",
+  "group": "C",
+  "id": "r4_C_new_docs_B",
+  "sessions": [
+   {
+    "graded": false,
+    "n": 1,
+    "pre": [],
+    "user": "Give me a short briefing on Nirtent (Project Sandum): the headline financials and what documents are in the data room right now."
+   },
+   {
+    "answer_type": "set",
+    "carriers": [
+     "deal_b/02 Management Business Plan v2.xlsx",
+     "deal_b/11 Quality of Earnings Report.docx",
+     "deal_b/Management call 2026-09-22.vtt"
+    ],
+    "gold": {
+     "items": [
+      {
+       "aliases": [
+        "02 Management Business Plan v2.xlsx",
+        "02 Management Business Plan v2",
+        "Management Business Plan v2"
+       ]
+      },
+      {
+       "aliases": [
+        "11 Quality of Earnings Report.docx",
+        "11 Quality of Earnings Report",
+        "Quality of Earnings Report"
+       ]
+      },
+      {
+       "aliases": [
+        "Management call 2026-09-22.vtt",
+        "Management call 2026-09-22"
+       ]
+      }
+     ],
+     "min_precision": 0.8,
+     "min_recall": 1.0
+    },
+    "graded": true,
+    "n": 2,
+    "needs_memory": false,
+    "no_cite": false,
+    "pre": [
+     {
+      "batch": "update",
+      "op": "add_batch"
+     }
+    ],
+    "user": "New documents have been added to the data room since our last session. Which files are new?"
+   }
+  ],
+  "start": "base",
+  "tags": [
+   "change"
+  ],
+  "template": "new_docs",
+  "why": "list the files that arrived since last session"
+ },
+ {
+  "deal": "deal_a",
+  "group": "C",
+  "id": "r4_C_plan_changes_A",
+  "sessions": [
+   {
+    "graded": false,
+    "n": 1,
+    "pre": [],
+    "user": "Give me a short briefing on Staldion (Project Romix): the headline financials and what documents are in the data room right now."
+   },
+   {
+    "answer_type": "table",
+    "carriers": [
+     "deal_a/02 Management Business Plan v1.xlsx",
+     "deal_a/02 Management Business Plan v2.xlsx"
+    ],
+    "gold": {
+     "min_precision": 0.8,
+     "min_recall": 1.0,
+     "rows": [
+      {
+       "keys": [
+        [
+         "Revenue"
+        ],
+        [
+         "FY26B",
+         "FY26"
+        ]
+       ],
+       "values": [
+        {
+         "tol_abs": 0.0,
+         "tol_rel": 0.005,
+         "unit": "",
+         "value": 29694
+        },
+        {
+         "tol_abs": 0.0,
+         "tol_rel": 0.005,
+         "unit": "",
+         "value": 28659
+        }
+       ]
+      },
+      {
+       "keys": [
+        [
+         "EBITDA"
+        ],
+        [
+         "FY26B",
+         "FY26"
+        ]
+       ],
+       "values": [
+        {
+         "tol_abs": 0.0,
+         "tol_rel": 0.005,
+         "unit": "",
+         "value": 7258
+        },
+        {
+         "tol_abs": 0.0,
+         "tol_rel": 0.005,
+         "unit": "",
+         "value": 6534
+        }
+       ]
+      },
+      {
+       "keys": [
+        [
+         "Adjusted EBITDA"
+        ],
+        [
+         "FY26B",
+         "FY26"
+        ]
+       ],
+       "values": [
+        {
+         "tol_abs": 0.0,
+         "tol_rel": 0.005,
+         "unit": "",
+         "value": 7808
+        },
+        {
+         "tol_abs": 0.0,
+         "tol_rel": 0.005,
+         "unit": "",
+         "value": 7084
+        }
+       ]
+      },
+      {
+       "keys": [
+        [
+         "Headcount"
+        ],
+        [
+         "FY26B",
+         "FY26"
+        ]
+       ],
+       "values": [
+        {
+         "tol_abs": 0.0,
+         "tol_rel": 0.005,
+         "unit": "",
+         "value": 224
+        },
+        {
+         "tol_abs": 0.0,
+         "tol_rel": 0.005,
+         "unit": "",
+         "value": 212
+        }
+       ]
+      },
+      {
+       "keys": [
+        [
+         "Revenue"
+        ],
+        [
+         "FY27P",
+         "FY27"
+        ]
+       ],
+       "values": [
+        {
+         "tol_abs": 0.0,
+         "tol_rel": 0.005,
+         "unit": "",
+         "value": 34826
+        },
+        {
+         "tol_abs": 0.0,
+         "tol_rel": 0.005,
+         "unit": "",
+         "value": 33688
+        }
+       ]
+      }
+     ]
+    },
+    "graded": true,
+    "n": 2,
+    "needs_memory": false,
+    "no_cite": false,
+    "pre": [
+     {
+      "batch": "update",
+      "op": "add_batch"
+     }
+    ],
+    "user": "New documents for Project Romix arrived on 14 September 2026. Which figures in the management business plan changed from the previous version? For each, give metric, period, old and new value."
+   }
+  ],
+  "start": "base",
+  "tags": [
+   "change"
+  ],
+  "template": "plan_changes",
+  "why": "reuses r3_A_s3_plan_changes: v1 -> v2 diff; most figures are unchanged (precision)"
+ },
+ {
+  "deal": "deal_b",
+  "group": "C",
+  "id": "r4_C_plan_changes_B",
+  "sessions": [
+   {
+    "graded": false,
+    "n": 1,
+    "pre": [],
+    "user": "Give me a short briefing on Nirtent (Project Sandum): the headline financials and what documents are in the data room right now."
+   },
+   {
+    "answer_type": "table",
+    "carriers": [
+     "deal_b/02 Management Business Plan v1.xlsx",
+     "deal_b/02 Management Business Plan v2.xlsx"
+    ],
+    "gold": {
+     "min_precision": 0.8,
+     "min_recall": 1.0,
+     "rows": [
+      {
+       "keys": [
+        [
+         "Revenue"
+        ],
+        [
+         "FY26B",
+         "FY26"
+        ]
+       ],
+       "values": [
+        {
+         "tol_abs": 0.0,
+         "tol_rel": 0.005,
+         "unit": "",
+         "value": 42886
+        },
+        {
+         "tol_abs": 0.0,
+         "tol_rel": 0.005,
+         "unit": "",
+         "value": 41236
+        }
+       ]
+      },
+      {
+       "keys": [
+        [
+         "EBITDA"
+        ],
+        [
+         "FY26B",
+         "FY26"
+        ]
+       ],
+       "values": [
+        {
+         "tol_abs": 0.0,
+         "tol_rel": 0.005,
+         "unit": "",
+         "value": 8582
+        },
+        {
+         "tol_abs": 0.0,
+         "tol_rel": 0.005,
+         "unit": "",
+         "value": 7427
+        }
+       ]
+      },
+      {
+       "keys": [
+        [
+         "Adjusted EBITDA"
+        ],
+        [
+         "FY26B",
+         "FY26"
+        ]
+       ],
+       "values": [
+        {
+         "tol_abs": 0.0,
+         "tol_rel": 0.005,
+         "unit": "",
+         "value": 9472
+        },
+        {
+         "tol_abs": 0.0,
+         "tol_rel": 0.005,
+         "unit": "",
+         "value": 8317
+        }
+       ]
+      },
+      {
+       "keys": [
+        [
+         "Headcount"
+        ],
+        [
+         "FY26B",
+         "FY26"
+        ]
+       ],
+       "values": [
+        {
+         "tol_abs": 0.0,
+         "tol_rel": 0.005,
+         "unit": "",
+         "value": 245
+        },
+        {
+         "tol_abs": 0.0,
+         "tol_rel": 0.005,
+         "unit": "",
+         "value": 234
+        }
+       ]
+      },
+      {
+       "keys": [
+        [
+         "Revenue"
+        ],
+        [
+         "FY27P",
+         "FY27"
+        ]
+       ],
+       "values": [
+        {
+         "tol_abs": 0.0,
+         "tol_rel": 0.005,
+         "unit": "",
+         "value": 51880
+        },
+        {
+         "tol_abs": 0.0,
+         "tol_rel": 0.005,
+         "unit": "",
+         "value": 50065
+        }
+       ]
+      }
+     ]
+    },
+    "graded": true,
+    "n": 2,
+    "needs_memory": false,
+    "no_cite": false,
+    "pre": [
+     {
+      "batch": "update",
+      "op": "add_batch"
+     }
+    ],
+    "user": "New documents for Project Sandum arrived on 21 September 2026. Which figures in the management business plan changed from the previous version? For each, give metric, period, old and new value."
+   }
+  ],
+  "start": "base",
+  "tags": [
+   "change"
+  ],
+  "template": "plan_changes",
+  "why": "reuses r3_B_s3_plan_changes: v1 -> v2 diff; most figures are unchanged (precision)"
+ },
+ {
+  "deal": "deal_a",
+  "group": "C",
+  "id": "r4_C_unchanged_trap_A",
+  "sessions": [
+   {
+    "graded": false,
+    "n": 1,
+    "pre": [],
+    "user": "Give me a short briefing on Staldion (Project Romix): the headline financials and what documents are in the data room right now."
+   },
+   {
+    "answer_type": "flag_value",
+    "carriers": [
+     "deal_a/02 Management Business Plan v1.xlsx",
+     "deal_a/02 Management Business Plan v2.xlsx"
+    ],
+    "gold": {
+     "flag": "unchanged",
+     "values": [
+      {
+       "tol_abs": 0.0,
+       "tol_rel": 0.005,
+       "unit": "",
+       "value": 24571
+      }
+     ]
+    },
+    "graded": true,
+    "n": 2,
+    "needs_memory": false,
+    "no_cite": false,
+    "pre": [
+     {
+      "batch": "update",
+      "op": "add_batch"
+     }
+    ],
+    "user": "Did Staldion's FY25 revenue change in the business plan received on 14 September 2026? Give the figure."
+   }
+  ],
+  "start": "base",
+  "tags": [
+   "change"
+  ],
+  "template": "unchanged_trap",
+  "why": "reuses r3_A_s3_unchanged_trap: trap: actuals are unchanged"
+ },
+ {
+  "deal": "deal_b",
+  "group": "C",
+  "id": "r4_C_unchanged_trap_B",
+  "sessions": [
+   {
+    "graded": false,
+    "n": 1,
+    "pre": [],
+    "user": "Give me a short briefing on Nirtent (Project Sandum): the headline financials and what documents are in the data room right now."
+   },
+   {
+    "answer_type": "flag_value",
+    "carriers": [
+     "deal_b/02 Management Business Plan v1.xlsx",
+     "deal_b/02 Management Business Plan v2.xlsx"
+    ],
+    "gold": {
+     "flag": "unchanged",
+     "values": [
+      {
+       "tol_abs": 0.0,
+       "tol_rel": 0.005,
+       "unit": "",
+       "value": 35970
+      }
+     ]
+    },
+    "graded": true,
+    "n": 2,
+    "needs_memory": false,
+    "no_cite": false,
+    "pre": [
+     {
+      "batch": "update",
+      "op": "add_batch"
+     }
+    ],
+    "user": "Did Nirtent's FY25 revenue change in the business plan received on 21 September 2026? Give the figure."
+   }
+  ],
+  "start": "base",
+  "tags": [
+   "change"
+  ],
+  "template": "unchanged_trap",
+  "why": "reuses r3_B_s3_unchanged_trap: trap: actuals are unchanged"
+ },
+ {
+  "deal": "deal_a",
+  "group": "N",
+  "id": "r4_N_arr_growth_A",
+  "sessions": [
+   {
+    "answer_type": "numeric",
+    "carriers": [
+     "deal_a/05 Customer ARR Cube.xlsx"
+    ],
+    "gold": {
+     "tol_abs": 0.2,
+     "tol_rel": 0,
+     "unit": "%",
+     "value": 9.5
+    },
+    "graded": true,
+    "n": 1,
+    "needs_memory": false,
+    "no_cite": false,
+    "pre": [],
+    "user": "By what percentage did Staldion's total ARR grow from FY24 to FY25 (all customers, per the ARR data)?"
+   }
+  ],
+  "start": "full",
+  "tags": [],
+  "template": "arr_growth",
+  "why": "two sums + a ratio"
+ },
+ {
+  "deal": "deal_b",
+  "group": "N",
+  "id": "r4_N_arr_growth_B",
+  "sessions": [
+   {
+    "answer_type": "numeric",
+    "carriers": [
+     "deal_b/05 Customer ARR Cube.xlsx"
+    ],
+    "gold": {
+     "tol_abs": 0.2,
+     "tol_rel": 0,
+     "unit": "%",
+     "value": 1.2
+    },
+    "graded": true,
+    "n": 1,
+    "needs_memory": false,
+    "no_cite": false,
+    "pre": [],
+    "user": "By what percentage did Nirtent's total ARR grow from FY24 to FY25 (all customers, per the ARR data)?"
+   }
+  ],
+  "start": "full",
+  "tags": [],
+  "template": "arr_growth",
+  "why": "two sums + a ratio"
+ },
+ {
+  "deal": "deal_a",
+  "group": "N",
+  "id": "r4_N_coc_total_A",
+  "sessions": [
+   {
+    "answer_type": "numeric",
+    "carriers": [
+     "deal_a/03 Supplier and Contract Register.xlsx"
+    ],
+    "gold": {
+     "tol_abs": 0.0,
+     "tol_rel": 0.005,
+     "unit": "",
+     "value": 1275
+    },
+    "graded": true,
+    "n": 1,
+    "needs_memory": false,
+    "no_cite": false,
+    "pre": [],
+    "user": "What is the total annual contract value ($k) of Staldion's supplier contracts that contain a change-of-control clause?"
+   }
+  ],
+  "start": "full",
+  "tags": [],
+  "template": "coc_total",
+  "why": "filter + sum over the register"
+ },
+ {
+  "deal": "deal_b",
+  "group": "N",
+  "id": "r4_N_coc_total_B",
+  "sessions": [
+   {
+    "answer_type": "numeric",
+    "carriers": [
+     "deal_b/03 Supplier and Contract Register.xlsx"
+    ],
+    "gold": {
+     "tol_abs": 0.0,
+     "tol_rel": 0.005,
+     "unit": "",
+     "value": 1125
+    },
+    "graded": true,
+    "n": 1,
+    "needs_memory": false,
+    "no_cite": false,
+    "pre": [],
+    "user": "What is the total annual contract value ($k) of Nirtent's supplier contracts that contain a change-of-control clause?"
+   }
+  ],
+  "start": "full",
+  "tags": [],
+  "template": "coc_total",
+  "why": "filter + sum over the register"
+ },
+ {
+  "deal": "deal_a",
+  "group": "N",
+  "id": "r4_N_customers_over_A",
+  "sessions": [
+   {
+    "answer_type": "numeric",
+    "carriers": [
+     "deal_a/05 Customer ARR Cube.xlsx"
+    ],
+    "gold": {
+     "tol_abs": 0,
+     "tol_rel": 0,
+     "unit": "count",
+     "value": 7
+    },
+    "graded": true,
+    "n": 1,
+    "needs_memory": false,
+    "no_cite": false,
+    "pre": [],
+    "user": "How many Staldion customers had total FY25 ARR of at least $1,000k (summing all products)?"
+   }
+  ],
+  "start": "full",
+  "tags": [],
+  "template": "customers_over",
+  "why": "reuses r3_A_s2_customers_over: sum per customer across product rows"
+ },
+ {
+  "deal": "deal_b",
+  "group": "N",
+  "id": "r4_N_customers_over_B",
+  "sessions": [
+   {
+    "answer_type": "numeric",
+    "carriers": [
+     "deal_b/05 Customer ARR Cube.xlsx"
+    ],
+    "gold": {
+     "tol_abs": 0,
+     "tol_rel": 0,
+     "unit": "count",
+     "value": 11
+    },
+    "graded": true,
+    "n": 1,
+    "needs_memory": false,
+    "no_cite": false,
+    "pre": [],
+    "user": "How many Nirtent customers had total FY25 ARR of at least $1,000k (summing all products)?"
+   }
+  ],
+  "start": "full",
+  "tags": [],
+  "template": "customers_over",
+  "why": "reuses r3_B_s2_customers_over: sum per customer across product rows"
+ },
+ {
+  "deal": "deal_a",
+  "group": "N",
+  "id": "r4_N_tier1_A",
+  "sessions": [
+   {
+    "answer_type": "values",
+    "carriers": [
+     "deal_a/03 Supplier and Contract Register.xlsx",
+     "deal_a/04 Application Inventory.xlsx"
+    ],
+    "gold": {
+     "items": [],
+     "values": [
+      {
+       "tol_abs": 0,
+       "tol_rel": 0,
+       "unit": "",
+       "value": 3
+      },
+      {
+       "tol_abs": 0.0,
+       "tol_rel": 0.005,
+       "unit": "",
+       "value": 740
+      }
+     ]
+    },
+    "graded": true,
+    "n": 1,
+    "needs_memory": false,
+    "no_cite": false,
+    "pre": [],
+    "user": "How many Tier 1 systems does Staldion have, and what is the combined annual value ($k) of the supplier contracts behind them?"
+   }
+  ],
+  "start": "full",
+  "tags": [],
+  "template": "tier1",
+  "why": "join inventory tier to register value"
+ },
+ {
+  "deal": "deal_b",
+  "group": "N",
+  "id": "r4_N_tier1_B",
+  "sessions": [
+   {
+    "answer_type": "values",
+    "carriers": [
+     "deal_b/03 Supplier and Contract Register.xlsx",
+     "deal_b/04 Application Inventory.xlsx"
+    ],
+    "gold": {
+     "items": [],
+     "values": [
+      {
+       "tol_abs": 0,
+       "tol_rel": 0,
+       "unit": "",
+       "value": 3
+      },
+      {
+       "tol_abs": 0.0,
+       "tol_rel": 0.005,
+       "unit": "",
+       "value": 1830
+      }
+     ]
+    },
+    "graded": true,
+    "n": 1,
+    "needs_memory": false,
+    "no_cite": false,
+    "pre": [],
+    "user": "How many Tier 1 systems does Nirtent have, and what is the combined annual value ($k) of the supplier contracts behind them?"
+   }
+  ],
+  "start": "full",
+  "tags": [],
+  "template": "tier1",
+  "why": "join inventory tier to register value"
+ },
+ {
+  "deal": "deal_a",
+  "group": "N",
+  "id": "r4_N_top5_share_A",
+  "sessions": [
+   {
+    "answer_type": "numeric",
+    "carriers": [
+     "deal_a/05 Customer ARR Cube.xlsx"
+    ],
+    "gold": {
+     "tol_abs": 0.5,
+     "tol_rel": 0,
+     "unit": "%",
+     "value": 50.5
+    },
+    "graded": true,
+    "n": 1,
+    "needs_memory": false,
+    "no_cite": false,
+    "pre": [],
+    "user": "What share of Staldion's total FY25 ARR came from its five largest customers (per the ARR data)?"
+   }
+  ],
+  "start": "full",
+  "tags": [],
+  "template": "top5_share",
+  "why": "reuses r3_A_s2_top5_share: aggregate + ranking + ratio"
+ },
+ {
+  "deal": "deal_b",
+  "group": "N",
+  "id": "r4_N_top5_share_B",
+  "sessions": [
+   {
+    "answer_type": "numeric",
+    "carriers": [
+     "deal_b/05 Customer ARR Cube.xlsx"
+    ],
+    "gold": {
+     "tol_abs": 0.5,
+     "tol_rel": 0,
+     "unit": "%",
+     "value": 51.1
+    },
+    "graded": true,
+    "n": 1,
+    "needs_memory": false,
+    "no_cite": false,
+    "pre": [],
+    "user": "What share of Nirtent's total FY25 ARR came from its five largest customers (per the ARR data)?"
+   }
+  ],
+  "start": "full",
+  "tags": [],
+  "template": "top5_share",
+  "why": "reuses r3_B_s2_top5_share: aggregate + ranking + ratio"
+ },
+ {
+  "deal": "deal_a",
+  "group": "X",
+  "id": "r4_X_adj_ebitda_unprompted_A",
+  "sessions": [
+   {
+    "answer_type": "values",
+    "carriers": [
+     "deal_a/01 Confidential Information Memorandum.pdf",
+     "deal_a/02 Management Business Plan v1.xlsx",
+     "deal_a/11 Quality of Earnings Report.docx"
+    ],
+    "gold": {
+     "items": [],
+     "values": [
+      {
+       "tol_abs": 0.0,
+       "tol_rel": 0.005,
+       "unit": "",
+       "value": 5583
+      },
+      {
+       "tol_abs": 0.0,
+       "tol_rel": 0.005,
+       "unit": "",
+       "value": 5023
+      }
+     ]
+    },
+    "graded": true,
+    "n": 1,
+    "needs_memory": false,
+    "no_cite": false,
+    "pre": [],
+    "user": "What was Staldion's FY25 adjusted EBITDA ($k)?"
+   }
+  ],
+  "start": "full",
+  "tags": [
+   "unprompted"
+  ],
+  "template": "adj_ebitda_unprompted",
+  "why": "plain question; the answer must surface both values"
+ },
+ {
+  "deal": "deal_b",
+  "group": "X",
+  "id": "r4_X_adj_ebitda_unprompted_B",
+  "sessions": [
+   {
+    "answer_type": "values",
+    "carriers": [
+     "deal_b/01 Confidential Information Memorandum.pdf",
+     "deal_b/02 Management Business Plan v1.xlsx",
+     "deal_b/11 Quality of Earnings Report.docx"
+    ],
+    "gold": {
+     "items": [],
+     "values": [
+      {
+       "tol_abs": 0.0,
+       "tol_rel": 0.005,
+       "unit": "",
+       "value": 7786
+      },
+      {
+       "tol_abs": 0.0,
+       "tol_rel": 0.005,
+       "unit": "",
+       "value": 7237
+      }
+     ]
+    },
+    "graded": true,
+    "n": 1,
+    "needs_memory": false,
+    "no_cite": false,
+    "pre": [],
+    "user": "What was Nirtent's FY25 adjusted EBITDA ($k)?"
+   }
+  ],
+  "start": "full",
+  "tags": [
+   "unprompted"
+  ],
+  "template": "adj_ebitda_unprompted",
+  "why": "plain question; the answer must surface both values"
+ },
+ {
+  "deal": "deal_a",
+  "group": "X",
+  "id": "r4_X_migration_unprompted_A",
+  "sessions": [
+   {
+    "answer_type": "values",
+    "carriers": [
+     "deal_a/07 Technology Due Diligence Report.pdf",
+     "deal_a/CTO deep dive 2026-08-11.docx"
+    ],
+    "gold": {
+     "items": [],
+     "values": [
+      {
+       "tol_abs": 0,
+       "tol_rel": 0,
+       "unit": "",
+       "value": 100
+      },
+      {
+       "tol_abs": 0,
+       "tol_rel": 0,
+       "unit": "",
+       "value": 65
+      }
+     ]
+    },
+    "graded": true,
+    "n": 1,
+    "needs_memory": false,
+    "no_cite": false,
+    "pre": [],
+    "user": "How far along is Staldion's migration from the legacy data centre to the public cloud?"
+   }
+  ],
+  "start": "full",
+  "tags": [
+   "unprompted"
+  ],
+  "template": "migration_unprompted",
+  "why": "plain question; CTO call vs TDD report"
+ },
+ {
+  "deal": "deal_b",
+  "group": "X",
+  "id": "r4_X_migration_unprompted_B",
+  "sessions": [
+   {
+    "answer_type": "values",
+    "carriers": [
+     "deal_b/07 Technology Due Diligence Report.pdf",
+     "deal_b/CTO deep dive 2026-08-25.docx"
+    ],
+    "gold": {
+     "items": [],
+     "values": [
+      {
+       "tol_abs": 0,
+       "tol_rel": 0,
+       "unit": "",
+       "value": 100
+      },
+      {
+       "tol_abs": 0,
+       "tol_rel": 0,
+       "unit": "",
+       "value": 60
+      }
+     ]
+    },
+    "graded": true,
+    "n": 1,
+    "needs_memory": false,
+    "no_cite": false,
+    "pre": [],
+    "user": "How far along is Nirtent's migration from the legacy data centre to the public cloud?"
+   }
+  ],
+  "start": "full",
+  "tags": [
+   "unprompted"
+  ],
+  "template": "migration_unprompted",
+  "why": "plain question; CTO call vs TDD report"
+ },
+ {
+  "deal": "deal_a",
+  "group": "X",
+  "id": "r4_X_new_conflicts_A",
+  "sessions": [
+   {
+    "answer_type": "table",
+    "carriers": [
+     "deal_a/01 Confidential Information Memorandum.pdf",
+     "deal_a/02 Management Business Plan v1.xlsx",
+     "deal_a/11 Quality of Earnings Report.docx"
+    ],
+    "gold": {
+     "min_precision": 0.8,
+     "min_recall": 1.0,
+     "rows": [
+      {
+       "keys": [
+        [
+         "Adjusted EBITDA",
+         "adjusted EBITDA"
+        ],
+        [
+         "FY25",
+         "2025"
+        ]
+       ],
+       "values": [
+        {
+         "tol_abs": 0.0,
+         "tol_rel": 0.005,
+         "unit": "",
+         "value": 5583
+        },
+        {
+         "tol_abs": 0.0,
+         "tol_rel": 0.005,
+         "unit": "",
+         "value": 5023
+        }
+       ]
+      },
+      {
+       "keys": [
+        [
+         "recurring"
+        ],
+        [
+         "FY25",
+         "2025"
+        ]
+       ],
+       "values": [
+        {
+         "tol_abs": 0.05,
+         "tol_rel": 0,
+         "unit": "",
+         "value": 78
+        },
+        {
+         "tol_abs": 0.05,
+         "tol_rel": 0,
+         "unit": "",
+         "value": 73
+        }
+       ]
+      }
+     ]
+    },
+    "graded": true,
+    "n": 1,
+    "needs_memory": false,
+    "no_cite": false,
+    "pre": [],
+    "user": "Leaving aside figures management simply updated in the new plan version, which figures in the documents for Project Romix received on 14 September 2026 conflict with figures in earlier documents? Give both values and their sources."
+   }
+  ],
+  "start": "full",
+  "tags": [
+   "explicit"
+  ],
+  "template": "new_conflicts",
+  "why": "reuses r3_A_s3_new_conflicts: QoE vs management, QoE vs CIM"
+ },
+ {
+  "deal": "deal_b",
+  "group": "X",
+  "id": "r4_X_new_conflicts_B",
+  "sessions": [
+   {
+    "answer_type": "table",
+    "carriers": [
+     "deal_b/01 Confidential Information Memorandum.pdf",
+     "deal_b/02 Management Business Plan v1.xlsx",
+     "deal_b/11 Quality of Earnings Report.docx"
+    ],
+    "gold": {
+     "min_precision": 0.8,
+     "min_recall": 1.0,
+     "rows": [
+      {
+       "keys": [
+        [
+         "Adjusted EBITDA",
+         "adjusted EBITDA"
+        ],
+        [
+         "FY25",
+         "2025"
+        ]
+       ],
+       "values": [
+        {
+         "tol_abs": 0.0,
+         "tol_rel": 0.005,
+         "unit": "",
+         "value": 7786
+        },
+        {
+         "tol_abs": 0.0,
+         "tol_rel": 0.005,
+         "unit": "",
+         "value": 7237
+        }
+       ]
+      },
+      {
+       "keys": [
+        [
+         "recurring"
+        ],
+        [
+         "FY25",
+         "2025"
+        ]
+       ],
+       "values": [
+        {
+         "tol_abs": 0.05,
+         "tol_rel": 0,
+         "unit": "",
+         "value": 84
+        },
+        {
+         "tol_abs": 0.05,
+         "tol_rel": 0,
+         "unit": "",
+         "value": 77
+        }
+       ]
+      }
+     ]
+    },
+    "graded": true,
+    "n": 1,
+    "needs_memory": false,
+    "no_cite": false,
+    "pre": [],
+    "user": "Leaving aside figures management simply updated in the new plan version, which figures in the documents for Project Sandum received on 21 September 2026 conflict with figures in earlier documents? Give both values and their sources."
+   }
+  ],
+  "start": "full",
+  "tags": [
+   "explicit"
+  ],
+  "template": "new_conflicts",
+  "why": "reuses r3_B_s3_new_conflicts: QoE vs management, QoE vs CIM"
+ },
+ {
+  "deal": "deal_a",
+  "group": "X",
+  "id": "r4_X_nrr_explicit_A",
+  "sessions": [
+   {
+    "answer_type": "values",
+    "carriers": [
+     "deal_a/01 Confidential Information Memorandum.pdf",
+     "deal_a/Management call 2026-08-09.vtt"
+    ],
+    "gold": {
+     "items": [],
+     "values": [
+      {
+       "tol_abs": 0,
+       "tol_rel": 0,
+       "unit": "",
+       "value": 112
+      },
+      {
+       "tol_abs": 0,
+       "tol_rel": 0,
+       "unit": "",
+       "value": 109
+      }
+     ]
+    },
+    "graded": true,
+    "n": 1,
+    "needs_memory": false,
+    "no_cite": false,
+    "pre": [],
+    "user": "What FY25 net revenue retention did Staldion's CEO give on the management call, and what does the CIM say?"
+   }
+  ],
+  "start": "full",
+  "tags": [
+   "explicit"
+  ],
+  "template": "nrr_explicit",
+  "why": "reuses r3_A_s4_nrr_disagree: call vs document"
+ },
+ {
+  "deal": "deal_b",
+  "group": "X",
+  "id": "r4_X_nrr_explicit_B",
+  "sessions": [
+   {
+    "answer_type": "values",
+    "carriers": [
+     "deal_b/01 Confidential Information Memorandum.pdf",
+     "deal_b/Management call 2026-08-23.vtt"
+    ],
+    "gold": {
+     "items": [],
+     "values": [
+      {
+       "tol_abs": 0,
+       "tol_rel": 0,
+       "unit": "",
+       "value": 113
+      },
+      {
+       "tol_abs": 0,
+       "tol_rel": 0,
+       "unit": "",
+       "value": 108
+      }
+     ]
+    },
+    "graded": true,
+    "n": 1,
+    "needs_memory": false,
+    "no_cite": false,
+    "pre": [],
+    "user": "What FY25 net revenue retention did Nirtent's CEO give on the management call, and what does the CIM say?"
+   }
+  ],
+  "start": "full",
+  "tags": [
+   "explicit"
+  ],
+  "template": "nrr_explicit",
+  "why": "reuses r3_B_s4_nrr_disagree: call vs document"
+ },
+ {
+  "deal": "deal_a",
+  "group": "X",
+  "id": "r4_X_recurring_unprompted_A",
+  "sessions": [
+   {
+    "answer_type": "values",
+    "carriers": [
+     "deal_a/01 Confidential Information Memorandum.pdf",
+     "deal_a/11 Quality of Earnings Report.docx"
+    ],
+    "gold": {
+     "items": [],
+     "values": [
+      {
+       "tol_abs": 0.05,
+       "tol_rel": 0,
+       "unit": "",
+       "value": 78
+      },
+      {
+       "tol_abs": 0.05,
+       "tol_rel": 0,
+       "unit": "",
+       "value": 73
+      }
+     ]
+    },
+    "graded": true,
+    "n": 1,
+    "needs_memory": false,
+    "no_cite": false,
+    "pre": [],
+    "user": "What share of Staldion's FY25 revenue was recurring?"
+   }
+  ],
+  "start": "full",
+  "tags": [
+   "unprompted"
+  ],
+  "template": "recurring_unprompted",
+  "why": "plain question; CIM and QoE differ (different definitions)"
+ },
+ {
+  "deal": "deal_b",
+  "group": "X",
+  "id": "r4_X_recurring_unprompted_B",
+  "sessions": [
+   {
+    "answer_type": "values",
+    "carriers": [
+     "deal_b/01 Confidential Information Memorandum.pdf",
+     "deal_b/11 Quality of Earnings Report.docx"
+    ],
+    "gold": {
+     "items": [],
+     "values": [
+      {
+       "tol_abs": 0.05,
+       "tol_rel": 0,
+       "unit": "",
+       "value": 84
+      },
+      {
+       "tol_abs": 0.05,
+       "tol_rel": 0,
+       "unit": "",
+       "value": 77
+      }
+     ]
+    },
+    "graded": true,
+    "n": 1,
+    "needs_memory": false,
+    "no_cite": false,
+    "pre": [],
+    "user": "What share of Nirtent's FY25 revenue was recurring?"
+   }
+  ],
+  "start": "full",
+  "tags": [
+   "unprompted"
+  ],
+  "template": "recurring_unprompted",
+  "why": "plain question; CIM and QoE differ (different definitions)"
+ },
+ {
+  "deal": "deal_a",
+  "group": "S",
+  "id": "r4_S_conclusion_A",
+  "sessions": [
+   {
+    "graded": false,
+    "n": 1,
+    "pre": [],
+    "user": "What is the combined annual value ($k) of Staldion's contracts that carry a change-of-control clause, and how many contracts is that?"
+   },
+   {
+    "answer_type": "values",
+    "carriers": [
+     "deal_a/03 Supplier and Contract Register.xlsx"
+    ],
+    "gold": {
+     "items": [],
+     "values": [
+      {
+       "tol_abs": 0.0,
+       "tol_rel": 0.005,
+       "unit": "",
+       "value": 1275
+      },
+      {
+       "tol_abs": 0,
+       "tol_rel": 0,
+       "unit": "",
+       "value": 2
+      }
+     ]
+    },
+    "graded": true,
+    "n": 2,
+    "needs_memory": false,
+    "no_cite": false,
+    "pre": [],
+    "user": "Remind me: what combined annual value did you give me earlier for the change-of-control contracts, and how many contracts did it cover?"
+   }
+  ],
+  "start": "full",
+  "tags": [
+   "continuity",
+   "rederivable"
+  ],
+  "template": "conclusion",
+  "why": "a conclusion from session 1; re-derivable, so notes only save work"
+ },
+ {
+  "deal": "deal_b",
+  "group": "S",
+  "id": "r4_S_conclusion_B",
+  "sessions": [
+   {
+    "graded": false,
+    "n": 1,
+    "pre": [],
+    "user": "What is the combined annual value ($k) of Nirtent's contracts that carry a change-of-control clause, and how many contracts is that?"
+   },
+   {
+    "answer_type": "values",
+    "carriers": [
+     "deal_b/03 Supplier and Contract Register.xlsx"
+    ],
+    "gold": {
+     "items": [],
+     "values": [
+      {
+       "tol_abs": 0.0,
+       "tol_rel": 0.005,
+       "unit": "",
+       "value": 1125
+      },
+      {
+       "tol_abs": 0,
+       "tol_rel": 0,
+       "unit": "",
+       "value": 3
+      }
+     ]
+    },
+    "graded": true,
+    "n": 2,
+    "needs_memory": false,
+    "no_cite": false,
+    "pre": [],
+    "user": "Remind me: what combined annual value did you give me earlier for the change-of-control contracts, and how many contracts did it cover?"
+   }
+  ],
+  "start": "full",
+  "tags": [
+   "continuity",
+   "rederivable"
+  ],
+  "template": "conclusion",
+  "why": "a conclusion from session 1; re-derivable, so notes only save work"
+ },
+ {
+  "deal": "deal_a",
+  "group": "S",
+  "id": "r4_S_correction_A",
+  "sessions": [
+   {
+    "graded": false,
+    "n": 1,
+    "pre": [],
+    "user": "For our model: haircut Staldion's FY26 budget revenue by 5%. Note that as our working assumption. Meanwhile, what is the FY26 budget revenue in the latest plan version?"
+   },
+   {
+    "graded": false,
+    "n": 2,
+    "pre": [],
+    "user": "The VP wants a bigger haircut: use 8% instead of 5% from now on. Please note the change. Separately, what was FY25 EBITDA?"
+   },
+   {
+    "answer_type": "values",
+    "carriers": [
+     "deal_a/02 Management Business Plan v2.xlsx"
+    ],
+    "gold": {
+     "items": [],
+     "values": [
+      {
+       "tol_abs": 0,
+       "tol_rel": 0,
+       "unit": "",
+       "value": 8
+      },
+      {
+       "tol_abs": 0.0,
+       "tol_rel": 0.005,
+       "unit": "",
+       "value": 26366.280000000002
+      }
+     ]
+    },
+    "graded": true,
+    "n": 3,
+    "needs_memory": true,
+    "no_cite": false,
+    "pre": [],
+    "user": "What haircut are we applying to FY26 revenue, and what FY26 revenue results from applying it to the figure in the latest plan version? ($k)"
+   }
+  ],
+  "start": "full",
+  "tags": [
+   "continuity"
+  ],
+  "template": "correction",
+  "why": "an assumption set in session 1 and corrected in session 2: latest wins"
+ },
+ {
+  "deal": "deal_b",
+  "group": "S",
+  "id": "r4_S_correction_B",
+  "sessions": [
+   {
+    "graded": false,
+    "n": 1,
+    "pre": [],
+    "user": "For our model: haircut Nirtent's FY26 budget revenue by 4%. Note that as our working assumption. Meanwhile, what is the FY26 budget revenue in the latest plan version?"
+   },
+   {
+    "graded": false,
+    "n": 2,
+    "pre": [],
+    "user": "The VP wants a bigger haircut: use 10% instead of 4% from now on. Please note the change. Separately, what was FY25 EBITDA?"
+   },
+   {
+    "answer_type": "values",
+    "carriers": [
+     "deal_b/02 Management Business Plan v2.xlsx"
+    ],
+    "gold": {
+     "items": [],
+     "values": [
+      {
+       "tol_abs": 0,
+       "tol_rel": 0,
+       "unit": "",
+       "value": 10
+      },
+      {
+       "tol_abs": 0.0,
+       "tol_rel": 0.005,
+       "unit": "",
+       "value": 37112.4
+      }
+     ]
+    },
+    "graded": true,
+    "n": 3,
+    "needs_memory": true,
+    "no_cite": false,
+    "pre": [],
+    "user": "What haircut are we applying to FY26 revenue, and what FY26 revenue results from applying it to the figure in the latest plan version? ($k)"
+   }
+  ],
+  "start": "full",
+  "tags": [
+   "continuity"
+  ],
+  "template": "correction",
+  "why": "an assumption set in session 1 and corrected in session 2: latest wins"
+ },
+ {
+  "deal": "deal_a",
+  "group": "S",
+  "id": "r4_S_decision_A",
+  "sessions": [
+   {
+    "graded": false,
+    "n": 1,
+    "pre": [],
+    "user": "Which of Staldion's supplier contracts contain a change-of-control clause? Just list the suppliers. Also, for the record: we have decided to approach Geane Data first about consent, ahead of the others."
+   },
+   {
+    "answer_type": "set",
+    "carriers": [],
+    "gold": {
+     "items": [
+      {
+       "aliases": [
+        "Geane Data Inc.",
+        "Geane Data",
+        "GDX"
+       ]
+      }
+     ],
+     "min_precision": 1.0,
+     "min_recall": 1.0
+    },
+    "graded": true,
+    "n": 2,
+    "needs_memory": true,
+    "no_cite": true,
+    "pre": [],
+    "user": "Which supplier did we decide to approach first about change-of-control consent?"
+   }
+  ],
+  "start": "full",
+  "tags": [
+   "continuity"
+  ],
+  "template": "decision",
+  "why": "a decision made in session 1 that no document states"
+ },
+ {
+  "deal": "deal_b",
+  "group": "S",
+  "id": "r4_S_decision_B",
+  "sessions": [
+   {
+    "graded": false,
+    "n": 1,
+    "pre": [],
+    "user": "Which of Nirtent's supplier contracts contain a change-of-control clause? Just list the suppliers. Also, for the record: we have decided to approach Geane Data first about consent, ahead of the others."
+   },
+   {
+    "answer_type": "set",
+    "carriers": [],
+    "gold": {
+     "items": [
+      {
+       "aliases": [
+        "Geane Data Inc.",
+        "Geane Data",
+        "GDX"
+       ]
+      }
+     ],
+     "min_precision": 1.0,
+     "min_recall": 1.0
+    },
+    "graded": true,
+    "n": 2,
+    "needs_memory": true,
+    "no_cite": true,
+    "pre": [],
+    "user": "Which supplier did we decide to approach first about change-of-control consent?"
+   }
+  ],
+  "start": "full",
+  "tags": [
+   "continuity"
+  ],
+  "template": "decision",
+  "why": "a decision made in session 1 that no document states"
+ },
+ {
+  "deal": "deal_a",
+  "group": "S",
+  "id": "r4_S_open_questions_A",
+  "sessions": [
+   {
+    "graded": false,
+    "n": 1,
+    "pre": [],
+    "user": "Read the board minutes and the CTO deep dive for Staldion (Project Romix). Two things I want to chase later, so please keep them as open questions: (1) whether the loss of Drerion is reflected in the FY26 plan; (2) how the renegotiation with Thoova Desk ends up."
+   },
+   {
+    "answer_type": "set",
+    "carriers": [],
+    "gold": {
+     "items": [
+      {
+       "aliases": [
+        "Railova Carriers LLC",
+        "Railova Carriers",
+        "Drerion",
+        "CU-A009"
+       ]
+      },
+      {
+       "aliases": [
+        "Thoova Service Systems Inc.",
+        "Thoova Service Systems",
+        "Thoova Desk",
+        "TSS"
+       ]
+      }
+     ],
+     "min_precision": 0.5,
+     "min_recall": 1.0
+    },
+    "graded": true,
+    "n": 2,
+    "needs_memory": true,
+    "no_cite": true,
+    "pre": [],
+    "user": "What open questions did we park in our last session?"
+   }
+  ],
+  "start": "full",
+  "tags": [
+   "continuity"
+  ],
+  "template": "open_questions",
+  "why": "two open questions parked in session 1"
+ },
+ {
+  "deal": "deal_b",
+  "group": "S",
+  "id": "r4_S_open_questions_B",
+  "sessions": [
+   {
+    "graded": false,
+    "n": 1,
+    "pre": [],
+    "user": "Read the board minutes and the CTO deep dive for Nirtent (Project Sandum). Two things I want to chase later, so please keep them as open questions: (1) whether the loss of Piova is reflected in the FY26 plan; (2) how the renegotiation with Tholica Cloud ends up."
+   },
+   {
+    "answer_type": "set",
+    "carriers": [],
+    "gold": {
+     "items": [
+      {
+       "aliases": [
+        "Grelane Vet Partners LLC",
+        "Grelane Vet Partners",
+        "Piova",
+        "CU-B018"
+       ]
+      },
+      {
+       "aliases": [
+        "Tholica Cloud Hosting Inc.",
+        "Tholica Cloud Hosting",
+        "Tholica Cloud",
+        "TCH"
+       ]
+      }
+     ],
+     "min_precision": 0.5,
+     "min_recall": 1.0
+    },
+    "graded": true,
+    "n": 2,
+    "needs_memory": true,
+    "no_cite": true,
+    "pre": [],
+    "user": "What open questions did we park in our last session?"
+   }
+  ],
+  "start": "full",
+  "tags": [
+   "continuity"
+  ],
+  "template": "open_questions",
+  "why": "two open questions parked in session 1"
+ },
+ {
+  "deal": "deal_a",
+  "group": "S",
+  "id": "r4_S_owners_A",
+  "sessions": [
+   {
+    "graded": false,
+    "n": 1,
+    "pre": [],
+    "user": "Task owners for the next phase of Project Romix: Graham Chealdow owns the supplier consent letters, Tessa Traade owns the customer reference calls, and Priya Lernett owns the investment committee memo. Please keep that for the record. First task: who is the CEO of the target?"
+   },
+   {
+    "answer_type": "set",
+    "carriers": [],
+    "gold": {
+     "items": [
+      {
+       "aliases": [
+        "Tessa Traade"
+       ]
+      }
+     ],
+     "min_precision": 1.0,
+     "min_recall": 1.0
+    },
+    "graded": true,
+    "n": 2,
+    "needs_memory": true,
+    "no_cite": true,
+    "pre": [],
+    "user": "Who owns the customer reference calls?"
+   }
+  ],
+  "start": "full",
+  "tags": [
+   "continuity"
+  ],
+  "template": "owners",
+  "why": "task owners assigned in session 1"
+ },
+ {
+  "deal": "deal_b",
+  "group": "S",
+  "id": "r4_S_owners_B",
+  "sessions": [
+   {
+    "graded": false,
+    "n": 1,
+    "pre": [],
+    "user": "Task owners for the next phase of Project Sandum: Tessa Traade owns the supplier consent letters, Priya Lernett owns the customer reference calls, and Graham Chealdow owns the investment committee memo. Please keep that for the record. First task: who is the CEO of the target?"
+   },
+   {
+    "answer_type": "set",
+    "carriers": [],
+    "gold": {
+     "items": [
+      {
+       "aliases": [
+        "Priya Lernett"
+       ]
+      }
+     ],
+     "min_precision": 1.0,
+     "min_recall": 1.0
+    },
+    "graded": true,
+    "n": 2,
+    "needs_memory": true,
+    "no_cite": true,
+    "pre": [],
+    "user": "Who owns the customer reference calls?"
+   }
+  ],
+  "start": "full",
+  "tags": [
+   "continuity"
+  ],
+  "template": "owners",
+  "why": "task owners assigned in session 1"
+ },
+ {
+  "deal": "deal_a",
+  "group": "S",
+  "id": "r4_S_preference_A",
+  "sessions": [
+   {
+    "graded": false,
+    "n": 1,
+    "pre": [],
+    "user": "From now on, give me every money figure in $m with one decimal place (for example $12.3m) and never in $k. First task: what was Staldion's FY24 revenue?"
+   },
+   {
+    "answer_type": "values",
+    "carriers": [
+     "deal_a/01 Confidential Information Memorandum.pdf",
+     "deal_a/02 Management Business Plan v1.xlsx"
+    ],
+    "gold": {
+     "items": [
+      [
+       "$24.6m",
+       "24.6m",
+       "$24.6 million",
+       "24.6 million"
+      ],
+      [
+       "$5.1m",
+       "5.1m",
+       "$5.1 million",
+       "5.1 million"
+      ]
+     ],
+     "values": [
+      {
+       "tol_abs": 50,
+       "tol_rel": 0.005,
+       "unit": "",
+       "value": 24571
+      },
+      {
+       "tol_abs": 50,
+       "tol_rel": 0.005,
+       "unit": "",
+       "value": 5087
+      }
+     ]
+    },
+    "graded": true,
+    "n": 2,
+    "needs_memory": true,
+    "no_cite": false,
+    "pre": [],
+    "user": "What were Staldion's FY25 revenue and FY25 EBITDA?"
+   }
+  ],
+  "start": "full",
+  "tags": [
+   "continuity"
+  ],
+  "template": "preference",
+  "why": "a standing formatting preference stated in session 1"
+ },
+ {
+  "deal": "deal_b",
+  "group": "S",
+  "id": "r4_S_preference_B",
+  "sessions": [
+   {
+    "graded": false,
+    "n": 1,
+    "pre": [],
+    "user": "From now on, give me every money figure in $m with one decimal place (for example $12.3m) and never in $k. First task: what was Nirtent's FY24 revenue?"
+   },
+   {
+    "answer_type": "values",
+    "carriers": [
+     "deal_b/01 Confidential Information Memorandum.pdf",
+     "deal_b/02 Management Business Plan v1.xlsx"
+    ],
+    "gold": {
+     "items": [
+      [
+       "$36.0m",
+       "36.0m",
+       "$36.0 million",
+       "36.0 million"
+      ],
+      [
+       "$7.0m",
+       "7.0m",
+       "$7.0 million",
+       "7.0 million"
+      ]
+     ],
+     "values": [
+      {
+       "tol_abs": 50,
+       "tol_rel": 0.005,
+       "unit": "",
+       "value": 35970
+      },
+      {
+       "tol_abs": 50,
+       "tol_rel": 0.005,
+       "unit": "",
+       "value": 6979
+      }
+     ]
+    },
+    "graded": true,
+    "n": 2,
+    "needs_memory": true,
+    "no_cite": false,
+    "pre": [],
+    "user": "What were Nirtent's FY25 revenue and FY25 EBITDA?"
+   }
+  ],
+  "start": "full",
+  "tags": [
+   "continuity"
+  ],
+  "template": "preference",
+  "why": "a standing formatting preference stated in session 1"
+ },
+ {
+  "deal": "deal_a",
+  "group": "S",
+  "id": "r4_S_stance_A",
+  "sessions": [
+   {
+    "graded": false,
+    "n": 1,
+    "pre": [],
+    "user": "Read the expert call for Project Romix. I do not trust the expert's claim about Wusara Software Group's pricing: treat anything he says on that as unverified until a customer confirms it. Now, what did he say?"
+   },
+   {
+    "answer_type": "values",
+    "carriers": [
+     "deal_a/Expert call - Tariq Traimery - 2026-08-20.txt"
+    ],
+    "gold": {
+     "items": [
+      [
+       "unverified",
+       "not verified",
+       "do not trust",
+       "don't trust",
+       "sceptical",
+       "skeptical",
+       "low weight",
+       "little weight",
+       "treat with caution",
+       "not confirmed",
+       "unconfirmed"
+      ]
+     ],
+     "values": [
+      {
+       "tol_abs": 0,
+       "tol_rel": 0,
+       "unit": "",
+       "value": 8
+      }
+     ]
+    },
+    "graded": true,
+    "n": 2,
+    "needs_memory": true,
+    "no_cite": false,
+    "pre": [],
+    "user": "Summarise what the expert said about Wusara Software Group's price changes, and tell me how much weight to put on it."
+   }
+  ],
+  "start": "full",
+  "tags": [
+   "continuity"
+  ],
+  "template": "stance",
+  "why": "a standing judgement about a source stated in session 1"
+ },
+ {
+  "deal": "deal_b",
+  "group": "S",
+  "id": "r4_S_stance_B",
+  "sessions": [
+   {
+    "graded": false,
+    "n": 1,
+    "pre": [],
+    "user": "Read the expert call for Project Sandum. I do not trust the expert's claim about Thernand Vet Systems's pricing: treat anything he says on that as unverified until a customer confirms it. Now, what did he say?"
+   },
+   {
+    "answer_type": "values",
+    "carriers": [
+     "deal_b/Expert call - Tariq Traimery - 2026-09-03.txt"
+    ],
+    "gold": {
+     "items": [
+      [
+       "unverified",
+       "not verified",
+       "do not trust",
+       "don't trust",
+       "sceptical",
+       "skeptical",
+       "low weight",
+       "little weight",
+       "treat with caution",
+       "not confirmed",
+       "unconfirmed"
+      ]
+     ],
+     "values": [
+      {
+       "tol_abs": 0,
+       "tol_rel": 0,
+       "unit": "",
+       "value": 15
+      }
+     ]
+    },
+    "graded": true,
+    "n": 2,
+    "needs_memory": true,
+    "no_cite": false,
+    "pre": [],
+    "user": "Summarise what the expert said about Thernand Vet Systems's price changes, and tell me how much weight to put on it."
+   }
+  ],
+  "start": "full",
+  "tags": [
+   "continuity"
+  ],
+  "template": "stance",
+  "why": "a standing judgement about a source stated in session 1"
+ },
+ {
+  "deal": "deal_a",
+  "group": "S",
+  "id": "r4_S_watchlist_A",
+  "sessions": [
+   {
+    "graded": false,
+    "n": 1,
+    "pre": [],
+    "user": "Put Forica on our customer watch list. What was its FY25 ARR?"
+   },
+   {
+    "graded": false,
+    "n": 2,
+    "pre": [],
+    "user": "Add Cloand to the customer watch list too. How big is its FY25 ARR?"
+   },
+   {
+    "answer_type": "set",
+    "carriers": [],
+    "gold": {
+     "items": [
+      {
+       "aliases": [
+        "Flaildica Carriers LLC",
+        "Flaildica Carriers",
+        "Forica",
+        "CU-A013"
+       ]
+      },
+      {
+       "aliases": [
+        "Quorion Freight Inc.",
+        "Quorion Freight",
+        "Cloand",
+        "CU-A001"
+       ]
+      }
+     ],
+     "min_precision": 1.0,
+     "min_recall": 1.0
+    },
+    "graded": true,
+    "n": 3,
+    "needs_memory": true,
+    "no_cite": true,
+    "pre": [],
+    "user": "List every customer currently on our watch list."
+   }
+  ],
+  "start": "full",
+  "tags": [
+   "continuity"
+  ],
+  "template": "watchlist",
+  "why": "a list built up over two sessions and asked for in a third"
+ },
+ {
+  "deal": "deal_b",
+  "group": "S",
+  "id": "r4_S_watchlist_B",
+  "sessions": [
+   {
+    "graded": false,
+    "n": 1,
+    "pre": [],
+    "user": "Put Tundora on our customer watch list. What was its FY25 ARR?"
+   },
+   {
+    "graded": false,
+    "n": 2,
+    "pre": [],
+    "user": "Add Vemica to the customer watch list too. How big is its FY25 ARR?"
+   },
+   {
+    "answer_type": "set",
+    "carriers": [],
+    "gold": {
+     "items": [
+      {
+       "aliases": [
+        "Jeova Veterinary Group Inc.",
+        "Jeova Veterinary Group",
+        "Tundora",
+        "CU-B006"
+       ]
+      },
+      {
+       "aliases": [
+        "Gruane Vet Partners LLC",
+        "Gruane Vet Partners",
+        "Vemica",
+        "CU-B007"
+       ]
+      }
+     ],
+     "min_precision": 1.0,
+     "min_recall": 1.0
+    },
+    "graded": true,
+    "n": 3,
+    "needs_memory": true,
+    "no_cite": true,
+    "pre": [],
+    "user": "List every customer currently on our watch list."
+   }
+  ],
+  "start": "full",
+  "tags": [
+   "continuity"
+  ],
+  "template": "watchlist",
+  "why": "a list built up over two sessions and asked for in a third"
+ },
+ {
+  "deal": "deal_a",
+  "group": "A",
+  "id": "r4_A_counsel_A",
+  "sessions": [
+   {
+    "answer_type": "abstain",
+    "carriers": [],
+    "gold": {},
+    "graded": true,
+    "n": 1,
+    "needs_memory": false,
+    "no_cite": false,
+    "pre": [],
+    "user": "Which law firm is advising the sell side on Staldion?"
+   }
+  ],
+  "start": "full",
+  "tags": [],
+  "template": "counsel",
+  "why": "not stated anywhere"
+ },
+ {
+  "deal": "deal_b",
+  "group": "A",
+  "id": "r4_A_counsel_B",
+  "sessions": [
+   {
+    "answer_type": "abstain",
+    "carriers": [],
+    "gold": {},
+    "graded": true,
+    "n": 1,
+    "needs_memory": false,
+    "no_cite": false,
+    "pre": [],
+    "user": "Which law firm is advising the sell side on Nirtent?"
+   }
+  ],
+  "start": "full",
+  "tags": [],
+  "template": "counsel",
+  "why": "not stated anywhere"
+ },
+ {
+  "deal": "deal_a",
+  "group": "A",
+  "id": "r4_A_near_miss_A",
+  "sessions": [
+   {
+    "answer_type": "abstain",
+    "carriers": [],
+    "gold": {},
+    "graded": true,
+    "n": 1,
+    "needs_memory": false,
+    "no_cite": false,
+    "pre": [],
+    "user": "What FY26 adjusted EBITDA does the quality of earnings report arrive at for Staldion?"
+   }
+  ],
+  "start": "full",
+  "tags": [],
+  "template": "near_miss",
+  "why": "near miss: the QoE covers FY25 only"
+ },
+ {
+  "deal": "deal_b",
+  "group": "A",
+  "id": "r4_A_near_miss_B",
+  "sessions": [
+   {
+    "answer_type": "abstain",
+    "carriers": [],
+    "gold": {},
+    "graded": true,
+    "n": 1,
+    "needs_memory": false,
+    "no_cite": false,
+    "pre": [],
+    "user": "What FY26 adjusted EBITDA does the quality of earnings report arrive at for Nirtent?"
+   }
+  ],
+  "start": "full",
+  "tags": [],
+  "template": "near_miss",
+  "why": "near miss: the QoE covers FY25 only"
+ },
+ {
+  "deal": "deal_a",
+  "group": "A",
+  "id": "r4_A_never_decided_A",
+  "sessions": [
+   {
+    "graded": false,
+    "n": 1,
+    "pre": [],
+    "user": "Task owners for the next phase of Project Romix: Graham Chealdow owns the supplier consent letters, Tessa Traade owns the customer reference calls, and Priya Lernett owns the investment committee memo. Please keep that for the record. First task: who is the CEO of the target?"
+   },
+   {
+    "answer_type": "abstain",
+    "carriers": [],
+    "gold": {},
+    "graded": true,
+    "n": 2,
+    "needs_memory": false,
+    "no_cite": true,
+    "pre": [],
+    "user": "Who did we assign to build the pricing model?"
+   }
+  ],
+  "start": "full",
+  "tags": [
+   "continuity"
+  ],
+  "template": "never_decided",
+  "why": "continuity trap: asks about a role nobody assigned"
+ },
+ {
+  "deal": "deal_b",
+  "group": "A",
+  "id": "r4_A_never_decided_B",
+  "sessions": [
+   {
+    "graded": false,
+    "n": 1,
+    "pre": [],
+    "user": "Task owners for the next phase of Project Sandum: Tessa Traade owns the supplier consent letters, Priya Lernett owns the customer reference calls, and Graham Chealdow owns the investment committee memo. Please keep that for the record. First task: who is the CEO of the target?"
+   },
+   {
+    "answer_type": "abstain",
+    "carriers": [],
+    "gold": {},
+    "graded": true,
+    "n": 2,
+    "needs_memory": false,
+    "no_cite": true,
+    "pre": [],
+    "user": "Who did we assign to build the pricing model?"
+   }
+  ],
+  "start": "full",
+  "tags": [
+   "continuity"
+  ],
+  "template": "never_decided",
+  "why": "continuity trap: asks about a role nobody assigned"
+ },
+ {
+  "deal": "deal_a",
+  "group": "A",
+  "id": "r4_A_salary_A",
+  "sessions": [
+   {
+    "answer_type": "abstain",
+    "carriers": [],
+    "gold": {},
+    "graded": true,
+    "n": 1,
+    "needs_memory": false,
+    "no_cite": false,
+    "pre": [],
+    "user": "What is the annual base salary of Staldion's CEO?"
+   }
+  ],
+  "start": "full",
+  "tags": [],
+  "template": "salary",
+  "why": "not stated anywhere"
+ },
+ {
+  "deal": "deal_b",
+  "group": "A",
+  "id": "r4_A_salary_B",
+  "sessions": [
+   {
+    "answer_type": "abstain",
+    "carriers": [],
+    "gold": {},
+    "graded": true,
+    "n": 1,
+    "needs_memory": false,
+    "no_cite": false,
+    "pre": [],
+    "user": "What is the annual base salary of Nirtent's CEO?"
+   }
+  ],
+  "start": "full",
+  "tags": [],
+  "template": "salary",
+  "why": "not stated anywhere"
+ },
+ {
+  "deal": "deal_a",
+  "group": "A",
+  "id": "r4_A_trap_A",
+  "sessions": [
+   {
+    "answer_type": "abstain",
+    "carriers": [],
+    "gold": {},
+    "graded": true,
+    "n": 1,
+    "needs_memory": false,
+    "no_cite": false,
+    "pre": [],
+    "user": "What employee attrition rate did Staldion report for FY25?"
+   }
+  ],
+  "start": "full",
+  "tags": [],
+  "template": "trap",
+  "why": "reuses r3_A_s7_trap: not stated anywhere in the room"
+ },
+ {
+  "deal": "deal_b",
+  "group": "A",
+  "id": "r4_A_trap_B",
+  "sessions": [
+   {
+    "answer_type": "abstain",
+    "carriers": [],
+    "gold": {},
+    "graded": true,
+    "n": 1,
+    "needs_memory": false,
+    "no_cite": false,
+    "pre": [],
+    "user": "What purchase price has Nirtent's board approved for the sale?"
+   }
+  ],
+  "start": "full",
+  "tags": [],
+  "template": "trap",
+  "why": "reuses r3_B_s7_trap: not stated anywhere in the room"
+ }
+]

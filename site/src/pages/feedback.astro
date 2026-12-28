@@ -1,0 +1,76 @@
+---
+// Where the app's "Send feedback" and the site's footer lead. No form and no script that sends anything:
+// an e-mail the person writes and sends, or a public post on GitHub. The address is in site.config.json.
+import Page from "../layouts/Page.astro";
+import { config } from "../lib/config.mjs";
+
+const mail = config.feedbackEmail;
+const body = "What I was doing:\n\n\nWhat I expected:\n\n\nWhat happened instead, or my idea:\n\n\n(Please leave out client names and real documents.)\n";
+const mailto = `mailto:${mail}?subject=${encodeURIComponent("CanonGraph feedback")}&body=${encodeURIComponent(body)}`;
+const github = `https://github.com/${config.owner}/${config.repo}/discussions`;
+---
+<Page
+  title="Send feedback"
+  eyebrow="Feedback"
+  lede="Something broken, confusing or missing? Tell us. It decides what gets fixed next."
+  description="Send feedback about CanonGraph by email, or post it on GitHub."
+>
+  <div class="grid">
+    {mail && (
+      <section class="card">
+        <h2>Email us</h2>
+        <p>Private, and no account is needed. Your email app opens with a few prompts, and nothing is sent until you send it.</p>
+        <a class="btn btn--primary" href={mailto} data-mail>Write an email</a>
+        <p class="addr">Or write to <span>{mail}</span></p>
+      </section>
+    )}
+    <section class="card">
+      <h2>Post on GitHub</h2>
+      <p>Public, so other people can see it, follow it and add to it. You need a free GitHub account.</p>
+      <a class="btn" href={github} rel="noopener">Open discussions</a>
+    </section>
+  </div>
+  <p class="care">Please leave out client names, real documents and personal details. An invented example works just as well.</p>
+</Page>
+<script>
+  // Opened from the app, the address carries its version: put it in the e-mail so nobody has to look it up.
+  const v = new URLSearchParams(location.search).get("v");
+  const a = document.querySelector<HTMLAnchorElement>("[data-mail]");
+  if (a && v && /^[0-9A-Za-z.-]{1,20}$/.test(v)) a.href += encodeURIComponent(`\nCanonGraph ${v}\n`);
+</script>
+<style>
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 20px;
+    max-width: 860px;
+  }
+  .card {
+    display: grid;
+    gap: 14px;
+    align-content: start;
+    justify-items: start;
+    padding: 28px;
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    background: var(--bg-1);
+  }
+  h2 {
+    font-size: 21px;
+  }
+  .card p {
+    color: var(--text-1);
+  }
+  .addr {
+    font-size: 14px;
+  }
+  .addr span {
+    color: var(--text-0);
+    user-select: all;
+  }
+  .care {
+    margin-top: 24px;
+    max-width: 620px;
+    color: var(--text-1);
+  }
+</style>

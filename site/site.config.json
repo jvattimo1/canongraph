@@ -1,0 +1,10 @@
+{
+  "$comment": "The ONE file the owner edits. NOT PUBLISHED: the workflow runs only by hand. owner/repo = the PUBLIC releases-only GitHub repo (the DMG and latest.json live in its Releases). domain = custom domain (writes CNAME); set to \"\" to serve from https://<owner>.github.io/<repo>/. notarized = true only once releases are Developer-ID signed and notarized: it hides the 'macOS warns about an unsigned app' instructions. Every value can be overridden at build time with SITE_OWNER / SITE_REPO / SITE_DOMAIN / SITE_NOTARIZED.",
+  "owner": "jvattimo1",
+  "repo": "canongraph",
+  "domain": "canongraph.net",
+  "feedbackEmail": "canongraphai@gmail.com",
+  "notarized": true,
+  "feed": "latest.json",
+  "fallbackVersion": "2.1.0"
+}

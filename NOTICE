@@ -1,0 +1,26 @@
+CanonGraph
+Copyright (c) 2026 The CanonGraph Authors
+
+https://github.com/jvattimo1/canongraph
+
+CanonGraph is open source software, released under the MIT licence (see LICENSE).
+
+Apache-2.0 contributions
+------------------------
+CanonGraph incorporates contributions made under the Apache License, Version 2.0 by:
+  * @samjatkinson1 — automated pruning (PR #5); display-name policy and name audit (PR #12);
+    reusable component library (PR #13)
+  * @mistakeknot — pluggable custom embedder injection (PR #1)
+Those contributions remain licensed under Apache-2.0 (legal/APACHE-2.0-HISTORICAL.txt).
+Versions of CanonGraph previously released under Apache-2.0 (including PyPI 0.2.0 and 0.3.0)
+remain available under that licence to those who received them.
+
+Third-party software
+--------------------
+CanonGraph includes third-party components under their own licences. Their notices and licence
+texts are in legal/THIRD_PARTY_NOTICES.md, in THIRD_PARTY_NOTICES.txt inside the application
+bundle (Contents/Resources/), and in the app under Settings → About → Acknowledgements.
+
+Trademarks
+----------
+"CanonGraph" and its logos are trademarks of their owner. The MIT licence covers the source code, not the name or the logos; no licence to them is granted.

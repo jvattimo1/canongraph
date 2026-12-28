@@ -1,0 +1,4 @@
+# Build-only tools frozen into the engine lock (requirements-engine.lock). Not shipped code, but they
+# run on the release machine and PyInstaller imports their hooks, so they are pinned and hashed too.
+# Nuitka (the protect step) has its own venv and lock: requirements-protect.in. dmgbuild: requirements-dmg.in.
+pyinstaller>=6,<7

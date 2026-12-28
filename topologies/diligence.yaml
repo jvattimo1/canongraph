@@ -1,0 +1,410 @@
+# Diligence — the topology a DATA-ROOM memory is built against (Graph Build 2.0, task A3).
+#
+# WHY NOT `universal`. A data room is one target, its group, its products and units, its customers,
+# suppliers, lenders and advisers, and a few hundred figures about all of them. The universal core
+# also offers `metric`, `topic`, `event`, `task`, `decision`: every one of those produced nodes that
+# are not things — "Revenue" shared by every company, a "Pricing strategy" topic, an "Action item"
+# task — and 92% of the nodes in a real room ended up with no edge at all. Here a figure is an
+# OBSERVATION about an anchor (task A4 stores them; they are not nodes), and topics, events and
+# decisions stay searchable text. What is left is the small set of things a deal team names and
+# draws arrows between.
+#
+# Dropped on purpose: metric, topic, event, task, decision, opportunity (opportunities stay table
+# records). `document` is the engine's own concept, not a topology type. `dataset` stays because an
+# extracted table becomes a dataset node (canongraph/tabular/graph.py).
+#
+# ⚠️ THE DESCRIPTIONS ARE THE EXTRACTION PROMPTS (D15/D17): GLiNER2's schema takes {name: description}
+# and the description is what the model matches against. Every entity AND relation description says
+# what counts and what does NOT, because the failures that cost the most were near-synonyms —
+# a product typed as an organization, a customer list read as shareholders, a job title read as a
+# person. Keep them short; the model reads them on every chunk.
+#
+# ⚠️ COMPOSITE KEYS. `business_unit` is identified by (owner, name): the "Data" unit of one company
+# is not the "Data" unit of another. A single extracted span cannot supply both halves, so (as for
+# every composite type) the span spotter is not asked to find it (spotter_schema.identifiable_by_span);
+# the table mapper and an agent, which can read the owner off the page, propose it. `product` was
+# meant to be (owner, name) too; see the note on it.
+#
+# CLOSED RELATION VOCABULARY, direction fixed, 22 keys (+ 2 structural `mentions*` that link a
+# table to the entities its cells name). It is exactly the vocabulary the gold scorer judges.
+vertical: diligence
+
+# Graph 2.0 D2 (canongraph/spine.py): the SPINE — the types that may be graph nodes. Every other
+# name a document mentions stays a searchable mention. `place` is a node only as the object of a
+# relation (located_in); a node needs a door (a person's word, the subject, a business unit, a
+# figure, two table records, two independent documents, or a typed relation to one of those).
+spine:
+  types: [organization, business_unit, product, project, person, deal, contract, fund]
+  relation_only: [place]
+  recurs_min: 2
+  records_min: 2
+
+entities:
+  - key: organization
+    label: Organization
+    description: >-
+      A named company, fund manager, bank, agency, law or audit firm, or other institution: the
+      target, its group companies, customers, suppliers, competitors, lenders, shareholders and
+      advisers. Not a product, a division of a company, a person, a place, a job title or a
+      generic word like 'the company' or 'the customer'.
+    properties: [name, kind, legal_name, company_number, industry, headquarters, website]
+    property_descriptions:
+      kind: "what sort of organization, e.g. company, legal_entity, fund manager, bank, law firm, audit firm, agency; use legal_entity for a registered company of the target's group"
+      legal_name: "the full registered name, e.g. 'Acme Holdings Limited'"
+      company_number: "the registration number exactly as written, e.g. 01234567"
+      industry: "the sector it operates in, e.g. cybersecurity, logistics"
+      headquarters: "city and/or country of its head office"
+      website: "its web address, exactly as written"
+    resolution_keys: [name]
+    single_valued: [headquarters]
+    value_types: {website: url, company_number: identifier}
+
+  - key: business_unit
+    label: BusinessUnit
+    description: >-
+      A named segment, division or line of business of one company, as the company reports it,
+      e.g. 'the Data segment', 'Managed Services division'. Not a whole company, a product, a
+      department such as 'Finance' or 'HR', or a team.
+    properties: [name, owner, description]
+    property_descriptions:
+      owner: "the organization the unit belongs to, by name"
+      description: "what the unit does, in one sentence"
+    resolution_keys: [owner, name]
+
+  - key: product
+    label: Product
+    description: >-
+      A named product, platform, software module or service line that a company sells or operates,
+      e.g. 'Sentinel platform'. Not a company, a business unit, a technology standard, a generic
+      word like 'software' or 'services', or a file name.
+    properties: [name, owner, kind, description]
+    property_descriptions:
+      owner: "the organization that offers it, by name"
+      kind: "what sort of product, e.g. software, platform, hardware, managed service, data product"
+      description: "what it does, in one sentence"
+    # ⚠️ DEVIATION FROM THE BRIEF (owner, name) — measured. With the composite key the span spotter
+    # is never asked for products (one span cannot supply the owner), so every product name in the
+    # real 32-file gold came out typed `organization`: type accuracy 0.814 (< 0.90). Keyed on the
+    # name alone products are findable again; `owner` stays a property. `business_unit` keeps the
+    # composite key. Restore (owner, name) when the owner can be inferred at extraction (A5/B).
+    resolution_keys: [name]
+
+  - key: person
+    label: Person
+    description: >-
+      A named human being, written as a first and/or last name: an executive, director,
+      shareholder, deal team member, adviser or interviewee. Not a job title alone, a team, a
+      company, software or a mailbox.
+    properties: [name, role, employer, email]
+    property_descriptions:
+      role: "job title or position, e.g. CFO, Non-Executive Director, Partner — not an activity ('leads the migration' is not a role)"
+      employer: "the organization they work for, by name"
+      email: "email address, exactly as written"
+    resolution_keys: [name]
+    personal_name_keys: [name]
+    single_valued: [role]
+
+  - key: deal
+    label: Deal
+    description: >-
+      A named transaction or its codename, e.g. 'Project Falcon', 'the 2024 refinancing', 'the
+      acquisition of Acme'. Not a company, a fund, a document or a general process word like
+      'the transaction' on its own.
+    properties: [name, kind, status, date]
+    property_descriptions:
+      kind: "what sort of transaction, e.g. buyout, add-on acquisition, minority investment, refinancing, sale"
+      status: "e.g. sourcing, in diligence, signed, closed, abandoned"
+      date: "when it was or will be signed or closed, as written"
+    resolution_keys: [name]
+    single_valued: [status]
+
+  - key: contract
+    label: Contract
+    description: >-
+      A specific titled agreement between parties: a supply, licence, services, lease or loan
+      agreement, an SPA, an MSA, a shareholders' agreement, e.g. 'Master Services Agreement with
+      Birch Ltd'. Not a company or organization name (even one that appears in the agreement's
+      title), not the word 'contract' or 'contracts' on its own, a tender or RFP, a tax, a policy,
+      a template, a proposal, an accounting term or a spreadsheet of contracts.
+    properties: [name, kind, parties, date, term]
+    property_descriptions:
+      kind: "what sort of agreement, e.g. supply, licence, MSA, SPA, lease, facility"
+      parties: "the organizations that signed it, by name"
+      date: "the date it was signed or took effect, as written"
+      term: "its duration or end date, as written"
+    # ⚠️ DEVIATION FROM DESIGN §1.1, which keys a contract on (parties, title, date): a contract
+    # is findable from one span (its title), and a composite key would stop the spotter ever
+    # proposing one and every `party_to` edge with it. Revisit when the observation store lands.
+    resolution_keys: [name]
+
+  - key: fund
+    label: Fund
+    description: >-
+      A named investment vehicle, e.g. 'Northbridge Capital Fund III, L.P.'. Not its sponsor or
+      management company (that is an organization), and not a portfolio company.
+    properties: [name, vintage, strategy]
+    property_descriptions:
+      vintage: "the year it was raised, as written"
+      strategy: "what it invests in, e.g. buyout, growth, credit"
+    resolution_keys: [name]
+
+  - key: place
+    label: Place
+    description: >-
+      A named city, country, region or site where an organization is based or operates. Not an
+      organization, a street address on its own, or a file path.
+    properties: [name, kind, country]
+    property_descriptions:
+      kind: "what sort of place, e.g. city, country, region, site"
+      country: "the country it is in"
+    resolution_keys: [name]
+
+  # A table, kept for structure (every extracted table becomes one). Never scored as an entity.
+  - key: dataset
+    label: Dataset
+    description: >-
+      A named table, spreadsheet, sheet or data extract, e.g. the customer list, the Q3 pipeline
+      sheet.
+    properties: [name, source_document, sheet, columns, row_count, sql_table]
+    property_descriptions:
+      source_document: "the file it came from"
+      sheet: "the worksheet name"
+      columns: "the column headings"
+      row_count: "how many rows it has"
+      sql_table: "the name of the SQL table that holds its rows"
+    resolution_keys: [name]
+
+relationships:
+  - key: works_at
+    from: person
+    to: organization
+    rel_type: WORKS_AT
+    max_per_from: 3        # G3: a person works at no more than three organizations at once
+    exclusive: true
+    properties: [role, since, until]
+    description: >-
+      A person is employed by, or holds an executive or management position at, an organization:
+      'Dana Whitfield is CFO of Northwind'. Not a director on the board only (director_of), not a
+      founder (founded), not an adviser or customer contact at another firm.
+
+  - key: director_of
+    from: person
+    to: organization
+    rel_type: DIRECTOR_OF
+    properties: [role, since, until]
+    description: >-
+      A person sits on the board of directors of an organization, as a director, chair or
+      non-executive. Not an employee or executive (works_at), and not a shareholder.
+
+  - key: founded
+    from: person
+    to: organization
+    rel_type: FOUNDED
+    properties: [since]
+    description: >-
+      A person founded or co-founded an organization. Not someone who merely joined early or leads
+      it today.
+
+  - key: shareholder_of
+    from: organization
+    to: organization
+    rel_type: SHAREHOLDER_OF
+    properties: [pct, since, until]
+    description: >-
+      An organization owns shares in another organization; the percentage is the stake held. A
+      cap-table holding or an ownership percentage counts. Not a customer, a lender, or a fund
+      manager that merely advises (managed_by).
+
+  - key: invested_in
+    from: organization
+    to: organization
+    rel_type: INVESTED_IN
+    properties: [pct, since, until]
+    description: >-
+      An investor or fund manager put capital into a company: a financing round, a buyout or a
+      minority investment. Not a bank lending to it (lender_to) and not an acquisition of the
+      whole company (acquired).
+
+  - key: managed_by
+    from: fund
+    to: organization
+    rel_type: MANAGED_BY
+    max_per_from: 1        # G3: a fund has one manager
+    exclusive: true
+    description: >-
+      An investment fund is managed or sponsored by an organization (its general partner or
+      management company). Not a fund's investors and not its portfolio companies.
+
+  - key: acquired
+    from: organization
+    to: organization
+    rel_type: ACQUIRED
+    properties: [date]
+    description: >-
+      An organization bought, took over or merged with another organization; the acquirer comes
+      first. Not a minority investment (invested_in) and not a customer relationship.
+
+  - key: subsidiary_of
+    from: organization
+    to: organization
+    rel_type: SUBSIDIARY_OF
+    exclusive: true
+    properties: [pct]
+    description: >-
+      A company is a subsidiary of, owned or controlled by, a parent company: the group
+      structure ('Acme UK Ltd is a wholly owned subsidiary of Acme Holdings'). Not a division
+      (unit_of), a product, or a shareholder with a minority stake.
+
+  - key: unit_of
+    from: business_unit
+    to: organization
+    rel_type: UNIT_OF
+    max_per_from: 1        # G3: a unit belongs to one organization
+    exclusive: true
+    description: >-
+      A reported segment, division or line of business belongs to a company. Not a separate
+      legal entity (subsidiary_of) and not a product.
+
+  - key: in_unit
+    from: product
+    to: business_unit
+    rel_type: IN_UNIT
+    max_per_from: 1        # G3: a product sits in one unit
+    description: >-
+      A product or service line is sold within, or reported under, a business unit of its owner.
+      Not a company's whole product range and not a legal subsidiary.
+
+  - key: offers
+    from: organization
+    to: product
+    rel_type: OFFERS
+    description: >-
+      A company sells, develops or operates a product, platform or service. Not a company that
+      merely uses or buys it (customer_of) and not a reseller partner (partner_of).
+
+  - key: customer_of
+    from: organization
+    to: organization
+    rel_type: CUSTOMER_OF
+    description: >-
+      One organization is a customer or client of another: it buys, licenses or subscribes to
+      the other's products or services; the customer comes first. Not a supplier, a partner or
+      an adviser, and not a person.
+
+  - key: supplier_of
+    from: organization
+    to: organization
+    rel_type: SUPPLIER_OF
+    description: >-
+      One organization supplies goods, software, data or services to another; the supplier comes
+      first. Not a customer, not a lender and not a professional adviser.
+
+  - key: partner_of
+    from: organization
+    to: organization
+    rel_type: PARTNER_OF
+    description: >-
+      Two organizations have a partnership, alliance, reseller or joint-venture arrangement
+      (symmetric). Not a supplier or customer relationship and not a competitor.
+
+  - key: competitor_of
+    from: organization
+    to: organization
+    rel_type: COMPETITOR_OF
+    description: >-
+      Two organizations compete for the same customers (symmetric). Not a partner and not a
+      supplier; listed in a market map alongside the target does not count unless called a
+      competitor.
+
+  - key: advises
+    from: organization
+    to: organization
+    rel_type: ADVISES
+    description: >-
+      A professional adviser (bank, law firm, consultancy, accountant on a transaction) advises an
+      organization on a deal or matter; the adviser comes first. Not the statutory auditor
+      (auditor_of), a lender (lender_to) or a supplier of products.
+
+  - key: lender_to
+    from: organization
+    to: organization
+    rel_type: LENDER_TO
+    description: >-
+      A bank or credit provider lends to an organization (a loan, facility or bond); the lender
+      comes first. Not an equity investor (invested_in) or an adviser.
+
+  - key: auditor_of
+    from: organization
+    to: organization
+    rel_type: AUDITOR_OF
+    description: >-
+      An audit firm is the statutory or external auditor of an organization. Not a general adviser
+      or a due-diligence provider (advises).
+
+  - key: party_to
+    from: organization
+    to: contract
+    rel_type: PARTY_TO
+    description: >-
+      An organization is a signatory party to a contract. Not a company merely mentioned in the
+      contract text.
+
+  - key: targets
+    from: deal
+    to: organization
+    rel_type: TARGETS
+    description: >-
+      A deal is aimed at acquiring or investing in an organization: the target of the
+      transaction. Not the buyer, not an adviser on the deal.
+
+  - key: located_in
+    from: organization
+    to: place
+    rel_type: LOCATED_IN
+    description: >-
+      An organization is headquartered, registered or has an office in a place. Not where a
+      customer or an event is.
+
+  - key: part_of
+    from: product
+    to: product
+    rel_type: PART_OF
+    description: >-
+      A product, module or feature is a component of a larger product or platform. Not a unit of
+      a company (in_unit) and not a company group relation (subsidiary_of).
+
+  # ── structure, not extraction: what a table's cells name (canongraph/tabular/graph.py) ───────
+  - key: mentions
+    from: dataset
+    to: organization
+    rel_type: MENTIONS
+    description: >-
+      A table or dataset lists, or contains rows about, an organization.
+
+  - key: mentions_person
+    from: dataset
+    to: person
+    rel_type: MENTIONS_PERSON
+    description: >-
+      A table or dataset lists, or contains rows about, a person.
+
+queries:
+  - id: org_people
+    description: "People and the organizations they work at"
+    params: []
+    match:
+      - {node: p, type: person}
+      - {rel: works_at, as: r}
+      - {node: o, type: organization}
+    return: {person: p.name, role: r.role, organization: o.name}
+    order_by: [organization, person]
+  - id: customers_of
+    description: "Customers of an organization"
+    params: [name]
+    match:
+      - {node: c, type: organization}
+      - {rel: customer_of}
+      - {node: o, type: organization, where: {name: $name}}
+    return: {customer: c.name}
+    distinct: true
+    order_by: [customer]

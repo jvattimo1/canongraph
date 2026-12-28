@@ -1,0 +1,347 @@
+---
+import Base from "../layouts/Base.astro";
+import DownloadButton from "../components/DownloadButton.astro";
+import Shot from "../components/Shot.astro";
+import Icon from "../components/Icon.astro";
+import Explorer from "../components/Explorer.astro";
+import { u } from "../lib/url";
+import overview from "../assets/shots/overview.png";
+import graph from "../assets/shots/graph-close.png";
+import files from "../assets/shots/import-close.png";
+import templates from "../assets/shots/templates-close.png";
+import calls from "../assets/shots/calls-close.png";
+import projects from "../assets/shots/projects-close.png";
+
+const results = [
+  { n: "~60%", t: "fewer tokens when an agent gathers from several file stores, and about 30% fewer with every file in one folder" },
+  { n: "~40%", t: "less time than Claude working from the original files" },
+  { n: "96%", t: "recall in the top five results of our search benchmark, with 60 files or 6,000" },
+  { n: "15,000+", t: "automated tests run against the engine and the app" },
+];
+const formats = [
+  { h: "Documents", p: "PDF, Word, Pages, RTF, Markdown, text" },
+  { h: "Spreadsheets", p: "Excel, Numbers, CSV, JSON, XML" },
+  { h: "Presentations", p: "PowerPoint, Keynote" },
+  { h: "E-mail", p: "EML and Outlook MSG, with attachments" },
+  { h: "Scans and photos", p: "Scanned PDF, PNG, JPEG, HEIC, TIFF" },
+  { h: "Calls", p: "Recorded in the app, or audio, video and transcripts" },
+  { h: "Your other tools", p: "Pages and calls from Notion, Teams, Otter and more, brought in by your AI app" },
+];
+const apps = [
+  { id: "warp", name: "Warp", steps: ["In CanonGraph, open Settings, then AI, and click Connect next to Claude Code or Codex.", "Open a Warp tab and run claude or codex.", "Ask. Warp's own agent can connect too, with a short snippet."], more: "docs/use-with-your-ai/#warp-and-other-terminals" },
+  { id: "cc", name: "Claude Code", steps: ["In Settings, then AI, click Connect. You see every file it adds first.", "Start a new session, in any terminal.", "Each session opens with what is new in your project."], more: "docs/use-with-your-ai/" },
+  { id: "cd", name: "Claude Desktop", steps: ["In Settings, then AI, click Connect.", "Quit Claude Desktop and open it again.", "Ask about your project in any chat."], more: "docs/use-with-your-ai/" },
+  { id: "cx", name: "Codex", steps: ["In Settings, then AI, click Connect.", "Reopen Codex, or start a new command-line session.", "Ask. It has the same project and the same sources."], more: "docs/use-with-your-ai/" },
+  { id: "cu", name: "Cursor", steps: ["In Settings, then AI, click Connect.", "Reload Cursor's MCP servers.", "Ask from the agent panel while you work."], more: "docs/use-with-your-ai/" },
+  { id: "ot", name: "Other apps", steps: ["Any app on your Mac that can start a local MCP server can connect.", "Paste a short snippet into its settings.", "Programs can use the HTTP API as well."], more: "developers/#connect-an-mcp-client" },
+];
+const current = [
+  { h: "Watched folders", p: "Point it at a folder, even one synced by Google Drive, Dropbox or iCloud Drive. New and changed files are added on their own." },
+  { h: "Versions over time", p: "Drafts, finals and copies are grouped, so an old version doesn't pass for the current one." },
+  { h: "What changed", p: "See new documents, and the figures that moved from one version to the next, with both sources." },
+  { h: "Dreaming", p: "When the app is idle, it re-reads what is new against what it already knows, links related files and calls, and notes open questions. You can undo any change." },
+];
+const callList = [
+  "Record any call from your Mac, with no bot in the meeting",
+  "Transcripts made on your Mac, with a label for each speaker",
+  "Summaries with decisions, actions, figures and open questions",
+  "A brief before the next call, and what happened since the last",
+  "Calls brought in from Notion, Fireflies, Otter or Teams",
+];
+const output = [
+  { h: "Templates", p: "Start from a finished PowerPoint, Word, Excel or HTML file and get a new version in the same look, with its figures cited." },
+  { h: "A live overview", p: "Headline numbers, key documents, people, systems, vendors and a timeline for each project." },
+  { h: "Panels", p: "Ask for a table, chart, checklist or timeline and keep it on the page. It updates with your documents." },
+];
+const all = [
+  ["Files", ["More than 30 file types", "Text recognition for scans", "Folder and zip import", "Import from other tools through your AI app", "Watched folders and an Inbox", "Version tracking"]],
+  ["Knowledge", ["Knowledge graph", "Search by word and meaning", "Exact sums over spreadsheets", "Sources down to page, cell or minute", "Background re-reading"]],
+  ["Calls", ["Recording", "On-device transcription", "Speaker labels", "Summaries and actions", "Briefs before a call"]],
+  ["Work", ["Decks, memos and workbooks from a sample", "Project overview", "Tables, charts and checklists", "Linked projects", "Memory shared by your AI apps"]],
+];
+const privacy = [
+  { h: "Stays on your Mac", p: "Your files, the graph, the search index, call recordings and transcripts. No account is needed." },
+  { h: "Goes to your AI app", p: "The passages it asks for. It may send them to its own provider, under that provider's terms." },
+  { h: "Only if you agree", p: "Some features use a model to read or summarize. The app says who receives the text first, and you can choose a model on your Mac." },
+];
+const faq = [
+  { q: "Is it really free?", a: `Yes. Every feature is included, with no account and no paid tier. CanonGraph is open source under the <a href="${u("license/")}">MIT license</a>. You use it with your own AI app, which may have its own plan. Written call summaries and reading use that plan, or a model on your Mac.` },
+  { q: "What is GraphRAG?", a: "RAG (retrieval-augmented generation) means an AI looks things up in your material before it answers. GraphRAG adds a map of how things connect, such as which people, companies and contracts appear in which documents, so it can follow the links as well as match the words." },
+  { q: "Why not just drop files into a chat?", a: "For a few files, that works well. CanonGraph helps when a project has many files in many formats, when they keep changing, or when you'll come back to them. They are read once and stay ready for every AI app you use." },
+  { q: "How was the performance measured?", a: "On a large real project, with answers about as accurate. The 40% less time and 30% fewer tokens compare with Claude working from the original files in one folder. The 60% fewer tokens is for unattended jobs, compared with Claude using local stand-ins for file connectors, so live connectors may differ. Recall comes from a search benchmark you can run yourself, on small, clean files made for it." },
+  { q: "Will its answers be right?", a: "It is built to help: sources you can open, sums run as code, and old versions told apart from new ones. AI can still be wrong, so open the source before you rely on a figure." },
+  { q: "Which computers does it run on?", a: "Macs with Apple silicon (M1 or later), macOS 13.3 or later and 16 GB of memory. Recording the Mac's sound needs macOS 14.4 or later. A Windows version is coming." },
+];
+---
+<Base>
+  <section class="hero">
+    <div class="wrap hero-in">
+      <h1>One memory for all your work and every AI app.</h1>
+      <p class="lede">CanonGraph turns your documents, spreadsheets, e-mail and calls into a connected knowledge graph on your Mac. Claude, Codex, Cursor and Warp all work from it. Free and open source.</p>
+      <div class="cta">
+        <DownloadButton size="lg" />
+      </div>
+    </div>
+  </section>
+
+  <section class="section inside" id="how">
+    <div class="wrap">
+      <div class="head">
+        <h2>How it all fits together</h2>
+        <p>Most AI apps start from nothing each time. CanonGraph is a complete GraphRAG system: it takes in your files and calls once, maps how they connect, and gives every AI app the same context to work from.</p>
+      </div>
+      <Explorer />
+    </div>
+  </section>
+
+  <section class="section results" id="results" aria-labelledby="results-h">
+    <div class="wrap">
+      <h2 id="results-h">Far fewer tokens, in less time</h2>
+      <dl>
+        {results.map((r) => <div><dt>{r.n}</dt><dd>{r.t}</dd></div>)}
+      </dl>
+      <p class="big">Your project can be far bigger than any context window. CanonGraph brings back only the passages that matter, gives the same results each time you ask, and is still there after the chat ends. Scheduled tasks and agents work from it too, so a job that runs without you starts with everything the project knows, in one place.</p>
+      <p class="note">Measured on a large real project, with answers about as accurate. <a href="#faq">How it was measured</a></p>
+    </div>
+  </section>
+
+  <section class="section" id="graph">
+    <div class="wrap">
+      <div class="head">
+        <h2>See how everything connects</h2>
+        <p>Pick a company, person or contract, and see each document and call it appears in.</p>
+      </div>
+      <Shot src={graph} class="wide" alt="Part of a sample project's graph: companies, people and places linked to the documents that mention them" />
+    </div>
+  </section>
+
+  <section class="section alt" id="files">
+    <div class="wrap">
+      <div class="split">
+        <div class="copy">
+          <h2>Bring in almost anything</h2>
+          <p>Drag in a folder and keep working. More than 30 file types are read, tables stay tables, and scans are read with text recognition on your Mac.</p>
+          <p>Something lives in another tool? If your AI app is connected to it, ask the app to bring it in. CanonGraph never needs that tool's login.</p>
+          <p>It has been used on a real project of about 1,500 documents.</p>
+        </div>
+        <Shot src={files} alt="The Documents page while files are being added to a sample project" sizes="(max-width: 900px) 100vw, 720px" />
+      </div>
+      <dl class="formats">{formats.map((f) => <div><dt>{f.h}</dt><dd>{f.p}</dd></div>)}</dl>
+    </div>
+  </section>
+
+  <section class="section" id="connect">
+    <div class="wrap">
+      <div class="head">
+        <h2>Works where you already work</h2>
+        <p>Connect once, then ask in your own words. Every app sees the same project, the same sources and the same decisions.</p>
+      </div>
+      <div class="split connect">
+        <div class="tabs">
+          {apps.map((a, i) => <input type="radio" name="app" id={`t-${a.id}`} checked={i === 0} />)}
+          <div class="tablist">{apps.map((a) => <label for={`t-${a.id}`}>{a.name}</label>)}</div>
+          {apps.map((a) => (
+            <div class={`panel p-${a.id}`}>
+              <ol>{a.steps.map((s) => <li>{s}</li>)}</ol>
+              <a class="more" href={u(a.more)}>More about connecting <Icon name="arrow" size={15} /></a>
+            </div>
+          ))}
+        </div>
+        <figure class="term">
+          <div class="term-bar"><span></span><span></span><span></span><b>Claude Code in your terminal</b></div>
+          <pre tabindex="0"><code><i>~/projects/larch $</i> claude
+
+<b>&gt; What changed since Monday?</b>
+<b>&gt; Compare the two IT cost plans and show me</b>
+<b>  what moved, with the cells.</b>
+<b>&gt; What did the CTO say about hiring?</b>
+<b>&gt; Fill my board-update deck from this project</b>
+<b>  and cite every figure.</b>
+<b>&gt; Remember that we agreed to use the audited</b>
+<b>  2025 figures.</b></code></pre>
+          <figcaption>Things to ask, in Warp or any other terminal.</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="section alt" id="current">
+    <div class="wrap">
+      <div class="head">
+        <h2>It keeps up, even when you don't</h2>
+        <p>Projects move. CanonGraph tracks your files over time and keeps learning between sessions.</p>
+      </div>
+      <ul class="four">{current.map((m) => <li><h3>{m.h}</h3><p>{m.p}</p></li>)}</ul>
+    </div>
+  </section>
+
+  <section class="section" id="calls">
+    <div class="wrap split">
+      <div class="copy">
+        <h2>Call notes, without another subscription</h2>
+        <p>Recording, transcription and summaries are included. Your calls sit next to the documents they were about, so you can ask across both.</p>
+        <ul class="ticks">{callList.map((c) => <li><Icon name="check" size={18} /><span>{c}</span></li>)}</ul>
+        <p class="note">Tell people when you record. The law where you are may require it.</p>
+      </div>
+      <Shot src={calls} alt="A sample call with highlights, action items, figures and decisions" sizes="(max-width: 900px) 100vw, 720px" />
+    </div>
+  </section>
+
+  <section class="section alt" id="outputs">
+    <div class="wrap">
+      <div class="split rev">
+        <div class="copy">
+          <h2>From project files to finished work</h2>
+          <p>Give it a deck, memo or workbook you were happy with. It shows what your project can fill, then your AI app makes the new one and tells you what still needs checking.</p>
+        </div>
+        <Shot src={templates} alt="The Templates page, showing which parts of a sample deck the project can fill" sizes="(max-width: 900px) 100vw, 720px" />
+      </div>
+      <ul class="more-grid">{output.map((m) => <li><h3>{m.h}</h3><p>{m.p}</p></li>)}</ul>
+      <Shot src={overview} class="wide" alt="The Overview page of a sample project, with headline numbers, key documents and a timeline" />
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap split">
+      <div class="copy">
+        <h2>What you learn carries over</h2>
+        <p>Save a decision in Claude and pick it up in Codex. Link two projects so past work can inform the next one.</p>
+        <p>Projects you don't link stay separate.</p>
+      </div>
+      <Shot src={projects} alt="A map of sample projects, with lines between the ones that are linked" sizes="(max-width: 900px) 100vw, 720px" />
+    </div>
+  </section>
+
+  <section class="section alt" id="features">
+    <div class="wrap">
+      <h2>Everything is included, and it's free</h2>
+      <div class="four all">{all.map(([h, items]) => <div><h3>{h}</h3><ul>{(items as string[]).map((t) => <li>{t}</li>)}</ul></div>)}</div>
+      <DownloadButton size="lg" />
+    </div>
+  </section>
+
+  <section class="section" id="privacy">
+    <div class="wrap">
+      <h2>You can see where your data goes</h2>
+      <ul class="more-grid">{privacy.map((p) => <li><h3>{p.h}</h3><p>{p.p}</p></li>)}</ul>
+      <a class="more" href={u("privacy/")}>Read the privacy details <Icon name="arrow" size={15} /></a>
+    </div>
+  </section>
+
+  <section class="section alt" id="faq">
+    <div class="wrap split faq-wrap">
+      <h2>Questions people ask</h2>
+      <div class="faq">
+        {faq.map((f) => <details><summary>{f.q}</summary><p set:html={f.a} /></details>)}
+      </div>
+    </div>
+  </section>
+
+  <section class="section final">
+    <div class="wrap hero-in">
+      <h2>Try it on your next project</h2>
+      <p class="lede">Or open the sample project first and look around. Building something? Read the <a href={u("developers/")}>developer guide</a>.</p>
+      <DownloadButton size="lg" />
+    </div>
+  </section>
+</Base>
+<style>
+  .section { padding-block: clamp(48px, 6vw, 84px); }
+  .hero { background: var(--hero-glow); padding-block: clamp(48px, 7vw, 92px) clamp(56px, 8vw, 110px); }
+  .hero-in { display: grid; justify-items: center; text-align: center; gap: 22px; }
+  .hero-in > * { min-width: 0; max-width: 100%; }
+  h1 { font-size: clamp(38px, 6vw, 72px); letter-spacing: -0.042em; line-height: 1.03; max-width: 17ch; }
+  h2 { font-size: clamp(28px, 3.6vw, 44px); letter-spacing: -0.032em; }
+  h3 { font-size: 20px; }
+  .lede { font-size: clamp(17px, 1.7vw, 20px); color: var(--text-1); max-width: 660px; }
+  .hero-in > .lede { max-width: 660px; }
+  .cta { display: flex; flex-wrap: wrap; justify-content: center; align-items: flex-start; gap: 14px; margin-bottom: clamp(18px, 3vw, 40px); }
+  .results { background: var(--bg-1); border-block: 1px solid var(--line); }
+  .results dl { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 28px; margin: 36px 0; }
+  .results div div { min-width: 0; }
+  dt { font-size: clamp(28px, 3.1vw, 42px); font-weight: 600; letter-spacing: -0.035em; line-height: 1.1; color: var(--accent); }
+  dd { margin: 10px 0 0; color: var(--text-1); font-size: 16px; line-height: 1.5; }
+  .results .big { font-size: 18px; line-height: 1.55; max-width: 72ch; margin: 28px 0 14px; }
+  .note { color: var(--text-1); font-size: 15px; max-width: 78ch; }
+  .split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); gap: clamp(28px, 5vw, 72px); align-items: center; }
+  .rev { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); }
+  .rev .copy { order: 2; }
+  .copy { display: grid; gap: 18px; justify-items: start; }
+  .copy p { color: var(--text-1); }
+  .more-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 40px; }
+  h2 + .more-grid { margin-block: 32px; }
+  .more-grid li { display: grid; gap: 10px; align-content: start; }
+  .more-grid p { color: var(--text-1); font-size: 16px; }
+  .more-grid :global(svg) { color: var(--accent); }
+  .more { display: inline-flex; align-items: center; gap: 8px; margin-top: 18px; font-weight: 500; }
+  pre { margin: 0; padding: 24px; overflow-x: auto; background: var(--bg-0); border: 1px solid var(--line-strong); border-radius: var(--r-panel); font-size: 14px; line-height: 1.65; }
+  pre code { background: none; border: 0; padding: 0; font-size: inherit; }
+  .faq-wrap { align-items: start; }
+  .faq details { border-bottom: 1px solid var(--line-strong); }
+  .faq summary { cursor: pointer; padding: 18px 0; font-weight: 500; font-size: 18px; }
+  .faq p { color: var(--text-1); padding-bottom: 20px; max-width: 68ch; }
+  .final { background: var(--hero-glow); }
+  .alt { background: var(--bg-1); border-block: 1px solid var(--line); }
+  .inside { padding-top: 0; }
+  .hero-in { padding-bottom: 0; }
+  .head { display: grid; gap: 14px; max-width: 720px; margin-bottom: 40px; }
+  .head p { color: var(--text-1); font-size: 18px; }
+  .flow, .four { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 32px; }
+  .flow li, .four > li { display: grid; gap: 10px; align-content: start; }
+  .flow li { border-top: 1px solid var(--line-strong); padding-top: 20px; }
+  .flow p, .four p { color: var(--text-1); font-size: 16px; }
+  .flow :global(svg), .ticks :global(svg) { color: var(--accent); flex: none; }
+  .flow + :global(.shot) { margin: 48px auto 0; max-width: 980px; }
+  .formats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px 32px; margin: 48px 0 0; }
+  .formats dt { font-size: 17px; letter-spacing: 0; color: var(--text-0); }
+  .formats dd { margin-top: 4px; }
+  .connect { align-items: start; }
+  .tabs { position: relative; min-width: 0; }
+  .tabs input { position: absolute; opacity: 0; pointer-events: none; }
+  .tablist { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 26px; }
+  .tablist label { cursor: pointer; padding: 9px 14px; border: 1px solid var(--line-strong); border-radius: 9px; font-size: 15px; font-weight: 500; color: var(--text-1); }
+  .panel { display: none; }
+  .panel ol { margin: 0; padding-left: 1.3em; display: grid; gap: 14px; color: var(--text-1); min-height: 170px; align-content: start; }
+  .panel li::marker { color: var(--accent); }
+  #t-warp:checked ~ .p-warp { display: grid; }
+  #t-warp:checked ~ .tablist label[for='t-warp'] { color: var(--text-0); border-color: var(--accent); }
+  #t-warp:focus-visible ~ .tablist label[for='t-warp'] { outline: 2px solid var(--accent); outline-offset: 2px; }
+  #t-cc:checked ~ .p-cc { display: grid; }
+  #t-cc:checked ~ .tablist label[for='t-cc'] { color: var(--text-0); border-color: var(--accent); }
+  #t-cc:focus-visible ~ .tablist label[for='t-cc'] { outline: 2px solid var(--accent); outline-offset: 2px; }
+  #t-cd:checked ~ .p-cd { display: grid; }
+  #t-cd:checked ~ .tablist label[for='t-cd'] { color: var(--text-0); border-color: var(--accent); }
+  #t-cd:focus-visible ~ .tablist label[for='t-cd'] { outline: 2px solid var(--accent); outline-offset: 2px; }
+  #t-cx:checked ~ .p-cx { display: grid; }
+  #t-cx:checked ~ .tablist label[for='t-cx'] { color: var(--text-0); border-color: var(--accent); }
+  #t-cx:focus-visible ~ .tablist label[for='t-cx'] { outline: 2px solid var(--accent); outline-offset: 2px; }
+  #t-cu:checked ~ .p-cu { display: grid; }
+  #t-cu:checked ~ .tablist label[for='t-cu'] { color: var(--text-0); border-color: var(--accent); }
+  #t-cu:focus-visible ~ .tablist label[for='t-cu'] { outline: 2px solid var(--accent); outline-offset: 2px; }
+  #t-ot:checked ~ .p-ot { display: grid; }
+  #t-ot:checked ~ .tablist label[for='t-ot'] { color: var(--text-0); border-color: var(--accent); }
+  #t-ot:focus-visible ~ .tablist label[for='t-ot'] { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .term { margin: 0; min-width: 0; }
+  .term-bar { display: flex; align-items: center; gap: 7px; padding: 12px 16px; background: var(--bg-2); border: 1px solid var(--line-strong); border-bottom: 0; border-radius: var(--r-panel) var(--r-panel) 0 0; }
+  .term-bar span { width: 10px; height: 10px; border-radius: 50%; background: var(--line-strong); }
+  .term-bar b { margin-left: 8px; font-size: 13px; font-weight: 500; color: var(--text-1); }
+  .term pre { border-radius: 0 0 var(--r-panel) var(--r-panel); }
+  .term code i { font-style: normal; color: var(--accent); }
+  .term code b { font-weight: 400; color: var(--text-0); }
+  figcaption { margin-top: 12px; font-size: 14px; color: var(--text-1); }
+  .ticks { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+  .ticks li { display: flex; gap: 12px; color: var(--text-1); }
+  .ticks :global(svg) { margin-top: 5px; }
+  .split + .more-grid { margin-top: 56px; }
+  .all { margin-block: 36px 44px; }
+  .all ul { list-style: none; margin: 14px 0 0; padding: 0; display: grid; gap: 9px; color: var(--text-1); font-size: 16px; }
+  @media (max-width: 860px) {
+    .flow, .four, .formats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .panel ol { min-height: 0; }
+    .split, .rev { grid-template-columns: minmax(0, 1fr); }
+    .rev .copy { order: 0; }
+    .results dl { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .more-grid { grid-template-columns: minmax(0, 1fr); gap: 28px; }
+  }
+  @media (max-width: 520px) { .term pre { white-space: pre-wrap; } .flow, .four, .formats { grid-template-columns: minmax(0, 1fr); } }
+</style>

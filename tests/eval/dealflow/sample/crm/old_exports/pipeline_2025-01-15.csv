@@ -1,0 +1,119 @@
+Deal,Sector,Banker Firm,Received,Stage,Status
+Project Thernara,Business Services,Quurnorne Chevane Advisors,2023-07-11,Screening,Passed
+Project Comhendia,Distribution,Graove Point Advisors,2023-07-12,Screening,Withdrawn
+Project Clidava,Industrial,Skaldury Skiury,2023-07-12,NDA,Passed
+Project Givia,Consumer Products,Priett Navwick,2023-07-13,Screening,Passed
+Project Stovo,Environmental,Tiade Advisory,2023-07-21,IC,Lost
+Project Maitruso,Cyber,Breammere Havell,2023-07-24,NDA,Passed
+Project Praria,Infra Software,Valisk Advisors,2023-07-31,NDA,Passed
+Project Fondo,Consumer,Hoock Baldane,2023-07-31,NDA,Passed
+Project Zolum,Pharma Services,Guvmere Lane Advisors,2023-08-09,Screening,Passed
+Project Terteon,Healthcare,Stortant Capital Advisors,2023-08-16,Screening,Passed
+Project Rivara,Payments,Breammere Havell,2023-08-21,Management Mtg,Passed
+Project Jasum,Financial Services,Skaock Jaimorne,2023-08-31,Screening,Passed
+Project Haira,TIC,Feock & Hamove,2023-09-07,NDA,Passed
+Project Borix,Software,Wernorne Brothers,2023-09-11,Screening,Passed
+Project Clearmaum,Software,Breammere Havell,2023-09-13,IC,Passed
+Project Wemel,Healthcare Services,Tuvcombe Flomard,2023-10-06,NDA,Passed
+Project Darnus,Business Services,Jevade Securities,2023-10-09,Management Mtg,Passed
+Project Grava,Edu,Healith Advisors,2023-10-09,NDA,Passed
+Project Zevasus,Industrial Services,Davett Pamade,2023-10-20,Screening,Passed
+Project Gulel,Consumer Products,Drealdery Chovmere,2023-10-27,IOI,Lost
+Project Nineanda,Edu,Mortane Chenane,2023-10-30,NDA,Passed
+Project Jertia,K-12,Tuvcombe Flomard,2023-10-30,Screening,Passed
+Project Quanden,Tech,Breammere Havell,2023-11-03,Screening,Passed
+Project Drulis,Industrials,Lemane Jartock,2023-11-06,IOI,Lost
+Project Nevgeamus,CPG,Hoock Baldane,2023-11-10,Screening,Passed
+Project Zaisel,Financial Services,Hoock Baldane,2023-11-10,Screening,Passed
+Project Vollivara,Edu,Healith Advisors,2023-11-20,IC,Lost
+Project Skoflalia,Insurance,Hoock Baldane,2023-11-22,Screening,Passed
+Project Pesix,Vert. Software,Lemane Jartock,2023-11-24,IC,Passed
+Project Skinor,Testing & Inspection,Birnard Securities,2023-11-27,NDA,Passed
+Project Teven,Healthcare IT,Keane Clernell & Co.,2023-12-04,Screening,Withdrawn
+Project Mortum,Consumer,Grertade Meawick,2023-12-05,Management Mtg,Passed
+Project Gearneon,F&B,Grertade Meawick,2023-12-19,NDA,Passed
+Project Heanix,Training,Tuvcombe Flomard,2023-12-21,IC,Passed
+Project Tharia,Software,Lemane Jartock,2023-12-25,IOI,Passed
+Project Relpuara,Bus. Services,Birnard Securities,2023-12-25,Screening,Passed
+Project Prien,Education,Healith Advisors,2023-12-28,IC,Won
+Project Rearpanda,Tech,Guvmere Lane Advisors,2023-12-28,Screening,Passed
+Project Brubroo,Healthcare,Tuvcombe Flomard,2024-01-03,NDA,Passed
+Project Skirel,Financial Services,Breammere Havell,2024-01-09,Screening,Passed
+Project Skaum,Vertical Software,Lemane Jartock,2024-01-15,IOI,Passed
+Project Finor,Life Sciences,Teard Mews Advisors,2024-01-15,Screening,Passed
+Project Fairnen,Tech,Skaock Jaimorne,2024-01-16,Management Mtg,Passed
+Project Skiix,Marketing Svcs,Grertade Meawick,2024-01-22,Screening,Passed
+Project Lolel,Infrastructure Services,Levade Kornett,2024-01-29,Screening,Passed
+Project Flomum,Healthcare,Pramisk Gate Advisors,2024-02-05,NDA,Withdrawn
+Project Feslamo,Healthcare,Drosove Brasane,2024-02-07,Screening,Passed
+Project Vaprova,BSS,Quurnorne Chevane Advisors,2024-02-12,Screening,Passed
+Project Traisor,Software,Mortane Chenane,2024-02-13,IC,Won
+Project Mipairnus,FIG,Hoock Baldane,2024-02-19,Screening,Passed
+Project Flevzunel,HC Services,Guvmere Lane Advisors,2024-02-22,Screening,Passed
+Project Goara,LS Tools,Pramisk Gate Advisors,2024-03-04,Screening,Passed
+Project Quisgevara,HC Services,Tuvcombe Flomard,2024-03-14,Screening,Passed
+Project Cealtaisix,Tech,Valisk Advisors,2024-03-20,NDA,Passed
+Project Kuvara,Vertical Software,Teett & Brandant,2024-03-21,Screening,Passed
+Project Skurum,CPG,Hoock Baldane,2024-03-26,Screening,Passed
+Project Quano,Industrial,Graove Point Advisors,2024-03-27,Screening,Passed
+Project Flanda,Consumer,Grertade Meawick,2024-03-28,IC,Lost
+Project Mailwaseon,Industrials,Graove Point Advisors,2024-04-01,Screening,Passed
+Project Duranen,Bus. Services,Grertade Meawick,2024-04-04,Screening,Passed
+Project Fonia,Training,Flevwick Row,2024-04-22,Screening,Passed
+Project Quurtonda,TIC,Cloock Mearery,2024-04-29,NDA,Passed
+Project Chimkuldus,Utility Services,Tiade Advisory,2024-05-02,Screening,Passed
+Project Reawoldor,Vert. Software,Skaock Jaimorne,2024-05-02,Screening,Passed
+Project Thoproen,HC,Drosove Brasane,2024-05-02,Screening,Withdrawn
+Project Naiscaldix,Industrial,Birnard Securities,2024-05-09,IC,Lost
+Project Zorta,Environmental,Healith Advisors,2024-05-09,Screening,Passed
+Project Drainden,Pharma Services,Stortant Capital Advisors,2024-05-15,IC,Passed
+Project Bramel,Software,Guvmere Lane Advisors,2024-05-20,Screening,Withdrawn
+Project Pandix,Training,Tuvcombe Flomard,2024-05-20,Screening,Passed
+Project Wastelda,Training,Woisk Wilorne,2024-05-31,Management Mtg,Passed
+Project Pravix,HC Services,Guvmere Lane Advisors,2024-06-06,Screening,Passed
+Project Thoara,MedTech,Wernorne Brothers,2024-06-10,Screening,Passed
+Project Thowea,FIG,Breammere Havell,2024-06-17,IC,Won
+Project Valix,Env. Services,Davett Pamade,2024-06-19,NDA,Withdrawn
+Project Pebriara,Industrials,Skaldury Skiury,2024-06-24,Screening,Passed
+Project Molix,Pharma Services,Keane Clernell & Co.,2024-07-04,Screening,Passed
+Project Quirnel,Testing & Inspection,Skaldury Skiury,2024-07-12,Management Mtg,Passed
+Project Bernia,K-12,Healith Advisors,2024-07-15,NDA,Passed
+Project Kalara,Tech,Skaock Jaimorne,2024-07-15,Screening,Withdrawn
+Project Chosum,Software,Drosove Brasane,2024-07-16,Screening,Passed
+Project Kernum,Healthcare - Services,Jevade Securities,2024-07-18,Screening,Passed
+Project Brildix,Vertical Software,Fulury Advisors,2024-07-24,NDA,Passed
+Project Berweandum,BSS,Birnard Securities,2024-08-01,IC,Lost
+Project Neven,FinServ,Fornard Dondane,2024-08-05,NDA,Passed
+Project Broor,Healthcare - Services,Broell Advisors,2024-08-07,Screening,Passed
+Project Kavel,Infra Software,Lemane Jartock,2024-08-12,Screening,Passed
+Project Konjalus,LS Tools,Drosove Brasane,2024-08-12,Screening,Passed
+Project Sirsavus,Industrials,Birnard Securities,2024-08-26,Screening,Passed
+Project Climel,Manufacturing,Birnard Securities,2024-09-05,Screening,Passed
+Project Flustenix,Cyber,Guvmere Lane Advisors,2024-09-05,Screening,Withdrawn
+Project Delen,Software,Breammere Havell,2024-09-16,NDA,Passed
+Project Rilel,HC Services,Wernorne Brothers,2024-09-27,Screening,Passed
+Project Finum,Med Device,Pramisk Gate Advisors,2024-09-30,Screening,Passed
+Project Prunkesus,Env. Services,Woisk Wilorne,2024-10-09,Screening,Passed
+Project Tealcoor,Infra Software,Lemane Jartock,2024-10-14,NDA,Passed
+Project Taisus,Healthcare Services,Keane Clernell & Co.,2024-10-14,IOI,Passed
+Project Jorneon,Edu,Tuvcombe Flomard,2024-11-04,NDA,Passed
+Project Pornix,Cyber,Lemane Jartock,2024-11-08,NDA,Passed
+Project Curtum,Utility Services,Woisk Wilorne,2024-11-11,Screening,Passed
+Project Queris,Software,Valisk Advisors,2024-11-11,Screening,Passed
+Project Quillerix,Edu,Mortane Chenane,2024-11-14,NDA,Passed
+Project Laleon,Infrastructure Services,Praane Nendury,2024-11-18,Management Mtg,Active
+Project Coneon,BSS,Grertade Meawick,2024-11-20,Screening,Passed
+Project Dolzamum,Manufacturing,Lemane Jartock,2024-11-21,NDA,Passed
+Project Flartara,Consumer,Hoock Baldane,2024-11-28,Screening,Passed
+Project Raimor,Med Device,Broell Advisors,2024-11-28,Screening,Passed
+Project Bruldara,Industrial Services,Graove Point Advisors,2024-12-02,Screening,Passed
+Project Mavix,CPG,Flevwick Row,2024-12-02,Management Mtg,Active
+Project Morna,Infrastructure,Levade Kornett,2024-12-02,Screening,Passed
+Project Staldia,Bus. Services,Grertade Meawick,2024-12-19,Screening,Passed
+Project Graen,Bus. Services,Skaldury Skiury,2024-12-24,NDA,Active
+Project Bronvortis,CPG,Grertade Meawick,2024-12-25,Screening,Passed
+Project Lelden,HC Services,Wernorne Brothers,2024-12-26,Screening,Passed
+Project Graivkeum,Life Sci,Teard Mews Advisors,2024-12-30,NDA,Active
+Project Travdoa,Edu,Healith Advisors,2025-01-02,NDA,Active
+Project Wivsuor,Industrial Distribution,Birnard Securities,2025-01-13,Screening,Active
+Project Neasus,Life Sciences,Stortant Capital Advisors,2025-01-15,Screening,Active

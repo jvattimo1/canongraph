@@ -1,0 +1,164 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "canongraph"
+version = "2.1.0"
+description = "The engine of CanonGraph, a local-first desktop app that reads a project's files and answers from them with citations. Event-sourced, one SQLite store per project, with an MCP interface for desktop AI apps."
+readme = "README.md"
+# THE source of truth for the supported Python range (the "Programming Language :: Python :: 3.x"
+# classifiers below mirror it; keep them in step).
+# Floor: the code uses 3.12 syntax (PEP 701 f-strings) and the app ships a frozen 3.13; CI tests 3.13
+# only. Cap: lifting it is its own change — the native wheels (sqlite-vec, tokenizers, onnxruntime)
+# must be verified on 3.14 first. Install docs must NOT pin `--python` beyond this range.
+requires-python = ">=3.12,<3.14"
+# MIT (LICENSE). Versions up to 2.1.0 / PyPI 0.2.0-0.3.0 were Apache-2.0 and stay so
+# (legal/APACHE-2.0-HISTORICAL.txt). This package is built into the app's engine and is not
+# published to PyPI (the "Private :: Do Not Upload" classifier below keeps it that way).
+license = "MIT"
+# NOTICE carries the Apache-2.0 attribution for external contributions still in the code.
+license-files = ["LICENSE", "NOTICE"]
+authors = [{ name = "jvattimo1" }]
+keywords = [
+    "context-graph",
+    "knowledge-graph",
+    "mcp",
+    "model-context-protocol",
+    "event-sourcing",
+    "graph-database",
+    "embeddings",
+    "rag",
+    "llm",
+    "sqlite",
+]
+classifiers = [
+    "Private :: Do Not Upload",
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Database :: Database Engines/Servers",
+    "Topic :: Software Development :: Libraries :: Python Modules",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+
+# Core deps run the DEFAULT embedded backend (SQLite + sqlite-vec) end to end — no
+# external services.
+# Upper bounds are NOT optional hygiene here. This package is installed with `uv tool install` /
+# `pipx` / `pip install canongraph`, none of which consult requirements-lock.txt — that lockfile
+# governs CI only. So an unbounded floor means a fresh install silently resolves whatever major
+# shipped most recently, and the user's first command dies.
+#
+# That is not hypothetical: `mcp>=1.2` was unbounded, mcp 2.0.0 removed `mcp.server.fastmcp`
+# (imported at canongraph/server.py:17), and every command touching the server module failed with
+# ModuleNotFoundError on a clean install (found 2026-07-29). Cap each major we have actually
+# tested against.
+dependencies = [
+    "pydantic>=2.6,<3",
+    "pyyaml>=6.0,<7",
+    "mcp>=1.2,<2",
+    # uvicorn: capped only at 1.0. 199 releases, and its 0.x minors behave like patches; it also
+    # serves only the optional HTTP transport, so a break is LOUD (the server refuses to start)
+    # and costs no data. A tight cap here would be the most release churn for the least benefit.
+    # 1.0 would be a deliberate milestone, and that is worth stopping at.
+    "uvicorn>=0.30,<1",
+    # model2vec: capped at the next MINOR, because its output dimension is baked into the graph
+    # SCHEMA, not just into the numbers. The sqlite-vec table is typed `float[dim]`
+    # (rag/sqlite_vec_index.py) and the recorded embedder is dimension-bound. A minor that changed the
+    # default model or its dimension would not degrade search — it would fail to write, against
+    # an index built at the old dimension.
+    "model2vec>=0.3,<0.9",
+    # kuzu is GONE from the base install (Phase 1): the embedded graph is served from log.sqlite
+    # itself (canongraph/backends/sqlite_graph_store.py). A memory created before that keeps its
+    # graph.kuzu on disk, unopened; its projections are rebuilt from the event log on first open,
+    # so upgrading needs no Kùzu at all.
+    # sqlite-vec: chunk vectors. Bounded like every other dep here — an unbounded floor is what
+    # broke 0.2.0 (mcp 2.0.0 removed an imported symbol and every fresh install died).
+    "sqlite-vec>=0.1,<0.2",
+    # quickjs (MIT; QuickJS by Fabrice Bellard, MIT): the JavaScript engine of cg54 Code Mode —
+    # `run_script` runs an agent's script in it, in a child process. A C extension; on platforms
+    # without a wheel it builds from source (needs a C compiler). If it is missing the MCP surface
+    # falls back to every read tool and no run_script. Capped at the next major.
+    "quickjs>=1.19,<2",
+]
+
+[project.optional-dependencies]
+# The heavier, higher-quality sentence-transformers embedder (pulls torch). Opt-in via
+# CG_EMBEDDER=st; the lightweight model2vec default keeps the base install small/fast.
+st = ["sentence-transformers>=2.2"]
+# The cross-encoder reranker WITHOUT torch. Before this, `rerank=True` needed the `st` extra, so
+# reranking never shipped in the desktop app (torch is deliberately not in the sidecar) and D8's
+# measured 0.857 -> 1.000 answer-bearing recall gain was developer-only.
+# An EXTRA rather than a base dependency on purpose: onnxruntime is ~80 MB on disk, which is most
+# of a `pip install canongraph` for a capability the CLI does not need by default. The desktop
+# build installs it explicitly (see desktop/cg-sidecar.spec), so the app gets reranking and the
+# CLI stays small.
+# Upper-bounded at the next MAJOR per the lesson the unbounded `mcp>=1.2` pin taught: a major
+# that changed the InferenceSession API or the supported opset would break loading a model that
+# is BUNDLED in the app, where the user cannot pin their way out.
+onnx = ["onnxruntime>=1.17,<2"]
+# On-device transcription of recordings (cg52, canongraph/calls): sherpa-onnx (Apache-2.0) runs
+# Parakeet + Silero VAD + speaker diarization. Models are downloaded by the app, never bundled.
+# Capped at the next major like every other native runtime here.
+calls = ["sherpa-onnx>=1.13,<2"]
+# PDF ingestion for ingest_document. Upper-bounded to match the `docs` extra below: two extras
+# naming the same package with different ranges is one resolver away from installing a major
+# version this code has never run against (the unbounded `mcp` pin is how 0.2.0 broke).
+# pypdfium2 (Apache-2.0 / BSD-3; PDFium itself BSD-3/Apache) is the primary reader since Phase 3b:
+# font sizes for headings, positions for running header/footer removal, better text order. pypdf
+# stays as the fallback reader. NOT PyMuPDF — AGPL, incompatible with this Apache-2.0 project.
+# Bounded below the next major for the same reason as everything else here.
+pdf = ["pypdf>=4.0,<7", "pypdfium2>=4.28,<6"]
+# Document extraction for the common Office/PDF formats. All pure-Python, so they package
+# cleanly under PyInstaller for the desktop app. Absent -> those formats report `unavailable`
+# via extractor_status(), and `ingest_file` adds nothing and keeps nothing for them until the
+# extractor is installed — the user's own file stays the only copy.
+docs = [
+    "python-docx>=1.1,<2",
+    "openpyxl>=3.1,<4",
+    "python-pptx>=0.6,<2",
+    "pypdf>=4.0,<7",
+    "pypdfium2>=4.28,<6",
+]
+# The bundled extraction model (GLiNER2) and the exact runtime it is TESTED against. EXACT pins,
+# not ranges, because this stack ships frozen inside the desktop app where a user cannot repin.
+# ⚠️ Why it exists: `gliner2` was pinned nowhere and build.sh installed it bare, so the shipped
+# app drifted to gliner2 2.0.0 + transformers 5.17 while every test ran 1.3.2 + 5.12 — and the
+# app silently extracted nothing. Move these three together, and only after the frozen-binary
+# smoke gate (desktop/smoke_frozen.py) passes on the new set.
+spotter = ["gliner2==1.3.2", "transformers==5.12.1", "torch==2.12.1"]
+# What the test suite needs, plus the build/check gate (twine) and the coverage
+# gate (pytest-cov). Not torch: the app does not ship it, and the few tests comparing against the
+# torch models skip without it (`pip install canongraph[st,spotter]` to run them).
+dev = ["pytest>=8.0", "pytest-cov>=5.0", "pytest-timeout>=2.3", "setuptools>=69", "build>=1.0", "twine>=5"]
+
+[project.urls]
+Homepage = "https://github.com/jvattimo1/canongraph"
+
+[project.scripts]
+# Single entrypoint; transport (stdio|http) is chosen at runtime via CG_TRANSPORT.
+canongraph = "canongraph.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["canongraph*"]
+
+[tool.setuptools.package-data]
+canongraph = ["default_topology.yaml", "topologies/*.yaml", "topologies/packs/*.yaml", "overview/data/*.tsv"]
+
+[tool.coverage.run]
+source = ["canongraph"]
+# tests/ are never part of the measured source.
+omit = [
+    "*/tests/*",
+]
+
+[tool.coverage.report]
+show_missing = true
+# Honest ratchet (like the eval thresholds in tests/eval): a floor a few points below the
+# actual measured CI baseline. Measured 87% under the embedded-only selection CI runs
+# (`pytest --cov=canongraph`); floored to 84
+# to leave headroom for minor run-to-run coverage drift. Raise as coverage grows.
+fail_under = 84

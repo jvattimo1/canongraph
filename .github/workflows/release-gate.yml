@@ -1,0 +1,74 @@
+name: Release gate (CI subset)
+
+# The CI-able subset of scripts/release_gate.py — the full gate (the frozen build, the app e2e
+# against it, the offline proof, performance, the local model) needs the model weights and runs on
+# the release machine: `make release-gate`. See docs/RELEASING.md.
+#
+# Here, on a clean macOS runner with NO model weights:
+#   0 preflight   (model presence and the owner's memory-name denylist degrade to warn/skip)
+#   1 unit        pytest · app vitest + svelte-check · cargo test (placeholder engine/ + llama/)
+#   2 eval        retrieval / table QA / tokens-to-answer (the GLiNER2 replays skip, loudly)
+#   6 agents      the CLI from this tree via `uv tool install`, driven over MCP stdio
+#   7 upgrade     v14 (Kùzu era) + v18 (2.0) memories written by the real earlier commits
+# with stages 6-7 against the SOURCE engine (--engine source).
+
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  gate:
+    name: release gate (CI subset) · macOS
+    runs-on: macos-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          fetch-depth: 0   # stage 7 `git archive`s the v14 and v18 commits
+
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
+        with:
+          python-version: "3.13"
+          cache: pip
+
+      - uses: astral-sh/setup-uv@d4b2f3b6ecc6e67c4457f6d3e41ec42d3d0fcb86 # v5
+
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: desktop/app/package-lock.json
+
+      - uses: dtolnay/rust-toolchain@e3de266d830a87de7ef0d2a8fd0427848d6e58f1 # stable
+
+        with:
+
+          toolchain: stable
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2
+        with:
+          workspaces: desktop/src-tauri
+
+      # The lockfile carries both backends (and kuzu, which the v14 upgrade fixture needs).
+      - name: Install (from lockfile)
+        run: |
+          python -m pip install --upgrade pip
+          pip install --require-hashes -r requirements-lock.txt
+          pip install -e . --no-deps
+
+      - name: Release gate — CI subset
+        run: |
+          python scripts/release_gate.py --ci --engine source \
+            --only preflight,unit,eval,agents,upgrade \
+            --out release-report/ci
+
+      - name: Upload the report
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: release-report
+          path: release-report/ci
+          retention-days: 30

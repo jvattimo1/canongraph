@@ -1,0 +1,27 @@
+{
+ "wow": {
+  "entity_p": 0.98,
+  "entity_r": 0.575,
+  "type_acc": 0.98,
+  "relation_p": 0.966,
+  "relation_r": 0.355,
+  "table_entity_p": 1.0,
+  "lone_share": 0.333,
+  "duplicates": 3,
+  "pending": 1
+ },
+ "dataroom": {
+  "entity_p": 1.0,
+  "entity_r": 0.125,
+  "type_acc": 1.0,
+  "relation_r": 0.0,
+  "metric_strict_r": 0.0,
+  "metric_loose_r": 0.05,
+  "header_acc": 1.0,
+  "table_entity_p": 1.0,
+  "lone_share": 0.8,
+  "duplicates": 0,
+  "pending": 0
+ },
+ "_note": "A1 baseline (main 8728a39 + A1 rig, source engine, model off): the fictional golds' headline numbers; a task may not lose more than 2 points on any (scripts/e2e_acceptance.py gold_regressions)"
+}

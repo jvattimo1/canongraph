@@ -1,0 +1,350 @@
+---
+import "../styles/global.css";
+import { Image } from "astro:assets";
+import mark from "../assets/mark.png";
+import geist from "../assets/fonts/Geist-Variable.woff2?url";
+import Icon from "../components/Icon.astro";
+import DownloadButton from "../components/DownloadButton.astro";
+import { u } from "../lib/url";
+
+interface Props {
+  title?: string;
+  description?: string;
+  image?: string;
+  noindex?: boolean;
+}
+const DEFAULT_DESC =
+  "A free, open-source Mac app that turns your documents, spreadsheets and calls into a connected knowledge graph for Claude, Codex, Cursor and Warp.";
+const { title, description = DEFAULT_DESC, image = "og.png", noindex = false } = Astro.props;
+const fullTitle = title ? `${title} · CanonGraph` : "CanonGraph: one memory for your work and every AI app";
+const canonical = new URL(Astro.url.pathname, Astro.site).href;
+const ogImage = new URL(u(image), Astro.site).href;
+const path = Astro.url.pathname;
+const active = (p: string) => (path.startsWith(u(p)) ? "page" : undefined);
+const nav = [
+  { href: "#how", label: "How it works", home: true },
+  { href: "#features", label: "Features", home: true },
+  { href: "docs/", label: "Help" },
+  { href: "developers/", label: "Developers" },
+  { href: "privacy/", label: "Privacy" },
+];
+const isHome = path === u("");
+---
+<!doctype html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    {!noindex && <link rel="canonical" href={canonical} />}
+    {noindex && <meta name="robots" content="noindex" />}
+    <meta name="theme-color" content="#07090d" />
+    <meta name="color-scheme" content="dark light" />
+    <link rel="icon" type="image/png" sizes="32x32" href={u("favicon-32.png")} />
+    <link rel="icon" type="image/png" sizes="192x192" href={u("icon-192.png")} />
+    <link rel="apple-touch-icon" href={u("apple-touch-icon.png")} />
+    <link rel="manifest" href={u("site.webmanifest")} />
+    <link rel="sitemap" href={u("sitemap.xml")} />
+    <link rel="preload" href={geist} as="font" type="font/woff2" crossorigin />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="CanonGraph" />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="CanonGraph: the Overview page of a sample project" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={fullTitle} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
+
+    <!-- theme before first paint: a saved choice, otherwise dark (the product is dark-first) -->
+    <script is:inline>
+      try {
+        var t = localStorage.getItem("cg-site-theme");
+        if (t === "light" || t === "dark") document.documentElement.dataset.theme = t;
+      } catch (e) {}
+    </script>
+    <slot name="head" />
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="topbar">
+      <div class="wrap bar">
+        <a class="brand" href={u("")} aria-label="CanonGraph home">
+          <Image src={mark} alt="" width={28} height={28} densities={[1, 2, 3]} loading="eager" />
+          <span>CanonGraph</span>
+        </a>
+        <nav class="links" aria-label="Main">
+          {nav.map((n) => (
+            <a href={n.home ? (isHome ? n.href : u(n.href)) : u(n.href)} aria-current={n.home ? undefined : active(n.href)}>{n.label}</a>
+          ))}
+        </nav>
+        <div class="actions">
+          <button class="theme" type="button" aria-label="Switch to light theme" data-theme-toggle>
+            <Icon name="sun" class="i-sun" />
+            <Icon name="moon" class="i-moon" />
+          </button>
+          <DownloadButton size="sm" direct={false} />
+          <details class="menu">
+            <summary aria-label="Menu"><Icon name="menu" /></summary>
+            <nav aria-label="Mobile">
+              {nav.map((n) => <a href={n.home ? (isHome ? n.href : u(n.href)) : u(n.href)}>{n.label}</a>)}
+              <a href={u("download/")}>Download</a>
+            </nav>
+          </details>
+        </div>
+      </div>
+    </header>
+
+    <main id="main">
+      <slot />
+    </main>
+
+    <footer class="footer">
+      <div class="wrap foot">
+        <div class="foot-brand">
+          <a class="brand" href={u("")}>
+            <Image src={mark} alt="" width={24} height={24} densities={[1, 2, 3]} />
+            <span>CanonGraph</span>
+          </a>
+          <p class="muted">One memory for your work and every AI app.</p>
+        </div>
+        <nav class="foot-cols" aria-label="Footer">
+          <div>
+            <h2>Product</h2>
+            <a href={u("download/")}>Download</a>
+            <a href={u("changelog/")}>What's new</a>
+            <a href={isHome ? "#faq" : u("#faq")}>FAQ</a>
+          </div>
+          <div>
+            <h2>Help</h2>
+            <a href={u("docs/")}>Getting started</a>
+            <a href={u("docs/use-with-your-ai/")}>Use with your AI</a>
+            <a href={u("docs/troubleshooting/")}>Troubleshooting</a>
+            <a href={u("developers/")}>Developer guide</a>
+            <a href={u("feedback/")}>Send feedback</a>
+          </div>
+          <div>
+            <h2>Legal</h2>
+            <a href={u("privacy/")}>Privacy</a>
+            <a href={u("license/")}>License</a>
+            <a href={u("acknowledgements/")}>Acknowledgements</a>
+          </div>
+        </nav>
+      </div>
+      <div class="wrap fine">
+        <span>© {new Date().getFullYear()} CanonGraph. Free for Mac, with Windows coming soon.</span>
+        <span>Screenshots show sample projects.</span>
+      </div>
+    </footer>
+
+    <script>
+      const root = document.documentElement;
+      const btn = document.querySelector<HTMLButtonElement>("[data-theme-toggle]");
+      const sync = () => {
+        const dark = root.dataset.theme !== "light";
+        btn?.setAttribute("aria-label", dark ? "Switch to light theme" : "Switch to dark theme");
+        document.querySelector('meta[name="theme-color"]')?.setAttribute("content", dark ? "#07090d" : "#f4f6f9");
+      };
+      sync();
+      btn?.addEventListener("click", () => {
+        const next = root.dataset.theme === "light" ? "dark" : "light";
+        root.dataset.theme = next;
+        try {
+          localStorage.setItem("cg-site-theme", next);
+        } catch {}
+        sync();
+      });
+      // close the phone menu after choosing a link
+      document.querySelectorAll<HTMLAnchorElement>(".menu nav a").forEach((a) =>
+        a.addEventListener("click", () => a.closest("details")?.removeAttribute("open")),
+      );
+    </script>
+
+    <style>
+      .topbar {
+        position: sticky;
+        top: 0;
+        z-index: 50;
+        background: color-mix(in srgb, var(--bg-0) 78%, transparent);
+        backdrop-filter: blur(14px) saturate(140%);
+        -webkit-backdrop-filter: blur(14px) saturate(140%);
+        border-bottom: 1px solid var(--line);
+      }
+      .bar {
+        display: flex;
+        align-items: center;
+        gap: 24px;
+        height: 64px;
+      }
+      .brand {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        color: var(--text-0);
+        font-weight: 600;
+        font-size: 16px;
+        letter-spacing: -0.01em;
+      }
+      .brand:hover {
+        text-decoration: none;
+      }
+      .brand img {
+        width: 28px;
+        height: 28px;
+      }
+      .links {
+        display: flex;
+        gap: 4px;
+        margin-left: 12px;
+      }
+      .links a {
+        color: var(--text-1);
+        font-size: 14.5px;
+        padding: 6px 12px;
+        border-radius: 8px;
+        transition: color var(--dur) var(--ease), background var(--dur) var(--ease);
+      }
+      .links a:hover,
+      .links a[aria-current="page"] {
+        color: var(--text-0);
+        background: var(--bg-2);
+        text-decoration: none;
+      }
+      .actions {
+        margin-left: auto;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+      .theme,
+      .menu summary {
+        width: 36px;
+        height: 36px;
+        display: grid;
+        place-items: center;
+        border-radius: 9px;
+        border: 1px solid transparent;
+        background: none;
+        color: var(--text-1);
+        cursor: pointer;
+        transition: color var(--dur) var(--ease), background var(--dur) var(--ease);
+      }
+      .theme:hover,
+      .menu summary:hover {
+        color: var(--text-0);
+        background: var(--bg-2);
+      }
+      :global(:root:not([data-theme="light"])) .theme :global(.i-moon),
+      :global(:root[data-theme="light"]) .theme :global(.i-sun) {
+        display: none;
+      }
+      .menu {
+        display: none;
+        position: relative;
+      }
+      .menu summary {
+        list-style: none;
+      }
+      .menu summary::-webkit-details-marker {
+        display: none;
+      }
+      .menu nav {
+        position: absolute;
+        right: 0;
+        top: 46px;
+        min-width: 200px;
+        display: grid;
+        padding: 8px;
+        background: var(--bg-1);
+        border: 1px solid var(--line-strong);
+        border-radius: 12px;
+        box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+      }
+      .menu nav a {
+        color: var(--text-0);
+        padding: 10px 12px;
+        border-radius: 8px;
+      }
+      .menu nav a:hover {
+        background: var(--bg-2);
+        text-decoration: none;
+      }
+      @media (max-width: 760px) {
+        .links {
+          display: none;
+        }
+        .menu {
+          display: block;
+        }
+      }
+
+      .footer {
+        border-top: 1px solid var(--line);
+        padding-block: 56px 32px;
+        background: var(--bg-0);
+      }
+      .foot {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 40px 64px;
+        justify-content: space-between;
+      }
+      .foot-brand {
+        max-width: 320px;
+        display: grid;
+        gap: 12px;
+        font-size: 14.5px;
+      }
+      .foot-brand .brand img {
+        width: 24px;
+        height: 24px;
+      }
+      .foot-cols {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(130px, auto));
+        gap: 32px 56px;
+      }
+      .foot-cols div {
+        display: grid;
+        gap: 10px;
+        align-content: start;
+      }
+      .foot-cols h2 {
+        font: 500 12px/1 var(--font-mono);
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        color: var(--text-2);
+        margin-bottom: 4px;
+      }
+      .foot-cols a {
+        color: var(--text-1);
+        font-size: 14.5px;
+      }
+      .foot-cols a:hover {
+        color: var(--text-0);
+      }
+      .fine {
+        margin-top: 48px;
+        padding-top: 20px;
+        border-top: 1px solid var(--line);
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px 24px;
+        justify-content: space-between;
+        font-size: 13px;
+        color: var(--text-2);
+      }
+      @media (max-width: 560px) {
+        .foot-cols {
+          grid-template-columns: repeat(2, minmax(120px, 1fr));
+        }
+      }
+    </style>
+  </body>
+</html>

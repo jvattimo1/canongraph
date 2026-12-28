@@ -1,0 +1,11 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//fund calendar export//EN
+BEGIN:VEVENT
+UID:d161-mm@tivioncap.com
+DTSTART:20250113T140000Z
+DTEND:20250113T160000Z
+SUMMARY:Project Tartia - management presentation (Valisk Advisors)
+DESCRIPTION:Management meeting for Project Tartia. Attendees: Graham Chealdow; Priya Lernett; Victoria Lumow.
+END:VEVENT
+END:VCALENDAR

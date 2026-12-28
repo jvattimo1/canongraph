@@ -1,0 +1,58 @@
+# Legal & contracts pack — activated when documents are agreements or discuss contractual terms.
+pack: legal
+label: Legal & contracts
+summary: "Contracts, clauses, obligations and deadlines, and who is party to them."
+detect:
+  extensions: []
+  filenames: []
+  cues: ['\bshall\b', '\bhereinafter\b', '\bhereby\b', '\bAgreement\b', '\bParty\b', '\bParties\b', '\bindemnif', '\bgoverning law\b',
+         '\bclause\b', '\btermination\b', '\bwhereas\b', '\bconfidential(ity)?\b', '\bliabilit(y|ies)\b', '\beffective date\b',
+         '\bnotwithstanding\b', '\bwarrant(y|ies)\b']
+entities:
+  - key: contract
+    label: Contract
+    description: >-
+      A named agreement, contract, license, lease or policy between parties, e.g. 'the Master
+      Services Agreement', 'NDA with Acme'.
+    properties: [name, effective_date, term, value]
+    property_descriptions:
+      effective_date: "when it takes effect, as written"
+      term: "how long it runs, e.g. 3 years, until terminated"
+      value: "its value with currency, exactly as stated"
+    resolution_keys: [name]
+  - key: clause
+    label: Clause
+    description: >-
+      A specific named or numbered clause or section of a contract, e.g. 'Section 12.3
+      (Indemnification)', 'the non-compete clause'.
+    properties: [name, number, summary]
+    property_descriptions:
+      number: "its section or clause number"
+      summary: "what the clause says, in one sentence"
+    resolution_keys: [name]
+  - key: obligation
+    label: Obligation
+    description: >-
+      A specific duty one party must perform under a contract, stated as the duty, e.g. 'deliver
+      monthly uptime reports', 'pay within 30 days'.
+    properties: [name, summary]
+    property_descriptions:
+      summary: "the obligation, in one sentence"
+    resolution_keys: [name]
+  - key: deadline
+    label: Deadline
+    description: >-
+      A named contractual or regulatory deadline or notice date, e.g. 'the renewal notice date',
+      'the 30-day cure period'.
+    properties: [name, date]
+    property_descriptions:
+      date: "the date or period, as written"
+    resolution_keys: [name]
+    single_valued: [date]
+relationships:
+  - {key: party_to, from: organization, to: contract, rel_type: PARTY_TO, description: "An organization is a party to a contract."}
+  - {key: signed, from: person, to: contract, rel_type: SIGNED, description: "A person signed a contract."}
+  - {key: contains_clause, from: contract, to: clause, rel_type: CONTAINS_CLAUSE, description: "A contract contains a clause."}
+  - {key: imposes, from: clause, to: obligation, rel_type: IMPOSES, description: "A clause imposes an obligation."}
+  - {key: binds, from: obligation, to: organization, rel_type: BINDS, description: "An obligation binds an organization."}
+  - {key: due_by, from: obligation, to: deadline, rel_type: DUE_BY, exclusive: true, description: "An obligation is due by a deadline."}

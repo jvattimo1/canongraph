@@ -1,0 +1,8 @@
+# Requirements uv's universal resolve drops (shared by the engine lock and the CI lock).
+# uv's universal resolve takes sherpa-onnx's metadata from ONE of its wheels and drops the macOS
+# wheel's `sherpa-onnx-core` requirement — found installing the first lock: `pip check` failed and
+# `import sherpa_onnx` could not find libonnxruntime.dylib. State it by hand, on the platform that
+# needs it, at the version sherpa-onnx itself pins (the `calls` extra, pyproject.toml).
+# NO platform marker: the Linux sherpa-onnx wheel depends on sherpa-onnx-core too, and a
+# `pip install --require-hashes` of the lock fails on a dependency the lock does not list (CI).
+sherpa-onnx-core>=1.13,<2
