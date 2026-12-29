@@ -9,6 +9,8 @@ import threading
 from pathlib import Path
 from typing import Union
 
+from . import osport
+
 DIR_MODE = 0o700
 FILE_MODE = 0o600
 
@@ -82,7 +84,7 @@ def write_private(path: Union[str, Path], data: Union[str, bytes], durable: bool
             pass
         raise
     os.chmod(tmp, FILE_MODE)           # an existing temp file keeps its old mode through O_CREAT
-    os.replace(tmp, p)
+    osport.replace(tmp, p)
 
 
 def unique_tmp(path: Union[str, Path]) -> str:

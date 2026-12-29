@@ -62,6 +62,7 @@ import time
 from collections import deque
 from typing import Any, Callable, Dict, Iterable, List, Optional, Sequence, Set, Tuple
 
+from .. import osport
 from . import mapspec as MS
 from . import profile as P
 
@@ -454,6 +455,9 @@ def _kill_group(pid: int) -> None:
     Guaranteed: every descendant that stays in the group, however it was born. Not guaranteed: one
     that left it with setsid/setpgid (no group signal reaches it); one born during the last freeze
     pass by a process that escaped it (the kill passes then catch it unless it finishes first)."""
+    if os.name == "nt":
+        osport.kill_tree(pid)
+        return
     try:
         os.killpg(pid, signal.SIGSTOP)
         os.killpg(pid, signal.SIGSTOP)

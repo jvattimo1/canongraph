@@ -15,11 +15,19 @@ question: signal 0 is CTRL_C_EVENT there, so it interrupts programs.
 `PipeWait(pipe).select(timeout)` is true once a child's output can be read without blocking (its end
 counts), false after `timeout` seconds. Windows can only wait on sockets this way, so there it looks
 at the pipe every few milliseconds.
+
+`replace`, `rename` and `rmtree` are os.replace, os.rename and shutil.rmtree. Windows refuses them while
+any program has the file open, or when it is read-only, where macOS does not: there they clear the
+read-only mark and try again for a few seconds, then raise as usual.
+
+`kill_tree(pid)` (Windows only) ends a running program and what it started. What an already finished
+program left running is not found: Windows has no process groups to ask.
 """
 from __future__ import annotations
 
 import os
 import selectors
+import shutil
 import time
 
 try:
@@ -47,9 +55,20 @@ if _fcntl is not None:
         def close(self) -> None:
             self._sel.close()
 
+    def replace(src, dst) -> None:
+        os.replace(src, dst)
+
+    def rename(src, dst) -> None:
+        os.rename(src, dst)
+
+    def rmtree(path) -> None:
+        shutil.rmtree(path)
+
 else:  # pragma: no cover - runs on Windows only
     import ctypes
+    import gc
     import msvcrt
+    import subprocess
     from ctypes import wintypes
 
     LOCK_SH, LOCK_EX, LOCK_NB, LOCK_UN = 1, 2, 4, 8
@@ -133,3 +152,43 @@ else:  # pragma: no cover - runs on Windows only
 
         def close(self) -> None:
             pass
+
+    BUSY_S = 5.0                             # how long a file in use is waited for
+
+    def _writable(path) -> None:
+        try:
+            os.chmod(path, 0o600)            # on Windows this only clears the read-only mark
+        except OSError:
+            pass
+
+    def _patiently(act):
+        end = time.monotonic() + BUSY_S
+        while True:
+            try:
+                return act()
+            except PermissionError:
+                if time.monotonic() >= end:
+                    raise
+                gc.collect()                 # a database handle nobody uses any more still holds its file
+                time.sleep(0.05)
+
+    def replace(src, dst) -> None:
+        if os.path.isfile(dst):
+            _writable(dst)
+        _patiently(lambda: os.replace(src, dst))
+
+    def rename(src, dst) -> None:
+        _patiently(lambda: os.rename(src, dst))
+
+    def rmtree(path) -> None:
+        def again(fn, p, exc):
+            if not isinstance(exc, PermissionError):
+                raise exc
+            _writable(p)
+            _patiently(lambda: fn(p))
+        shutil.rmtree(path, onexc=again)
+
+    def kill_tree(pid: int) -> None:
+        subprocess.run(["taskkill", "/PID", str(int(pid)), "/T", "/F"], stdin=subprocess.DEVNULL,
+                       stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, check=False,
+                       creationflags=subprocess.CREATE_NO_WINDOW)

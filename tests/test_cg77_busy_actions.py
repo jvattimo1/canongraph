@@ -69,6 +69,9 @@ def _bulk(i):
             f"Daniel Ferreira reviewed item {i}.\n" + ("Filler sentence. " * 30))
 
 
+_IMPORTING = {}                    # the running import, so a comparison can end it first
+
+
 def _import(stop, stats, cap=40):
     for i in range(cap):
         if stop.is_set():
@@ -95,6 +98,7 @@ def _go_busy(monkeypatch):
     th = threading.Thread(target=_import, args=(stop, stats), daemon=True)
     th.start()
     stats.update(stop=stop, thread=th)
+    _IMPORTING.update(stop=stop, thread=th)
     reindex.start(S)
     time.sleep(0.4)
     c = TestClient(S.build_rest_app(), raise_server_exceptions=False)
@@ -184,7 +188,12 @@ def _tables(s):
 
 
 def _settled_equals_replay():
-    """Replay == incremental: once everything settled, a full rebuild changes nothing."""
+    """Replay == incremental: once everything settled, a full rebuild changes nothing. The import ends
+    first: a file that arrives between the two readings is a difference of the test's own making."""
+    if _IMPORTING:
+        _IMPORTING["stop"].set()
+        _IMPORTING["thread"].join(120)
+        assert not _IMPORTING["thread"].is_alive(), "the import did not stop"
     assert _wait_applied(), "the background apply never finished"
     S.wait_for_extraction(180)
     time.sleep(0.5)

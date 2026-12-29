@@ -15,6 +15,8 @@ from contextlib import contextmanager
 from dataclasses import dataclass, field
 from typing import Optional
 
+from . import osport
+
 
 class ProfileError(RuntimeError):
     """A profile could not be resolved or created."""
@@ -134,7 +136,7 @@ def _atomic_write_json(path: str, obj: dict, **dump_kwargs) -> None:
     try:
         with open(tmp, "w", encoding="utf-8") as f:
             json.dump(obj, f, **dump_kwargs)
-        os.replace(tmp, path)
+        osport.replace(tmp, path)
     finally:
         if os.path.exists(tmp):
             try:
@@ -753,7 +755,7 @@ def delete_profile(name: str) -> None:
     if read_active_profile() == name:
         _secure_dir(canongraph_home())
         _atomic_write_json(_config_path(), {}, indent=2)
-    shutil.rmtree(root)
+    osport.rmtree(root)
     try:                                               # cg348: no card keeps the deleted name in a link
         from . import cards as _cards
         _cards.drop_project(name)
@@ -835,7 +837,7 @@ def rename_profile(old: str, new: str) -> None:
     try:
         if was_active:
             set_active_profile(new, by_ai_app=by_ai_app)
-        os.rename(old_root, new_root)      # atomic, same-fs (both under canongraph_home())
+        osport.rename(old_root, new_root)      # atomic, same-fs (both under canongraph_home())
     except OSError as e:
         if was_active:
             try:

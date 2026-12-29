@@ -27,6 +27,10 @@ if os.name == "nt":
     os.path.expanduser = _home_first
 
 import pytest
+
+if os.name == "nt":                          # a process cannot change its time zone there
+    import time as _time
+    _time.tzset = lambda: pytest.skip("Windows has no time.tzset")
 # ── The user's real memories are OFF LIMITS to this suite ─────────────────────────────────────
 # `profile.canongraph_home()` (profile.py:71-76) falls back to `~/.canongraph` whenever
 # CANONGRAPH_HOME is unset, so ANY

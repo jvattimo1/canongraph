@@ -3,6 +3,7 @@ import ast
 import os
 import subprocess
 import sys
+import threading
 from pathlib import Path
 
 import pytest
@@ -91,6 +92,25 @@ def test_pipewait_sees_output_silence_and_the_end():
         w.close()
         p.kill()
         p.wait()
+
+
+def test_files_are_replaced_moved_and_removed_while_briefly_in_use_or_read_only(tmp_path):
+    d = tmp_path / "project"
+    d.mkdir()
+    old, new = d / "a.txt", d / "b.tmp"
+    old.write_text("old")
+    os.chmod(old, 0o444)                                    # like a mirror file
+    new.write_text("new")
+    held = open(old)
+    threading.Timer(0.4, held.close).start()
+    osport.replace(new, old)
+    assert old.read_text() == "new"
+    os.chmod(old, 0o444)
+    held2 = open(old)
+    threading.Timer(0.4, held2.close).start()
+    osport.rename(d, tmp_path / "moved")
+    osport.rmtree(tmp_path / "moved")
+    assert not (tmp_path / "moved").exists() and not d.exists()
 
 
 def test_no_engine_file_uses_the_mac_only_calls_directly():

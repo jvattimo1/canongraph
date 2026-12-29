@@ -38,6 +38,8 @@ import threading
 from dataclasses import dataclass, field
 from typing import Any, Dict, List, Optional, Tuple
 
+from . import osport
+
 MIRROR_VERSION = 2
 WINDOW_CHARS = 4000                 # a line-window unit is cut at the first line end past this
 _SHEET_EXT = (".xlsx", ".xlsm")
@@ -546,10 +548,10 @@ def write_file(data_dir: Optional[str], m: Mirror) -> Optional[str]:
         os.makedirs(root, exist_ok=True)
         from .private_fs import unique_tmp as _utmp
         tmp = _utmp(path)
-        with open(tmp, "w", encoding="utf-8") as f:
+        with open(tmp, "w", encoding="utf-8", newline="") as f:   # the same bytes on every system
             f.write(m.render())
         os.chmod(tmp, 0o444)
-        os.replace(tmp, path)
+        osport.replace(tmp, path)
         return path
     except OSError:
         return None

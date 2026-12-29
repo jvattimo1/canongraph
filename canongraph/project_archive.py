@@ -59,6 +59,8 @@ import zlib
 from datetime import datetime, timezone
 from typing import Any, Callable, Dict, List, Optional, Tuple
 
+from . import osport
+
 ARCHIVE_DIR = "_archive"
 SUFFIX = ".cgarchive"
 FORMAT = "canongraph-project-archive"
@@ -129,7 +131,7 @@ def _write_json_atomic(path: str, obj: Dict) -> None:
     except BaseException:
         _unlink(tmp)                  # cg265: a failed write (a full disk) leaves no temp file
         raise
-    os.replace(tmp, path)
+    osport.replace(tmp, path)
     _fsync_dir(os.path.dirname(path))
 
 
@@ -545,7 +547,7 @@ def _engine_open(path: str, original: str) -> bool:
 
 
 def _rmtree(path: str) -> None:
-    shutil.rmtree(path, ignore_errors=False)
+    osport.rmtree(path)
 
 
 def _unlink(path: str) -> None:
@@ -644,11 +646,11 @@ def _run_archive(S, name: str, dd: str) -> Dict:
                         timespec="seconds"), "bytes_before": total, "bytes_after": bytes_after,
                     "files": len(files), "documents": facts["documents"], "calls": facts["calls"],
                     "manifest_sha256": manifest["_sha256"], "tree_sig": sig0}
-            with open(partial, "rb") as pf:
+            with open(partial, "r+b") as pf:       # Windows can only flush a file open for writing
                 os.fsync(pf.fileno())
             _write_json_atomic(_side_path(aid), side)
             _fault("after_sidecar")
-            os.replace(partial, _file_path(aid))
+            osport.replace(partial, _file_path(aid))
             _fsync_dir(adir)
             _fault("after_rename_archive")
         except BaseException as e:
@@ -670,7 +672,7 @@ def _run_archive(S, name: str, dd: str) -> Dict:
                 if _engine_open(dd, dd):
                     raise ArchiveError("this project was opened by a running CanonGraph while it "
                                        "was being archived; nothing was removed", "in_use")
-                os.rename(dd, removing)             # ONE atomic step: the project leaves the list
+                osport.rename(dd, removing)             # ONE atomic step: the project leaves the list
                 moved = True
                 _fault("after_move_folder")
                 # cg260: an engine that opened the project after the first probe (an AI app's, or a
@@ -678,7 +680,7 @@ def _run_archive(S, name: str, dd: str) -> Dict:
                 # into the folder about to be deleted and be lost. Its engine.lock follows the moved
                 # folder, so probing it there catches every holder; such a folder goes back.
                 if _sig_of(removing) != sig0 or _engine_open(removing, dd):
-                    os.rename(removing, profile_dir(name))
+                    osport.rename(removing, profile_dir(name))
                     moved = False
                     raise ArchiveError("the project changed or was opened while it was being "
                                        "archived; nothing was removed", "changed")
@@ -848,7 +850,7 @@ def _run_restore(S, aid: str, side: Dict) -> Dict:
             _cards.strip_own_links(unpack)      # there is no moment it holds a link (fails closed)
             final = _free_name(_restore_name(side["name"]))
             target = profile_dir(final)
-            os.rename(unpack, target)           # a name that exists is never a target (checked above)
+            osport.rename(unpack, target)           # a name that exists is never a target (checked above)
             placed = target
             try:                                 # cg348: a restored project starts with no links to others
                 from . import cards as _cards
@@ -867,7 +869,7 @@ def _run_restore(S, aid: str, side: Dict) -> Dict:
         if isinstance(e, Exception):
             if placed and os.path.isdir(placed):
                 try:
-                    os.rename(placed, unpack)    # take it back out: the archive is the only copy again
+                    osport.rename(placed, unpack)    # take it back out: the archive is the only copy again
                 except OSError:
                     pass
             if os.path.isdir(unpack):
@@ -1009,7 +1011,7 @@ def _recover_locked(d: str, out: Dict) -> None:
                     out["rolled_forward"] += 1
                     continue
                 dest = profile_dir(name) if free else profile_dir(_free_name(f"{name}-recovered"))
-                os.rename(removing, dest)
+                osport.rename(removing, dest)
             _unlink(_file_path(aid))
             _unlink(_side_path(aid))
             out["rolled_back"] += 1
