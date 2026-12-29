@@ -22,6 +22,7 @@ jobs:
     env:
       PYTHONUTF8: "1"
     steps:
+      - run: git config --global core.autocrlf false   # files as they are in the repo
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
       - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
         with:
@@ -73,6 +74,7 @@ jobs:
     env:
       PYTHONUTF8: "1"
     steps:
+      - run: git config --global core.autocrlf false   # files as they are in the repo
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
       - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
         with:
@@ -107,8 +109,9 @@ jobs:
   shell:
     name: app shell compiles · Windows
     runs-on: windows-latest
-    timeout-minutes: 45
+    timeout-minutes: 60
     steps:
+      - run: git config --global core.autocrlf false   # files as they are in the repo
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
         with:
@@ -133,3 +136,20 @@ jobs:
           mkdir -p llama engine
           touch llama/.keep engine/.keep
           cargo check --locked --message-format short
+      # A trial of the packaging only: the engine is a placeholder, so this installer is not kept.
+      - name: Trial installer (no engine inside)
+        shell: bash
+        working-directory: desktop/src-tauri
+        run: |
+          npx --yes @tauri-apps/cli@2.11.4 build --bundles nsis -- --locked
+          ls -l target/release/bundle/nsis/
+      - name: It installs, and the program is there
+        shell: pwsh
+        working-directory: desktop/src-tauri
+        run: |
+          $setup = Get-ChildItem target/release/bundle/nsis/*-setup.exe | Select-Object -First 1
+          $p = Start-Process $setup.FullName -ArgumentList '/S' -Wait -PassThru
+          "installer exit code: $($p.ExitCode)"
+          $exe = Get-ChildItem "$env:LOCALAPPDATA/CanonGraph" -Recurse -Filter *.exe -ErrorAction Stop
+          $exe | Select-Object FullName, Length | Format-Table -AutoSize
+          if ($p.ExitCode -ne 0 -or -not $exe) { exit 1 }
