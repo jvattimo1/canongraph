@@ -205,7 +205,7 @@ class _claims_lock:
 
     def __enter__(self):
         try:
-            import fcntl
+            from canongraph import osport as fcntl
             from .private_fs import private_dir
             private_dir(self.p.parent)
             self.fh = open(self.p.with_name("claims.lock"), "a+")
@@ -219,7 +219,7 @@ class _claims_lock:
     def __exit__(self, *exc):
         if self.fh is not None:
             try:
-                import fcntl
+                from canongraph import osport as fcntl
                 fcntl.flock(self.fh.fileno(), fcntl.LOCK_UN)
             finally:
                 self.fh.close()

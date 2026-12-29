@@ -26,7 +26,7 @@ live on disk: two engines make one run, a restart never sends the same batch twi
 """
 from __future__ import annotations
 
-import fcntl
+from canongraph import osport as fcntl
 import hashlib
 import json
 import logging

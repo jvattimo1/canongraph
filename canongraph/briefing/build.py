@@ -441,7 +441,7 @@ class _file_lock:
         if not self.path:
             return self
         try:
-            import fcntl
+            from canongraph import osport as fcntl
             os.makedirs(os.path.dirname(self.path), mode=0o700, exist_ok=True)
             self.fd = os.open(self.path, os.O_RDWR | os.O_CREAT, 0o600)
             fcntl.flock(self.fd, fcntl.LOCK_EX)
@@ -454,7 +454,7 @@ class _file_lock:
     def __exit__(self, *exc):
         if self.fd is not None:
             try:
-                import fcntl
+                from canongraph import osport as fcntl
                 fcntl.flock(self.fd, fcntl.LOCK_UN)
             finally:
                 os.close(self.fd)

@@ -130,7 +130,7 @@ def _merge(base: Dict[str, Dict[str, int]], extra: Dict[str, Dict[str, int]], no
 def _locked(fn: Callable[[], None]) -> None:
     """Run `fn` holding this process's writer lock and the file lock other processes take. Raises
     TimeoutError when another process holds the file lock longer than LOCK_WAIT_S."""
-    import fcntl
+    from canongraph import osport as fcntl
     with _WRITE:
         lp = lock_path()
         lp.parent.mkdir(parents=True, exist_ok=True)

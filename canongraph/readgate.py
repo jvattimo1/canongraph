@@ -24,7 +24,7 @@ import time
 from typing import Dict, List, Optional
 
 try:
-    import fcntl
+    from canongraph import osport as fcntl
 except ImportError:  # pragma: no cover - Windows
     fcntl = None
 
@@ -66,7 +66,8 @@ def _shared_dir() -> Optional[str]:
 
 def _pid_alive(pid: int) -> bool:
     try:
-        os.kill(pid, 0)
+        from canongraph import osport
+        osport.probe(pid)
     except ProcessLookupError:
         return False
     except OSError:

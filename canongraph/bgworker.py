@@ -379,7 +379,8 @@ def _mark_live(path: str, k: Optional[str] = None) -> bool:
         with _PLOCK:
             return _mark_prefix(k) in {_mark_prefix(g) for g in _GOING} if k else True
     try:
-        os.kill(pid, 0)
+        from canongraph import osport
+        osport.probe(pid)
     except ProcessLookupError:
         return False
     except OSError:
@@ -554,7 +555,7 @@ def lock_path(data_dir: str, lane_name: str) -> str:
 def _lock_free(path: str) -> bool:
     """True when no process holds the lane lock at `path` (or it cannot be told)."""
     try:
-        import fcntl
+        from canongraph import osport as fcntl
         fd = os.open(path, os.O_RDWR | os.O_CREAT, 0o600)
     except (ImportError, OSError):
         return True
@@ -582,7 +583,8 @@ def _wait_gone(pid: int, seconds: float) -> bool:
     end = time.monotonic() + seconds
     while time.monotonic() < end:
         try:
-            os.kill(pid, 0)
+            from canongraph import osport
+            osport.probe(pid)
         except ProcessLookupError:
             return True
         except OSError:
@@ -641,7 +643,7 @@ def take_lane_lock(data_dir: str, lane_name: str, wait: float = 15.0) -> bool:
     """Worker side: hold the lane lock for this process's life and write the pid into it. Waits
     up to `wait` seconds for an earlier holder to leave; False = another worker keeps the lane."""
     try:
-        import fcntl
+        from canongraph import osport as fcntl
         fd = os.open(lock_path(data_dir, lane_name), os.O_RDWR | os.O_CREAT, 0o600)
     except (ImportError, OSError):
         return True                     # cannot lock here: never a reason to refuse work
@@ -1067,7 +1069,8 @@ def _watch_parent(poll: Optional[float] = None) -> None:
         if os.getppid() == 1:
             return False
         try:
-            os.kill(parent, 0)
+            from canongraph import osport
+            osport.probe(parent)
         except ProcessLookupError:
             return False
         except OSError:

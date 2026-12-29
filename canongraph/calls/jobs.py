@@ -331,7 +331,7 @@ class _file_lock:
     def __enter__(self):
         self.fh = None
         try:
-            import fcntl
+            from canongraph import osport as fcntl
             private_dir(queue_dir())
             self.fh = open(queue_dir() / "jobs.lock", "a+")
             fcntl.flock(self.fh.fileno(), fcntl.LOCK_EX)
@@ -344,7 +344,7 @@ class _file_lock:
     def __exit__(self, *exc):
         if self.fh is not None:
             try:
-                import fcntl
+                from canongraph import osport as fcntl
                 fcntl.flock(self.fh.fileno(), fcntl.LOCK_UN)
             finally:
                 self.fh.close()
@@ -500,7 +500,8 @@ def _warm_owners() -> None:
         if pid is None or pid == os.getpid() or r.get("state") not in ACTIVE:
             continue
         try:
-            os.kill(pid, 0)
+            from canongraph import osport
+            osport.probe(pid)
         except ProcessLookupError:
             continue
         except OSError:
@@ -526,7 +527,8 @@ def _owned_by_other_live(j: Dict[str, Any], cached: Optional[bool] = None) -> bo
     want = o.get("start")
     cached = _LOCK.held() if cached is None else cached
     try:
-        os.kill(pid, 0)
+        from canongraph import osport
+        osport.probe(pid)
     except ProcessLookupError:
         return False
     except OSError:

@@ -170,7 +170,7 @@ def _take_flock() -> bool:
     """The cross-process half of the job lock (another engine, a stale start-up recovery)."""
     global _FLOCK_FD
     try:
-        import fcntl
+        from canongraph import osport as fcntl
     except ImportError:  # pragma: no cover
         return True
     fd = os.open(os.path.join(_ensure_dir(), ".job.lock"), os.O_RDWR | os.O_CREAT, 0o600)

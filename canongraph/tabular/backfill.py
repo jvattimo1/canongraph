@@ -391,7 +391,8 @@ def _alive(pid) -> bool:
     if pid == os.getpid():
         return False              # this process: whatever ran it here is not running any more
     try:
-        os.kill(pid, 0)
+        from canongraph import osport
+        osport.probe(pid)
         return True
     except ProcessLookupError:
         return False

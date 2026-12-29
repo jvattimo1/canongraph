@@ -205,7 +205,7 @@ def writing(near: Optional[Path] = None):
         _HELD.depth = 1
         try:
             try:
-                import fcntl
+                from canongraph import osport as fcntl
                 if near is not None:
                     # a card written for a bound engine sits at <home>/<project>/reading/card.json: the lock
                     # is that home's (the same file as below in the app), never some other home's
@@ -224,7 +224,7 @@ def writing(near: Optional[Path] = None):
         finally:
             if fh is not None:
                 try:
-                    import fcntl
+                    from canongraph import osport as fcntl
                     fcntl.flock(fh.fileno(), fcntl.LOCK_UN)
                 except (ImportError, OSError):
                     pass

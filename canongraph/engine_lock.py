@@ -23,7 +23,7 @@ import threading
 from typing import Dict, Optional
 
 try:
-    import fcntl
+    from canongraph import osport as fcntl
 except ImportError:  # pragma: no cover - Windows
     fcntl = None
 

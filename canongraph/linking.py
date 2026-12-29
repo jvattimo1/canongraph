@@ -1507,7 +1507,7 @@ def _file_lock(data_dir: Optional[str]):
     if not data_dir:
         return None
     try:
-        import fcntl
+        from canongraph import osport as fcntl
     except ImportError:          # no flock (Windows): the in-process lock and the ledger remain
         return None
     try:

@@ -103,7 +103,8 @@ def _owner_alive(owner: Optional[str]) -> bool:
     if host != socket.gethostname():
         return True
     try:
-        os.kill(int(pid), 0)
+        from canongraph import osport
+        osport.probe(int(pid))
     except (ValueError, ProcessLookupError):
         return False
     except PermissionError:

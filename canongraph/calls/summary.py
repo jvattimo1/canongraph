@@ -1280,7 +1280,7 @@ def _shared_count(day: str, add: int = 0, limit: Optional[int] = None) -> Tuple[
     process, and across a restart), under an exclusive lock. With `add`, it is added only when the
     total stays within `limit`. Returns (the count after adding, whether it was added); the count is
     None when the file cannot be used."""
-    import fcntl
+    from canongraph import osport as fcntl
     try:
         fd = os.open(str(_day_file()), os.O_RDWR | os.O_CREAT, 0o600)
     except OSError:

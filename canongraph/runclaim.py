@@ -55,7 +55,8 @@ def _owner_gone(st: Optional[Dict[str, Any]]) -> bool:
     if pid == os.getpid():
         return False                   # this process: the callers' own in-process set speaks for it
     try:
-        os.kill(pid, 0)
+        from canongraph import osport
+        osport.probe(pid)
     except ProcessLookupError:
         return True
     except OSError:

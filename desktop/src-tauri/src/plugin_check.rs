@@ -169,9 +169,26 @@ pub(crate) fn stamp(secs: u64) -> String {
     format!("{y:04}{m:02}{d:02}-{:02}{:02}{:02}", rem / 3600, (rem % 3600) / 60, rem % 60)
 }
 
+#[cfg(unix)]
 fn is_exec_file(p: &Path) -> bool {
     use std::os::unix::fs::PermissionsExt;
     std::fs::metadata(p).map(|m| m.is_file() && m.permissions().mode() & 0o111 != 0).unwrap_or(false)
+}
+
+#[cfg(not(unix))]
+fn is_exec_file(p: &Path) -> bool {
+    p.is_file()
+}
+
+#[cfg(unix)]
+fn link_file(target: &Path, link: &Path) -> std::io::Result<()> {
+    std::os::unix::fs::symlink(target, link)
+}
+
+/// Windows needs special rights to make a link, so the repair is refused there, never half done.
+#[cfg(not(unix))]
+fn link_file(_target: &Path, _link: &Path) -> std::io::Result<()> {
+    Err(std::io::Error::new(std::io::ErrorKind::Unsupported, "links are not used on this system"))
 }
 
 fn same_file(a: &Path, b: &Path) -> bool {
@@ -704,7 +721,7 @@ pub(crate) fn fix_engine(ctx: &Ctx, active: &str, now: u64) -> Result<Done, Stri
         std::fs::rename(&link, b).map_err(|e| format!("could not move {} aside: {e}", link.display()))?;
         backups.push(b.clone());
     }
-    if let Err(e) = std::os::unix::fs::symlink(&target, &link) {
+    if let Err(e) = link_file(&target, &link) {
         if let Some(b) = &plan.backup {
             let _ = std::fs::rename(b, &link); // put it back exactly as it was
         }
@@ -729,7 +746,7 @@ pub(crate) fn undo_engine(ctx: &Ctx, active: &str, now: u64) -> Result<Done, Str
     }
     std::fs::remove_file(&link).map_err(|e| format!("could not remove {}: {e}", link.display()))?;
     if let Err(e) = std::fs::rename(&backup, &link) {
-        let _ = std::os::unix::fs::symlink(launcher::cli_path(&ctx.home), &link);
+        let _ = link_file(&launcher::cli_path(&ctx.home), &link);
         return Err(format!("could not restore {backup}: {e}"));
     }
     Ok(Done {

@@ -624,7 +624,7 @@ def _creation_lock(home: str):
         fh = None
         try:
             try:
-                import fcntl
+                from canongraph import osport as fcntl
                 fh = open(os.path.join(home, ".profile-create.lock"), "a+")
                 fcntl.flock(fh.fileno(), fcntl.LOCK_EX)
             except (ImportError, OSError):
@@ -633,7 +633,7 @@ def _creation_lock(home: str):
         finally:
             if fh is not None:
                 try:
-                    import fcntl
+                    from canongraph import osport as fcntl
                     fcntl.flock(fh.fileno(), fcntl.LOCK_UN)
                 except (ImportError, OSError):
                     pass

@@ -96,7 +96,7 @@ class _side_lock:
     def __enter__(self):
         _LOCK.acquire()
         try:
-            import fcntl
+            from canongraph import osport as fcntl
             self.fh = open(Path(self.dir) / LOCK_NAME, "a+")
             fcntl.flock(self.fh.fileno(), fcntl.LOCK_EX)
         except (OSError, ImportError, AttributeError):
@@ -109,7 +109,7 @@ class _side_lock:
         try:
             if self.fh is not None:
                 try:
-                    import fcntl
+                    from canongraph import osport as fcntl
                     fcntl.flock(self.fh.fileno(), fcntl.LOCK_UN)
                 finally:
                     self.fh.close()

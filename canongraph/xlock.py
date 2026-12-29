@@ -56,7 +56,7 @@ class file_lock:
 
     def __enter__(self):
         try:
-            import fcntl
+            from canongraph import osport as fcntl
             from .private_fs import private_dir
             private_dir(self.path.parent)
             self.fh = open(self.path, "a+")
@@ -85,7 +85,7 @@ class file_lock:
                 _HELD[str(self.path)] = max(0, _HELD.get(str(self.path), 1) - 1)
         if self.fh is not None:
             try:
-                import fcntl
+                from canongraph import osport as fcntl
                 fcntl.flock(self.fh.fileno(), fcntl.LOCK_UN)
             finally:
                 self.fh.close()

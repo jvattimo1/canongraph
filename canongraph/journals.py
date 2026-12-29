@@ -29,7 +29,7 @@ from typing import Dict, List, Optional
 from urllib.parse import quote
 
 try:
-    import fcntl
+    from canongraph import osport as fcntl
 except ImportError:  # pragma: no cover
     fcntl = None
 

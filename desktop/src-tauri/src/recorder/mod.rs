@@ -28,6 +28,10 @@ pub mod micwatch;
 pub mod mute;
 pub mod permissions;
 pub mod session;
+#[cfg(target_os = "macos")]
+pub mod tap;
+#[cfg(not(target_os = "macos"))]
+#[path = "tap_other.rs"]
 pub mod tap;
 pub mod wav;
 

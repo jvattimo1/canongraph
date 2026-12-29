@@ -93,7 +93,8 @@ def _exit_when_orphaned(poll_seconds=2.0):
 
     def alive():
         try:
-            os.kill(parent, 0)
+            from canongraph import osport
+            osport.probe(parent)
         except ProcessLookupError:
             return False
         except PermissionError:
