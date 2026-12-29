@@ -21,6 +21,7 @@ import plistlib
 import re
 import subprocess
 import sys
+import zlib
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))))
 from scripts.gate.common import REPO, Checks, stage_main  # noqa: E402
@@ -173,16 +174,30 @@ def package(checks: Checks, args) -> None:
     # build-machine paths baked into the bundle: $HOME (and so this checkout, the cargo registry,
     # the build venv). build.sh remaps rustc's paths and drops the engine's direct_url.json.
     home = os.path.expanduser("~").encode()
+
+    def holds_home(path: str) -> bool:
+        with open(path, "rb") as fh:
+            data = fh.read()
+        if home + b"/" in data:
+            return True
+        if os.path.basename(path) != "cg-sidecar":
+            return False
+        for m in re.finditer(rb"x[\x01\x5e\x9c\xda]", data):     # the Python modules, compressed inside it
+            try:
+                if home + b"/" in zlib.decompressobj().decompress(data[m.start():m.start() + 16_000_000]):
+                    return True
+            except zlib.error:
+                continue
+        return False
     leaked = []
     for n in names:
-        if not os.path.isfile(n) or os.path.islink(n) or os.path.getsize(n) > 60_000_000:
+        if not os.path.isfile(n) or os.path.islink(n) or os.path.getsize(n) > 150_000_000:
             continue
-        if n.endswith((".onnx", ".safetensors", ".gguf")):
+        if n.endswith((".safetensors", ".gguf")):
             continue
         try:
-            with open(n, "rb") as fh:
-                if home + b"/" in fh.read():
-                    leaked.append(os.path.relpath(n, app))
+            if holds_home(n):
+                leaked.append(os.path.relpath(n, app))
         except OSError:
             continue
     checks.metrics["home_path_files"] = len(leaked)

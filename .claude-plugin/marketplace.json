@@ -9,7 +9,7 @@
       "name": "canongraph",
       "source": "./",
       "description": "Give Claude a personalized memory graph. Registers the CanonGraph MCP server and ships /setup (guided, detection-first first-run setup with a provenance-backed smoke test), /context-init (interview -> install your topology), capture (proactive, provenance-stamped memory), /recall (grounded, provenance-checked answers from your memory with cited sources), a reusable-component library for code (/componentize breaks an added codebase into reusable capabilities, /reuse pulls a capability's blueprint + code snapshots into the current project, /component-audit reviews and trims the library), /review (Claude reviews Needs you and Conflicts: reasoned decisions recorded as the agent's, undoable, audited by you), and automatic session capture (a SessionEnd hook records each session as searchable memory — extractive, not AI-summarized).",
-      "version": "2.1.1",
+      "version": "2.1.2",
       "license": "MIT",
       "homepage": "https://github.com/jvattimo1/canongraph",
       "keywords": ["memory", "knowledge-graph", "mcp", "context", "provenance"]

@@ -240,6 +240,7 @@ step "sample project (sampleroom.bundle → cg-sidecar/sample-project)"
 # `direct_url.json`, and PyInstaller bundles the dist-info — so the shipped app carried the build
 # machine's home path. Nothing reads it at runtime (importlib.metadata only needs METADATA).
 find "$DIST/cg-sidecar" -path '*.dist-info/direct_url.json' -delete
+"$VENV/bin/python" "$REPO/desktop/scrub_paths.py" "$DIST/cg-sidecar/_internal/hf" || { echo "  ✗ could not drop the build paths from the models"; exit 1; }
 
 # ── 1b. prove the FROZEN engine works ─────────────────────────────────────────────────────────
 # Runs every build, including when step 1 was skipped: a stale binary is exactly what it catches.
@@ -410,6 +411,15 @@ if [ "$CG_BUNDLE_NOTICES" = "1" ]; then   # before signing: the seal must cover 
   cp "$REPO/legal/THIRD_PARTY_NOTICES.txt" "$BUNDLE/Contents/Resources/THIRD_PARTY_NOTICES.txt"
   say "THIRD_PARTY_NOTICES.txt → Contents/Resources/"
 fi
+# An extension compiled on this machine (quickjs has no ready-made wheel for this Python) names its
+# build folder in the debug entries: dropped here, before the one signing below. The code is untouched.
+while IFS= read -r lib; do
+  strip -S "$lib" 2>/dev/null || { echo "  ✗ could not drop the build paths from $lib"; exit 1; }
+  if LC_ALL=C grep -qaF "$HOME/" "$lib"; then
+    echo "  ✗ $lib still names this machine's home folder"; exit 1
+  fi
+  say "dropped the build paths from $(basename "$lib")"
+done < <(find "$BUNDLE/Contents/Resources" -type f \( -name '*.so' -o -name '*.dylib' \) -exec env LC_ALL=C grep -laF "$HOME/" {} +)
 step "sign (inside-out)"
 # SIGN_ID / SIGN_MODE / SIGN_OPTS / ENT_OPTS were chosen above (desktop/sign_mode.sh).
 nested=0

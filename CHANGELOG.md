@@ -4,6 +4,19 @@ Notable changes to CanonGraph, newest first. Versions follow [Semantic Versionin
 
 ## [Unreleased]
 
+## [2.1.2]
+
+### Fixes in how CanonGraph removes, saves and undoes
+- When you removed a document while other files were importing, its text could stay in the project's working files on
+  your Mac, although the app no longer showed it. It is now wiped every time. A project with an earlier removal is wiped
+  once, after your next change such as a removal, merge or undo.
+- A change to a project's structure could be put back by itself if the project was being opened at that same moment.
+- After Undo of a settled disagreement, the item comes back on the Briefing by itself.
+
+### Security updates to outside components
+- Two libraries in the Mac app are updated to versions with known problems fixed.
+- The app no longer carries folder names from the computer it was built on.
+
 ## [2.1.1]
 
 ### Fixes in how CanonGraph reads and pastes text

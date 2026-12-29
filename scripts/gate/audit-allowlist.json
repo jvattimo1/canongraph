@@ -84,6 +84,12 @@
       "package": "glib",
       "reason": "glib 0.18 comes with the Linux GTK backend of Tauri; it is not compiled into the macOS app.",
       "expires": "2027-02-15"
+    },
+    {
+      "id": "CVE-2026-137940",
+      "package": "pillow",
+      "reason": "No fixed version yet. The fault is in ImageMath, which CanonGraph never calls.",
+      "expires": "2027-02-15"
     }
   ]
 }
