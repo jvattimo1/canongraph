@@ -163,6 +163,13 @@ a = Analysis(["sidecar.py"], pathex=[], binaries=binaries, datas=datas,
              # optional sentence-transformers embedder path) cannot silently re-bundle ~600 MB.
              excludes=["torch", "transformers", "gliner2", "peft", "sentence_transformers"])
 
+# no build-machine path in the archive (desktop/scrub_paths.py): PYZ takes a module's code from this cache
+import sys as _sys
+from PyInstaller.config import CONF as _CONF
+_sys.path.insert(0, SPECPATH)
+from scrub_paths import scrub_modules as _scrub_modules
+_scrub_modules(a.pure, _CONF["code_cache"].setdefault(id(a.pure), {}), os.path.expanduser("~"))
+
 pyz = PYZ(a.pure)
 # console=False: this is a headless sidecar that the desktop shell spawns and never a program a
 # user runs by hand, and console=True builds it for the Windows console subsystem — which pops a
