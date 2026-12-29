@@ -7119,21 +7119,23 @@ def _scrub_vectors(doc_ids) -> None:
         g.scrub_documents(list(doc_ids))
 
 
-def _scrub_graph(graph) -> None:
+def _scrub_graph(graph) -> bool:
     """Best-effort scrub of the graph side's own SQLite store — the chunk VECTOR file — after a
     privacy compaction. Sibling of the `hasattr(s, "secure_scrub")` calls on the log store and the
     embed cache, factored out because FOUR orchestrators (server `_redact_document`,
     `_purge_apply`, `_prune_commit_apply`; CLI `redact`, `prune commit`) each have to make it, and
     a privacy primitive that scrubs on one path and not another is the bug this exists to prevent.
-    A graph store without the method is a silent no-op."""
+    A graph store without the method is a silent no-op. False when the file could not be emptied."""
+    done = True
     if graph is not None and hasattr(graph, "secure_scrub"):
-        graph.secure_scrub()
+        done = graph.secure_scrub() is not False
     # cg31: the extraction model's remembered answers hold document words too (extract_cache.py) —
     # wiped whole on every privacy compaction; the next extraction recomputes them.
     vec = getattr(graph, "_vec_path", None)
     if isinstance(vec, str) and vec:
         from . import extract_cache as _xc
         _xc.wipe(os.path.dirname(vec))
+    return done
 
 
 def _asset_victims(store, doc_ids) -> List[str]:

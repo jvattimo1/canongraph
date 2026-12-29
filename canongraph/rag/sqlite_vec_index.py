@@ -273,7 +273,7 @@ class SqliteVecRagIndex:
                     out[r[0]] = json.loads(r[1])
         return out
 
-    def secure_scrub(self) -> None:
+    def secure_scrub(self) -> bool:
         """Best-effort scrub of freed pages/WAL after a privacy compaction (redact / origin purge /
         hard-tier prune), mirroring `SqliteLogStore.secure_scrub` exactly.
 
@@ -289,14 +289,14 @@ class SqliteVecRagIndex:
 
         HARDENING, not a guarantee of unrecoverability. Must run OUTSIDE any open transaction
         (VACUUM refuses inside one); swallows failures for the same reason the log store does —
-        a scrub that cannot run must never fail the redaction that already succeeded."""
+        a scrub that cannot run must never fail the redaction that already succeeded; False says so."""
         try:
             with self._lock:
                 self._conn.execute("PRAGMA wal_checkpoint(TRUNCATE)")
                 self._conn.execute("VACUUM")
-                self._conn.execute("PRAGMA wal_checkpoint(TRUNCATE)")
+                return self._conn.execute("PRAGMA wal_checkpoint(TRUNCATE)").fetchone()[0] == 0
         except Exception:
-            pass
+            return False
 
     def close(self) -> None:
         with self._lock:
