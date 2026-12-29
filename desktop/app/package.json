@@ -20,7 +20,7 @@
     "graphology": "0.26.0",
     "graphology-communities-louvain": "2.0.2",
     "graphology-layout-forceatlas2": "0.10.1",
-    "sigma": "3.0.3",
+    "sigma": "4.1.4",
     "svelte": "5.57.1",
     "topojson-client": "3.1.0",
     "world-atlas": "2.0.2"
