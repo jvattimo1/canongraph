@@ -1546,6 +1546,7 @@ def _run_task_body(S, js, task: Dict) -> None:
             # recorded its events and answered; the rebuild runs here, never on a request
             from . import deferred as _deferred
             _deferred.apply(S)
+            _deferred.finish_wipe(S)
         elif task["kind"] == "relink":
             # cg31: the API process's deferred linked re-linking (project.HANDOFF)
             from . import project as _project
