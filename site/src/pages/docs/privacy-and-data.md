@@ -26,7 +26,7 @@ Each project has its own folder in `~/.canongraph`, which only your macOS user a
 | An anonymous "app opened" count | At most once a day | The counting service; no content is sent |
 | Update checks and downloads | When the app looks for a new version, or you download a model | The site that hosts them |
 
-You can switch the count off in **Settings, then Privacy**. If you choose a model that runs on your Mac, text for that feature stays there.
+You can switch the count off in **Settings, then Advanced**, under **Privacy**. If you choose a model that runs on your Mac, text for that feature stays there.
 
 The full statement is on the [privacy page](../../privacy/).
 

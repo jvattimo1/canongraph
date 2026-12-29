@@ -27,7 +27,7 @@ index and the bundled models run on your Mac. Delete the app and that folder, an
   key. It holds the app version, your operating system name and major version, your CPU type and a
   random number made on first run: no account or user id, and never document text, file names,
   paths, names found in documents, questions or answers. Like any web request it reaches the
-  counting service with your IP address, which is not used for location. Settings → Privacy has a
+  counting service with your IP address, which is not used for location. Settings → Advanced → Privacy has a
   switch to turn it off. The exact fields are in
   `desktop/src-tauri/src/usage/schema.json`, and a test fails if the app sends anything not on that
   list.

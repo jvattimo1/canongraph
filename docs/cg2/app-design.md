@@ -1,5 +1,9 @@
 # CanonGraph 2.0 — Desktop App Design Brief
 
+> **History.** This is the brief the app was first built from. The principles and the visual language
+> still hold; the list of screens and routes does not (there is no Review queue, for one). For the app as
+> it is today, see [ARCHITECTURE.md](ARCHITECTURE.md) and [TECHNICAL.md](../TECHNICAL.md).
+
 The app is the product: **drop documents in → they become a searchable, cited memory and a graph that
 grows out of them → ask it anything and see the answer light up the graph.** Local-first (documents never leave the Mac). *Updated 2026-12-23: the app needs no account; it sends one anonymous, switchable "app opened" count (`desktop/src-tauri/src/usage.rs`).*
 

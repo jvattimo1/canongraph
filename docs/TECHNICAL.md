@@ -165,7 +165,7 @@ searched with the vector arm, read-only; another project by name (`profile=`) is
   project, one or several at once, or take it out again. Ticks on action items and a typed title
   move with the call.
 - **Summaries.** By rules, on the Mac, always: decisions, action items, figures and who said them,
-  each with its minute. Written by Claude only if you switch it on (see below). Every line is
+  each with its minute. Written by the AI you choose once you agree (see below). Every line is
   checked against the transcript.
 - **Import** (`importer.py`). Your AI app reads another tool (Notion, Fireflies, Otter, a Teams
   export) with its own connector and hands one call to CanonGraph through
@@ -179,22 +179,24 @@ searched with the vector arm, read-only; another project by name (`profile=`) is
 
 ## Reading and everything that sends text out
 
-Content leaves the Mac only through these, each off until you switch it on, each started through
-**your own Claude Code** run headless with no tools (which sends the text to Anthropic under your
-plan):
+Content leaves the Mac only through these, and only after you agree to a notice that names who
+receives it. You choose who reads: **your own Claude Code** (the text goes to Anthropic) or **your own
+Codex** (to OpenAI), both run headless with no tools under your own plan, the model on your Mac
+(nothing leaves it), or a command you set:
 
 | Feature | Switch | What is sent |
 |---|---|---|
 | Reading | per project | Document text and table rows, to build the Overview's facts and to read documents against each other |
-| Claude-written call summaries | per project | The transcript and your notes for that call |
-| The same, for calls not yet filed | one switch for the Mac | The same |
+| Re-reading | with Reading; its own switch | What changed since the last run, and the notes and questions of AI-app sessions |
+| Written call summaries | one choice for the app; a project can say no | The transcript and your notes for that call, and for a filed call the project's names and key facts |
+| "Change this page" on the Overview | asks the first time | Your sentence and the page's own text |
 | Table matching, linking pass | no screen; a per-project setting, off | Table rows |
 
 Each switch records who turned it on, when, and under which wording, and each run records what
 was sent (counts, not text) in the project's log (`canongraph/consent.py`). Reading works within a
 per-run and a daily limit. Recorded audio never leaves the Mac. The rest runs offline with bundled
 models. The app needs no account; it sends one anonymous "app opened" count a day (switchable off in
-Settings; `desktop/src-tauri/src/usage.rs`), checks for updates, and downloads models you ask for (pinned by sha256).
+Settings, Advanced, Privacy; `desktop/src-tauri/src/usage.rs`), checks for updates, and downloads models you ask for (pinned by sha256).
 The full list: [legal/NETWORK_INVENTORY.md](../legal/NETWORK_INVENTORY.md) and
 [legal/PRIVACY.md](../legal/PRIVACY.md); keep them true when network behaviour changes.
 

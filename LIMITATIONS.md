@@ -15,7 +15,7 @@ free, open-source (MIT) Mac app. It is not a multi-tenant service.
   Recording the Mac's sound needs macOS 14.4 or later. A build with no signing identity is signed
   ad hoc and Gatekeeper blocks it on another Mac. The engine and CLI run on Linux from a checkout,
   without OCR.
-- **No account is needed.** The app has no sign-in. It sends one anonymous "app opened" count a day, which Settings → Privacy switches off.
+- **No account is needed.** The app has no sign-in. It sends one anonymous "app opened" count a day, which Settings → Advanced → Privacy switches off.
 - **Memory.** A project of about 1,500 documents has been seen using about 6 GB in the engine
   while open (an invented project of that shape measures about 1.5 GB), and the two workers use
   1.7 to 3.6 GB (import) and 5 to 7 GB (extraction) while they run. Two projects importing at once
@@ -31,7 +31,7 @@ free, open-source (MIT) Mac app. It is not a multi-tenant service.
 
 - **Needs Reading switched on** for facts from narrative documents; the first build makes roughly
   10 to 45 calls to the AI you chose (Claude Code, Codex or a model on your Mac). Tables are read without it.
-- **Unseen kinds of document are the weak spot.** On invented rooms nobody tuned on, what is shown
+- **Unseen kinds of document are the weak spot.** On invented rooms nobody tuned on,
   about 97% of what is shown is right and 97% of the expected facts are found (about 77% at first
   contact with a new room). Shapes the rooms did not contain have been missed on real projects
   (an industry report read as the company's own statement, an answered request list, a headcount
@@ -94,17 +94,15 @@ free, open-source (MIT) Mac app. It is not a multi-tenant service.
 - **A call recorded from the middle** is flagged as partial, from the calendar or from a
   mid-sentence start; neither sign is always present.
 - **Opening a call of a project that is not open** opens that project fully, which can start its
-  extraction worker. The same holds for a tick, "write again" or "Write with Claude" there.
+  extraction worker. The same holds for a tick, "Write summary" or "Write it again" there.
 - **Filing.** A call filed into two projects keeps its ticks, title and summary in the first only.
   Filing from the command line and the app at the same moment is not covered. A call filed and then
   taken out gets back the ticks it had before filing. The audio of a live recording is not moved when
   the call is taken out. After filing from "Not filed" the page can fail to open the call
   ("not found") until you reopen it.
 - **A typed title** is used in the list and by AI apps, not in search, exports or the Overview.
-- **Summaries.** "Write with Claude" follows the open project's setting, not the one the call was
-  filed into (the engine is right and falls back to rules). The daily limit for Claude summaries
-  resets when the engine restarts. The Mac-wide switch for calls not yet filed is shown only in
-  Settings, Calls.
+- **Summaries.** Written summaries share one daily limit for the whole Mac. Past it, a call keeps its
+  built-in summary until the next day.
 - **An AI app that knows a call's job id** can still read a call filed into a walled project; the
   list no longer hands out such ids.
 - **Any process of your user can read the engine's environment**, including its token. An AI app

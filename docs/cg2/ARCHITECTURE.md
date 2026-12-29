@@ -2,9 +2,9 @@
 
 CanonGraph keeps one memory per project on your Mac: documents and calls in, cited facts, tables
 and a map out. It is used by the **desktop app** (a person) and by **agents** (Claude Code, Codex,
-Cursor, Claude Desktop over MCP). Content leaves the Mac only through opt-in features that send text
-to Anthropic through your own Claude Code (Reading, Claude call summaries, the table matching and
-linking pass); the list is [legal/NETWORK_INVENTORY.md](../../legal/NETWORK_INVENTORY.md). The
+Cursor, Claude Desktop over MCP). Content leaves the Mac only through features you agree to first, which send text
+to the AI you chose: your own Claude Code (Anthropic), your own Codex (OpenAI) or a command you set;
+with the model on your Mac nothing leaves it. The list is [legal/NETWORK_INVENTORY.md](../../legal/NETWORK_INVENTORY.md). The
 overview of what each part does is [TECHNICAL.md](../TECHNICAL.md); this page is the map.
 
 ## The system today
@@ -44,8 +44,8 @@ Who talks to whom:
   SQLite serialises writers; readers do not wait.
 - The API process records work in the job table and starts workers (same binary, `worker --lane`).
   Workers read and write the same project files and report back through them.
-- Claude is reached only through your own Claude Code run headless, per feature, after you switch
-  it on.
+- An outside model is reached only through the provider you chose (`canongraph/providers.py`), run
+  headless, per feature, after you agree.
 
 ## Where things live
 
@@ -150,7 +150,7 @@ Four layers that connect the map without a model, all written as tentative findi
 same policy: tables to graph (`tabular/mapper.py`; caps `CG_TABLE_GRAPH_MAX_ROWS`,
 `CG_TABLE_GRAPH_MAX_DOC_ROWS`), fixed prose patterns (`relpatterns.py`, `CG_REL_PATTERNS=off`),
 node admission and demotion of nodes with no edge, value or support (`admission.py`,
-`CG_ADMISSION=off`), and **Rebuild graph** (`regraph.py`, Settings, Diagnostics) which re-reads
+`CG_ADMISSION=off`), and **Rebuild graph** (`regraph.py`, Settings, Advanced) which re-reads
 every document and sets aside engine-written facts the current engine no longer finds. Measure:
 `scripts/eval/graph_quality.py`.
 
