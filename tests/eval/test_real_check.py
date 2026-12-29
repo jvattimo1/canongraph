@@ -92,10 +92,17 @@ def test_two_runs_give_identical_numbers(project, first_run):
         json.dumps(_strip_timing(first_run), sort_keys=True)
 
 
+def _files(folder):
+    """Every file's size and time, without SQLite's `-shm` and an EMPTY `-wal`: they come and go with a
+    connection that only reads. A journal that holds anything was written to, and stays in."""
+    return {k: v for k, v in rc.snapshot(folder).items()
+            if not (k.endswith("-shm") or (k.endswith("-wal") and v[0] == 0))}
+
+
 def test_run_writes_nothing_into_the_project(project):
-    before = rc.snapshot(project["data"])
+    before = _files(project["data"])
     rc.run_check(n=40, seed=3)
-    assert rc.snapshot(project["data"]) == before
+    assert _files(project["data"]) == before
 
 
 def test_settle_flag_reports_a_number(project):

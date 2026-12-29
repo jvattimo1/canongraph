@@ -94,11 +94,11 @@ def test_a_non_active_project_is_read_at_once_by_its_own_ingest_worker(api, monk
     f = _file(docs, "a.md", "Alder only.\n")
     r = client.post("/api/v1/imports", json={"paths": [f], "memory": "Alder"})
     assert r.status_code == 200, r.text
-    assert asked == [("Alder", "ingest")]
+    assert set(asked) == {("Alder", "ingest")}            # a waiting import may ask for it again
     assert _rows(S, "Larch") == [] and len(_rows(S, "Alder")) == 1
     asked.clear()
     client.post("/api/v1/imports", json={"paths": [f]})   # no memory: the active project, as before
-    assert asked == [("Larch", "ingest")]
+    assert set(asked) == {("Larch", "ingest")}
 
 
 def test_two_projects_are_read_side_by_side_by_their_own_readers(api):

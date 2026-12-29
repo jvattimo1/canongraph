@@ -62,11 +62,30 @@ class _Slow:
             time.sleep(outer.delay)
             return outer.real(proj, *a, **k)
         monkeypatch.setattr(Projector, "rebuild_from_log", slow)
+        # an import that commits first does the pending replay itself, inside `project()`
+        self.by_import = 0
+        real_project = Projector.project
+
+        def project(proj, *a, **k):
+            pending = D.pending_full_replay(proj.store)
+            out = real_project(proj, *a, **k)
+            if pending and not D.pending_full_replay(proj.store):
+                outer.by_import += 1
+            return out
+        monkeypatch.setattr(Projector, "project", project)
+
+    @property
+    def replays(self):
+        """Every replay of a pending action, whichever of the two did it."""
+        return self.calls + self.by_import
 
 
 def _bulk(i):
     return (f"imp{i}.md", f"Import note {i}\n\nCortland Freight shipped lane {i} for Harbor Analytics. "
             f"Daniel Ferreira reviewed item {i}.\n" + ("Filler sentence. " * 30))
+
+
+_IMPORTING = {}                    # the running import, so a comparison can end it first
 
 
 def _import(stop, stats, cap=40):
@@ -95,6 +114,7 @@ def _go_busy(monkeypatch):
     th = threading.Thread(target=_import, args=(stop, stats), daemon=True)
     th.start()
     stats.update(stop=stop, thread=th)
+    _IMPORTING.update(stop=stop, thread=th)
     reindex.start(S)
     time.sleep(0.4)
     c = TestClient(S.build_rest_app(), raise_server_exceptions=False)
@@ -184,7 +204,12 @@ def _tables(s):
 
 
 def _settled_equals_replay():
-    """Replay == incremental: once everything settled, a full rebuild changes nothing."""
+    """Replay == incremental: once everything settled, a full rebuild changes nothing. The import ends
+    first: a file that arrives between the two readings is a difference of the test's own making."""
+    if _IMPORTING:
+        _IMPORTING["stop"].set()
+        _IMPORTING["thread"].join(120)
+        assert not _IMPORTING["thread"].is_alive(), "the import did not stop"
     assert _wait_applied(), "the background apply never finished"
     S.wait_for_extraction(180)
     time.sleep(0.5)
@@ -330,7 +355,7 @@ def _seed_secret(c, h):
 def test_redact_hides_the_document_before_the_rebuild(busy):
     S_, c, h, slow, stats = busy
     _seed_secret(c, h)
-    calls_before = slow.calls
+    calls_before = slow.replays
     dt, r = _post(c, h, "/v1/redact", {"doc_id": "secret.md"})
     assert r.status_code == 200, r.text
     assert dt < 2.0, f"redact took {dt:.1f}s (a rebuild is {SLOW:.0f}s)"
@@ -341,7 +366,7 @@ def test_redact_hides_the_document_before_the_rebuild(busy):
     assert S.get_document("secret.md").get("found") is False or \
         SECRET.lower() not in json.dumps(S.get_document("secret.md")).lower()
     assert _wait_applied()
-    assert slow.calls > calls_before, "the background apply should have rebuilt"
+    assert slow.replays > calls_before, "nothing replayed the log after the removal"
     assert _leaks(SECRET) == [], _leaks(SECRET)
     _settled_equals_replay()
 
@@ -701,13 +726,13 @@ def test_extend_in_a_request_defers_its_rebuild(busy, monkeypatch):
     for ent in grown["entities"]:
         if ent["key"] == "organization":
             ent["properties"] = list(ent.get("properties") or []) + ["tickerish"]
-    before = slow.calls
+    before = slow.replays
     with D.request_scope() as holder:
         dt, out = _timed(lambda: S.extend(grown))
     assert "error" not in out, out
     assert holder["deferred"] is True and dt < 2.5, (dt, out)
     assert _wait_applied()
-    assert _eventually(lambda: slow.calls > before)
+    assert _eventually(lambda: slow.replays > before)
     ent = next(e for e in S.get_topology()["entities"] if e["key"] == "organization")
     assert "tickerish" in ent["properties"]
 

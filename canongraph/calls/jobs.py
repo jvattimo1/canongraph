@@ -924,12 +924,20 @@ def clear_finished() -> int:
 
 
 def reset() -> None:
-    """Tests: forget everything in memory (the worker finishes its current job first)."""
-    global _LOADED_FROM, _DISK_STAMP, _FOREIGN
+    """Tests: forget everything in memory (the worker finishes its current job first, and ends: one
+    left waiting would take the next test's queued job, also where that test starts no worker)."""
+    global _LOADED_FROM, _DISK_STAMP, _FOREIGN, _WORKER
     with _LOCK:
         for ev in _CANCEL.values():
             ev.set()
-    wait_idle(30)
+    old = _WORKER
+    if old is not None and old is not threading.current_thread() and old.is_alive():
+        wait_idle(30)                       # (with no worker, nothing would ever finish a queued job)
+        with _LOCK:
+            _WORKER = None
+            old.retired = True
+        _WAKE.set()
+        old.join(5)
     with _LOCK:
         _JOBS.clear()
         _CANCEL.clear()
@@ -1016,7 +1024,7 @@ def _loop() -> None:
     bgpriority.mark()
     stt.set_qos(os.getenv("CG_STT_QOS", "utility"))
     idle_since = time.monotonic()
-    while True:
+    while not getattr(threading.current_thread(), "retired", False):
         job = _next()
         if job is None:
             if time.monotonic() - idle_since > 60:

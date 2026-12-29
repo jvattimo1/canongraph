@@ -64,8 +64,9 @@ def test_reads_are_served_as_of_the_last_build_only_while_others_write(S, monkey
     """Deliberate break (applied, seen to fail, reverted): readcache.cached not checking
     `external_only` -> after the person's own write the old queue was served."""
     import time as _t
-    from canongraph import readcache
+    from canongraph import namebook, readcache
     readcache.clear()
+    assert namebook.settle(S._store())          # the import's own name book is this process writing too
     built = []
 
     def build():
