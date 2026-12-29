@@ -78,6 +78,16 @@ jobs:
           uv pip install -e . --no-deps
           echo "$PWD/.venv/bin" >> "$GITHUB_PATH"
 
+      # The small search model the tests use (30 MB), fetched once and kept: a runner that loses its
+      # connection for a moment later on does not fail the tests that load it.
+      - name: Search model
+        run: |
+          for i in 1 2 3 4 5; do
+            python -c "from canongraph.embed import make_embedder; make_embedder().embed(['ready'])" && exit 0
+            sleep $((i * 10))
+          done
+          exit 1
+
       # The embedded backend (one SQLite store) runs end to end with zero external services —
       # that is what CI verifies.
       #
@@ -95,6 +105,7 @@ jobs:
         env:
           PART: ${{ matrix.part }}
           COVERAGE_FILE: .coverage.part${{ matrix.part }}
+          COVERAGE_CORE: sysmon   # Python's own monitoring: half the time of the default tracer
         run: |
           git ls-files 'tests/*test_*.py' | grep -E '/test_[^/]*\.py$' | sort \
             | awk -v p="$PART" 'NR % 10 == p % 10' > "$RUNNER_TEMP/part.txt"

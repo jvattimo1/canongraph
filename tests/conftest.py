@@ -150,7 +150,10 @@ def _isolate_canongraph_home(tmp_path_factory, monkeypatch, request):
                                 "cg-overview-build", "cg-briefing-build", "cg-briefing-live",
                                 "canongraph-model-warmup")) \
                 and _t is not _threading.current_thread():
-            _t.join(20.0)
+            try:
+                _t.join(20.0)
+            except RuntimeError:        # listed, but not started yet on a slow machine: nothing to wait for
+                pass
     # The model lane's one thread lives for the whole process: a names pass still in its hands
     # goes on in the next test's gap between two homes. Drop what is queued, let the one in hand end.
     _jobs = _sys.modules.get("canongraph.extraction_jobs")

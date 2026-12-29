@@ -90,9 +90,6 @@ def test_a_closed_stores_reads_still_answer_on_the_shared_connection(tmp_path, p
 @pytest.mark.skipif(sys.platform != "darwin", reason="unexplained on Linux; the app runs on macOS")
 def test_retired_stores_give_back_their_descriptors(tmp_path, pool, monkeypatch):
     import weakref
-    cov = sys.modules.get("coverage")
-    if cov is not None and cov.Coverage.current() is not None:
-        pytest.skip("measuring coverage keeps the pool threads' connections alive; run it without --cov")
     from canongraph import server
     monkeypatch.setattr(server, "ORPHAN_REAP_AFTER", (60.0,))    # the test reaps by itself
     gc.collect()

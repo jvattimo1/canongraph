@@ -665,7 +665,7 @@ def test_extend_in_a_request_defers_its_rebuild(busy, monkeypatch):
     assert "error" not in out, out
     assert holder["deferred"] is True and dt < 2.5, (dt, out)
     assert _wait_applied()
-    assert slow.calls > before
+    assert _eventually(lambda: slow.calls > before)
     ent = next(e for e in S.get_topology()["entities"] if e["key"] == "organization")
     assert "tickerish" in ent["properties"]
 
