@@ -1677,8 +1677,9 @@ class SqliteLogStore(LogStoreBase):
         except sqlite3.Error:
             _log.debug("could not bump the rewrite counter", exc_info=True)
 
-    def secure_scrub(self) -> None:
-        """Best-effort scrub of freed pages/WAL after a privacy compaction (redact). With
+    def secure_scrub(self) -> bool:
+        """Best-effort scrub of freed pages/WAL after a privacy compaction (redact); True when the
+        journal was emptied, False when a reader or an error was in the way. With
         secure_delete=ON the deleted rows are already zeroed in the main DB; this truncates the
         WAL (so redacted plaintext doesn't linger there) and VACUUMs to release freed pages —
         cheap at embedded scale. HARDENING, not a guarantee of unrecoverability. Must run
@@ -1696,9 +1697,9 @@ class SqliteLogStore(LogStoreBase):
             with self._lock:
                 self._conn.execute("PRAGMA wal_checkpoint(TRUNCATE)")
                 self._conn.execute("VACUUM")
-                self._conn.execute("PRAGMA wal_checkpoint(TRUNCATE)")
+                return self._conn.execute("PRAGMA wal_checkpoint(TRUNCATE)").fetchone()[0] == 0
         except Exception:
-            pass
+            return False
 
     # cg43: kinds whose payloads are whole tables (hundreds of MB on a spreadsheet-heavy memory:
     # two events were 640 of 770 MB on a large upgraded memory). The fold of the log that decides

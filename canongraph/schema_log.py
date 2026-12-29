@@ -990,6 +990,22 @@ def read_cache_header(path: str) -> Optional[str]:
     return m.group(1) if m else None
 
 
+def _read_cache(path: str, tries: int = 5) -> Optional[tuple]:
+    """(header, topology) of ONE version of the file, or None when it cannot be read. The file is
+    replaced whole, so a header that is the same before and after the load belongs to the content."""
+    from .topology import load_topology
+    for _ in range(tries):
+        try:
+            st, header = os.stat(path), read_cache_header(path)
+            t = load_topology(path)
+            again = os.stat(path)
+        except Exception:  # noqa: BLE001 - missing or half-edited by hand: the caller has its own copy
+            return None
+        if (st.st_ino, st.st_mtime_ns, st.st_size) == (again.st_ino, again.st_mtime_ns, again.st_size):
+            return header, t
+    return None
+
+
 def _header_line(topology: Topology) -> str:
     return (f"# canongraph: topology cache — the event log is the source of truth; edits here "
             f"are adopted as a topology_set on next open (sha={spec_hash(topology)})\n")
@@ -1105,7 +1121,20 @@ def sync_on_open(log, topology: Topology, topology_path: Optional[str] = None,
         return eff          # in sync; the file is never touched just for being opened
     if not writable:
         return eff
-    header = read_cache_header(topology_path) if topology_path else None
+    if topology_path:
+        # The caller read the file a moment ago, and a schema change may have landed since: the old
+        # content beside the NEW header looked like a hand edit and was adopted, which silently
+        # reverted the change. So the file is read again, header and content as one, and then the log.
+        fresh = _read_cache(topology_path)
+        if fresh is not None:
+            topology = fresh[1]
+            events = read_schema_events(log)
+            eff = fold(events).topology() or eff
+            if spec_hash(topology) == spec_hash(eff):
+                return eff
+        header = fresh[0] if fresh is not None else read_cache_header(topology_path)
+    else:
+        header = None
     yaml_hash = spec_hash(topology)
     if header is None and yaml_hash in _historical_hashes(events):
         # A headerless file that equals an EARLIER state of this log's schema: it is a cache
@@ -1123,8 +1152,14 @@ def sync_on_open(log, topology: Topology, topology_path: Optional[str] = None,
     # which is what every pre-Phase-4 caller did and meant): ADOPT it into the log, so the change
     # is recorded rather than silently discarded — and the next open sees them agree.
     try:
-        log.append_events([topology_set_event(topology, ADOPT_ACTOR,
-                                              "adopted a topology edit made outside the log")])
+        with log.exclusive():
+            now = read_schema_events(log)
+            if [e.get("event_id") for e in now] != [e.get("event_id") for e in events]:
+                # a schema change landed while this open was deciding: it wins, and an edit that is
+                # still in the file is looked at again by the next open
+                return fold(now).topology() or eff
+            log.append_events([topology_set_event(topology, ADOPT_ACTOR,
+                                                  "adopted a topology edit made outside the log")])
         new_eff = fold(read_schema_events(log)).topology() or topology
         if topology_path and spec_of(new_eff) != spec_of(topology):
             write_topology_cache(topology_path, new_eff)     # lineage fields to carry

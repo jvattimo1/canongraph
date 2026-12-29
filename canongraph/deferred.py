@@ -242,35 +242,67 @@ def apply(S) -> bool:
     s = S._store()
     if not hasattr(s, "projected_watermark"):
         return False
-    if not pending_full_replay(s):
+    rebuilt = False
+    if pending_full_replay(s):
+        with s.write_lock():
+            if pending_kinds(s):
+                S._projector().rebuild_from_log(floor=S._demote_floor(), defer_linked=True)
+                rebuilt = True
+        if rebuilt:
+            _flush_linked_in_batches(S, s)
+    if wipe_owed(s):                 # also when an import's own refresh did the rebuild first
+        _wipe(S, s)
+    return rebuilt
+
+
+_WIPED = "wiped_upto"                # index_meta: the newest privacy event whose words left the files
+
+
+def _last_privacy_event(s) -> int:
+    marks = ",".join("?" for _ in PRIVACY_KINDS)
+    rows = s.query(f"SELECT COALESCE(MAX(event_id), 0) AS n FROM event_log WHERE kind IN ({marks})", PRIVACY_KINDS)
+    return int(rows[0]["n"]) if rows else 0
+
+
+def wipe_owed(s) -> bool:
+    """True until the files were wiped after the newest "forget this". Kept in the project, not in the
+    process that rebuilds: whoever refreshes the projection first (an import often does), and whatever
+    is restarted in between, the words still leave the journals."""
+    if not hasattr(s, "_meta_read"):
         return False
-    privacy = False
-    with s.write_lock():
-        pend = pending_kinds(s)
-        if not pend:
-            return False
-        privacy = any(k in PRIVACY_KINDS for k in pend)
-        S._projector().rebuild_from_log(floor=S._demote_floor(), defer_linked=True)
-    _flush_linked_in_batches(S, s)
-    if privacy:
-        # what `_redact_document` did inline after its rebuild: put back what the OTHER documents
-        # say in the deal-event view (from the cache, no model call), then -- hardening, after the
-        # content is already unreachable -- truncate the WAL / VACUUM the store and scrub the
-        # chunk-vector file
-        try:
-            from . import prose_events as _pe
-            _pe.refold(S)
-        except Exception as exc:  # noqa: BLE001 - privacy holds; the next pass re-folds
-            logger.warning("deferred redact: the deal-event view was not re-folded (%s)",
-                           type(exc).__name__)
-        try:
-            with s.write_lock():
-                if hasattr(s, "secure_scrub"):
-                    s.secure_scrub()
-                S._scrub_graph(S._graph())
-        except Exception:  # noqa: BLE001
-            logger.warning("deferred scrub after a privacy action failed", exc_info=True)
-    return True
+    return _last_privacy_event(s) > int(s._meta_read(_WIPED) or 0)
+
+
+def finish_wipe(S, tries: int = 4) -> None:
+    """The worker process's catch-up runs once: try a wipe that a reader held up again, for some seconds."""
+    for i in range(tries):
+        if not wipe_owed(S._store()):
+            return
+        time.sleep(2.0 * (i + 1))
+        _wipe(S, S._store())
+
+
+def _wipe(S, s) -> None:
+    """What `_redact_document` does inline after its rebuild: put back what the OTHER documents say in
+    the deal-event view (from the cache, no model call), then -- hardening, after the content is
+    already unreachable -- truncate the WAL / VACUUM the store and scrub the chunk-vector file. Noted
+    as done only when both files were emptied; a reader in the way leaves it owed."""
+    try:
+        from . import prose_events as _pe
+        _pe.refold(S)
+    except Exception as exc:  # noqa: BLE001 - privacy holds; the next pass re-folds
+        logger.warning("deferred redact: the deal-event view was not re-folded (%s)",
+                       type(exc).__name__)
+    try:
+        with s.write_lock():
+            upto = _last_privacy_event(s)
+            done = S._scrub_graph(S._graph()) is not False
+            if hasattr(s, "secure_scrub"):
+                done = s.secure_scrub() is not False and done
+            if done:
+                s._meta_set(_WIPED, str(upto))
+    except Exception:  # noqa: BLE001
+        logger.warning("deferred scrub after a privacy action failed", exc_info=True)
 
 
 def _flush_linked_in_batches(S, s) -> None:
@@ -294,7 +326,7 @@ def _run_apply(S, key: str) -> None:
             if _key(S) != key:
                 return                              # the memory changed under us
             apply(S)
-            if not pending_full_replay(S._store()):
+            if not pending_full_replay(S._store()) and not wipe_owed(S._store()):
                 return
         except Exception:  # noqa: BLE001
             logger.warning("background projection catch-up failed", exc_info=True)

@@ -123,12 +123,11 @@ class SqliteGraphStore:
         except Exception:
             pass
 
-    def secure_scrub(self) -> None:
+    def secure_scrub(self) -> bool:
         """Scrub the vector store's freed pages/WAL after a privacy compaction (the log store
         scrubs its own file; see SqliteVecRagIndex.secure_scrub)."""
         rag = self._ensure_rag()
-        if rag is not None:
-            rag.secure_scrub()
+        return rag is None or rag.secure_scrub()
 
     def _ensure_rag(self) -> Optional[SqliteVecRagIndex]:
         """The vector store, opened on demand — including on a READ-ONLY open that never learned

@@ -362,6 +362,48 @@ def test_redact_leaves_no_trace_in_the_files_once_applied(busy):
     assert not any(needle in b for b in blobs), "the redacted text survives in the log database"
 
 
+def _files_with(word):
+    base = S._store().db_path
+    folder = os.path.dirname(base)
+    return sorted(f for f in os.listdir(folder)
+                  if ".sqlite" in f and word.encode() in open(os.path.join(folder, f), "rb").read())
+
+
+def test_an_import_that_rebuilds_first_does_not_cancel_the_wipe(busy, monkeypatch):
+    """An import's own refresh often does the rebuild a removal asked for. The catch-up then found
+    nothing pending, returned, and the removed words stayed in the journals."""
+    S_, c, h, slow, stats = busy
+    stats["stop"].set()
+    stats["thread"].join(60)
+    _seed_secret(c, h)
+    monkeypatch.setattr(D, "schedule", lambda *_a, **_k: "queued")      # the catch-up has not run yet
+    assert _post(c, h, "/v1/redact", {"doc_id": "secret.md"})[1].status_code == 200
+    S.ingest_document("later.md", "Cortland Freight opened a new depot.", source="later.md")
+    assert not D.pending_full_replay(S._store()), "the import's refresh should have rebuilt"
+    assert D.wipe_owed(S._store())
+    assert D.apply(S) is False                                          # nothing left to rebuild...
+    D.finish_wipe(S)
+    assert not D.wipe_owed(S._store()) and _files_with(SECRET) == []    # ...and still wiped
+
+
+def test_a_wipe_held_up_by_a_reader_stays_owed(busy, monkeypatch):
+    S_, c, h, slow, stats = busy
+    stats["stop"].set()
+    stats["thread"].join(60)
+    S.wait_for_extraction(120)
+    _seed_secret(c, h)
+    assert _post(c, h, "/v1/redact", {"doc_id": "secret.md"})[1].status_code == 200
+    assert _wait_applied()
+    st = S._store()
+    monkeypatch.setattr(type(st), "secure_scrub", lambda self: False)
+    st._meta_set(D._WIPED, "0")
+    D._wipe(S, st)
+    assert D.wipe_owed(st)
+    monkeypatch.undo()
+    D._wipe(S, S._store())
+    assert not D.wipe_owed(S._store())
+
+
 def test_forget_cascade_hides_the_document_and_its_facts_before_the_rebuild(busy):
     S_, c, h, slow, stats = busy
     S.ingest_document("secret.md", SECRET_DOC, source="secret.md")
