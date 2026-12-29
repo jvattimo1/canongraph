@@ -28,7 +28,7 @@ sha2 = "0.10"
 # Watched folders + the Inbox (2.1 Track B, src/watch.rs). `notify` is FSEvents on macOS (one
 # kernel stream per watched root, recursive, no polling); `ignore` is ripgrep's gitignore matcher,
 # used ONLY for `.canongraphignore` so the syntax users already know from .gitignore just works.
-notify = "8"
+notify = "9"
 ignore = "0.4"
 base64 = "0.22"
 # Analytics schema enforcement (src/usage.rs): the `pattern` property type; also plugin_check.rs.
