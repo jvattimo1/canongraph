@@ -1,6 +1,6 @@
 # CanonGraph — handoff
 
-*Updated 2026-12-04 against the code at `bc/integration`. Read this first, then
+*Updated 2026-12-28 for 2.1.1. Read this first, then
 [docs/cg2/ARCHITECTURE.md](docs/cg2/ARCHITECTURE.md) for the picture and [AGENTS.md](AGENTS.md)
 for conventions. How a release is proven: [docs/RELEASING.md](docs/RELEASING.md). Older phase
 reports are in the project's internal history: they describe the code of their day.*
@@ -25,8 +25,8 @@ Ask and agents use the result, and every fact cites the document span, cell or c
   Reading, linking, call summaries and the table mapper use.
 - **Where a model is called.** The engine runs offline and replay never calls a model. Text goes
   to a model only in specific, opt-in features: the local Qwen tier (on loopback); and, through the
-  person's own Claude Code run headless, Reading, Claude call summaries (both per project; consent
-  and "what was sent" events, `canongraph/consent.py`), and the table mapper and linking pass (off,
+  person's own Claude Code or Codex run headless, Reading (per project), written call summaries (one
+  choice for the app; consent and "what was sent" events for both, `canongraph/consent.py`), and the table mapper and linking pass (off,
   no screen). The exact list is `legal/NETWORK_INVENTORY.md`; keep it true.
 - **Processes** (the project's internal history): imports and extraction
   run in worker processes of the same binary from a durable queue, so the app stays responsive.
@@ -77,8 +77,8 @@ cd desktop/src-tauri && cargo test --locked
 make release-gate                                          # see docs/RELEASING.md
 ```
 
-CI (`.github/workflows/ci.yml`, manual-only since 17 Nov 2026 — it does not run on a push): Python 3.13 from the hashed `requirements-lock.txt`, plus a macOS
-job for the app's `npm test` + `npm run build` and `cargo test --locked`. Release-gate stages
+CI (`.github/workflows/ci.yml`) runs on every pull request: the suite on macOS in ten parts, Python 3.13 from
+the hashed `requirements-lock.txt`, plus a job for the app's `npm test` + `npm run build` and `cargo test --locked`. Release-gate stages
 include the sealed held-out replay (where a sealed set exists) and the dependency audit.
 `.github/workflows/release-gate.yml` runs the CI-able subset on tags.
 

@@ -14,7 +14,7 @@ interface Props {
   noindex?: boolean;
 }
 const DEFAULT_DESC =
-  "A free, open-source Mac app that turns your documents, spreadsheets and calls into a connected knowledge graph for Claude, Codex, Cursor and Warp.";
+  "A free, open-source Mac app that turns your documents, spreadsheets and calls into a connected knowledge graph for the LLMs and AI apps you use.";
 const { title, description = DEFAULT_DESC, image = "og.png", noindex = false } = Astro.props;
 const fullTitle = title ? `${title} · CanonGraph` : "CanonGraph: one memory for your work and every AI app";
 const canonical = new URL(Astro.url.pathname, Astro.site).href;

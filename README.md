@@ -9,12 +9,12 @@
 
 <p align="center">
 CanonGraph is a free, open-source Mac app. It reads your documents, spreadsheets, e-mail and calls, links them
-into a knowledge graph, and gives Claude, Codex, Cursor and Warp one place to work from.
+into a knowledge graph, and gives the LLMs and AI apps you use one place to work from.
 </p>
 
 | **~60% fewer tokens** | **~40% less time** | **96% recall** | **15,000+ tests** |
 |:---:|:---:|:---:|:---:|
-| when an agent gathers from several file stores, and ~30% fewer with every file in one folder | than Claude working from the original files | in the top five results of our search benchmark, with 60 files or 6,000 | run against the engine and the app |
+| when an agent gathers from several file stores, and ~30% fewer with every file in one folder | than an LLM working from the original files | in the top five results of our search benchmark, with 60 files or 6,000 | run against the engine and the app |
 
 <p align="center">
   <img src="docs/images/overview.png" alt="The Overview of a sample project: headline numbers, key documents and a timeline, each value linked to its source" width="900">
@@ -164,10 +164,9 @@ CanonGraph. AI apps that run only in a web browser can't reach it.
 
 ## Workflows
 
-**In the terminal.** Open Warp, start Claude Code and work as you normally would:
+**In the terminal.** Start your AI tool and work as you normally would:
 
 ```text
-$ claude
 > What changed in this project since Monday?
 > Compare the two IT cost plans and show me what moved, with the cells.
 > Fill my board-update deck from this project and cite every figure.
@@ -189,8 +188,8 @@ Read it through before you send it.
 
 | | |
 |---|---|
-| **Far fewer tokens** | About 60% fewer when an agent gathers from several file stores, and about 30% fewer than Claude working from the original files in one folder, because your AI app reads what matters and not every file |
-| **Much faster** | About 40% less time overall than Claude working from the original files |
+| **Far fewer tokens** | About 60% fewer when an agent gathers from several file stores, and about 30% fewer than an LLM working from the original files in one folder, because your AI app reads what matters and not every file |
+| **Much faster** | About 40% less time overall than an LLM working from the original files |
 | **Holds up in long chats** | Answers stay as accurate late in a long chat as at the start |
 | **96% recall** | In our search benchmark, the source that answers the question is in the top five results 96% of the time, with 60 files or 6,000 |
 | **Bigger than a context window** | Only the passages that matter come back, the same ones each time you ask, and they're still there after the chat ends |
@@ -200,8 +199,8 @@ Read it through before you send it.
 | **Tested extensively** | More than 15,000 automated tests, a repeatable search benchmark and side-by-side runs on real work |
 
 Time and tokens were measured on a large real project, and answers were about as accurate. The 40% and 30% compare with
-Claude working from the original files in one folder. The 60% is for unattended jobs, compared with Claude using local
-stand-ins for file connectors, so live connectors may differ. The search benchmark uses small, clean files made for it.
+the same LLM working from the original files in one folder. The 60% is for unattended jobs, compared with the same LLM
+using local stand-ins for file connectors, so live connectors may differ. One LLM was measured; others may differ too. The search benchmark uses small, clean files made for it.
 You can run the [search benchmark](benchmarks/README.md) yourself.
 
 ## Privacy
@@ -217,7 +216,7 @@ More: [privacy](legal/PRIVACY.md) and [every network connection the app can make
 ## Good to know
 
 - Call recording is new and off until you turn it on. Turning on transcription downloads about 530 MB once. Tell people when you record.
-- Written call summaries and Reading use your own Claude Code or Codex plan, or a model on your Mac. A built-in summary needs neither.
+- Written call summaries and Reading use an AI plan you already have, or a model on your Mac. A built-in summary needs neither.
 - It runs on Macs with Apple silicon. Windows is planned.
 - AI can be wrong. Open the source before you rely on a figure. [What doesn't work yet](LIMITATIONS.md).
 

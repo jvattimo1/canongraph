@@ -1,10 +1,9 @@
 > Engineering inventory that backs every network claim in [PRIVACY.md](PRIVACY.md); not legal
-> advice. Re-verify before each release (method at the bottom). Sections that describe account
-> sign-in predate the decision (23 Dec 2026) that the app needs no account.
+> advice. Re-verify before each release (method at the bottom).
 
 # CanonGraph — outbound network inventory
 
-Verified against `main` @ 7424869 (2026-09-27) plus the in-flight branches named below. "Loopback"
+Verified against version 2.1.1 (2026-12-28) with the method at the bottom. "Loopback"
 means `127.0.0.1` on the user's own Mac; no packet leaves the machine.
 
 ## A. Connections to the internet that exist in the code today
@@ -47,9 +46,12 @@ means `127.0.0.1` on the user's own Mac; no packet leaves the machine.
 ## D. Data leaving the Mac through tools the USER connects (outside CanonGraph's control)
 
 * **AI clients connected over MCP** (Claude Desktop, Claude Code, Cursor, Codex…): when the user
-  connects one (Settings → Connections), that client reads from the user's memory and may send what
+  connects one (Settings → AI), that client reads from the user's memory and may send what
   it reads to ITS provider's cloud under THAT provider's terms. CanonGraph does not make that
   connection itself.
+* **"Send feedback"** (`desktop/app/src/lib/feedback.ts`): opens `https://canongraph.net/feedback/` in
+  the person's own browser, with the app's version in the address and nothing else. The app itself
+  sends nothing.
 * **"Hand off to an agent"** (`desktop/src-tauri/src/agents.rs`): opens Terminal and starts the
   user's own coding agent with a prompt the app prepared from the chosen document. The agent's
   network use is the agent's.
@@ -85,7 +87,7 @@ means `127.0.0.1` on the user's own Mac; no packet leaves the machine.
   not sent (never to a default). A prompt larger than the chosen provider can read is refused
   before it is sent: it is not a call, counts against no limit, and the status says it was too
   large for that model.
-* **Reading** (`canongraph/reading.py`, Settings → Models → Reading): OFF by default, per memory
+* **Reading** (`canongraph/reading.py`, Settings → AI → Reading): OFF by default, per memory
   (`<memory folder>/reading/settings.json`, `engine: off|claude|codex|local|command`; `claude` is
   Claude Code). When the user turns it on for a
   memory, the engine starts the user's own Claude Code headless (`claude -p`: no tool, no MCP, own
@@ -221,12 +223,12 @@ means `127.0.0.1` on the user's own Mac; no packet leaves the machine.
   writes (settings, session state, the transcription queue, staged transcripts) are owner-only
   (files 0600, folders 0700; `canongraph/private_fs.py`, as `private_fs.rs` does for the shell).
 
-## E. Accounts, usage analytics and updates (in the code; not yet in a shipped release)
+## E. Usage count and updates
 
 | # | What | Where in code | Destination | Trigger | Data sent |
 |---|---|---|---|---|---|
 | E1 | Update check + download (Tauri updater, minisign-verified) | `src-tauri/src/updater.rs` | `https://github.com/<releases repo>/releases/latest/download/latest.json` and the release asset | **Automatic**, 8 seconds after launch, only inside the desktop app (`desktop/app/src/components/UpdateNotice.svelte`); also Settings → "Check for updates" | IP address, `User-Agent`, current app version/platform/arch (Tauri updater request). |
-| E3 | The anonymous "app opened" count — PostHog | `src-tauri/src/usage.rs` (closed schema `src-tauri/src/usage/schema.json`; config `src-tauri/usage.config.json`; the page only has the Settings switch, `desktop/app/src/lib/usageCount.ts`) | `https://{us,eu}.i.posthog.com/capture/` (set in `usage.config.json`) | At most once per UTC day, shortly after launch, only when the build carries a key and the Settings → Privacy switch is on (default on); a failure is silent and not retried until the next launch | ONLY `app_opened` with app version, OS name, OS major version, CPU architecture, plus the random install id as `distinct_id`. No account or user id exists. IP address reaches the host as with any request (GeoIP disabled per event; the project should also discard client IP data). |
+| E3 | The anonymous "app opened" count — PostHog | `src-tauri/src/usage.rs` (closed schema `src-tauri/src/usage/schema.json`; config `src-tauri/usage.config.json`; the page only has the Settings switch, `desktop/app/src/lib/usageCount.ts`) | `https://{us,eu}.i.posthog.com/capture/` (set in `usage.config.json`) | At most once per UTC day, shortly after launch, only when the build carries a key and the Settings → Advanced → Privacy switch is on (default on); a failure is silent and not retried until the next launch | ONLY `app_opened` with app version, OS name, OS major version, CPU architecture, plus the random install id as `distinct_id`. No account or user id exists. IP address reaches the host as with any request (GeoIP disabled per event; the project should also discard client IP data). |
 
 E1: `tauri.conf.json` sets `plugins.updater.dangerousInsecureTransportProtocol: false`, and
 `updater.rs` restricts runtime overrides to https (loopback only in debug builds).

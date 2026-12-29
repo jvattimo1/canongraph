@@ -19,7 +19,7 @@ What you expected to happen instead.
 2. ...
 
 **Environment**
-- CanonGraph version (Settings → About):
+- CanonGraph version (Settings → Advanced → About):
 - macOS version and chip:
 - AI app used, if any (Claude Desktop, Claude Code, Codex, Cursor):
 

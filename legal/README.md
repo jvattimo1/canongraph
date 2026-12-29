@@ -33,7 +33,7 @@ notices and records behind that.
 | File | What it is |
 |---|---|
 | [PRIVACY.md](PRIVACY.md) | The privacy statement (plain language, tied to the code) |
-| [NETWORK_INVENTORY.md](NETWORK_INVENTORY.md) | Every outbound network connection the app makes (or will, once in-flight branches land), with file references |
+| [NETWORK_INVENTORY.md](NETWORK_INVENTORY.md) | Every outbound network connection the app makes, with file references |
 | [components.yaml](components.yaml) | Curated manifest of models, binaries, runtime, fonts — licence, source, pinned revision/sha256, verified on the HF hub / GitHub |
 | [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) / [.txt](THIRD_PARTY_NOTICES.txt) | GENERATED — every third-party component with licence texts and NOTICE files. The .txt ships in `CanonGraph.app/Contents/Resources/` and is shown in Settings → About |
 | [license-texts/](license-texts/) | Licence texts for curated components and canonical SPDX texts |

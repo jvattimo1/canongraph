@@ -95,4 +95,4 @@ uncertain or missing.
   not claim it.
 - **If the memory tools are missing** (no `search`), the CanonGraph integration is not connected:
   say so and stop; do not answer from your own context as if it came from memory. Open CanonGraph
-  -> Settings -> Connections -> Connect Claude Code, then start a new session.
+  -> Settings -> AI -> Connect Claude Code, then start a new session.

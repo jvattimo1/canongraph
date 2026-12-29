@@ -120,7 +120,7 @@ export function createStack(stage, labels, onPick) {
   for (let k = 0; k < 5; k++) { const w = 1.9 - k * 0.27, b = add(4, box(w, 0.15, 0.4, 0.07), solid(4, k === 0 ? C.cyan : 0x5f7d93, 1, k === 0 ? 0.55 : 0.1), 1.35 + w / 2, 0.02, -1.15 + k * 0.57); moving.push((t, a) => { b.position.y = 0.02 + (a === 4 && k === 0 ? 0.13 + Math.sin(t * 2.4) * 0.06 : 0); }); }
 
   // 6. the AI apps
-  [["Claude", C.amber], ["Codex", C.green], ["Cursor", C.blue], ["Warp", C.pink]].forEach(([t, c], k) => {
+  [["Chat", C.amber], ["Code", C.green], ["Terminal", C.blue], ["Agents", C.pink]].forEach(([t, c], k) => {
     const g = new T.Group(); g.position.set(-2.55 + k * 1.7, 0.04, 0.05); groups[5].add(g);
     const b = new T.Mesh(box(1.42, 0.22, 1.9, 0.2), solid(5, 0x223042, 1, 0.1)); b.renderOrder = 53; g.add(b);
     const f = new T.Mesh(new T.PlaneGeometry(1.36, 1.84), keep(5, new T.MeshBasicMaterial({ map: tex(300, 406, (q, w, h) => {

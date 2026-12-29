@@ -13,14 +13,16 @@ Instead, use GitHub's private vulnerability reporting: go to the repository's **
 → **Report a vulnerability**. This opens a private advisory visible only to the maintainers.
 
 Please include a description of the issue, steps to reproduce, and the impact. We'll acknowledge
-your report and keep you updated on the fix. Please do not include real documents or personal
+your report and keep you updated on the fix. If you cannot use GitHub, write to
+canongraphai@gmail.com and leave the details out until we reply. Please do not include real documents or personal
 data in a report; use invented examples.
 
 ## The security model in short
 
 - **Local by default.** Documents are read, indexed and searched on the Mac. The engine
   (`canongraph/`) makes no telemetry calls and the bundled models run offline. Text reaches
-  Anthropic only through the opt-in Claude features listed under *What can leave the Mac* below.
+  an AI provider only through the features listed under *What can leave the Mac* below, and only after
+  the person has agreed.
 - **The app page is not trusted with the engine.** The app's web page never holds the engine's
   token. Every call goes through one Rust proxy that normalises the URL and forwards only the
   method and path pairs in an explicit allow-list (`desktop/src-tauri/allowed_routes.txt`);
@@ -46,7 +48,8 @@ data in a report; use invented examples.
   (`requirements-engine.lock`, installed with `--require-hashes`), and the release gate runs
   `pip-audit`, `cargo audit` and `npm audit` (`scripts/gate/audit.py`). High and critical findings
   fail the release; an accepted advisory needs a reason and an expiry date in
-  `scripts/gate/audit-allowlist.json`. See [docs/RELEASING.md](docs/RELEASING.md).
+  `scripts/gate/audit-allowlist.json`. GitHub's code scanning runs on every pull request, and Dependabot
+  reports known problems in dependencies. See [docs/RELEASING.md](docs/RELEASING.md).
 
 ## Deployment notes
 
@@ -159,12 +162,14 @@ A few things to know when running CanonGraph beyond the app's own loopback engin
 
 ## What can leave the Mac
 
-Documents are read, indexed and searched on the Mac. Text goes to Anthropic only through opt-in
-features that start the person's own Claude Code headless (no tools, no MCP), and Claude Code
-sends it under the person's own subscription:
+Documents are read, indexed and searched on the Mac. The features below can send text to a
+model. The person chooses which: their own Claude Code (text goes to Anthropic), their own Codex (to
+OpenAI), the model on the Mac (nothing leaves it) or a command they set. Claude Code and Codex are
+started headless, with their own tools off, and send the text under the person's own plan:
 
-- **Reading** and **Claude call summaries**: each is switched on per project, and turning one on
-  is recorded as a consent event; each time text is sent, a "what was sent" event records the
+- **Reading** is switched on per project. **Written call summaries** follow one choice for the whole
+  app, and a project can say no. Nothing is sent before the person has agreed to a notice that names
+  the receiver. The agreement is recorded as a consent event; each time text is sent, a "what was sent" event records the
   counts (never the text or names) in the project's own log (`canongraph/consent.py`). Settings
   shows the last send.
 - **The table mapper and the linking pass**: off by default, with no screen of their own, and

@@ -28,7 +28,7 @@ export const layers = [
     more: ["#results", "What that saves"] },
   { id: "apps", name: "Your AI apps", // slim.py (seven tools), clients_rest.py, session_log.py, templates/, panels.py
     line: "Work in the AI you already use. All of them share the same project.",
-    facts: ["Ask, compare and calculate, with answers that can point to the page, cell or minute", "Turn a deck, memo or workbook you like into a new one from your project", "Keep a table, chart or checklist on your project page", "Save a decision in Claude and pick it up in Codex"],
+    facts: ["Ask, compare and calculate, with answers that can point to the page, cell or minute", "Turn a deck, memo or workbook you like into a new one from your project", "Keep a table, chart or checklist on your project page", "Save a decision in one AI app and pick it up in another"],
     nerd: "Apps connect through MCP, a standard way to give an AI tools. CanonGraph offers seven, such as search, read, map and remember.",
     more: ["#connect", "Connect your app"] },
 ] as const;
@@ -42,7 +42,7 @@ export const journeys: { id: string; name: string; steps: Step[] }[] = [
     { at: "reading", h: "Every format is opened up", p: "Pages become passages, spreadsheets become tables you can calculate with, and calls become transcripts. Each piece remembers where it came from." },
     { at: "memory", h: "It's searchable early on", p: "Files can be searched as they finish, while the rest are still coming in. Drafts and finals of the same document are grouped." },
     { at: "graph", h: "The connections appear", p: "The same supplier in a contract, a budget line and a call becomes one point on the map, linked to all three." },
-    { at: "apps", h: "Every AI app starts informed", p: "Claude, Codex, Cursor and Warp all begin from the same context. You don't upload or explain it again." },
+    { at: "apps", h: "Every AI app starts informed", p: "Every LLM you connect begins from the same context. You don't upload or explain it again." },
   ] },
   { id: "call", name: "Capture a call", steps: [
     { at: "files", h: "Press record on any call", p: "CanonGraph records your side and theirs straight from your Mac, so no bot joins the meeting." },

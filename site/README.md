@@ -1,4 +1,4 @@
-# canongraph.app
+# canongraph.net
 
 The public website: Astro, built to static files in `dist/`. Node 20.3+.
 
