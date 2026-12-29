@@ -11,10 +11,18 @@ export function readContent(name) {
   return existsSync(p) ? readFileSync(p, "utf8") : null;
 }
 
+// repeated until none is left: taking one tag out can join the pieces of another
+const stripTags = (s) => {
+  let out = s, before;
+  do {
+    before = out;
+    out = out.replace(/<[^>]+>/g, "");
+  } while (out !== before);
+  return out;
+};
+
 export const slug = (s) =>
-  String(s)
-    .toLowerCase()
-    .replace(/<[^>]+>/g, "")
+  stripTags(String(s).toLowerCase())
     .replace(/&[a-z]+;/g, "")
     .replace(/[^\p{L}\p{N}\s_-]/gu, "")
     .trim()

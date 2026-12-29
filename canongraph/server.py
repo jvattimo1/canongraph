@@ -12631,7 +12631,7 @@ def _attach_table_hits(query: str, out: Dict) -> None:
                               "sheet": t.get("sheet"), "range": t.get("range"),
                               "row_count": t.get("row_count")}
     except Exception:  # noqa: BLE001
-        logger.debug("table hits for %r failed", query, exc_info=True)
+        logger.debug("table hits failed", exc_info=True)
 
 
 def _source_weights(fused) -> Dict[str, float]:
@@ -12663,7 +12663,7 @@ def _attach_table_result(query: str, out: Dict) -> None:
         from .tabular import service as _tab
         r = _tab.answer_question(_store(), query, allow_model=False)
     except Exception:  # noqa: BLE001
-        logger.debug("table result for %r failed", query, exc_info=True)
+        logger.debug("table result failed", exc_info=True)
         r = None
     if r is not None:
         out["table_result"] = _tab.compact_citations(r)

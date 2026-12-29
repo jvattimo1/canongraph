@@ -33,7 +33,7 @@ def _safe_filename(doc_id: str) -> str:
     overwrites the same file) without collisions between different doc_ids whose slugs coincide.
     The real doc_id is always stored inside the item JSON, never derived back from the name."""
     slug = re.sub(r"[^A-Za-z0-9._-]", "_", doc_id)[:64] or "item"
-    h = hashlib.sha1(doc_id.encode("utf-8")).hexdigest()[:12]
+    h = hashlib.sha1(doc_id.encode("utf-8"), usedforsecurity=False).hexdigest()[:12]
     return f"{slug}-{h}.json"
 
 _MAX_ATTEMPTS = 5

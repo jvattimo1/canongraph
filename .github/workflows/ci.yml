@@ -37,48 +37,56 @@ jobs:
           done
           [ "$missing" = 0 ] || { echo "Run: git rebase --signoff $BASE"; exit 1; }
 
-  test:
+  # The suite takes well over an hour on one of GitHub's runners, so its test files are dealt out over
+  # ten runners. Every file runs exactly once; `test` below joins the coverage and is the required check.
+  test-part:
     if: github.event_name == 'workflow_dispatch' || !github.event.repository.private
-    name: test (embedded) · py${{ matrix.python-version }}
-    runs-on: ubuntu-latest
-    # A hung test once held this job for GitHub's 6-hour limit; the suite takes well under an hour.
+    name: tests, part ${{ matrix.part }} of 10
+    # On the Mac, because that is where the app runs: the sandbox around scripts and AI programs, the
+    # audio and text-reading tools and the bundled SQLite are the Mac's own.
+    runs-on: macos-latest
+    # A hung test once held this job for GitHub's 6-hour limit.
     timeout-minutes: 60
     strategy:
       fail-fast: false
       matrix:
-        # The app ships a frozen Python 3.13 and the code uses 3.12+ syntax (PEP 701 f-strings).
-        python-version: ["3.13"]
+        part: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
     env:
-      # run_script confines its worker with the macOS Seatbelt sandbox and turns itself off
-      # elsewhere; without it the server registers the 53-tool list instead of the 7-tool one.
-      # tests/conftest.py opts in for the test process, but tests that start a real stdio server
-      # start it in a child process, which only inherits this. Removing it failed eight tests.
-      CG_CODEMODE_ALLOW_UNCONFINED: "1"
+      # uv's own Python: the one from actions/setup-python is built without loadable SQLite extensions
+      # on macOS, and search needs sqlite-vec.
+      UV_PYTHON_PREFERENCE: only-managed
 
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
 
-      - name: Set up Python ${{ matrix.python-version }}
-        uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
-        with:
-          python-version: ${{ matrix.python-version }}
-          cache: pip
+      - uses: astral-sh/setup-uv@d4b2f3b6ecc6e67c4457f6d3e41ec42d3d0fcb86 # v5
+
+      # The eval harnesses (scripts/eval/round3..5) mirror their PDF corpora with poppler's
+      # pdftotext; without it their fixtures read as empty and the carrier audits fail.
+      - name: System tools (poppler)
+        run: command -v pdftotext || brew install --quiet poppler
 
       # Reproducible, hash-checked install from the committed lockfile (`scripts/refresh_locks.sh`
       # regenerates it when pyproject's dependencies change; it is constrained by
       # requirements-engine.lock, the set the desktop build ships), then the package itself
-      # without touching deps. No torch (the st/spotter extras): the app does not ship it, and its
-      # CUDA wheels alone overflow the runner's disk. Every file is checked against its sha256.
-      # The eval harnesses (scripts/eval/round3..5) mirror their PDF corpora with poppler's
-      # pdftotext; without it their fixtures read as empty and the carrier audits fail.
-      - name: System tools (poppler)
-        run: sudo apt-get update -qq && sudo apt-get install -y -qq poppler-utils
-
+      # without touching deps. No torch (the st/spotter extras): the app does not ship it.
+      # Every file is checked against its sha256.
       - name: Install (from lockfile)
         run: |
-          python -m pip install --upgrade pip
-          pip install --require-hashes -r requirements-lock.txt
-          pip install -e . --no-deps
+          uv venv --python 3.13 .venv
+          uv pip install --require-hashes -r requirements-lock.txt
+          uv pip install -e . --no-deps
+          echo "$PWD/.venv/bin" >> "$GITHUB_PATH"
+
+      # The small search model the tests use (30 MB), fetched once and kept: a runner that loses its
+      # connection for a moment later on does not fail the tests that load it.
+      - name: Search model
+        run: |
+          for i in 1 2 3 4 5; do
+            python -c "from canongraph.embed import make_embedder; make_embedder().embed(['ready'])" && exit 0
+            sleep $((i * 10))
+          done
+          exit 1
 
       # The embedded backend (one SQLite store) runs end to end with zero external services —
       # that is what CI verifies.
@@ -89,14 +97,61 @@ jobs:
       # (ceilings for duplicate rate) at today's measured baseline and get raised as
       # #10 (real resolution) and #12 (hybrid retrieval) land.
       #
-      # Coverage is folded into this single run (no second suite pass) via pytest-cov.
-      # The gate — source/omit and fail_under=84 — lives in [tool.coverage.*] in
-      # pyproject.toml and is measured against exactly this run, so the floor is real here
-      # and not flaky. See the note there.
-      - name: Run tests (with coverage gate)
+      # Coverage is measured in the same run. The floor (fail_under in [tool.coverage.*] in
+      # pyproject.toml) is for the whole suite, so it is checked in `test`, not per part.
+      - name: Run this part of the tests
         # --timeout: a hung test fails by name after 10 minutes instead of holding the job.
         # --durations: the slowest tests are listed, so the suite's time can be cut where it is.
-        run: pytest -q --timeout=600 --durations=40 --cov=canongraph --cov-report=term-missing
+        env:
+          PART: ${{ matrix.part }}
+          COVERAGE_FILE: .coverage.part${{ matrix.part }}
+          COVERAGE_CORE: sysmon   # Python's own monitoring: half the time of the default tracer
+        run: |
+          git ls-files 'tests/*test_*.py' | grep -E '/test_[^/]*\.py$' | sort \
+            | awk -v p="$PART" 'NR % 10 == p % 10' > "$RUNNER_TEMP/part.txt"
+          wc -l "$RUNNER_TEMP/part.txt"
+          ulimit -n 10240   # macOS starts a program at 256 open files; a run of a thousand tests holds more
+          xargs pytest -q -ra --timeout=600 --durations=20 --cov=canongraph --cov-report= --cov-fail-under=0 \
+            < "$RUNNER_TEMP/part.txt"
+
+      - name: Keep the coverage data
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: coverage-part-${{ matrix.part }}
+          path: .coverage.part*
+          include-hidden-files: true
+          retention-days: 1
+
+  test:
+    if: always() && (github.event_name == 'workflow_dispatch' || !github.event.repository.private)
+    needs: test-part
+    name: test (embedded) · py3.13
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Every part passed
+        env:
+          RESULT: ${{ needs.test-part.result }}
+        run: test "$RESULT" = success
+
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
+        with:
+          python-version: "3.13"
+
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
+        with:
+          pattern: coverage-part-*
+          merge-multiple: true
+
+      - name: Coverage of the whole suite (with its floor)
+        run: |
+          awk '/^coverage==/ {f=1; print; next} /^[^ ]/ {f=0} f' requirements-lock.txt > "$RUNNER_TEMP/coverage.txt"
+          pip install --require-hashes -r "$RUNNER_TEMP/coverage.txt"
+          coverage combine
+          coverage report
 
   # The desktop app: the Svelte UI's tests + production build, then the Rust shell's tests.
   # macOS because that is the only platform the app ships on (and the agent-launch delivery tests

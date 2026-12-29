@@ -2,7 +2,7 @@
   "name": "canongraph-app",
   "private": true,
   "license": "MIT",
-  "version": "2.1.0",
+  "version": "2.1.1",
   "type": "module",
   "scripts": {
     "dev": "vite",
@@ -31,12 +31,11 @@
     "@types/d3-geo": "3.1.1",
     "@types/node": "26.6.2",
     "@types/topojson-client": "3.1.5",
-    "geist": "1.7.2",
     "graphology-types": "0.24.8",
     "playwright": "1.63.0",
     "svelte-check": "4.7.6",
     "typescript": "5.9.3",
-    "vite": "8.3.1",
-    "vitest": "5.0.2"
+    "vite": "8.4.6",
+    "vitest": "5.0.5"
   }
 }

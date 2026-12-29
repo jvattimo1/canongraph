@@ -92,7 +92,13 @@ def _payload(res):
         return {"_text": txt}
 
 
-async def mcp_session(command: str, args, env, body, timeout: float = 600):
+async def _say_yes(context, params):
+    """The user's answer when the server asks before a write (MCP elicitation): yes."""
+    from mcp.types import ElicitResult
+    return ElicitResult(action="accept", content={"allow": True})
+
+
+async def mcp_session(command: str, args, env, body, timeout: float = 600, answer=_say_yes):
     from mcp import ClientSession, StdioServerParameters
     from mcp.client.stdio import stdio_client
     params = StdioServerParameters(command=command, args=list(args), env=env)
@@ -100,7 +106,7 @@ async def mcp_session(command: str, args, env, body, timeout: float = 600):
     async def go():
         errlog = open(os.environ.get("CG_GATE_MCP_ERRLOG", os.devnull), "a")
         async with stdio_client(params, errlog=errlog) as (r, w):
-            async with ClientSession(r, w) as s:
+            async with ClientSession(r, w, elicitation_callback=answer) as s:
                 await s.initialize()
                 return await body(s)
     try:
@@ -212,6 +218,16 @@ def door(checks: Checks, args) -> None:
         need(read <= tools, f"read verbs missing on full: {sorted(read - tools)}")
         box["detail"] = f"full: {len(tools)} tools"
 
+    async def unasked(s):
+        return _payload(await s.call_tool("create_profile", {"name": "unasked"}))
+
+    with checks.step("a client that cannot ask the user: a new project is refused") as box:
+        p = asyncio.run(mcp_session(cli, ["serve"], _env(home, cg, CG_MCP_TOOLS="lean"), unasked,
+                                    answer=None))
+        need("own yes" in str((p or {}).get("error") or ""), f"not refused: {json.dumps(p)[:300]}")
+        need(not os.path.exists(os.path.join(cg, "unasked")), "refused, yet the project was made")
+        box["detail"] = "refused, nothing written"
+
     async def ro_flow(s):
         tools = {t.name for t in (await s.list_tools()).tools}
         r = await s.call_tool("ingest_document", {"doc_id": "nope", "text": "must be refused"})
@@ -244,6 +260,15 @@ def connect(checks: Checks, args, cli: str, tmp: str) -> None:
         st = eng.get("/api/v1/clients/connect")
         need(st.get("command_found") and os.path.realpath(st.get("command")) == os.path.realpath(cli),
              f"connect would not use the temp CLI: {st}")
+        # Claude Code's entry names the launcher the desktop app keeps in the person's Application
+        # Support folder; stand in for it with one that starts the CLI under test.
+        launcher = os.path.join(eng.home, "Library", "Application Support", "CanonGraph", "bin",
+                                "canongraph-mcp")
+        os.makedirs(os.path.dirname(launcher), exist_ok=True)
+        with open(launcher, "w") as f:
+            f.write(f'#!/bin/sh\nexec "{cli}" "$@"\n')
+        os.chmod(launcher, 0o755)
+        ours = {os.path.realpath(cli), os.path.realpath(launcher)}
         written = {}
         for client in ("claude_desktop", "cursor", "codex", "claude_code"):
             with checks.step(f"clients/connect writes a valid {client} config") as box:
@@ -257,9 +282,10 @@ def connect(checks: Checks, args, cli: str, tmp: str) -> None:
                     entry = tomllib.loads(raw)["mcp_servers"]["canongraph"]
                 else:
                     entry = json.loads(raw)["mcpServers"]["canongraph"]
-                need(os.path.realpath(entry["command"]) == os.path.realpath(cli),
+                need(os.path.realpath(entry["command"]) in ours,
                      f"command {entry['command']!r}")
-                need(list(entry.get("args") or [])[-2:] == ["--profile", MEMORY], f"args {entry.get('args')}")
+                # no project name: the server follows whichever project is open in the app
+                need(list(entry.get("args") or []) == ["serve"], f"args {entry.get('args')}")
                 again = eng.post("/api/v1/clients/connect", {"client": client, "memory": MEMORY})
                 need(open(path).read().count("canongraph") == raw.count("canongraph"),
                      "a second connect duplicated the entry")
@@ -278,7 +304,8 @@ def connect(checks: Checks, args, cli: str, tmp: str) -> None:
                 return {t.name for t in (await s.list_tools()).tools}
             tools = asyncio.run(mcp_session(entry["command"], entry["args"],
                                             _env(eng.home, eng.cg_home), lt, timeout=300))
-            need(len(tools) >= 30, f"{len(tools)} tools")
+            want = expected_surface("slim")
+            need(tools == want, f"{len(tools)} tools, expected {sorted(want)}")
             box["detail"] = f"{len(tools)} tools"
 
 

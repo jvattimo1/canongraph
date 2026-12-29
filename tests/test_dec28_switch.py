@@ -411,7 +411,7 @@ def test_r2_the_pause_is_counted_from_the_end_of_the_last_list(D, monkeypatch):
 
 
 def test_r3_a_source_that_keeps_failing_is_tried_a_few_times_then_named(D, monkeypatch):
-    monkeypatch.setattr(lastgood, "BACKOFF_S", (0.05, 0.05, 0.4, 0.4))
+    monkeypatch.setattr(lastgood, "BACKOFF_S", (0.05, 0.05, 2.0, 2.0))
     real, broken = findings._said, [True]
     monkeypatch.setattr(findings, "_said", lambda S_, c: 1 / 0 if broken else real(S_, c))
     _forget(D)
@@ -425,7 +425,7 @@ def test_r3_a_source_that_keeps_failing_is_tried_a_few_times_then_named(D, monke
         time.sleep(0.02)
     assert D.ran == []                                   # backing off
     broken.clear()
-    time.sleep(0.4)
+    time.sleep(2.0)
     findings.read_for_screen(D)                          # the wait is over: tried again, and whole
     assert _settle(D)["skipped"] == []
 

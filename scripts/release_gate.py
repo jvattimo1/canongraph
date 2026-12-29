@@ -316,7 +316,7 @@ class Gate:
         if not os.path.exists(dist):   # generate_context! embeds frontendDist
             self.cmd(ch, "app: vite build (for cargo)", ["npm", "run", "build"], stage="unit",
                      cwd=app, timeout=600)
-        self.cmd(ch, "rust: cargo test", [os.path.expanduser("~/.cargo/bin/cargo"), "test", "--locked"],
+        self.cmd(ch, "rust: cargo test", [shutil.which("cargo") or os.path.expanduser("~/.cargo/bin/cargo"), "test", "--locked"],
                  stage="unit", cwd=tauri, timeout=3600, parse=cargo_parse)
 
     def s_eval(self, ch):

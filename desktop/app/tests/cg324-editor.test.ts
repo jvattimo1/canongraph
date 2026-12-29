@@ -19,6 +19,7 @@ describe("the written-section editor", () => {
   it("a paste is plain text: no markup survives, blank lines split paragraphs", () => {
     expect(W.pastePlain("<b>Hi</b> there\r\n\r\nSecond  line")).toEqual(["Hi there", "Second line"]);
     expect(W.pastePlain("")).toEqual([]);
+    expect(W.pastePlain("<scr<b>ipt>x</scr</b>ipt>").join("")).not.toMatch(/<\/?script/);
   });
   it("bold, italic and a citation apply to the selected words only", () => {
     let rs = W.reflow([], "Revenue grew in 2024");

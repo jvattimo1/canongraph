@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "canongraph"
-version = "2.1.0"
+version = "2.1.1"
 description = "The engine of CanonGraph, a local-first desktop app that reads a project's files and answers from them with citations. Event-sourced, one SQLite store per project, with an MCP interface for desktop AI apps."
 readme = "README.md"
 # THE source of truth for the supported Python range (the "Programming Language :: Python :: 3.x"
@@ -71,6 +71,9 @@ dependencies = [
     # default model or its dimension would not degrade search — it would fail to write, against
     # an index built at the old dimension.
     "model2vec>=0.3,<0.9",
+    # tokenizers: used by model2vec, which leaves it unbounded. 1.0 (Dec 2026) removed
+    # Tokenizer.get_vocab, which model2vec calls: every search on a fresh install failed.
+    "tokenizers>=0.15,<1",
     # kuzu is GONE from the base install (Phase 1): the embedded graph is served from log.sqlite
     # itself (canongraph/backends/sqlite_graph_store.py). A memory created before that keeps its
     # graph.kuzu on disk, unopened; its projections are rebuilt from the event log on first open,
@@ -111,7 +114,7 @@ calls = ["sherpa-onnx>=1.13,<2"]
 # font sizes for headings, positions for running header/footer removal, better text order. pypdf
 # stays as the fallback reader. NOT PyMuPDF — AGPL, incompatible with this Apache-2.0 project.
 # Bounded below the next major for the same reason as everything else here.
-pdf = ["pypdf>=4.0,<7", "pypdfium2>=4.28,<6"]
+pdf = ["pypdf>=7.2,<8", "pypdfium2>=4.28,<6"]
 # Document extraction for the common Office/PDF formats. All pure-Python, so they package
 # cleanly under PyInstaller for the desktop app. Absent -> those formats report `unavailable`
 # via extractor_status(), and `ingest_file` adds nothing and keeps nothing for them until the
@@ -120,7 +123,7 @@ docs = [
     "python-docx>=1.1,<2",
     "openpyxl>=3.1,<4",
     "python-pptx>=0.6,<2",
-    "pypdf>=4.0,<7",
+    "pypdf>=7.2,<8",
     "pypdfium2>=4.28,<6",
 ]
 # The bundled extraction model (GLiNER2) and the exact runtime it is TESTED against. EXACT pins,
@@ -154,6 +157,10 @@ source = ["canongraph"]
 omit = [
     "*/tests/*",
 ]
+
+[tool.coverage.paths]
+# The parts run on macOS and are joined on Linux: the same files under two folders.
+source = ["canongraph/", "*/canongraph/canongraph/"]
 
 [tool.coverage.report]
 show_missing = true

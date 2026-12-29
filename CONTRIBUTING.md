@@ -18,6 +18,9 @@ python3.13 -m venv .venv && source .venv/bin/activate
 pip install -e ".[dev,onnx,pdf,docs,calls]"
 ```
 
+You need a Mac with Apple silicon to run everything: the app, its sandbox and the audio and
+text-reading tools are macOS only.
+
 Python 3.13 is what CI tests and the app ships; `requires-python = ">=3.12,<3.14"` in
 `pyproject.toml` is the supported range. The store is SQLite only, so the suite needs no external
 services.
@@ -57,7 +60,7 @@ Rust shell: `cd desktop/src-tauri && cargo test --locked`.
 
 1. Branch off `main`.
 2. Keep changes focused; one logical change per PR.
-3. Make sure the tests you touched are green (CI runs the suite on Python 3.13).
+3. Make sure the tests you touched are green. CI runs the whole suite on macOS, split over ten machines.
 4. Open a pull request describing what changed and why, with a test plan.
 5. Sign off your commits (`git commit -s`) — see below.
 6. For anything larger than a fix, open an issue first, so nobody builds something that will not be merged.
@@ -67,6 +70,18 @@ Rust shell: `cd desktop/src-tauri && cargo test --locked`.
 - **Anyone** can open an issue, or a pull request from a fork.
 - **The maintainer** (@jvattimo1) reviews every pull request, decides, merges, and makes the releases.
 - **Write access** is by invitation, to people with several merged changes; `main` stays protected for them too.
+
+### What happens to a pull request
+
+1. For someone outside the project, the maintainer starts the checks by hand after reading the change. This keeps
+   unknown code from running on its own.
+2. Three checks must pass: the engine tests, the desktop app's tests, and the sign-off on every commit. GitHub's
+   security scan must find no new serious problem.
+3. The maintainer reviews it. New commits after an approval need a new review, and open review comments must be settled.
+4. It is merged as one commit, and its branch is deleted.
+
+Nobody pushes to `main` directly, the maintainer included. While there is one maintainer, they may merge their own
+pull request without a second person's approval. Only the maintainer can create a release tag (`v*`).
 
 A pull request is merged when the checks pass and the maintainer has approved it. Releases are built and signed on
 the maintainer's Mac: no signing key or notarisation password is stored on GitHub.

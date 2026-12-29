@@ -156,6 +156,8 @@ def test_write_it_again_on_a_call_of_another_project_writes_there_and_says_how_i
 def test_write_with_a_model_that_cannot_run_ends_with_the_reason_not_silence(Sx, client, monkeypatch):
     other = _other(Sx)
     doc = _call("Elm sync", "2026-11-05T10:00:00Z", other)["doc_id"]
+    # an AI program is there to choose, whatever this machine has installed
+    monkeypatch.setattr(summary, "provider_available", lambda *a, **k: {"ready": True, "why": None})
     # a model asked for, the Mac-wide choice left on rules: the rules stand and the note says why
     r = client.post("/api/v1/calls/summary", json={"id": doc, "engine": "claude", "project": other})
     assert r.status_code == 200 and r.json()["running"] is True

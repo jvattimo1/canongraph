@@ -79,6 +79,7 @@ def test_a_busy_worker_over_the_ceiling_leaves_fails_its_task_and_logs(tmp_path)
         js = X.JobStore(os.path.join(root, "jobs.sqlite"))
         tid = js.add_task("derive", {"name": "conflicts_index"})
         task = js.claim_task(X.owner_id())
+        from canongraph.conflicts import service             # loaded in a real worker by now: the record has a deadline
         sysmem.footprint_mb = lambda pid=None: 5000.0        # "the worker holds 5 GB"
         bgworker._doing_set(what="task", js=js, task_id=task["task_id"], kind="derive",
                             payload={"name": "conflicts_index"}, sig=[7, 7, 0, 7, 7])

@@ -150,7 +150,10 @@ def _isolate_canongraph_home(tmp_path_factory, monkeypatch, request):
                                 "cg-overview-build", "cg-briefing-build", "cg-briefing-live",
                                 "canongraph-model-warmup")) \
                 and _t is not _threading.current_thread():
-            _t.join(20.0)
+            try:
+                _t.join(20.0)
+            except RuntimeError:        # listed, but not started yet on a slow machine: nothing to wait for
+                pass
     # The model lane's one thread lives for the whole process: a names pass still in its hands
     # goes on in the next test's gap between two homes. Drop what is queued, let the one in hand end.
     _jobs = _sys.modules.get("canongraph.extraction_jobs")
@@ -160,6 +163,13 @@ def _isolate_canongraph_home(tmp_path_factory, monkeypatch, request):
         _end = _time.monotonic() + 20.0
         while (_jobs._CQ.unfinished_tasks or _jobs._CBUSY.is_set()) and _time.monotonic() < _end:
             _time.sleep(0.02)
+    # The start-up queue (a page's list read behind a request) is one thread for the whole process too:
+    # a list still being read when its test ended opened the next home, or the sentinel's, by itself.
+    _start = _sys.modules.get("canongraph.startup")
+    if _start is not None and (_start._QUEUE or _start._RUNNING[0]):
+        with _start._CV:
+            _start._QUEUE.clear()
+            _start._CV.wait_for(lambda: _start._RUNNING[0] is None, 20.0)
     after = _sentinel_entries()
     if after:
         # Anything in the sentinel appeared since the previous test's check (it is emptied after
@@ -373,3 +383,12 @@ def _connector_reads_setting_put_back():
     before = sls.READERS_BY_DEFAULT[0]
     yield
     sls.READERS_BY_DEFAULT[0] = before
+
+
+@pytest.fixture(autouse=True)
+def _enough_free_memory(monkeypatch):
+    """Transcription waits while the machine has under a few GB free, which is right in the app and would
+    hang a test on a small one (GitHub's 7 GB Macs). A test about that wait sets its own figure."""
+    from canongraph.calls import sttmodels
+    real = sttmodels.available_ram_bytes
+    monkeypatch.setattr(sttmodels, "available_ram_bytes", lambda: max(real() or 0, 16 << 30))

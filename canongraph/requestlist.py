@@ -130,9 +130,11 @@ def status_word(text: Any) -> Optional[str]:
 # "TBC" / "TBD" promise an answer, a lone dash or dots is an empty cell
 _PROMISE = re.compile(r"(?i)^\W*(?:tbd|tbc|to\s+be\s+(?:determined|confirmed))\W*$")
 _EMPTY = re.compile(r"^[\W_]*$")
-# a response that is only a link (or links), perhaps after "see" / "link:": it points elsewhere
+# a response that is only a link (or links), perhaps after "see" / "link:": it points elsewhere.
+# `++`: a link is taken whole or not at all. Without it, text like "www.!www.!www.…" can be split into links in
+# twice as many ways per repeat, and one line of a document could hold the reader for hours.
 _LINK_ONLY = re.compile(r"(?i)^\W*(?:(?:please\s+)?(?:see|link|links|refer\s+to|available\s+at|uploaded\s+to|at)\s*:?\s*)?"
-                        r"(?:<?(?:https?://|www\.)[^\s<>]+>?[\s,;]*)+$")
+                        r"(?:<?(?:https?://|www\.)[^\s<>]++>?[\s,;]*)+$")
 
 
 def _why(response: Any) -> Optional[str]:

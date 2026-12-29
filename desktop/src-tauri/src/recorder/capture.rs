@@ -545,6 +545,12 @@ pub fn supported_version(v: &str) -> bool {
 mod tests {
     use super::*;
 
+    /// Wait until `ms` after `t`: blocks arrive at the pace of the clock even where each sleep runs long
+    /// (GitHub's Macs: ten sleeps of 100 ms took 1.5 s).
+    fn until(t: Instant, ms: u64) {
+        std::thread::sleep((t + Duration::from_millis(ms)).saturating_duration_since(Instant::now()));
+    }
+
     /// A rebuild of the capture (a new tap, a new stream) delivers nothing for a moment. The writer's
     /// clock puts the track back on the call timeline: the gap is silence in place, not a shorter
     /// track. No audio device is touched: blocks are fed to the writer by hand.
@@ -567,9 +573,10 @@ mod tests {
         let th = std::thread::spawn(move || writer_loop(sh, Kind::System, w, rx));
         tx.send(Msg::Format(16_000)).unwrap();
         let feed = |secs_x10: u32| {
-            for _ in 0..secs_x10 {
+            let t = Instant::now();
+            for i in 0..secs_x10 {
                 tx.send(Msg::Audio(vec![0.1; 1600])).unwrap();
-                std::thread::sleep(Duration::from_millis(100));
+                until(t, u64::from(i + 1) * 100);
             }
         };
         feed(10); // 1 s of sound
@@ -606,12 +613,13 @@ mod tests {
         let sh = shared.clone();
         let th = std::thread::spawn(move || writer_loop(sh, Kind::Mic, w, rx));
         tx.send(Msg::Format(16_000)).unwrap();
+        let t = Instant::now();
         for i in 0..10 {
             if i == 4 {
                 shared.mic.muted.store(true, Ordering::SeqCst);
             }
             tx.send(Msg::Audio(vec![0.2; 1600])).unwrap();
-            std::thread::sleep(Duration::from_millis(100));
+            until(t, (i + 1) * 100);
         }
         let call_s = lock(&shared.clock).elapsed(shared.now());
         shared.stop.store(true, Ordering::SeqCst);

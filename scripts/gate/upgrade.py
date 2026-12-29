@@ -30,6 +30,7 @@ import shutil
 import sqlite3
 import subprocess
 import sys
+import time
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))))
 from scripts.gate.common import REPO, Checks, Engine, mktemp, need, stage_main, tail  # noqa: E402
@@ -136,6 +137,11 @@ def upgrade(checks: Checks, args) -> None:
         label, commit, ver = era
         if args.only and args.only not in label:
             continue
+        if subprocess.run(["git", "cat-file", "-e", f"{commit}^{{commit}}"], cwd=REPO,
+                          capture_output=True).returncode:
+            checks.skip(f"{label}: opens, migrates, answers the same",
+                        f"this copy's history has no commit {commit}; run it on the release machine")
+            continue
         with checks.step(f"{label}: opens, migrates, answers the same") as box:
             written = mktemp("cg-gate-fixture-")
             ans = build_fixture(era, args.python, written, log)
@@ -161,7 +167,14 @@ def upgrade(checks: Checks, args) -> None:
                     if got[q][:1] != [TRUTH[q]]:
                         mism.append(f"{q!r}: now {got[q][:1]} (old build: {was[:1]}, "
                                     f"truth: {TRUTH[q]})")
+                # The list is served as of its last build while a fresh one is made behind it, so the
+                # first answer after opening can be empty: ask again until it settles.
+                t_docs = time.monotonic()
                 docs = eng.get("/api/v1/documents?limit=100").get("documents") or []
+                while len(docs) < len(DOCS) and time.monotonic() - t_docs < 20:
+                    time.sleep(0.25)
+                    docs = eng.get("/api/v1/documents?limit=100").get("documents") or []
+                docs_s = time.monotonic() - t_docs
                 need(sorted(d["doc_id"] for d in docs) == sorted(DOCS),
                      f"documents: {[d['doc_id'] for d in docs]}")
                 for _t, k in ENTITIES:
@@ -187,6 +200,7 @@ def upgrade(checks: Checks, args) -> None:
                              f"{len(QUERIES)}/{len(QUERIES)} queries answered right "
                              f"({same}/{len(QUERIES)} identical to the old build's own answer)"
                              + ("; graph.kuzu untouched" if k0 else "")
+                             + f"; list settled in {docs_s:.1f}s"
                              )
             box["metrics"] = {"old_answers": ans["queries"], "new_answers": got,
                               "memory_status_keys": sorted(ms)[:20]}
