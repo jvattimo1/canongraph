@@ -158,6 +158,10 @@ omit = [
     "*/tests/*",
 ]
 
+[tool.coverage.paths]
+# The parts run on macOS and are joined on Linux: the same files under two folders.
+source = ["canongraph/", "*/canongraph/canongraph/"]
+
 [tool.coverage.report]
 show_missing = true
 # Honest ratchet (like the eval thresholds in tests/eval): a floor a few points below the
