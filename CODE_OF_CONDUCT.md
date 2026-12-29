@@ -3,7 +3,6 @@
 > CanonGraph is open source under the MIT licence (see [LICENSE](LICENSE)). This code of conduct
 > applies to everyone taking part in the project: issues, pull requests and discussions.
 
-
 ## Our pledge
 
 We as members, contributors, and maintainers pledge to make participation in the CanonGraph
@@ -29,8 +28,7 @@ Examples of unacceptable behavior:
 ## Enforcement
 
 Instances of abusive, harassing, or otherwise unacceptable behavior may be reported to the
-project maintainers privately via GitHub (open a private security advisory under the repository's
-**Security** tab, or contact the maintainer through their GitHub profile). All complaints will
+project maintainer privately at canongraphai@gmail.com. All complaints will
 be reviewed and investigated promptly and fairly.
 
 ## Attribution

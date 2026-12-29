@@ -6,13 +6,13 @@
 <text x="98" y="43" font-size="20" font-weight="600" fill="#1f2328">6  Your AI apps</text>
 <text x="98" y="66" font-size="15" fill="#59636e">where you ask</text>
 <rect x="300.0" y="14" width="166.0" height="64" rx="9" fill="#ffffff" stroke="#64748b" stroke-opacity=".65"/>
-<text x="383.0" y="51.5" font-size="16" text-anchor="middle" fill="#1f2328">Claude</text>
+<text x="383.0" y="51.5" font-size="16" text-anchor="middle" fill="#1f2328">Chat</text>
 <rect x="478.0" y="14" width="166.0" height="64" rx="9" fill="#ffffff" stroke="#64748b" stroke-opacity=".65"/>
-<text x="561.0" y="51.5" font-size="16" text-anchor="middle" fill="#1f2328">Codex</text>
+<text x="561.0" y="51.5" font-size="16" text-anchor="middle" fill="#1f2328">Code</text>
 <rect x="656.0" y="14" width="166.0" height="64" rx="9" fill="#ffffff" stroke="#64748b" stroke-opacity=".65"/>
-<text x="739.0" y="51.5" font-size="16" text-anchor="middle" fill="#1f2328">Cursor</text>
+<text x="739.0" y="51.5" font-size="16" text-anchor="middle" fill="#1f2328">Terminal</text>
 <rect x="834.0" y="14" width="166.0" height="64" rx="9" fill="#ffffff" stroke="#64748b" stroke-opacity=".65"/>
-<text x="917.0" y="51.5" font-size="16" text-anchor="middle" fill="#1f2328">Warp</text>
+<text x="917.0" y="51.5" font-size="16" text-anchor="middle" fill="#1f2328">Agents</text>
 <rect x="64" y="108.5" width="952" height="91" rx="12" fill="#f6f8fa" stroke="#d0d7de"/>
 <rect x="78" y="128" width="5" height="52" rx="2.5" fill="#0891b2"/>
 <text x="98" y="151" font-size="20" font-weight="600" fill="#1f2328">5  Recall</text>

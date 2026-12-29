@@ -7,8 +7,9 @@ Event-sourced, one SQLite store per memory. Wording: in prose for people the uni
 **project**; identifiers, routes, tool names and folders keep "memory" and "profile".
 
 Privacy (the code and `legal/NETWORK_INVENTORY.md` are the truth): documents are read, indexed and
-searched on the Mac. Text goes to Anthropic only through features that
-start the person's own Claude Code headless: Reading (opt-in, per project), written call summaries
+searched on the Mac. Text goes to a model only through the features below, by the provider
+the person chose (`canongraph/providers.py`): their own Claude Code (Anthropic) or Codex (OpenAI) run headless, the
+model on the Mac, or a command they set: Reading (opt-in, per project), written call summaries
 (cg279: ON BY DEFAULT with one app-wide choice of who writes them, the providers on the Mac or
 "Built-in (no model)"; nothing is sent before the person has seen that provider's disclosure once;
 an agreement given before cg279 (for one project, or for calls not yet filed) does not count (cg284): after
@@ -65,10 +66,10 @@ python -m tests.eval.tokens_to_answer   # correctness-gated tokens-to-answer ben
 make release-gate                # every stage a release must pass (docs/RELEASING.md)
 ```
 
-Run targeted tests while working; the full suite is long. Run it locally before a merge: CI no
-longer runs on a push (it is manual-only). When started by hand, CI (`.github/workflows/ci.yml`) runs it
-with the coverage gate on Python 3.13 from the hashed lock, plus a macOS job (vitest, vite build,
-`cargo test --locked`). The release gate adds the frozen build, offline proof, e2e, upgrades, the
+Run targeted tests while working; the full suite is long. CI
+(`.github/workflows/ci.yml`) runs it on every pull request, on macOS in ten parts, with the coverage gate, on
+Python 3.13 from the hashed lock, plus a job for the app (vitest, vite build, `cargo test --locked`)
+and a sign-off check. Use a virtual environment made from `requirements-lock.txt` to see what CI sees. The release gate adds the frozen build, offline proof, e2e, upgrades, the
 sealed held-out replay (only where a sealed set exists on the machine) and the dependency audit.
 
 ## Architecture (the mental model)
@@ -93,8 +94,8 @@ documents → parse/chunk/embed (fast path, no model) → event log (truth, incl
   llama-server (Qwen) the Rust shell manages; `canongraph/llm.py` is the client.
 - **Where a model is called.** The conductor (`canongraph/conductor/`) is the local model's code;
   Reading (`reading.py`), call summaries (`calls/summary.py`), the table mapper
-  (`tabular/model_map.py`) and linking (`linking.py`) may start the person's Claude Code, each
-  only when switched on. Every result is an event or a proposal; replay never calls a model.
+  (`tabular/model_map.py`) and linking (`linking.py`) may start the person's Claude Code or
+  Codex, or use the model on the Mac, each only when switched on and agreed to. Every result is an event or a proposal; replay never calls a model.
 - **The app** (`desktop/app`) talks only REST through the Rust `cg_call` proxy; agents talk MCP.
   The Rust shell (`desktop/src-tauri/src/`): `engine.rs` lifecycle, `proxy.rs` cg_call + URL
   boundary + route allow-list, `confirm.rs` native confirmation for destructive routes, `files.rs` walk/picker, `agents.rs` Terminal handoff, `models.rs` + `llm_server.rs`,
@@ -153,7 +154,7 @@ documents → parse/chunk/embed (fast path, no model) → event log (truth, incl
 | `canongraph/extract_cache.py`, `canongraph/extract_priority.py` | cg31 extraction speed (docs/cg2/EXTRACT_PERF.md): GLiNER2's raw answers remembered by content (`extract_cache.sqlite`, machine-local, keyed on model + schema + threshold + text, wiped on every redaction; a reused answer still cites the new chunk) and the order queued documents are extracted in (opt-in, `CG_EXTRACT_PRIORITY=on`: subject/overview first, copies and boilerplate last, never skipped — it changes the graph the batch-end passes build, see the doc); `CG_EXTRACT_CACHE=off` disables the cache |
 | `canongraph/conflicts/service.py` (overlay, `resolve_many`), `scripts/bench_interactive.py` | cg31: conflict resolutions are an overlay on the cached findings (no rebuild on a person's click), batch/cluster resolution; the interactive latency bench. See docs/history/INTERACTIVE_R1.md |
 | `canongraph/lanes.py`, `canongraph/readcache.py`, `canongraph/conflicts/questions.py` | cg31 round 2: heavy reads in a bounded, coalescing lane; reads served as of the last build while only the worker wrote; one conflict question per entity and measure. See docs/cg2/INTERACTIVE_R2.md |
-| `canongraph/health.py`, `scripts/e2e_acceptance.py` | cg35: the health monitor — cheap anomaly signals (DB size vs content, WAL, retry loops, queue age/growth, stalled workers, backlog, unreachable watched folders, RSS, lane 503s, embedder) computed on a timer, `GET /v1/health` (light lane), `POST /v1/health/fix` (gated: retry failed, restart worker, compact — a `vacuum` worker task —, pause extraction); the app's status dot + Diagnostics → Health. The end-to-end acceptance harness: the plan's scorecard on the fictional room / wow corpus / a copied folder (release gate stage `acceptance`; docs/cg2/ACCEPTANCE_BASELINE.md) |
+| `canongraph/health.py`, `scripts/e2e_acceptance.py` | cg35: the health monitor — cheap anomaly signals (DB size vs content, WAL, retry loops, queue age/growth, stalled workers, backlog, unreachable watched folders, RSS, lane 503s, embedder) computed on a timer, `GET /v1/health` (light lane), `POST /v1/health/fix` (gated: retry failed, restart worker, compact — a `vacuum` worker task —, pause extraction); the app's status dot + Diagnostics → Health. The end-to-end acceptance harness: the plan's scorecard on the fictional room / wow corpus / a copied folder (release gate stage `acceptance`) |
 | `canongraph/bgworker.py`, `canongraph/import_queue.py` | cg29: the desktop engine's worker PROCESSES (lanes `ingest` and `extract`, started and supervised by the API process, `cg-sidecar worker`) and the engine-side import queue (`/v1/imports`, `/v1/extraction/pause`). See docs/history/INGEST_R1.md |
 | `canongraph/autonomy/volume.py`, `groups.py`, `agent_review.py`, `skills/review/` | cg32 review volume: zero-value findings set aside (status `set_aside`, reversible), restatements as corroboration; the agent reviewer (MCP `review_batch` / `review_decide`, decisions recorded as `agent-review:<who>`, audited). The review SCREENS are gone (cg83); `skills/review` now triages conflicts only. Eval `scripts/eval/review_eval.py` |
 | `canongraph/autonomy/endpoints.py`, `canongraph/curator/`, `canongraph/autonomy/doubts.py`, `canongraph/health.py` | cg34: the import-time endpoint policy (an edge whose end is not a node is filed with a corroborated proper-name end, else set aside). The background curator RUN, its schedule and `/api/v1/curator*` routes were REMOVED (cg101); `canongraph/curator/` keeps only `queues`, `store`, `tokens`, `agents` (the Claude Code detection and the `enabled` switch the table mapper and linking pass read). The graph-health report is `GET /api/v1/health` |

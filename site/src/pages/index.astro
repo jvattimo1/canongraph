@@ -14,7 +14,7 @@ import projects from "../assets/shots/projects-close.png";
 
 const results = [
   { n: "~60%", t: "fewer tokens when an agent gathers from several file stores, and about 30% fewer with every file in one folder" },
-  { n: "~40%", t: "less time than Claude working from the original files" },
+  { n: "~40%", t: "less time than an LLM working from the original files" },
   { n: "96%", t: "recall in the top five results of our search benchmark, with 60 files or 6,000" },
   { n: "15,000+", t: "automated tests run against the engine and the app" },
 ];
@@ -68,7 +68,7 @@ const faq = [
   { q: "Is it really free?", a: `Yes. Every feature is included, with no account and no paid tier. CanonGraph is open source under the <a href="${u("license/")}">MIT license</a>. You use it with your own AI app, which may have its own plan. Written call summaries and reading use that plan, or a model on your Mac.` },
   { q: "What is GraphRAG?", a: "RAG (retrieval-augmented generation) means an AI looks things up in your material before it answers. GraphRAG adds a map of how things connect, such as which people, companies and contracts appear in which documents, so it can follow the links as well as match the words." },
   { q: "Why not just drop files into a chat?", a: "For a few files, that works well. CanonGraph helps when a project has many files in many formats, when they keep changing, or when you'll come back to them. They are read once and stay ready for every AI app you use." },
-  { q: "How was the performance measured?", a: "On a large real project, with answers about as accurate. The 40% less time and 30% fewer tokens compare with Claude working from the original files in one folder. The 60% fewer tokens is for unattended jobs, compared with Claude using local stand-ins for file connectors, so live connectors may differ. Recall comes from a search benchmark you can run yourself, on small, clean files made for it." },
+  { q: "How was the performance measured?", a: "On a large real project, with answers about as accurate. The 40% less time and 30% fewer tokens compare with the same LLM working from the original files in one folder. The 60% fewer tokens is for unattended jobs, compared with the same LLM using local stand-ins for file connectors, so live connectors may differ. One LLM was measured; others may differ too. Recall comes from a search benchmark you can run yourself, on small, clean files made for it." },
   { q: "Will its answers be right?", a: "It is built to help: sources you can open, sums run as code, and old versions told apart from new ones. AI can still be wrong, so open the source before you rely on a figure." },
   { q: "Which computers does it run on?", a: "Macs with Apple silicon (M1 or later), macOS 13.3 or later and 16 GB of memory. Recording the Mac's sound needs macOS 14.4 or later. A Windows version is coming." },
 ];
@@ -77,7 +77,7 @@ const faq = [
   <section class="hero">
     <div class="wrap hero-in">
       <h1>One memory for all your work and every AI app.</h1>
-      <p class="lede">CanonGraph turns your documents, spreadsheets, e-mail and calls into a connected knowledge graph on your Mac. Claude, Codex, Cursor and Warp all work from it. Free and open source.</p>
+      <p class="lede">CanonGraph turns your documents, spreadsheets, e-mail and calls into a connected knowledge graph on your Mac. Every LLM and AI app you connect works from it. Free and open source.</p>
       <div class="cta">
         <DownloadButton size="lg" />
       </div>
@@ -148,10 +148,8 @@ const faq = [
           ))}
         </div>
         <figure class="term">
-          <div class="term-bar"><span></span><span></span><span></span><b>Claude Code in your terminal</b></div>
-          <pre tabindex="0"><code><i>~/projects/larch $</i> claude
-
-<b>&gt; What changed since Monday?</b>
+          <div class="term-bar"><span></span><span></span><span></span><b>Your AI in the terminal</b></div>
+          <pre tabindex="0"><code><b>&gt; What changed since Monday?</b>
 <b>&gt; Compare the two IT cost plans and show me</b>
 <b>  what moved, with the cells.</b>
 <b>&gt; What did the CTO say about hiring?</b>
@@ -205,7 +203,7 @@ const faq = [
     <div class="wrap split">
       <div class="copy">
         <h2>What you learn carries over</h2>
-        <p>Save a decision in Claude and pick it up in Codex. Link two projects so past work can inform the next one.</p>
+        <p>Save a decision in one AI app and pick it up in another. Link two projects so past work can inform the next one.</p>
         <p>Projects you don't link stay separate.</p>
       </div>
       <Shot src={projects} alt="A map of sample projects, with lines between the ones that are linked" sizes="(max-width: 900px) 100vw, 720px" />
