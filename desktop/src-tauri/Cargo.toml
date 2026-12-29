@@ -24,7 +24,7 @@ url = "2"
 tauri-plugin-dialog = "2"
 # Model-file verification (models.rs). Already in the lock file via tauri; named here because the
 # sha256 of a multi-GB download is checked by THIS crate, not inherited by accident.
-sha2 = "0.10"
+sha2 = "0.11"
 # Watched folders + the Inbox (2.1 Track B, src/watch.rs). `notify` is FSEvents on macOS (one
 # kernel stream per watched root, recursive, no polling); `ignore` is ripgrep's gitignore matcher,
 # used ONLY for `.canongraphignore` so the syntax users already know from .gitignore just works.
