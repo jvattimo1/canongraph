@@ -163,6 +163,13 @@ def _isolate_canongraph_home(tmp_path_factory, monkeypatch, request):
         _end = _time.monotonic() + 20.0
         while (_jobs._CQ.unfinished_tasks or _jobs._CBUSY.is_set()) and _time.monotonic() < _end:
             _time.sleep(0.02)
+    # The start-up queue (a page's list read behind a request) is one thread for the whole process too:
+    # a list still being read when its test ended opened the next home, or the sentinel's, by itself.
+    _start = _sys.modules.get("canongraph.startup")
+    if _start is not None and (_start._QUEUE or _start._RUNNING[0]):
+        with _start._CV:
+            _start._QUEUE.clear()
+            _start._CV.wait_for(lambda: _start._RUNNING[0] is None, 20.0)
     after = _sentinel_entries()
     if after:
         # Anything in the sentinel appeared since the previous test's check (it is emptied after
