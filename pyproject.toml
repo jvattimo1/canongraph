@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "canongraph"
-version = "2.1.0"
+version = "2.1.1"
 description = "The engine of CanonGraph, a local-first desktop app that reads a project's files and answers from them with citations. Event-sourced, one SQLite store per project, with an MCP interface for desktop AI apps."
 readme = "README.md"
 # THE source of truth for the supported Python range (the "Programming Language :: Python :: 3.x"

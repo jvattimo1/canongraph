@@ -4,6 +4,16 @@ Notable changes to CanonGraph, newest first. Versions follow [Semantic Versionin
 
 ## [Unreleased]
 
+## [2.1.1]
+
+### Fixes in how CanonGraph reads and pastes text
+- A specially written line in a document could make the reader of request lists hang.
+- Text pasted into a document drops every markup tag, including ones hidden inside another.
+- The words of a question are no longer written to the app's debug log.
+
+### Security updates to outside components
+- The PDF fallback reader and other outside components are updated to versions with known problems fixed.
+
 ## [2.1.0]
 
 The first open-source release of the desktop app, under the MIT licence. (Versions 0.2.0 and 0.3.0 on

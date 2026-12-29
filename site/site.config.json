@@ -6,5 +6,5 @@
   "feedbackEmail": "canongraphai@gmail.com",
   "notarized": true,
   "feed": "latest.json",
-  "fallbackVersion": "2.1.0"
+  "fallbackVersion": "2.1.1"
 }
