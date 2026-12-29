@@ -30,7 +30,7 @@ sha2 = "0.10"
 # used ONLY for `.canongraphignore` so the syntax users already know from .gitignore just works.
 notify = "8"
 ignore = "0.4"
-base64 = "0.22"
+base64 = "0.23"
 # Analytics schema enforcement (src/usage.rs): the `pattern` property type; also plugin_check.rs.
 regex = "1"
 # In-app updates (src/updater.rs): checks the releases feed, verifies the minisign signature
