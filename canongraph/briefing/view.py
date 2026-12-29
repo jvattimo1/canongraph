@@ -259,7 +259,7 @@ def _keep_while_no_index(S, s, view: Dict[str, Any]) -> Dict[str, Any]:
     kept = dict(old)
     kept.update(index_pending=True, epoch=view.get("epoch"), inputs=view.get("inputs"),
                 coverage=view.get("coverage"), working=view.get("working"),
-                documents=view.get("documents"))
+                documents=view.get("documents"), settled=view.get("settled"))
     if view.get("live") is not None:
         kept["live"] = view["live"]
     return kept
@@ -439,15 +439,17 @@ def read(S) -> Dict[str, Any]:
         return B.present({"state": "preparing", "coverage": cov, "working": working,
                           "as_of": M.iso(M.now_utc()), "project": _project(S)},
                          M.fold(s), set())
-    if v.get("inputs") != B.index_stamp(S):
-        schedule(S, now=True)               # a newer conflicts index: the briefing follows it
+    settled = B.settled_ids(s)
+    undone = bool(set(v.get("settled") or ()) - settled)
+    if undone or v.get("inputs") != B.index_stamp(S):
+        schedule(S, now=True)               # an undo since the build, or a newer conflicts index
     else:
         cov, _w = B.coverage(S, n, wait=False, live=docs)
         if cov != v.get("coverage") or v.get("documents") != n:
             schedule(S)                     # an import is moving: every few minutes
     v = B.only_live(v, live)                # a document went: nothing it said is shown again
-    body = B.present(v, M.fold(s), B.settled_ids(s))
-    if building(S):
+    body = B.present(v, M.fold(s), settled)
+    if undone or building(S):
         body["updating"] = True
     if v.get("index_pending"):              # cg166: the last view, until a new index exists
         body["updating"] = body["index_pending"] = True
