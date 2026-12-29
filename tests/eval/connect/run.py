@@ -20,7 +20,10 @@ import contextlib
 import json
 import os
 import re
-import resource
+try:
+    import resource
+except ImportError:      # Windows
+    resource = None
 import shutil
 import sys
 import tempfile
@@ -741,7 +744,7 @@ def run(size: int = gen.DEFAULT_SIZE, seed: int = gen.DEFAULT_SEED,
             info["secs"][cond] = res.pop("_secs")
             card["conditions"][cond] = res
         info["total_secs"] = round(time.time() - t0, 1)
-        ru = resource.getrusage(resource.RUSAGE_SELF).ru_maxrss
+        ru = resource.getrusage(resource.RUSAGE_SELF).ru_maxrss if resource else 0
         info["peak_rss_mb"] = round(ru / (1024 * 1024 if sys.platform == "darwin" else 1024), 0)
         return card, info
     finally:

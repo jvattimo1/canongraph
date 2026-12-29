@@ -609,6 +609,8 @@ def _clean_argv(argv: Any) -> List[str]:
 def command_argv() -> Optional[List[str]]:
     """The configured command's argv, or None. Read from the Mac-wide file only, and only when it is
     a regular file of this user's, not reached through a symlink, that nobody else can write."""
+    if not hasattr(os, "getuid"):      # Windows: "only this user can write it" is not checked there yet
+        return None
     try:
         fd = os.open(str(_command_path()), os.O_RDONLY | os.O_NOFOLLOW)
     except OSError:

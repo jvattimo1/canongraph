@@ -11,10 +11,16 @@ is taken raises BlockingIOError when LOCK_NB is given.
 `probe(pid)` asks whether a process exists: it returns when it does, raises ProcessLookupError when it
 does not and PermissionError when it does but is not ours. On Windows `os.kill(pid, 0)` is NOT a
 question: signal 0 is CTRL_C_EVENT there, so it interrupts programs.
+
+`PipeWait(pipe).select(timeout)` is true once a child's output can be read without blocking (its end
+counts), false after `timeout` seconds. Windows can only wait on sockets this way, so there it looks
+at the pipe every few milliseconds.
 """
 from __future__ import annotations
 
 import os
+import selectors
+import time
 
 try:
     import fcntl as _fcntl
@@ -29,6 +35,17 @@ if _fcntl is not None:
 
     def probe(pid: int) -> None:
         os.kill(pid, 0)
+
+    class PipeWait:
+        def __init__(self, pipe):
+            self._sel = selectors.DefaultSelector()
+            self._sel.register(pipe, selectors.EVENT_READ)
+
+        def select(self, timeout: float) -> bool:
+            return bool(self._sel.select(timeout=timeout))
+
+        def close(self) -> None:
+            self._sel.close()
 
 else:  # pragma: no cover - runs on Windows only
     import ctypes
@@ -53,6 +70,9 @@ else:  # pragma: no cover - runs on Windows only
     _k32.WaitForSingleObject.argtypes = [wintypes.HANDLE, _D]
     _k32.WaitForSingleObject.restype = _D
     _k32.CloseHandle.argtypes = [wintypes.HANDLE]
+    _k32.PeekNamedPipe.argtypes = [wintypes.HANDLE, ctypes.c_void_p, _D, ctypes.c_void_p,
+                                   ctypes.POINTER(_D), ctypes.c_void_p]
+    _k32.PeekNamedPipe.restype = wintypes.BOOL
 
     _FAIL_NOW, _EXCLUSIVE = 1, 2             # LOCKFILE_FAIL_IMMEDIATELY, LOCKFILE_EXCLUSIVE_LOCK
     _LOCK_VIOLATION, _IO_PENDING, _NOT_LOCKED = 33, 997, 158
@@ -92,3 +112,24 @@ else:  # pragma: no cover - runs on Windows only
                 raise ProcessLookupError(3, "no such process")
         finally:
             _k32.CloseHandle(handle)
+
+    class PipeWait:
+        def __init__(self, pipe):
+            self._pipe = pipe
+
+        def select(self, timeout: float) -> bool:
+            handle = msvcrt.get_osfhandle(self._pipe.fileno())
+            end = time.monotonic() + timeout
+            waiting = _D(0)
+            while True:
+                if not _k32.PeekNamedPipe(handle, None, 0, None, ctypes.byref(waiting), None):
+                    return True                      # the other end is gone: a read says so at once
+                if waiting.value:
+                    return True
+                left = end - time.monotonic()
+                if left <= 0:
+                    return False
+                time.sleep(min(0.005, left))
+
+        def close(self) -> None:
+            pass

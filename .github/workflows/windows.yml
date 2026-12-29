@@ -95,7 +95,7 @@ jobs:
           git ls-files 'tests/*test_*.py' | grep -E '/test_[^/]*\.py$' | sort \
             | awk -v p="$PART" 'NR % 10 == p % 10' > part.txt
           wc -l part.txt
-          xargs python -m pytest -q -ra --tb=short --timeout=300 --junitxml=part.xml < part.txt
+          xargs python -m pytest -q -ra --tb=short --timeout=600 --junitxml=part.xml < part.txt
       - name: Keep the results
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4

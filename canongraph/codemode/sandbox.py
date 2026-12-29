@@ -25,7 +25,6 @@ import atexit
 import contextvars
 import json
 import os
-import selectors
 import subprocess
 import sys
 import tempfile
@@ -33,6 +32,7 @@ import threading
 import time
 from typing import Any, Callable, Dict, List, Optional
 
+from ..osport import PipeWait
 from . import citations as _cit
 
 
@@ -107,8 +107,7 @@ class _Worker:
                                      stderr=subprocess.DEVNULL, cwd=self.cwd, env=_worker_env(),
                                      close_fds=True)
         self.buf = b""
-        self.sel = selectors.DefaultSelector()
-        self.sel.register(self.proc.stdout, selectors.EVENT_READ)
+        self.sel = PipeWait(self.proc.stdout)
 
     def alive(self) -> bool:
         return self.proc.poll() is None

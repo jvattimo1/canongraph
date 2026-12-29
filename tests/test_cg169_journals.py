@@ -1,5 +1,5 @@
 """cg169 item 5 - journals of projects nobody holds, and of side databases. Invented folders."""
-import fcntl
+from canongraph import osport as fcntl
 import os
 import sqlite3
 import subprocess
@@ -51,7 +51,7 @@ def test_idle_project_journals_are_truncated_and_a_held_project_is_skipped(tmp_p
         _leave_wal(str(d / "chunk_vec.sqlite"))
     # "birch" is held open by ANOTHER process (a shared lock on its engine.lock)
     holder = subprocess.Popen([sys.executable, "-c",
-        "import fcntl,os,sys,time;fd=os.open(sys.argv[1],os.O_RDWR|os.O_CREAT);"
+        "import os,sys,time;from canongraph import osport as fcntl;fd=os.open(sys.argv[1],os.O_RDWR|os.O_CREAT);"
         "fcntl.flock(fd,fcntl.LOCK_SH);print('x',flush=True);time.sleep(60)",
         str(held / "engine.lock")], stdout=subprocess.PIPE, text=True)
     try:

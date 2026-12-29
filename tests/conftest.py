@@ -13,6 +13,19 @@ if _sys.platform != "darwin":
 # has its own tests (tests/test_slim_*.py), which select it explicitly.
 os.environ.setdefault("CG_MCP_TOOLS", "lean")
 
+# Tests move the home folder with HOME, which Windows ignores (it reads USERPROFILE): without this a
+# test there would read and write the real home.
+if os.name == "nt":
+    _expanduser = os.path.expanduser
+
+    def _home_first(path):
+        p, home = os.fspath(path), os.environ.get("HOME")
+        if home and isinstance(p, str) and (p == "~" or p[:2] in ("~/", "~\\")):
+            return home + p[1:]
+        return _expanduser(path)
+
+    os.path.expanduser = _home_first
+
 import pytest
 # ── The user's real memories are OFF LIMITS to this suite ─────────────────────────────────────
 # `profile.canongraph_home()` (profile.py:71-76) falls back to `~/.canongraph` whenever

@@ -23,13 +23,14 @@ from __future__ import annotations
 import json
 import os
 import re
-import selectors
 import subprocess
 import sys
 import tempfile
 import threading
 import time
 from typing import Any, Dict, List, Optional, Tuple
+
+from ..osport import PipeWait
 
 MAX_PATTERN = 200
 LINE_CHARS = 1000
@@ -164,8 +165,7 @@ class _Matcher:
         self.proc = subprocess.Popen(matcher_argv(), stdin=subprocess.PIPE, stdout=subprocess.PIPE,
                                      stderr=subprocess.DEVNULL, cwd=self.cwd, env=_worker_env(),
                                      close_fds=True)
-        self.sel = selectors.DefaultSelector()
-        self.sel.register(self.proc.stdout, selectors.EVENT_READ)
+        self.sel = PipeWait(self.proc.stdout)
         self.buf = b""
         self.born = time.monotonic()
         self.started = False

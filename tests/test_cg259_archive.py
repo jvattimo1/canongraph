@@ -371,7 +371,7 @@ def test_recover_does_nothing_while_a_job_holds_the_flock(home):
     assert A._take_flock()
     try:
         # a second process: simulated by the in-process lock being free but the flock taken
-        import fcntl
+        from canongraph import osport as fcntl
         fd = os.open(os.path.join(adir(), ".job.lock"), os.O_RDWR)
         with pytest.raises(OSError):
             fcntl.flock(fd, fcntl.LOCK_EX | fcntl.LOCK_NB)

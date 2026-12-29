@@ -3,7 +3,7 @@
 Each test here failed against cg355 as written (or pins a claim that already held); names are invented."""
 from __future__ import annotations
 
-import fcntl
+from canongraph import osport as fcntl
 import json
 import os
 import threading

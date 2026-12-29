@@ -601,6 +601,7 @@ time.sleep(60)
 '''
 
 
+@pytest.mark.skipif(os.name == "nt", reason="no SIGTERM handler on Windows: ending a process there is a kill")
 def test_sigterm_kills_running_claude_children(tmp_path):
     """DELIBERATE-BREAK: the handler not killing the children — the fake `claude` (and its
     `sleep`) outlive the engine."""

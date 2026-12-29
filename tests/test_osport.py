@@ -74,6 +74,25 @@ def test_probe_tells_a_running_process_from_a_finished_one_and_leaves_it_alone()
         osport.probe(p.pid)
 
 
+def test_pipewait_sees_output_silence_and_the_end():
+    p = subprocess.Popen([sys.executable, "-c", "import sys,time;sys.stdin.readline();print('x',flush=True);"
+                          "sys.stdin.readline()"], stdin=subprocess.PIPE, stdout=subprocess.PIPE)
+    w = osport.PipeWait(p.stdout)
+    try:
+        assert w.select(0.05) is False                      # nothing said yet
+        p.stdin.write(b"\n")
+        p.stdin.flush()
+        assert w.select(20) is True
+        assert os.read(p.stdout.fileno(), 100).strip() == b"x"
+        p.stdin.write(b"\n")
+        p.stdin.flush()
+        assert w.select(20) is True and os.read(p.stdout.fileno(), 100) == b""
+    finally:
+        w.close()
+        p.kill()
+        p.wait()
+
+
 def test_no_engine_file_uses_the_mac_only_calls_directly():
     bad = []
     for path in [*(ROOT / "canongraph").rglob("*.py"), ROOT / "desktop" / "sidecar.py"]:

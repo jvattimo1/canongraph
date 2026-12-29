@@ -9263,7 +9263,7 @@ def create_profile(name: str, template: Optional[str] = None,
                 import os as _os
                 import tempfile
                 tmp = stack.enter_context(
-                    tempfile.NamedTemporaryFile("w", suffix=".yaml", delete=True))
+                    tempfile.NamedTemporaryFile("w", suffix=".yaml", delete_on_close=False))
                 tmp.write(from_spec_yaml); tmp.flush()
                 try:
                     topo = _load(tmp.name)
@@ -9563,7 +9563,7 @@ def extend(topology: Union[str, Dict], dry_run: bool = False, profile: Optional[
     else:
         r = _resolved()
 
-    with tempfile.NamedTemporaryFile("w", suffix=".yaml", delete=True) as tmp:
+    with tempfile.NamedTemporaryFile("w", suffix=".yaml", delete_on_close=False) as tmp:
         tmp.write(spec_text)
         tmp.flush()
         if dry_run:

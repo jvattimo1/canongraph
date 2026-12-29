@@ -59,6 +59,11 @@ def _db_path(data_dir: str) -> str:
     return os.path.join(data_dir, "document_sources.sqlite")
 
 
+def _slashes(p: str) -> str:
+    """`p` with forward slashes: Windows writes `b\\x.md`, and document names must be the same everywhere."""
+    return p.replace("\\", "/") if os.sep == "\\" else p
+
+
 def _connect(data_dir: str) -> sqlite3.Connection:
     conn = sqlite3.connect(_db_path(data_dir), timeout=10)
     conn.row_factory = sqlite3.Row
@@ -136,18 +141,19 @@ def resolve(S, sha256: str, path: str, rel: Optional[str] = None,
     if by_path:
         return {"doc_id": by_path[0]["doc_id"], "why": "same_path"}
 
-    olds = [w.rstrip("/") for w in (was_root or []) if w and os.path.isabs(w) and w.rstrip("/")]
-    rel_c = (rel or "").strip().lstrip("/")
+    olds = [_slashes(w).rstrip("/") for w in (was_root or []) if w and os.path.isabs(w) and w.rstrip("/")]
+    rel_c = _slashes((rel or "").strip()).lstrip("/")
+    here = _slashes(path)
     if olds and rel_c:
         for w in olds:
             was = w + "/" + rel_c
-            if was == path or os.path.lexists(was):
+            if was == here or os.path.lexists(was):
                 continue
             hit = [r for r in rows.values()
-                   if r["path"] == was and r["doc_id"] in latest
+                   if _slashes(r["path"]) == was and r["doc_id"] in latest
                    and r.get("watch_id") in (None, watch_id)]
             if hit:
-                return {"doc_id": hit[0]["doc_id"], "why": "moved", "previous_path": was}
+                return {"doc_id": hit[0]["doc_id"], "why": "moved", "previous_path": hit[0]["path"]}
 
     def _live(row_path: str) -> bool:
         """Is the file recorded at `row_path` still around (here, or at its place under `root`)?"""
@@ -156,9 +162,9 @@ def resolve(S, sha256: str, path: str, rel: Optional[str] = None,
         if not (olds and root and os.path.isabs(root)):
             return False
         for w in olds:
-            if row_path.startswith(w + "/"):
-                moved_to = root.rstrip("/") + "/" + row_path[len(w) + 1:]
-                return moved_to != path and os.path.lexists(moved_to)
+            if _slashes(row_path).startswith(w + "/"):
+                moved_to = _slashes(root).rstrip("/") + "/" + row_path[len(w) + 1:]
+                return _slashes(moved_to) != here and os.path.lexists(moved_to)
         return False
 
     same_bytes = sorted(d for d, v in latest.items() if v.get("asset_id") == aid)
@@ -177,7 +183,7 @@ def resolve(S, sha256: str, path: str, rel: Optional[str] = None,
     name = os.path.basename(path)
     owner = rows.get(name)
     if name in latest and owner and owner["path"] != path and _live(owner["path"]):
-        alt = (rel or "").strip().lstrip("/") or path
+        alt = rel_c or path
         if alt in latest and (rows.get(alt) or {}).get("path") not in (None, path):
             alt = path
         return {"doc_id": alt, "why": "name_taken", "taken_by": owner["path"]}

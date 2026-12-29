@@ -39,7 +39,10 @@ import math
 import os
 import random
 import re
-import resource
+try:
+    import resource
+except ImportError:      # Windows
+    resource = None
 import statistics
 import sys
 import time
@@ -872,6 +875,8 @@ def run_check(n: int = DEFAULT_N, seed: int = DEFAULT_SEED, subset_k: int = 0,
 
 
 def _peak_mb() -> int:
+    if resource is None:
+        return 0
     r = resource.getrusage(resource.RUSAGE_SELF).ru_maxrss
     return int(r / (1024 * 1024)) if sys.platform == "darwin" else int(r / 1024)
 

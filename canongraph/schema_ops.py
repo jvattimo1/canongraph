@@ -587,7 +587,7 @@ def _promote_apply(r, entity_type, prop, to, rel, dry_run=False):
         summary.append(f"relationship {rel!r} ({entity_type} -{rel.upper()}-> {to})")
     summary += [f"dropped {d}" for d in dropped]
 
-    with tempfile.NamedTemporaryFile("w", suffix=".yaml", delete=True) as tmp:
+    with tempfile.NamedTemporaryFile("w", suffix=".yaml", delete_on_close=False) as tmp:
         tmp.write(_yaml.safe_dump(data, sort_keys=False))
         tmp.flush()
         dsl_issues = _declarative_query_issues(data)
@@ -904,7 +904,7 @@ def _unify_apply(r, entity_type, canonical, aliases, dry_run=False):
     summary = [f"property {entity_type!r}.{a} -> synonym of {canonical!r}" for a in alias_list]
     summary += [f"dropped {d}" for d in dropped]
 
-    with tempfile.NamedTemporaryFile("w", suffix=".yaml", delete=True) as tmp:
+    with tempfile.NamedTemporaryFile("w", suffix=".yaml", delete_on_close=False) as tmp:
         tmp.write(_yaml.safe_dump(data, sort_keys=False))
         tmp.flush()
         dsl_issues = _declarative_query_issues(data)

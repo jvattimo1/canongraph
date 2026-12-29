@@ -10,7 +10,7 @@
 
 Worker children are fakes that hold the project's `engine.lock` (shared), as a real worker's open
 store does, so "in use" is what the route really probes. Invented data only."""
-import fcntl
+from canongraph import osport as fcntl
 import os
 import subprocess
 import threading

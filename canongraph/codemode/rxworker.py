@@ -55,7 +55,10 @@ def _match(rx, lines, collect):
 def main() -> int:
     _limit_cpu()
     # no Python handler: SIGALRM's default action kills the process even inside a C-level match
-    signal.signal(signal.SIGALRM, signal.SIG_DFL)
+    # (Windows has no alarm: there the parent's kill is the only bound)
+    alarm = getattr(signal, "alarm", lambda _s: 0)
+    if hasattr(signal, "SIGALRM"):
+        signal.signal(signal.SIGALRM, signal.SIG_DFL)
     cache = {}
     out = sys.stdout
     for raw in sys.stdin:
@@ -68,11 +71,11 @@ def main() -> int:
                 if len(cache) > 32:
                     cache.clear()
                 cache[key] = rx
-            signal.alarm(max(1, int(msg.get("alarm_s", 5))))
+            alarm(max(1, int(msg.get("alarm_s", 5))))
             try:
                 hits = _match(rx, msg.get("lines") or [], bool(msg.get("collect")))
             finally:
-                signal.alarm(0)
+                alarm(0)
             reply = {"ok": True, "hits": hits}
         except Exception as exc:  # noqa: BLE001 - reported to the parent, which decides
             reply = {"ok": False, "error": f"{type(exc).__name__}: {exc}"[:500]}

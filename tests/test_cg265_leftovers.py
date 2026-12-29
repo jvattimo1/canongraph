@@ -5,7 +5,7 @@ Item 1: a project being deleted, renamed or archived takes no worker from ANY st
 stop and cleared after the folder change, checked under `_PLOCK` by `ensure` and `watch`.
 Tests force each order at the level of the routes the page calls. Invented data only."""
 import contextlib
-import fcntl
+from canongraph import osport as fcntl
 import os
 import subprocess
 import threading
