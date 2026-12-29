@@ -619,6 +619,60 @@ def test_a_read_only_open_never_writes_the_schema(S, monkeypatch):
     assert S._topo().entity("technology") is not None
 
 
+def _describe(S, text):
+    from canongraph import schema_ops
+    out = schema_ops.apply(S._resolved(), "describe", {"type": "company", "description": text}, actor="a")
+    assert out.get("applied"), out
+
+
+def _company(S, topo=None):
+    from canongraph import schema_log as SL
+    topo = topo or SL.state_of(S._store()).topology()
+    return next(e for e in topo.entities if e.key == "company").description
+
+
+def test_an_open_that_read_the_file_before_a_change_does_not_revert_it(S):
+    """An open reads topology.yaml, a schema change lands, then the open compares what it read with
+    the log. The old content beside the new header looked like a hand edit and was adopted: the
+    person's change was reverted without a word."""
+    from canongraph import schema_log as SL
+    from canongraph.topology import load_topology
+    S._store()
+    path = S._resolved().topology_path
+    _describe(S, "First.")
+    old = load_topology(path)
+    _describe(S, "A firm the memory knows by name.")
+    S._reset_backend()
+    eff = SL.sync_on_open(S._store(), old, path)
+    assert _company(S, eff) == _company(S) == "A firm the memory knows by name."
+    assert SL.ADOPT_ACTOR not in [(e["payload"] or {}).get("actor") for e in SL.read_schema_events(S._store())]
+
+
+def test_a_change_that_lands_while_a_hand_edit_is_being_adopted_wins(S, monkeypatch):
+    from canongraph import schema_log as SL
+    from canongraph.topology import load_topology
+    st = S._store()
+    path = S._resolved().topology_path
+    _describe(S, "First.")
+    with open(path) as fh:
+        text = fh.read()
+    with open(path, "w") as fh:
+        fh.write(text.replace("First.", "Typed by hand."))
+    edited = load_topology(path)
+    done, real_exclusive = [], type(st).exclusive       # the adoption is about to take the write lock
+
+    def exclusive(self):
+        if not done:
+            done.append(1)
+            self.append_events([{"kind": "type_described", "payload": {
+                "type": "company", "description": "Changed in the app.", "actor": "a", "at": SL._now()}}])
+        return real_exclusive(self)
+
+    monkeypatch.setattr(type(st), "exclusive", exclusive)
+    eff = SL.sync_on_open(st, edited, path)
+    assert done and _company(S, eff) == "Changed in the app."
+
+
 def test_a_headerless_cache_of_an_earlier_state_is_rewritten_not_adopted(S):
     """A schema change arriving in the log from elsewhere (a team-sync import) while the yaml is
     still the bootstrap-era file: the file equals an EARLIER state of the log, so it is a stale
