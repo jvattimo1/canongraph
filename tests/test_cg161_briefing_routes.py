@@ -44,6 +44,40 @@ def test_get_never_computes(S, monkeypatch):  # noqa: F811
     V.join(S)
 
 
+def _shown_within(c, line_id, seconds=20.0):
+    end = time.monotonic() + seconds
+    while True:
+        b = c.get("/v1/briefing").json()
+        if line_id in [x["id"] for x in b["disagrees"] + b["still_open"]]:
+            return True
+        if time.monotonic() > end:
+            return False
+        time.sleep(0.1)
+
+
+def test_an_undone_settlement_comes_back_after_a_build_that_left_it_out(S):  # noqa: F811
+    """Settle, a background build lands (without the line), Undo: the line stayed missing, because
+    nothing told the read that the saved view was older than the undo."""
+    _two(S)
+    _index(S)
+    V.build_now(S)
+    c = _client(S)
+    arr = next(x for x in c.get("/v1/briefing").json()["disagrees"] if x["aspect"] == "arr")
+    s = c.post("/v1/conflicts/check", json={"entity_id": arr["entity_id"], "aspect": "arr",
+                                            "answer": "a", "keep_value": arr["sides"][0]["value"]})
+    assert s.status_code == 200, s.text
+    V.join(S)
+    V.build_now(S)
+    assert c.post("/v1/conflicts/undo_batch", json={"batch_id": s.json()["batch_id"]}).status_code == 200
+    assert _shown_within(c, arr["id"])
+    V.join(S)
+    builds = V._sched(S._store()).builds
+    for _ in range(3):
+        c.get("/v1/briefing")
+    V.join(S)
+    assert V._sched(S._store()).builds == builds            # one rebuild, not one per read
+
+
 def test_own_actions_show_on_the_next_get(S):  # noqa: F811
     _two(S)
     _index(S)
@@ -74,7 +108,8 @@ def test_own_actions_show_on_the_next_get(S):  # noqa: F811
     assert s.status_code == 200, s.text
     assert arr["id"] not in [x["id"] for x in c.get("/v1/briefing").json()["disagrees"]]
     c.post("/v1/conflicts/undo_batch", json={"batch_id": s.json()["batch_id"]})
-    assert arr["id"] in [x["id"] for x in c.get("/v1/briefing").json()["disagrees"]]
+    # (at once, or after the short rebuild when a build landed between the two)
+    assert _shown_within(c, arr["id"])
     # client questions: recorded only
     q = c.post("/v1/briefing/client-questions", json={"line_id": arr["id"]}).json()
     assert q == {"line_id": arr["id"], "count": 1}

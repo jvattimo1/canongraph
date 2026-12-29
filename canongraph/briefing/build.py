@@ -524,7 +524,9 @@ def _collect(S, s, e0: int) -> Dict[str, Any]:
     view: Dict[str, Any] = {"version": VERSION, "project": project, "coverage": cov,
                             "working": working, "built_at": M.iso(M.now_utc()),
                             "inputs": index_stamp(S), "imports": [], "lines": [],
-                            "possible": 0, "documents": len(live), "epoch": e0}
+                            "possible": 0, "documents": len(live), "epoch": e0,
+                            # what this build leaves out: an undo since then asks for a new one (view.read)
+                            "settled": sorted(settled_ids(s))}
     known = V.known_live(s)
     if known is not None:
         view["live"] = known                # {sig, docs}: the read's document list after a restart
