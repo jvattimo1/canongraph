@@ -18,8 +18,8 @@
     "shots": "node scripts/screenshot-pages.mjs"
   },
   "dependencies": {
-    "astro": "^7.4.7",
-    "marked": "18.0.14",
+    "astro": "^7.5.4",
+    "marked": "18.4.5",
     "sharp": "^0.35.6",
     "three": "0.188.0"
   },
